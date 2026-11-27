@@ -1097,6 +1097,7 @@ section{position:relative}
   border-bottom:1px dotted rgba(200,174,125,.38);transition:.2s;
 }
 .adm-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
+[data-edit-key]{white-space:pre-line}
 body.adm-mode{padding-bottom:92px}
 body.adm-mode [data-edit-key]{
   outline:1px dashed rgba(212,175,55,.7);outline-offset:3px;border-radius:3px;cursor:text;
@@ -1706,7 +1707,9 @@ body.adm-mode .saga__bubble{display:none !important}
         <h1><span data-edit-key="hero.h1.lead">K-파크골프의</span><br /><span data-edit-key="hero.h1.rest">새로운</span> <span class="gold" data-edit-key="hero.h1.gold">기준</span>
           <span class="wordmark">KRONOS</span>
         </h1>
-        <p class="hero__lede" data-edit-key="hero.lede">한국의 시간을 담은 파크골프 브랜드, 크로노스. (사)대한프로파크골프연맹 공식 공인구와 대회 파트너로 시작해, 공 하나의 균형부터 대회의 기록까지 바꿉니다.</p>
+        <p class="hero__lede" data-edit-key="hero.lede">한국의 시간을 담은 파크골프 브랜드, 크로노스
+(사)대한프로파크골프연맹 공식 공인구와 대회 파트너로 시작해,
+공 하나의 균형부터 대회의 기록까지 바꿉니다.</p>
         <div class="hero__cta">
           <a class="btn btn--gold" href="#store">제품 보러가기 <span class="btn__ico">→</span></a>
           <a class="btn btn--ghost" href="#scoring">스마트 스코어링 체험 <span class="btn__ico">↗</span></a>
@@ -1716,7 +1719,7 @@ body.adm-mode .saga__bubble{display:none !important}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
             kronosparkgolf.com
           </span>
-          <span class="hero__cert"><img class="hero__kppgf" src="assets/img/kppgf_medal.png" alt="사단법인 대한프로파크골프연맹 엠블럼" /><span><b>KPPGF 공식 공인구 · 공식 대회 파트너</b><br />KOREA PREMIUM PARK GOLF BRAND</span></span>
+          <span class="hero__cert"><img class="hero__kppgf" src="assets/img/kppgf_medal.png" alt="사단법인 대한프로파크골프연맹 엠블럼" /><span><b>KPPGF 공식 공인구 · 공식 대회 파트너</b><br />KOREA PRO PARK GOLF FEDERATION</span></span>
         </div>
       </div>
       <div class="heroemblem">
@@ -2079,7 +2082,8 @@ body.adm-mode .saga__bubble{display:none !important}
         <div class="storyseal"><img src="assets/brand/emblem_bronze.jpg" alt="크로노스 공식 브론즈 엠블럼 — 모래시계와 날개, KRONOS 배지" /></div>
         <p class="storyseal-cap">Official Heritage Emblem</p>
         <div class="quote">
-          <p data-edit-key="story.quote">크로노스를 C로 써도 되는데, K를 쓰는 이유는 K, 코리아, 한국이 전 세계적으로 뜨잖아.</p>
+          <p data-edit-key="story.quote">크로노스의 K는 코리아의 장인정신!
+가장 한국적인 것이, 가장 세계적!</p>
           <cite>이승민 · 크로노스 대표</cite>
         </div>
         <div class="tagrow">
@@ -3125,23 +3129,34 @@ body.adm-mode .saga__bubble{display:none !important}
 
   /* ---------------- 관리자 편집 모드 ---------------- */
   var adminOn = false, adminHash = '', adminSource = 'local', baseline = {};
+  function editNorm(v){
+    return String(v == null ? '' : v)
+      .replace(/\r\n?/g, '\n')
+      .replace(/\u00a0/g, ' ')
+      .split('\n').map(function(line){ return line.replace(/[ \t]+/g, ' ').trim(); }).join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+  function readEditEl(el){
+    return editNorm(typeof el.innerText === 'string' ? el.innerText : el.textContent);
+  }
   function collectAll(){
     var m = {};
-    $$('[data-edit-key]').forEach(function(el){ m[el.getAttribute('data-edit-key')] = norm(el.textContent); });
+    $$('[data-edit-key]').forEach(function(el){ m[el.getAttribute('data-edit-key')] = readEditEl(el); });
     return m;
   }
   function edits(){
     var out = [];
     $$('[data-edit-key]').forEach(function(el){
       var k = el.getAttribute('data-edit-key');
-      var v = norm(el.textContent);
+      var v = readEditEl(el);
       if (Object.prototype.hasOwnProperty.call(baseline, k) && v !== baseline[k]) out.push({ key: k, value: v });
     });
     return out;
   }
   function markDirty(el){
     var k = el.getAttribute('data-edit-key');
-    var dirty = Object.prototype.hasOwnProperty.call(baseline, k) && norm(el.textContent) !== baseline[k];
+    var dirty = Object.prototype.hasOwnProperty.call(baseline, k) && readEditEl(el) !== baseline[k];
     el.classList.toggle('adm-dirty', !!dirty);
   }
   function enterAdmin(){
@@ -3273,7 +3288,12 @@ body.adm-mode .saga__bubble{display:none !important}
       if (!adminOn) return;
       var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
       if (!el) return;
-      if (e.key === 'Enter'){ e.preventDefault(); el.blur(); }
+      if (e.key === 'Enter'){
+        e.preventDefault();
+        try { document.execCommand('insertText', false, '\n'); }
+        catch (err){ el.textContent = el.textContent + '\n'; }
+        markDirty(el);
+      }
       if (e.key === 'Escape'){ e.preventDefault(); el.blur(); }
     });
     document.addEventListener('paste', function(e){
