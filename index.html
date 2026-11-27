@@ -814,6 +814,54 @@ section{position:relative}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .f2 .field{margin-bottom:7px}
 .addr{display:grid;gap:6px}
+/* 주소 검색 버튼 (회원가입 · 마이페이지 공통) */
+.addr__row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:stretch}
+.addr__btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+  padding:0 12px;border-radius:10px;border:1px solid rgba(200,174,125,.85);
+  background:#FBF6EA;color:#8a6c22;font-family:var(--sans);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+  cursor:pointer;transition:.18s;
+}
+.addr__btn:hover{background:#F6EEDC;border-color:var(--gold);color:#6f5719}
+.addr__btn:active{transform:translateY(1px)}
+.addr__btn:focus-visible{outline:2px solid rgba(200,174,125,.55);outline-offset:2px}
+.addr__btn svg{width:13px;height:13px;flex:none}
+.addr__btn:disabled{opacity:.55;cursor:default}
+
+/* 주소 검색 레이어 · 다음(카카오) 우편번호 embed — 팝업 차단 없는 방식 */
+.pc-layer{
+  position:fixed;inset:0;z-index:420;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(7,17,27,.70);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.pc-layer.on{display:flex;animation:pcIn .2s ease}
+@keyframes pcIn{from{opacity:0}to{opacity:1}}
+.pc-panel{
+  display:flex;flex-direction:column;width:min(560px,100%);height:min(660px,calc(100vh - 36px));height:min(660px,calc(100dvh - 36px));
+  overflow:hidden;background:#fff;border:1px solid rgba(200,174,125,.5);border-radius:18px;
+  box-shadow:0 50px 120px -40px rgba(0,0,0,.85);
+}
+.pc-panel__hd{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;background:linear-gradient(135deg,#0D1B2A 0%,#13263B 58%,#16304A 100%);
+}
+.pc-panel__hd b{font-family:var(--serif);font-size:14px;color:#fff;letter-spacing:.03em}
+.pc-panel__x{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:13px;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.22);cursor:pointer;transition:.2s;
+}
+.pc-panel__x:hover{background:rgba(255,255,255,.10);color:#fff}
+.pc-panel__body{flex:1;min-height:0;position:relative;background:#fff}
+.pc-panel__body > div{width:100%!important;height:100%!important;background:#fff!important}
+.pc-panel__body iframe{display:block;width:100%!important;height:100%!important;border:0}
+.pc-msg{margin:0;padding:34px 22px;text-align:center;font-size:12.5px;line-height:1.7;color:#6f6a5e}
+.pc-msg strong{display:block;margin-bottom:4px;font-size:13px;color:var(--ink)}
+@media (max-width:560px){
+  .pc-layer{padding:0}
+  .pc-panel{width:100%;height:100vh;height:100dvh;border-radius:0;border:0}
+}
 .auth-body .field .hint{margin:5px 0 0;font-size:10.4px;line-height:1.55;color:#a49c8b}
 .dob{display:grid;grid-template-columns:1.2fr .9fr .9fr;gap:6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -928,6 +976,7 @@ section{position:relative}
 .mp-addr .err.on{display:block}
 .mp-addr__acts{display:flex;gap:7px;margin-top:7px}
 .mp-addr__acts button{flex:1;height:38px;border-radius:9px;font-size:12px;font-weight:700}
+.mp-addr .addr__btn{font-size:11px;padding:0 10px;border-radius:9px}
 .mp-save{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05}
 .mp-cancel{border:1px solid rgba(13,27,42,.14);background:#fff;color:#5d5749}
 .auth-logout{margin:10px auto 0;display:block;font-size:11.5px;color:#8a3a2a;text-decoration:underline;text-underline-offset:2px}
@@ -1655,10 +1704,15 @@ body.adm-mode .saga__bubble{display:none !important}
         <div class="field">
           <label for="suAddr">주소</label>
           <div class="addr">
-            <input id="suAddr" name="address" type="text" autocomplete="street-address" required aria-required="true" placeholder="도로명·지번 주소 (예: 대구광역시 북구 팔달로 123)" />
-            <input id="suAddrDetail" name="addressDetail" type="text" autocomplete="address-line2" placeholder="상세주소 (동·호수) · 선택" />
+            <div class="addr__row">
+              <input id="suAddr" name="address" type="text" autocomplete="street-address" required aria-required="true" placeholder="도로명·지번 주소 (예: 대구광역시 북구 팔달로 123)" />
+              <button type="button" class="addr__btn" data-postcode="suAddr" data-postcode-detail="suAddrDetail" aria-label="우편번호로 주소 검색">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>주소 검색
+              </button>
+            </div>
+            <input id="suAddrDetail" name="addressDetail" type="text" autocomplete="address-line2" required aria-required="true" placeholder="상세주소 (동·호수)" />
           </div>
-          <p class="hint">모자·공 배송과 대회 안내에 사용되는 주소입니다.</p>
+          <p class="hint">상품 배송과 대회 안내에 사용되는 주소입니다.</p>
           <p class="err"></p>
         </div>
         <div class="f2">
@@ -1785,9 +1839,14 @@ body.adm-mode .saga__bubble{display:none !important}
       <div class="mypage__grid" id="mpGrid"></div>
       <form class="mp-addr" id="mpAddrForm" novalidate>
         <label for="mpAddrInput">기본주소</label>
-        <input id="mpAddrInput" type="text" autocomplete="street-address" placeholder="도로명·지번 주소" />
-        <label for="mpAddrDetailInput">상세주소 <em class="opt">선택</em></label>
-        <input id="mpAddrDetailInput" type="text" autocomplete="address-line2" placeholder="동·호수" />
+        <div class="addr__row">
+          <input id="mpAddrInput" type="text" autocomplete="street-address" placeholder="도로명·지번 주소" />
+          <button type="button" class="addr__btn" data-postcode="mpAddrInput" data-postcode-detail="mpAddrDetailInput" aria-label="우편번호로 주소 검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>주소 검색
+          </button>
+        </div>
+        <label for="mpAddrDetailInput">상세주소</label>
+        <input id="mpAddrDetailInput" type="text" autocomplete="address-line2" required aria-required="true" placeholder="상세주소 (동·호수)" />
         <p class="err" id="mpAddrErr"></p>
         <div class="mp-addr__acts">
           <button type="button" class="mp-save" id="mpAddrSave">주소 저장</button>
@@ -1811,6 +1870,17 @@ body.adm-mode .saga__bubble{display:none !important}
       </div>
     </section>
 
+  </div>
+</div>
+
+<!-- ============================ 주소 검색 · 다음(카카오) 우편번호 ============================ -->
+<div class="pc-layer" id="pcLayer" aria-hidden="true">
+  <div class="pc-panel" role="dialog" aria-modal="true" aria-labelledby="pcTitle">
+    <div class="pc-panel__hd">
+      <b id="pcTitle">주소 검색</b>
+      <button type="button" class="pc-panel__x" id="pcClose" aria-label="주소 검색 닫기">✕</button>
+    </div>
+    <div class="pc-panel__body" id="pcHost"></div>
   </div>
 </div>
 
@@ -2988,11 +3058,14 @@ body.adm-mode .saga__bubble{display:none !important}
   authScrim.addEventListener('click', closeAuth);
   $('#authClose').addEventListener('click', closeAuth);
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && authModal.classList.contains('on')) closeAuth();
+    if (e.key !== 'Escape') return;
+    if (pcLayer && pcLayer.classList.contains('on')){ closePostcode(); return; }
+    if (authModal.classList.contains('on')) closeAuth();
   });
   /* 모달 안에서 키보드 포커스가 돌도록 */
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Tab' || !authModal.classList.contains('on')) return;
+    if (pcLayer && pcLayer.classList.contains('on')) return;
     var items = $$('button, input, select, textarea, a[href]', authModal).filter(function(el){
       return !el.disabled && el.type !== 'hidden' && el.offsetParent !== null;
     });
@@ -3170,6 +3243,8 @@ body.adm-mode .saga__bubble{display:none !important}
       fieldError('suAddr', '배송받으실 주소를 입력해 주세요'); fail = fail || $('#suAddr');
     } else if (address.length < 5){
       fieldError('suAddr', '도로명 또는 지번 주소를 정확히 입력해 주세요 (예: 대구광역시 북구 팔달로 123)'); fail = fail || $('#suAddr');
+    } else if (!addressDetail){
+      fieldError('suAddrDetail', '상세주소(동·호수)를 입력해 주세요'); fail = fail || $('#suAddrDetail');
     }
     if (!birth){
       fieldError('suBy', '생년월일을 선택해 주세요'); fail = fail || $('#suBy');
@@ -3320,6 +3395,12 @@ body.adm-mode .saga__bubble{display:none !important}
       $('#mpAddrInput').focus();
       return;
     }
+    if (!d){
+      $('#mpAddrErr').textContent = '상세주소(동·호수)를 입력해 주세요';
+      $('#mpAddrErr').classList.add('on');
+      $('#mpAddrDetailInput').focus();
+      return;
+    }
     if (!member && !session) return;
     var saveBtn = $('#mpAddrSave');
     var oldAddr = member ? member.address : '', oldDetail = member ? member.addressDetail : '';
@@ -3348,6 +3429,125 @@ body.adm-mode .saga__bubble{display:none !important}
       $('#mpAddrErr').classList.add('on');
     }).catch(function(){ done(); showToast('주소 저장 중 문제가 발생했습니다', '잠시 후 다시 시도해 주세요'); });
   });
+
+  /* --- 주소 검색 · 다음(카카오) 우편번호 ---------------------------------
+     - 스크립트는 [주소 검색] 버튼을 처음 누를 때 한 번만 불러옵니다(지연 로드).
+     - 팝업 차단·모바일에 강한 embed(레이어) 방식으로 모달 위에 띄웁니다.
+     - 불러오지 못하면(오프라인 등) 직접 입력할 수 있게 부드럽게 안내합니다.
+     ------------------------------------------------------------------ */
+  /* 카카오는 2026-11-30에 t1.daumcdn.net 종료를 공지했습니다(새 주소 t1.kakaocdn.net).
+     새 도메인을 먼저 쓰고, 실패하면 예전 주소로 한 번 더 시도합니다. */
+  var PC_SRC = [
+    'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
+    'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
+  ];
+  var pcLayer = $('#pcLayer'), pcHost = $('#pcHost');
+  var pcWait = null;            /* 로드 대기 중인 콜백 */
+  var pcTarget = null, pcDetail = null, pcOpen = false;
+
+  function pcReady(){ return !!(window.daum && window.daum.Postcode); }
+
+  function pcInject(src, cb){
+    var done = false, timer;
+    var finish = function(ok){
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      cb(ok && pcReady() ? null : 'fail');
+    };
+    timer = setTimeout(function(){ finish(false); }, 7000);
+    var s = document.createElement('script');
+    s.src = src; s.async = true; s.charset = 'utf-8';
+    s.onload = function(){ finish(true); };
+    s.onerror = function(){ finish(false); };
+    document.head.appendChild(s);
+  }
+
+  function loadPostcode(cb){
+    if (pcReady()){ cb(null); return; }
+    if (pcWait){ pcWait.push(cb); return; }
+    pcWait = [cb];
+    var next = function(i){
+      if (i >= PC_SRC.length){
+        var list = pcWait || []; pcWait = null;
+        list.forEach(function(f){ f('unavailable'); });
+        return;
+      }
+      pcInject(PC_SRC[i], function(err){
+        if (err){ next(i + 1); return; }
+        var list = pcWait || []; pcWait = null;
+        list.forEach(function(f){ f(null); });
+      });
+    };
+    next(0);
+  }
+
+  function showPostcodeLayer(on){
+    pcOpen = on;
+    if (!pcLayer) return;
+    pcLayer.classList.toggle('on', on);
+    pcLayer.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  function closePostcode(){
+    if (!pcOpen) return;
+    showPostcodeLayer(false);
+    setTimeout(function(){ if (!pcOpen && pcHost) pcHost.innerHTML = ''; }, 200);
+  }
+  function pcFail(msg, sub){
+    closePostcode();
+    showToast(msg, sub);
+    if (pcTarget){ try { pcTarget.focus({preventScroll:true}); } catch(e){ try { pcTarget.focus(); } catch(e2){} } }
+  }
+  function openPostcode(inputId, detailId){
+    var field = document.getElementById(inputId);
+    if (!field || !pcLayer) return;
+    var btn = document.querySelector('[data-postcode="' + inputId + '"]');
+    pcTarget = field;
+    pcDetail = detailId ? document.getElementById(detailId) : null;
+    showPostcodeLayer(true);
+    pcHost.innerHTML = '<p class="pc-msg">주소 검색을 불러오는 중…</p>';
+    if (btn) btn.disabled = true;
+    loadPostcode(function(err){
+      if (btn) btn.disabled = false;
+      if (!pcOpen) return;
+      if (err || !pcReady()){
+        pcFail('주소 검색을 불러오지 못했습니다', '주소는 직접 입력하실 수 있습니다');
+        return;
+      }
+      pcHost.innerHTML = '';
+      new window.daum.Postcode({
+        oncomplete: function(data){
+          var base = (data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress)
+                     || data.roadAddress || data.jibunAddress || data.address || '';
+          var full = '(' + (data.zonecode || '') + ') ' + base + (data.buildingName ? ' (' + data.buildingName + ')' : '');
+          if (pcTarget){
+            pcTarget.value = full;
+            pcTarget.dispatchEvent(new Event('input', {bubbles:true}));
+            var f = pcTarget.closest('.field');
+            if (f) f.classList.remove('bad');
+            var mpForm = pcTarget.closest('#mpAddrForm');
+            if (mpForm){ var mErr = $('#mpAddrErr'); if (mErr) mErr.classList.remove('on'); }
+          }
+          var detail = pcDetail;
+          closePostcode();
+          setTimeout(function(){ if (detail){ try { detail.focus(); } catch(e){ try { detail.focus(); } catch(e2){} } } }, 240);
+        },
+        onclose: function(){ closePostcode(); }
+      }).embed(pcHost);
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var pb = e.target.closest('[data-postcode]');
+    if (!pb) return;
+    e.preventDefault();
+    openPostcode(pb.dataset.postcode, pb.dataset.postcodeDetail);
+  });
+  if (pcLayer){
+    pcLayer.addEventListener('click', function(e){ if (e.target === pcLayer) closePostcode(); });
+    var pcCloseBtn = $('#pcClose');
+    if (pcCloseBtn) pcCloseBtn.addEventListener('click', closePostcode);
+  }
 
   /* --- 간편 로그인 · 비밀번호 찾기 (시안 안내) --- */
   $$('.social', authModal).forEach(function(b){
