@@ -698,6 +698,252 @@ section{position:relative}
   .saga__bubble{font-size:11px;padding:10px 14px}
 }
 
+/* ============================ AUTH · 로그인 / 회원가입 ============================ */
+.auth-cta{
+  display:inline-flex;align-items:center;height:44px;border:1px solid rgba(13,27,42,.16);border-radius:999px;
+  overflow:hidden;background:rgba(255,255,255,.4);transition:border-color .25s,box-shadow .25s;
+}
+.auth-cta:hover{border-color:rgba(200,174,125,.85);box-shadow:0 8px 22px -16px rgba(13,27,42,.6)}
+.auth-cta button{height:100%;padding:0 15px;font-size:12.5px;font-weight:600;color:#3a4653;letter-spacing:.01em;transition:.2s;white-space:nowrap}
+.auth-cta button:hover{color:var(--gold-deep);background:rgba(200,174,125,.14)}
+.auth-cta button:last-child{color:var(--gold-deep)}
+.auth-cta .sep{width:1px;height:15px;background:rgba(13,27,42,.16);flex:none}
+
+/* 로그인 후 회원 배지 */
+.mem{position:relative}
+.mem__btn{
+  display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 13px 0 6px;
+  border-radius:999px;border:1px solid rgba(200,174,125,.52);background:rgba(255,255,255,.6);transition:.22s;
+}
+.mem__btn:hover{border-color:var(--gold);box-shadow:0 10px 24px -18px rgba(13,27,42,.6)}
+.mem__av{
+  width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,#1B3148,#0A1622);color:#F4EBD9;
+  font-family:var(--sans);font-size:12.5px;font-weight:600;border:1px solid rgba(200,174,125,.55);
+  letter-spacing:0;
+}
+.mem__name{font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+.mem__caret{display:inline-flex;color:#8b8271;transition:transform .22s}
+.mem.open .mem__caret{transform:rotate(180deg)}
+.mem__menu{
+  position:absolute;right:0;top:calc(100% + 10px);width:238px;z-index:6;padding:8px;
+  background:#fff;border:1px solid rgba(13,27,42,.10);border-radius:16px;
+  box-shadow:0 34px 64px -30px rgba(13,27,42,.6);
+  opacity:0;pointer-events:none;transform:translateY(-6px);transition:.22s;
+}
+.mem.open .mem__menu{opacity:1;pointer-events:auto;transform:none}
+.mem__hd{padding:10px 12px 12px;border-bottom:1px solid rgba(13,27,42,.08);margin-bottom:6px}
+.mem__hd b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--navy)}
+.mem__hd small{display:block;font-size:11px;color:#9b917c;margin-top:3px}
+.mem__menu button{display:flex;width:100%;align-items:center;gap:9px;padding:10px 12px;border-radius:9px;font-size:12.5px;color:#3a4653;text-align:left;transition:.18s}
+.mem__menu button:hover{background:#FAF6EC;color:var(--navy)}
+.mem__menu button.danger{color:#8a3a2a}
+.mem__menu button.danger:hover{background:#FBF1EE}
+
+.mobile-auth{margin-top:12px;padding-top:14px;border-top:1px solid rgba(13,27,42,.10)}
+.mobile-auth__row{display:flex;gap:8px}
+.mobile-auth__row button{flex:1;height:46px;border-radius:12px;font-size:13px;font-weight:600;transition:.2s}
+.mobile-auth .m-ghost{border:1px solid rgba(13,27,42,.16);background:#fff;color:var(--navy)}
+.mobile-auth .m-ghost.danger{color:#8a3a2a;border-color:rgba(138,58,42,.25)}
+.mobile-auth .m-gold{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05}
+.m-ghost:active,.m-gold:active{transform:scale(.99)}
+.m-member{display:flex;align-items:center;gap:11px;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:#fff;border:1px solid rgba(200,174,125,.42)}
+.m-member div{min-width:0}
+.m-member b{display:block;font-size:13.5px;font-family:var(--serif);color:var(--navy)}
+.m-member small{display:block;font-size:11px;color:#9b917c;margin-top:2px}
+
+/* 모달 */
+.auth-scrim{
+  position:fixed;inset:0;z-index:150;background:rgba(7,17,27,.62);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.auth-scrim.on{opacity:1;pointer-events:auto}
+.auth-modal{
+  position:fixed;z-index:160;left:50%;top:50%;width:min(580px,calc(100vw - 28px));max-height:94vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:#FCFBF8;border:1px solid rgba(200,174,125,.5);border-radius:22px;
+  box-shadow:0 60px 110px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.35) inset;
+  opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.985);visibility:hidden;
+  transition:opacity .26s,transform .34s cubic-bezier(.2,.9,.3,1),visibility .26s;
+}
+.auth-modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);visibility:visible}
+.auth-hd{
+  position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 20px;background:linear-gradient(135deg,#0D1B2A 0%,#13263B 58%,#16304A 100%);
+}
+.auth-hd::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:
+    linear-gradient(to right,rgba(200,174,125,.09) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(200,174,125,.09) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(90% 130% at 100% 0,#000 10%,transparent 72%);
+  -webkit-mask-image:radial-gradient(90% 130% at 100% 0,#000 10%,transparent 72%);
+}
+.auth-hd__brand{position:relative;display:flex;align-items:center;gap:11px;min-width:0}
+.auth-hd__seal{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(200,174,125,.55);box-shadow:0 0 0 3px rgba(200,174,125,.10)}
+.auth-hd__seal img{width:100%;height:100%;object-fit:cover}
+.auth-hd__txt b{display:block;font-family:var(--serif);font-size:14px;color:#fff;letter-spacing:.03em;line-height:1.2}
+.auth-hd__txt span{display:block;font-size:8.5px;letter-spacing:.26em;color:rgba(200,174,125,.92);text-transform:uppercase;margin-top:3px;font-weight:600}
+.auth-x{
+  position:relative;width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-size:14px;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.22);transition:.2s;
+}
+.auth-x:hover{background:rgba(255,255,255,.1);color:#fff}
+.auth-tabs{display:flex;flex:none;padding:0 20px;background:#F4F0E6;border-bottom:1px solid rgba(13,27,42,.08)}
+.auth-tab{position:relative;flex:1;padding:12px 0 10px;font-size:13px;font-weight:600;color:#8b8271;letter-spacing:.02em;transition:color .2s}
+.auth-tab::after{content:"";position:absolute;left:50%;right:50%;bottom:-1px;height:2px;background:var(--gold-bright);transition:left .26s,right .26s}
+.auth-tab:hover{color:#5d5749}
+.auth-tab[aria-selected="true"]{color:var(--navy)}
+.auth-tab[aria-selected="true"]::after{left:24%;right:24%}
+.auth-modal[data-view="mypage"] .auth-tabs,.auth-modal[data-view="done"] .auth-tabs{display:none}
+.auth-body{padding:16px 20px 18px;overflow-y:auto;scrollbar-width:thin}
+.auth-pane{display:none}
+.auth-pane.on{display:block;animation:fade .3s ease}
+.auth-intro{margin:0 0 12px}
+.auth-intro h3{font-family:var(--serif);font-size:18.5px;margin:0 0 5px;letter-spacing:-.01em}
+.auth-intro p{margin:0;font-size:12.3px;color:var(--muted);line-height:1.65}
+.auth-body .field{margin-bottom:7px}
+.auth-body .field label{font-size:10px;letter-spacing:.13em;margin-bottom:4px}
+.auth-body .field input,.auth-body .field select{padding:11px 13px;font-size:13px;border-radius:10px}
+.auth-body .field select{
+  appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8b8271 50%),linear-gradient(135deg,#8b8271 50%,transparent 50%);
+  background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f2 .field{margin-bottom:7px}
+.addr{display:grid;gap:6px}
+.auth-body .field .hint{margin:5px 0 0;font-size:10.4px;line-height:1.55;color:#a49c8b}
+.dob{display:grid;grid-template-columns:1.2fr .9fr .9fr;gap:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg__opt{position:relative;display:block}
+.seg__opt input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0}
+.seg__opt span{
+  display:flex;align-items:center;justify-content:center;height:41px;border:1px solid rgba(13,27,42,.14);
+  border-radius:10px;background:#FCFBF8;font-size:13px;color:#5d5749;transition:.18s;cursor:pointer;
+}
+.seg__opt span:hover{border-color:rgba(200,174,125,.8);color:var(--gold-deep)}
+.seg__opt input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.seg__opt input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+.field.bad .seg__opt span{border-color:#D79783;background:#FDF7F5}
+.field.bad .seg__opt input:checked + span{background:var(--navy);border-color:var(--navy)}
+.field .opt{font-style:normal;font-size:9px;letter-spacing:.1em;color:#b3a98f;margin-left:4px}
+.field .err{display:none;margin:5px 0 0;font-size:10.6px;line-height:1.5;color:#B4472F}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#D79783;background:#FDF7F5}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:9px 0 7px;font-size:9.3px;letter-spacing:.22em;text-transform:uppercase;color:#a49c8b;font-weight:700}
+.auth-divider::after{content:"";height:1px;flex:1;background:rgba(13,27,42,.10)}
+.auth-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 14px;flex-wrap:wrap}
+.auth-link{font-size:11.5px;color:#7d7666;text-decoration:underline;text-underline-offset:2px;transition:.2s}
+.auth-link:hover{color:var(--gold-deep)}
+.auth-submit{
+  width:100%;height:48px;border-radius:999px;font-size:13.8px;font-weight:700;color:#231a05;
+  background:linear-gradient(135deg,#DFC79A,#C8AE7D 55%,#B99B66);
+  box-shadow:0 16px 32px -18px rgba(200,174,125,.95),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .2s,filter .2s;letter-spacing:.02em;
+}
+.auth-submit:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.auth-submit:active{transform:none}
+.auth-or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;font-size:10px;letter-spacing:.18em;color:#a49c8b;text-transform:uppercase}
+.auth-or::before,.auth-or::after{content:"";height:1px;flex:1;background:rgba(13,27,42,.10)}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.social{
+  height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:11.5px;font-weight:600;border:1px solid rgba(13,27,42,.12);background:#fff;
+  transition:transform .18s,box-shadow .22s;letter-spacing:.01em;
+}
+.social:hover{transform:translateY(-1px);box-shadow:0 12px 24px -16px rgba(13,27,42,.7)}
+.social i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:800;font-style:normal;flex:none}
+.social--kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.social--kakao i{background:#191919;color:#FEE500}
+.social--naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.social--naver i{background:#fff;color:#03C75A}
+.social--google{color:#3c4043}
+.social--google i{background:#fff;border:1px solid rgba(13,27,42,.12);color:#4285F4}
+.auth-switch{margin:16px 0 0;text-align:center;font-size:11.8px;color:#8b8271}
+.auth-switch button{font-size:11.8px;font-weight:700;color:var(--gold-deep);text-decoration:underline;text-underline-offset:2px;margin-left:3px}
+.ck{position:relative;display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#4a5462;line-height:1.55;cursor:pointer}
+.ck input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0}
+.ck__box{
+  width:17px;height:17px;border-radius:5px;border:1px solid rgba(13,27,42,.25);background:#fff;
+  display:grid;place-items:center;flex:none;margin-top:1px;transition:.18s;
+}
+.ck__box::after{content:"";width:8px;height:4px;border-left:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(-45deg) scale(0);transition:.18s;margin-top:-2px}
+.ck input:checked + .ck__box{background:var(--navy);border-color:var(--navy)}
+.ck input:checked + .ck__box::after{transform:rotate(-45deg) scale(1)}
+.ck input:focus-visible + .ck__box{outline:2px solid var(--gold);outline-offset:2px}
+.ck b{font-weight:700;color:var(--ink)}
+.ck__sub{display:block;font-size:10.3px;color:#a49c8b;margin-top:2px;line-height:1.5}
+.auth-terms{margin:2px 0 14px;border:1px solid rgba(13,27,42,.10);border-radius:13px;background:#fff;overflow:hidden}
+.auth-terms__all{padding:10px 14px;border-bottom:1px solid rgba(13,27,42,.08);background:#FAF7F0}
+.auth-terms__list{padding:3px 14px 8px}
+.terms__row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0}
+.terms__row .ck{flex:1}
+.terms__view{font-size:10.5px;color:#9b917c;border-bottom:1px solid rgba(155,145,124,.5);padding-bottom:1px;flex:none;transition:.2s}
+.terms__view:hover{color:var(--gold-deep);border-color:var(--gold)}
+.term-doc{max-height:0;overflow:hidden;transition:max-height .32s ease;font-size:11.2px;line-height:1.75;color:#6f6a5e;padding:0 2px}
+.term-doc.on{max-height:150px;overflow-y:auto;padding:9px 2px 3px;border-top:1px dashed rgba(13,27,42,.12);margin-top:3px;scrollbar-width:thin}
+.term-doc p{margin:0 0 6px}
+.term-doc p:last-child{margin-bottom:0}
+.terms-warn{display:none;margin:8px 0 0;font-size:10.6px;color:#B4472F;font-weight:600}
+.terms-warn.on{display:block}
+.auth-fine{margin:7px 0 0;text-align:center;font-size:10.5px;line-height:1.6;color:#a49c8b}
+.auth-note{
+  margin:16px 0 0;padding:11px 13px;border-radius:11px;font-size:11px;line-height:1.7;
+  color:#6a5320;background:#FBF5E6;border:1px solid #EDDDB4;text-align:left;
+}
+.auth-note b{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a6c22;margin-bottom:3px}
+/* 가입 완료 */
+.auth-done{text-align:center;padding:8px 2px 2px}
+.auth-done .seal{
+  width:62px;height:62px;border-radius:50%;margin:2px auto 16px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#16293D,#0A1622);color:var(--gold);font-size:24px;
+  border:1px solid rgba(200,174,125,.55);box-shadow:0 0 0 5px rgba(200,174,125,.10),0 18px 36px -22px rgba(13,27,42,.9);
+}
+.auth-done h3{font-family:var(--serif);font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.auth-done > p{margin:0 auto 16px;max-width:390px;font-size:12.6px;line-height:1.8;color:var(--muted)}
+.auth-done .auth-note{margin:16px 0 0;max-width:none;font-size:11px}
+.auth-done__meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:18px}
+.auth-done__meta span{font-size:10.8px;padding:5px 11px;border-radius:999px;background:#FBF6EA;border:1px solid rgba(200,174,125,.45);color:#8a6c22}
+/* 마이페이지 */
+.mypage__hd{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.mypage__hd .mem__av{width:46px;height:46px;font-size:17px}
+.mypage__hd h3{font-family:var(--serif);font-size:18px;margin:0 0 3px}
+.mypage__hd p{margin:0;font-size:11.5px;color:#9b917c}
+.mypage__grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(13,27,42,.08);border:1px solid rgba(13,27,42,.08);border-radius:13px;overflow:hidden;margin-bottom:14px}
+.mp-cell{background:#fff;padding:11px 13px}
+.mp-cell small{display:block;font-size:9.3px;letter-spacing:.14em;text-transform:uppercase;color:#a49c8b;margin-bottom:3px}
+.mp-cell b{font-size:12.5px;font-weight:600;color:var(--navy);word-break:break-all}
+.mp-cell--wide{grid-column:1/-1}
+.mp-cell .mp-edit{display:block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);border-bottom:1px solid rgba(200,174,125,.55);padding-bottom:1px;transition:.18s}
+.mp-cell .mp-edit:hover{color:var(--navy);border-color:var(--navy)}
+.mp-addr{display:none;gap:4px;padding:12px 13px;border:1px solid rgba(200,174,125,.48);border-radius:13px;background:#FBF6EA;margin-bottom:14px}
+.mp-addr.on{display:grid}
+.mp-addr label{font-size:9.3px;letter-spacing:.14em;text-transform:uppercase;color:#8a6c22;font-weight:700;margin-top:3px}
+.mp-addr input{width:100%;padding:10px 12px;font-size:12.5px;border-radius:9px;border:1px solid rgba(13,27,42,.14);background:#fff}
+.mp-addr input:focus{outline:2px solid rgba(200,174,125,.45);outline-offset:1px}
+.mp-addr .opt{font-style:normal;font-size:9px;letter-spacing:.1em;color:#b3a98f;margin-left:4px}
+.mp-addr .err{display:none;margin:2px 0 0;font-size:10.5px;line-height:1.5;color:#B4472F}
+.mp-addr .err.on{display:block}
+.mp-addr__acts{display:flex;gap:7px;margin-top:7px}
+.mp-addr__acts button{flex:1;height:38px;border-radius:9px;font-size:12px;font-weight:700}
+.mp-save{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05}
+.mp-cancel{border:1px solid rgba(13,27,42,.14);background:#fff;color:#5d5749}
+.auth-logout{margin:10px auto 0;display:block;font-size:11.5px;color:#8a3a2a;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){
+  .hd__actions .auth-slot{display:none}
+  .f2{grid-template-columns:1fr;gap:0}
+  .auth-modal{width:calc(100vw - 20px);max-height:94vh;border-radius:18px}
+  .auth-body{padding:16px 15px 18px}
+  .auth-hd{padding:13px 15px}
+  .auth-tabs{padding:0 15px}
+  .socials{grid-template-columns:1fr;gap:7px}
+  .social{height:42px}
+  .auth-done h3{font-size:18.5px}
+  .mypage__grid{grid-template-columns:1fr}
+}
+
 /* ============================ RESPONSIVE ============================ */
 @media (max-width:1080px){
   .nav{display:none}
@@ -750,6 +996,92 @@ section{position:relative}
 .mobile-nav.on{display:flex;animation:fade .3s}
 .mobile-nav a{padding:14px 4px;color:#2f3c49;font-size:15px;border-bottom:1px solid rgba(13,27,42,.08)}
 .mobile-nav a:last-child{border-bottom:0}
+/* ============================ 공지 배너 ============================ */
+.notice{
+  display:flex;align-items:center;gap:12px;margin:0 0 30px;padding:13px 16px;border-radius:13px;
+  background:linear-gradient(100deg,rgba(200,174,125,.18),rgba(200,174,125,.05));
+  border:1px solid rgba(200,174,125,.42);
+}
+.notice__dot{width:7px;height:7px;border-radius:50%;background:var(--gold-bright);flex:none;box-shadow:0 0 0 4px rgba(212,175,55,.16)}
+.notice__txt{flex:1;min-width:0;font-size:12.8px;line-height:1.65;color:#4b4636;letter-spacing:.01em}
+.notice__txt b{color:var(--navy);font-weight:600}
+.notice__x{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#8d8776;font-size:12px;transition:.2s}
+.notice__x:hover{background:rgba(13,27,42,.06);color:var(--navy)}
+
+/* ============================ 관리자 편집 모드 ============================ */
+.adm-link{
+  background:none;border:0;padding:2px 0;color:rgba(200,174,125,.7);
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px dotted rgba(200,174,125,.38);transition:.2s;
+}
+.adm-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
+body.adm-mode{padding-bottom:92px}
+body.adm-mode [data-edit-key]{
+  outline:1px dashed rgba(212,175,55,.7);outline-offset:3px;border-radius:3px;cursor:text;
+  transition:background .15s ease,outline-color .15s ease;
+}
+body.adm-mode [data-edit-key]:hover{background:rgba(212,175,55,.10);outline-color:#D4AF37}
+body.adm-mode [data-edit-key]:focus{outline:2px solid #D4AF37;background:rgba(212,175,55,.14)}
+body.adm-mode [data-edit-key].adm-dirty{background:rgba(212,175,55,.20);outline-color:#B4881F}
+/* 편집 모드에서는 안내 토스트가 관리자 툴바 위에 뜨도록 */
+body.adm-mode .toast{bottom:104px}
+body.adm-mode .saga__bubble{display:none !important}
+@media (max-width:760px){ body.adm-mode .toast{bottom:96px} }
+
+.adm-scrim{position:fixed;inset:0;z-index:190;background:rgba(7,17,27,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.adm-scrim.on{opacity:1;pointer-events:auto}
+.adm-modal{
+  position:fixed;z-index:200;left:50%;top:50%;width:min(430px,calc(100vw - 28px));
+  background:#FCFBF8;border:1px solid rgba(200,174,125,.5);border-radius:18px;overflow:hidden;
+  box-shadow:0 50px 100px -40px rgba(0,0,0,.8);
+  opacity:0;pointer-events:none;visibility:hidden;transform:translate(-50%,-46%) scale(.985);
+  transition:opacity .24s,transform .3s cubic-bezier(.2,.9,.3,1),visibility .24s;
+}
+.adm-modal.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.adm-modal__hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:linear-gradient(135deg,#0D1B2A,#13263B)}
+.adm-modal__hd b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:600;color:#fff}
+.adm-modal__hd span{display:block;font-size:9px;letter-spacing:.2em;color:rgba(200,174,125,.85);text-transform:uppercase;margin-top:3px}
+.adm-x{width:30px;height:30px;border-radius:50%;color:rgba(255,255,255,.6);display:grid;place-items:center;font-size:12px;transition:.2s}
+.adm-x:hover{background:rgba(255,255,255,.1);color:#fff}
+.adm-modal__bd{padding:20px 18px 18px}
+.adm-modal__bd > p{margin:0 0 14px;font-size:12.3px;line-height:1.7;color:var(--muted)}
+.adm-modal input{width:100%;height:48px;border:1px solid rgba(13,27,42,.14);border-radius:11px;padding:0 14px;font-size:13.5px;font-family:var(--sans);background:#fff;color:var(--ink);transition:.2s}
+.adm-modal input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
+.adm-err{display:none;margin:9px 0 0;font-size:11.5px;color:#8a3a2a}
+.adm-err.on{display:block}
+.adm-actions{display:flex;gap:8px;margin-top:14px}
+.adm-actions button{flex:1;height:46px;border-radius:11px;font-size:13px;font-weight:600;transition:.2s}
+.adm-ok{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05}
+.adm-ok:hover{filter:brightness(1.04)}
+.adm-ok:disabled{opacity:.65}
+.adm-cancel{border:1px solid rgba(13,27,42,.16);background:#fff;color:var(--navy)}
+.adm-cancel:hover{background:#F6F2E9}
+.adm-tip{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(13,27,42,.12);font-size:10.8px;line-height:1.7;color:#9b917c}
+.adm-tip code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--gold-deep);background:rgba(200,174,125,.16);padding:1px 5px;border-radius:4px}
+
+.adm-bar{
+  position:fixed;left:50%;bottom:18px;z-index:210;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
+  max-width:calc(100vw - 24px);padding:12px 16px;border-radius:14px;
+  background:linear-gradient(140deg,#0D1B2A,#13263B);border:1px solid rgba(200,174,125,.55);
+  box-shadow:0 30px 60px -26px rgba(0,0,0,.85);
+  opacity:0;pointer-events:none;transform:translate(-50%,140%);transition:transform .34s cubic-bezier(.2,.9,.3,1),opacity .28s;
+}
+.adm-bar.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.adm-bar__state{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--gold);white-space:nowrap}
+.adm-bar__state i{width:7px;height:7px;border-radius:50%;background:#7FD1A2;box-shadow:0 0 0 3px rgba(127,209,162,.22)}
+.adm-bar__hint{font-size:11.5px;color:rgba(255,255,255,.62);white-space:nowrap}
+.adm-bar__btns{display:flex;gap:8px}
+.adm-bar button{height:34px;padding:0 14px;border-radius:9px;font-size:12px;font-weight:600;transition:.2s;white-space:nowrap}
+.adm-bar .adm-save{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05}
+.adm-bar .adm-save:hover{filter:brightness(1.05)}
+.adm-bar .adm-save:disabled{opacity:.6}
+.adm-bar .adm-exit{border:1px solid rgba(255,255,255,.24);color:#fff;background:rgba(255,255,255,.04)}
+.adm-bar .adm-exit:hover{background:rgba(255,255,255,.12)}
+@media (max-width:760px){
+  .adm-bar{bottom:10px;gap:10px;padding:10px 12px}
+  .adm-bar__hint{display:none}
+  body.adm-mode{padding-bottom:84px}
+}
 </style>
 </head>
 <body>
@@ -774,6 +1106,7 @@ section{position:relative}
         </svg>
         <span class="cart-count" id="cartCount">0</span>
       </button>
+      <div class="auth-slot" id="authSlot"></div>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -783,6 +1116,7 @@ section{position:relative}
   <a href="#store">제품 스토어</a>
   <a href="#scoring">스마트 대회 플랫폼</a>
   <a href="#support">고객지원</a>
+  <div id="mobileAuth"></div>
 </div>
 
 <!-- ============================ HERO ============================ -->
@@ -790,14 +1124,11 @@ section{position:relative}
   <div class="wrap">
     <div class="hero__grid">
       <div class="hero__copy">
-        <span class="hero__eyebrow"><i class="dot"></i>KPPGF × KRONOS · OFFICIAL PARTNER</span>
-        <h1>K-파크골프의<br />새로운 <span class="gold">기준</span>
+        <span class="hero__eyebrow"><i class="dot"></i><span data-edit-key="hero.eyebrow">KPPGF × KRONOS · OFFICIAL PARTNER</span></span>
+        <h1><span data-edit-key="hero.h1.lead">K-파크골프의</span><br /><span data-edit-key="hero.h1.rest">새로운</span> <span class="gold" data-edit-key="hero.h1.gold">기준</span>
           <span class="wordmark">KRONOS</span>
         </h1>
-        <p class="hero__lede">
-          한국의 시간을 담은 파크골프 브랜드, 크로노스. (사)대한프로파크골프연맹 공식 공인구와
-          대회 파트너로 시작해, 공 하나의 균형부터 대회의 기록까지 바꿉니다.
-        </p>
+        <p class="hero__lede" data-edit-key="hero.lede">한국의 시간을 담은 파크골프 브랜드, 크로노스. (사)대한프로파크골프연맹 공식 공인구와 대회 파트너로 시작해, 공 하나의 균형부터 대회의 기록까지 바꿉니다.</p>
         <div class="hero__cta">
           <a class="btn btn--gold" href="#store">제품 보러가기 <span class="btn__ico">→</span></a>
           <a class="btn btn--ghost" href="#scoring">스마트 스코어링 체험 <span class="btn__ico">↗</span></a>
@@ -831,13 +1162,18 @@ section{position:relative}
 <!-- ============================ STORE ============================ -->
 <section class="sec sec--ivory" id="store">
   <div class="wrap">
+    <div class="notice" id="noticeBar">
+      <i class="notice__dot" aria-hidden="true"></i>
+      <p class="notice__txt" data-edit-key="notice.text">KPPGF 공식 공인구 1차 물량 사전 예약 접수 중 · 정식 판매 전까지 장바구니는 체험용입니다</p>
+      <button class="notice__x" type="button" id="noticeClose" aria-label="공지 닫기">✕</button>
+    </div>
     <div class="store-top rv">
       <div class="sec-head">
         <span class="kicker">Store</span>
         <h2>제품 스토어</h2>
-        <p>크로노스의 첫 라인업. 네이비 원단 위 샴페인 골드 자수와, 36홀을 견디도록 만든 공인구·자개농 에디션을 한자리에 모았습니다.</p>
+        <p data-edit-key="store.sub">크로노스의 첫 라인업. 네이비 원단 위 샴페인 골드 자수와, 36홀을 견디도록 만든 공인구·자개농 에디션을 한자리에 모았습니다.</p>
       </div>
-      <div class="store-note"><i class="dot"></i>표기 가격은 1차 시안용 예상 판매가입니다</div>
+      <div class="store-note"><i class="dot"></i><span data-edit-key="store.note">표기 가격은 1차 시안용 예상 판매가입니다</span></div>
     </div>
 
     <div class="filters rv" role="group" aria-label="카테고리 필터">
@@ -856,10 +1192,10 @@ section{position:relative}
         </div>
         <div class="product__body">
           <span class="product__code">KR-CP-01 · HEADWEAR</span>
-          <h3 class="product__name">크로노스 투어 볼캡 네이비</h3>
-          <p class="product__desc">딥 네이비 6패널 볼캡에 샴페인 골드 <b>날개 K</b> 자수. 대회·라운드 공용.</p>
+          <h3 class="product__name" data-edit-key="product.cap.name">크로노스 투어 볼캡 네이비</h3>
+          <p class="product__desc" data-edit-key="product.cap.desc">딥 네이비 6패널 볼캡에 샴페인 골드 <b>날개 K</b> 자수. 대회·라운드 공용.</p>
           <div class="product__price-row">
-            <span class="product__price">39,000<sup>원</sup></span>
+            <span class="product__price"><span data-edit-key="product.cap.price">39,000</span><sup>원</sup></span>
             <span class="product__unit">네이비 / FREE</span>
           </div>
           <div class="buy">
@@ -883,10 +1219,10 @@ section{position:relative}
         </div>
         <div class="product__body">
           <span class="product__code">KR-BK-01 · HEADWEAR</span>
-          <h3 class="product__name">크로노스 필드 벙거지 네이비</h3>
-          <p class="product__desc">햇빛과 바람을 함께 막는 와이드 브림. 여름 대회 필드용.</p>
+          <h3 class="product__name" data-edit-key="product.bucket.name">크로노스 필드 벙거지 네이비</h3>
+          <p class="product__desc" data-edit-key="product.bucket.desc">햇빛과 바람을 함께 막는 와이드 브림. 여름 대회 필드용.</p>
           <div class="product__price-row">
-            <span class="product__price">42,000<sup>원</sup></span>
+            <span class="product__price"><span data-edit-key="product.bucket.price">42,000</span><sup>원</sup></span>
             <span class="product__unit">네이비 / FREE</span>
           </div>
           <div class="buy">
@@ -911,10 +1247,10 @@ section{position:relative}
         </div>
         <div class="product__body">
           <span class="product__code">KR-BN-01 · HEADWEAR</span>
-          <h3 class="product__name">크로노스 윈터 니트 비니 네이비</h3>
-          <p class="product__desc">골지 니트에 골드 메탈 톤 자수. 겨울 새벽 라운드를 위한 기본.</p>
+          <h3 class="product__name" data-edit-key="product.beanie.name">크로노스 윈터 니트 비니 네이비</h3>
+          <p class="product__desc" data-edit-key="product.beanie.desc">골지 니트에 골드 메탈 톤 자수. 겨울 새벽 라운드를 위한 기본.</p>
           <div class="product__price-row">
-            <span class="product__price">35,000<sup>원</sup></span>
+            <span class="product__price"><span data-edit-key="product.beanie.price">35,000</span><sup>원</sup></span>
             <span class="product__unit">네이비 / FREE</span>
           </div>
           <div class="buy">
@@ -939,10 +1275,10 @@ section{position:relative}
         </div>
         <div class="product__body">
           <span class="product__code">KR-BL-01 · OFFICIAL BALL</span>
-          <h3 class="product__name">크로노스 KPPGF 공인구 딥그린 에디션</h3>
-          <p class="product__desc">아이보리 바탕에 딥그린 띠. 앞면 날개 K, 뒷면 원형 엠블럼 2구 세트.</p>
+          <h3 class="product__name" data-edit-key="product.ballgreen.name">크로노스 KPPGF 공인구 딥그린 에디션</h3>
+          <p class="product__desc" data-edit-key="product.ballgreen.desc">아이보리 바탕에 딥그린 띠. 앞면 날개 K, 뒷면 원형 엠블럼 2구 세트.</p>
           <div class="product__price-row">
-            <span class="product__price">24,000<sup>원</sup></span>
+            <span class="product__price"><span data-edit-key="product.ballgreen.price">24,000</span><sup>원</sup></span>
             <span class="product__unit">2구 1세트</span>
           </div>
           <div class="buy">
@@ -971,10 +1307,10 @@ section{position:relative}
         </div>
         <div class="product__body">
           <span class="product__code">KR-BL-02 · HERITAGE</span>
-          <h3 class="product__name">크로노스 한국 전통 자개농 에디션</h3>
-          <p class="product__desc">자개농 문양을 입힌 헤리티지 라인. 흑칠·아이보리 2색, 2구 세트.</p>
+          <h3 class="product__name" data-edit-key="product.ballnajeon.name">크로노스 한국 전통 자개농 에디션</h3>
+          <p class="product__desc" data-edit-key="product.ballnajeon.desc">자개농 문양을 입힌 헤리티지 라인. 흑칠·아이보리 2색, 2구 세트.</p>
           <div class="product__price-row">
-            <span class="product__price">38,000<sup>원</sup></span>
+            <span class="product__price"><span data-edit-key="product.ballnajeon.price">38,000</span><sup>원</sup></span>
             <span class="product__unit">2구 1세트</span>
           </div>
           <div class="buy">
@@ -1104,7 +1440,7 @@ section{position:relative}
         <div class="storyseal"><img src="assets/brand/emblem_bronze.jpg" alt="크로노스 공식 브론즈 엠블럼 — 모래시계와 날개, KRONOS 배지" /></div>
         <p class="storyseal-cap">Official Heritage Emblem</p>
         <div class="quote">
-          <p>크로노스를 C로 써도 되는데, K를 쓰는 이유는 K, 코리아, 한국이 전 세계적으로 뜨잖아.</p>
+          <p data-edit-key="story.quote">크로노스를 C로 써도 되는데, K를 쓰는 이유는 K, 코리아, 한국이 전 세계적으로 뜨잖아.</p>
           <cite>이승민 · 크로노스 대표</cite>
         </div>
         <div class="tagrow">
@@ -1113,7 +1449,7 @@ section{position:relative}
       </div>
       <div class="story-copy rv">
         <span class="kicker">Brand Story</span>
-        <h2 style="font-size:clamp(1.8rem,2.8vw,2.5rem);margin:18px 0 20px">K는 코리아에서<br />시작됩니다</h2>
+        <h2 style="font-size:clamp(1.8rem,2.8vw,2.5rem);margin:18px 0 20px"><span data-edit-key="story.title.a">K는 코리아에서</span><br /><span data-edit-key="story.title.b">시작됩니다</span></h2>
         <p><b>크로노스(KRONOS)</b>는 그리스 신화의 시간의 신에서 이름을 가져왔습니다. 시간은 기록으로 남고, 기록은 다음 라운드를 바꿉니다. 공 하나의 무게중심부터 대회 36홀의 스코어까지 같은 원칙으로 다룹니다.</p>
         <p>앞의 <b>K</b>는 코리아입니다. 세계가 주목하는 K-스포츠의 문법으로 파크골프를 다시 정리하겠다는 뜻을 담았습니다. 샴페인 골드의 날개 K는 그 시간이 더 멀리 날아가기를 바라는 마음입니다.</p>
         <p>(사)대한프로파크골프연맹(KPPGF)의 <b>공식 공인구·공식 대회 파트너</b>로서, 용품과 대회 운영, 전자 스코어링을 한 흐름으로 연결합니다.</p>
@@ -1156,7 +1492,7 @@ section{position:relative}
       <div class="rv">
         <span class="kicker">Support</span>
         <h2 style="font-size:clamp(1.75rem,2.8vw,2.4rem);margin:18px 0 16px">고객지원 · 문의</h2>
-        <p style="color:var(--muted);font-size:14.5px;line-height:1.9;margin:0 0 28px">용품 구매, 단체·제휴 주문, 대회 운영 문의를 한 곳에서 받습니다. 정식 오픈 전까지는 아래 문의 폼으로 접수됩니다.</p>
+        <p data-edit-key="support.intro" style="color:var(--muted);font-size:14.5px;line-height:1.9;margin:0 0 28px">용품 구매, 단체·제휴 주문, 대회 운영 문의를 한 곳에서 받습니다. 정식 오픈 전까지는 아래 문의 폼으로 접수됩니다.</p>
         <div class="faq">
           <details open><summary>정식 판매는 언제 시작되나요?</summary><p>크로노스 개인사업자 등록과 통신판매업 신고를 마친 뒤 정식 결제를 오픈할 예정입니다. 그 전까지 장바구니는 체험용으로만 동작합니다.</p></details>
           <details><summary>KPPGF 공인구 인증은 어떻게 확인하나요?</summary><p>공인구 라인업은 (사)대한프로파크골프연맹 공식 공인구로 지정되어 있으며, 대회 사용 규격과 인증 표기는 제품 카드에 함께 표기됩니다.</p></details>
@@ -1216,7 +1552,10 @@ section{position:relative}
     </div>
     <div class="footer__bottom">
       <span>© 2026 KRONOS. All rights reserved.</span>
-      <span class="draft">Homepage Draft v1 · 1차 시안</span>
+      <span style="display:inline-flex;align-items:center;gap:14px">
+        <span class="draft">Homepage Draft v1 · 1차 시안</span>
+        <button type="button" class="adm-link" id="adminOpen">관리자 편집</button>
+      </span>
     </div>
   </div>
 </footer>
@@ -1241,7 +1580,270 @@ section{position:relative}
   </div>
 </aside>
 
+<!-- ============================ AUTH MODAL · 로그인 / 회원가입 ============================ -->
+<div class="auth-scrim" id="authScrim"></div>
+<div class="auth-modal" id="authModal" data-view="login" role="dialog" aria-modal="true" aria-labelledby="authHdTitle" aria-hidden="true">
+  <div class="auth-hd">
+    <div class="auth-hd__brand">
+      <span class="auth-hd__seal"><img src="assets/brand/emblem_bronze.jpg" alt="" /></span>
+      <span class="auth-hd__txt">
+        <b id="authHdTitle">크로노스 멤버스</b>
+        <span>KRONOS × KPPGF MEMBERS</span>
+      </span>
+    </div>
+    <button class="auth-x" id="authClose" aria-label="닫기">✕</button>
+  </div>
+
+  <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
+    <button class="auth-tab" id="tab-login" data-auth="login" role="tab" aria-selected="true" aria-controls="pane-login">로그인</button>
+    <button class="auth-tab" id="tab-signup" data-auth="signup" role="tab" aria-selected="false" aria-controls="pane-signup">회원가입</button>
+  </div>
+
+  <div class="auth-body">
+
+    <!-- 로그인 -->
+    <section class="auth-pane on" id="pane-login" role="tabpanel" aria-labelledby="tab-login">
+      <div class="auth-intro">
+        <h3>다시 만나 반갑습니다</h3>
+        <p>가입하실 때 쓰신 휴대폰 번호 또는 이메일로 로그인해 주세요.</p>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="liId">휴대폰 번호 또는 이메일</label>
+          <input id="liId" type="text" inputmode="text" autocomplete="username" placeholder="010-0000-0000 또는 kronos@example.com" />
+          <p class="err"></p>
+        </div>
+        <div class="field">
+          <label for="liPw">비밀번호</label>
+          <input id="liPw" type="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" />
+          <p class="err"></p>
+        </div>
+        <div class="auth-row">
+          <label class="ck"><input type="checkbox" id="liRemember" checked /><span class="ck__box"></span><span>로그인 상태 유지</span></label>
+          <button type="button" class="auth-link" id="findPw">비밀번호 찾기</button>
+        </div>
+        <button class="auth-submit" type="submit">로그인</button>
+        <div class="auth-or">또는 간편 로그인</div>
+        <div class="socials">
+          <button type="button" class="social social--kakao" data-social="카카오"><i>K</i>카카오</button>
+          <button type="button" class="social social--naver" data-social="네이버"><i>N</i>네이버</button>
+          <button type="button" class="social social--google" data-social="구글"><i>G</i>구글</button>
+        </div>
+        <p class="auth-switch">아직 회원이 아니신가요?<button type="button" data-authopen="signup">회원가입</button></p>
+      </form>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="auth-pane" id="pane-signup" role="tabpanel" aria-labelledby="tab-signup">
+      <div class="auth-intro">
+        <h3>크로노스 멤버스 가입</h3>
+        <p>이름·연락처·성별·생년월일·주소와 비밀번호만 있으면 가입됩니다. 나머지는 선택 항목입니다.</p>
+      </div>
+      <form id="signupForm" novalidate>
+        <div class="f2">
+          <div class="field">
+            <label for="suName">이름</label>
+            <input id="suName" type="text" autocomplete="name" placeholder="홍길동" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label for="suPhone">휴대폰 번호</label>
+            <input id="suPhone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" />
+            <p class="err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="suAddr">주소</label>
+          <div class="addr">
+            <input id="suAddr" name="address" type="text" autocomplete="street-address" required aria-required="true" placeholder="도로명·지번 주소 (예: 대구광역시 북구 팔달로 123)" />
+            <input id="suAddrDetail" name="addressDetail" type="text" autocomplete="address-line2" placeholder="상세주소 (동·호수) · 선택" />
+          </div>
+          <p class="hint">모자·공 배송과 대회 안내에 사용되는 주소입니다.</p>
+          <p class="err"></p>
+        </div>
+        <div class="f2">
+          <div class="field">
+            <label for="suBy">생년월일</label>
+            <div class="dob">
+              <select id="suBy" aria-label="출생 연도"><option value="">연도</option></select>
+              <select id="suBm" aria-label="출생 월"><option value="">월</option></select>
+              <select id="suBd" aria-label="출생 일"><option value="">일</option></select>
+            </div>
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>성별</label>
+            <div class="seg" role="radiogroup" aria-label="성별">
+              <label class="seg__opt"><input type="radio" id="suGenderM" name="suGender" value="남" /><span>남</span></label>
+              <label class="seg__opt"><input type="radio" name="suGender" value="여" /><span>여</span></label>
+            </div>
+            <p class="err"></p>
+          </div>
+        </div>
+        <div class="f2">
+          <div class="field">
+            <label for="suPw">비밀번호</label>
+            <input id="suPw" type="password" autocomplete="new-password" placeholder="6자 이상" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label for="suPw2">비밀번호 확인</label>
+            <input id="suPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" />
+            <p class="err"></p>
+          </div>
+        </div>
+
+        <div class="auth-divider">추가 정보 · 선택</div>
+        <div class="f2">
+          <div class="field">
+            <label for="suEmail">이메일 <em class="opt">선택</em></label>
+            <input id="suEmail" type="email" autocomplete="email" placeholder="kronos@example.com" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label for="suClub">소속 클럽 / 협회명 <em class="opt">선택</em></label>
+            <input id="suClub" type="text" placeholder="예: 대구 연합" />
+          </div>
+        </div>
+        <div class="f2">
+          <div class="field">
+            <label for="suRegion">거주 지역 <em class="opt">선택</em></label>
+            <select id="suRegion">
+              <option value="">선택 안 함</option>
+              <option>서울</option><option>부산</option><option>대구</option><option>인천</option><option>광주</option>
+              <option>대전</option><option>울산</option><option>세종</option><option>경기</option><option>강원</option>
+              <option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option>
+              <option>경남</option><option>제주</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="suLevel">보유 등급</label>
+            <select id="suLevel">
+              <option>일반 동호인</option>
+              <option>KPPGF 프로</option>
+              <option>KPPGF 지도자</option>
+              <option>KPPGF 심판</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="auth-terms">
+          <div class="auth-terms__all">
+            <label class="ck">
+              <input type="checkbox" id="suAll" />
+              <span class="ck__box"></span>
+              <span><b>전체 동의</b><span class="ck__sub">이용약관 · 개인정보 수집·이용 · 소식 알림을 모두 동의합니다</span></span>
+            </label>
+          </div>
+          <div class="auth-terms__list">
+            <div class="terms__row">
+              <label class="ck"><input type="checkbox" class="suAgree" id="suAgreeTos" /><span class="ck__box"></span><span>[필수] 이용약관 동의</span></label>
+              <button type="button" class="terms__view" data-term="tos" aria-expanded="false">보기</button>
+            </div>
+            <div class="term-doc" id="term-tos">
+              <p><b>제1조 (목적)</b> 본 약관은 크로노스(KRONOS)가 운영하는 공식 홈페이지와 회원 서비스의 이용 조건·절차를 정합니다.</p>
+              <p><b>제2조 (회원의 의무)</b> 회원은 본인의 정확한 정보를 입력하고, 계정 정보를 제3자에게 제공해서는 안 됩니다.</p>
+              <p><b>제3조 (서비스의 제공)</b> 제품 구매, 대회 접수, 회원 소식 등 서비스는 정식 오픈 시 안내되는 범위에서 제공됩니다.</p>
+              <p><b>제4조 (준수)</b> 본 시안은 홈페이지 제작 단계의 예시 약관이며, 정식 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
+            </div>
+            <div class="terms__row">
+              <label class="ck"><input type="checkbox" class="suAgree" id="suAgreePrivacy" /><span class="ck__box"></span><span>[필수] 개인정보 수집·이용 동의</span></label>
+              <button type="button" class="terms__view" data-term="privacy" aria-expanded="false">보기</button>
+            </div>
+            <div class="term-doc" id="term-privacy">
+              <p><b>수집 항목</b> 이름, 휴대폰 번호, 주소, 비밀번호 (선택: 이메일, 거주 지역, 소속 클럽, 보유 등급)</p>
+              <p><b>이용 목적</b> 회원 식별 및 로그인, 상품 배송, 주문·대회 접수 안내, 고객 문의 응대</p>
+              <p><b>보유 기간</b> 회원 탈퇴 시까지 (관련 법령에 따라 일정 기간 보관)</p>
+              <p><b>동의 거부 권리</b> 필수 항목 동의를 거부할 수 있으나, 이 경우 회원가입이 제한됩니다.</p>
+            </div>
+            <div class="terms__row">
+              <label class="ck"><input type="checkbox" class="suAgree" id="suAgreeNews" /><span class="ck__box"></span><span>[선택] 크로노스 신제품·대회 소식 알림 수신</span></label>
+              <button type="button" class="terms__view" data-term="news" aria-expanded="false">보기</button>
+            </div>
+            <div class="term-doc" id="term-news">
+              <p>크로노스 신제품 출시, KPPGF 공식 대회 일정·접수 소식을 문자 또는 이메일로 보내드립니다.</p>
+              <p>수신에 동의하지 않아도 회원가입과 구매에는 아무런 제한이 없으며, 언제든지 수신을 해지할 수 있습니다.</p>
+            </div>
+            <p class="terms-warn" id="termsWarn">필수 약관 2개에 동의해 주세요.</p>
+          </div>
+        </div>
+
+        <button class="auth-submit" type="submit">가입하고 시작하기</button>
+        <p class="auth-fine">가입 정보는 크로노스 회원 서버(Supabase)에 저장되며, 비밀번호는 복원할 수 없는 해시값으로만 보관됩니다.</p>
+      </form>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="auth-pane" id="pane-mypage" role="tabpanel">
+      <div class="mypage__hd">
+        <span class="mem__av" id="mpAv">회</span>
+        <div>
+          <h3 id="mpName">회원님</h3>
+          <p id="mpInfo">KRONOS MEMBERS</p>
+        </div>
+      </div>
+      <div class="mypage__grid" id="mpGrid"></div>
+      <form class="mp-addr" id="mpAddrForm" novalidate>
+        <label for="mpAddrInput">기본주소</label>
+        <input id="mpAddrInput" type="text" autocomplete="street-address" placeholder="도로명·지번 주소" />
+        <label for="mpAddrDetailInput">상세주소 <em class="opt">선택</em></label>
+        <input id="mpAddrDetailInput" type="text" autocomplete="address-line2" placeholder="동·호수" />
+        <p class="err" id="mpAddrErr"></p>
+        <div class="mp-addr__acts">
+          <button type="button" class="mp-save" id="mpAddrSave">주소 저장</button>
+          <button type="button" class="mp-cancel" id="mpAddrCancel">취소</button>
+        </div>
+      </form>
+      <p class="auth-note"><b>체험용 저장 안내</b>현재 시안 단계로 회원 정보는 이 브라우저에만 저장되어 있습니다. 정식 오픈 시 서버 DB와 연동됩니다.</p>
+      <div style="margin-top:14px"><button class="auth-submit" type="button" data-authclose="1">쇼핑 계속하기</button></div>
+      <button class="auth-logout" type="button" data-mem="logout">로그아웃</button>
+    </section>
+
+    <!-- 가입 완료 -->
+    <section class="auth-pane" id="pane-done" role="tabpanel">
+      <div class="auth-done">
+        <span class="seal">✓</span>
+        <h3 id="doneTitle">환영합니다</h3>
+        <p id="doneSub">크로노스 멤버스 가입이 완료되어 바로 로그인되었습니다.</p>
+        <div class="auth-done__meta" id="doneMeta"></div>
+        <button class="auth-submit" type="button" data-authclose="1">크로노스 둘러보기</button>
+        <p class="auth-note"><b>체험용 저장 안내</b>현재 시안 단계로 브라우저에만 체험 저장되며, 정식 오픈 시 서버 DB와 연동됩니다.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
 <!-- ============================ KRONOS SAGA BGM ============================ -->
+<!-- ============================ ADMIN · 관리자 편집 모드 ============================ -->
+<div class="adm-scrim" id="admScrim"></div>
+<div class="adm-modal" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="admTitle">관리자 편집</b><span>KRONOS ADMIN · EDIT MODE</span></div>
+    <button class="adm-x" id="admClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="adm-modal__bd">
+    <p>홈페이지 문구·가격을 화면에서 바로 고칠 수 있습니다. 관리자 비밀번호를 입력해 주세요.</p>
+    <form id="admPwForm" novalidate>
+      <input id="admPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호" />
+      <p class="adm-err" id="admErr"></p>
+      <div class="adm-actions">
+        <button type="button" class="adm-cancel" id="admPwCancel">취소</button>
+        <button type="submit" class="adm-ok" id="admPwOk">편집 모드 시작</button>
+      </div>
+    </form>
+    <p class="adm-tip">초기 비밀번호: <code>kronos2026</code> — 정식 오픈 전 꼭 바꿔 주세요. 문구를 고치고 [모두 저장]을 누르면 모든 방문자에게 반영됩니다.</p>
+  </div>
+</div>
+<div class="adm-bar" id="admBar" role="status" aria-hidden="true">
+  <span class="adm-bar__state"><i aria-hidden="true"></i>편집 모드 ON</span>
+  <span class="adm-bar__hint">문구를 클릭해 수정하세요</span>
+  <div class="adm-bar__btns">
+    <button type="button" class="adm-exit" id="admExit">편집 종료</button>
+    <button type="button" class="adm-save" id="admSave">모두 저장</button>
+  </div>
+</div>
+
 <div class="saga is-min" id="sagaPlayer">
   <div class="saga__bubble" id="sagaBubble" role="button" tabindex="0">홈페이지 배경음악을 켤까요? <b>▶ 재생</b></div>
   <button class="saga__mini" id="sagaMini" aria-label="KRONOS 사가 배경음악 열기">
@@ -1262,15 +1864,15 @@ section{position:relative}
       </button>
     </div>
     <div class="saga__tracks" role="group" aria-label="사가 트랙 선택">
-      <button type="button" data-track="0" aria-pressed="true">SAGA I</button>
-      <button type="button" data-track="1" aria-pressed="false">SAGA II</button>
+      <button type="button" data-track="0" aria-pressed="true" title="KRONOS" aria-label="1번 트랙 · KRONOS">SAGA I</button>
+      <button type="button" data-track="1" aria-pressed="false" title="크로노스 세계로" aria-label="2번 트랙 · 크로노스 세계로">SAGA II</button>
     </div>
     <div class="saga__row">
       <button class="saga__play" id="sagaPlay" aria-label="재생">
         <svg id="sagaIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
       </button>
       <div class="saga__meta">
-        <b><span id="sagaTitle">KRONOS Saga I</span>
+        <b><span id="sagaTitle">KRONOS</span>
           <span class="saga__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </b>
         <div class="saga__bar"><i id="sagaBar"></i></div>
@@ -1285,6 +1887,521 @@ section{position:relative}
   <span class="t-ico">✓</span>
   <span class="t-main" id="toastMsg">장바구니에 담았습니다<span class="t-sub" id="toastSub"></span></span>
 </div>
+
+<script>
+/* ============================ KRONOS × SUPABASE ============================
+   프로젝트: https://pcfthkmrmffhkmfoebep.supabase.co (Publishable Key)
+   - CDN 의존 없이 fetch 로 PostgREST(/rest/v1)를 직접 호출합니다. file:// 에서도 동작.
+   - 신형 sb_publishable_… 키는 JWT 가 아니므로 Authorization 헤더 없이 apikey 헤더만 보냅니다.
+   - DB 연결 실패 시 localStorage 폴백으로 부드럽게 동작하고, 연결되면 DB가 Source of Truth.
+   - 회원/관리자 쓰기는 SECURITY DEFINER RPC(kronos_*)를 우선 사용해 개인정보·문구를
+     anon 키로 직접 읽고 쓰지 못하게 합니다. (SQL: documents/kronos-homepage/supabase/setup.sql)
+   ========================================================================== */
+(function(){
+  'use strict';
+
+  var CFG = window.KRONOS_SUPABASE || {
+    url: 'https://pcfthkmrmffhkmfoebep.supabase.co',
+    key: 'sb_publishable_az1xgCI-LbLDN8reWv7DZw_L_8NPQ3-'
+  };
+  var BASE = String(CFG.url || '').replace(/\/+$/, '');
+  var KEY = String(CFG.key || '');
+  var CONTENT_LS = 'kronos_site_content_v1';
+  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* sha256('kronos2026') */
+  var TIMEOUT = 9000;
+
+  var state = { online: null, contentSource: 'default', lastError: '' };
+  var contentMap = {};
+  var contentLoaded = false;
+  var contentHandler = null;
+
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var norm = function(v){ return String(v == null ? '' : v).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var digits = function(v){ return String(v == null ? '' : v).replace(/\D/g, ''); };
+
+  /* ---------------- SHA-256 (WebCrypto 우선 · 순수 JS 폴백) ---------------- */
+  var K256 = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function utf8Bytes(str){
+    var s = String(str), out = [], i, c, c2, cp;
+    for (i = 0; i < s.length; i++){
+      c = s.charCodeAt(i);
+      if (c < 0x80){ out.push(c); }
+      else if (c < 0x800){ out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c < 0xd800 || c >= 0xe000){ out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      else {
+        i++;
+        c2 = s.charCodeAt(i) || 0;
+        cp = 0x10000 + ((c & 0x3ff) << 10) + (c2 & 0x3ff);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      }
+    }
+    return out;
+  }
+  function sha256Fallback(str){
+    var bytes = utf8Bytes(str), bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var hi = Math.floor(bitLen / 0x100000000), lo = bitLen % 0x100000000;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+               (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var W = new Array(64), i, j, a, b, c, d, e, f, g, h, t1, t2, s0, s1, ch, maj, sum0, sum1;
+    for (i = 0; i < bytes.length; i += 64){
+      for (j = 0; j < 16; j++){
+        W[j] = (bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3];
+      }
+      for (j = 16; j < 64; j++){
+        s0 = ((W[j - 15] >>> 7) | (W[j - 15] << 25)) ^ ((W[j - 15] >>> 18) | (W[j - 15] << 14)) ^ (W[j - 15] >>> 3);
+        s1 = ((W[j - 2] >>> 17) | (W[j - 2] << 15)) ^ ((W[j - 2] >>> 19) | (W[j - 2] << 13)) ^ (W[j - 2] >>> 10);
+        W[j] = (W[j - 16] + s0 + W[j - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (j = 0; j < 64; j++){
+        sum1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        ch = (e & f) ^ (~e & g);
+        t1 = (h + sum1 + ch + K256[j] + W[j]) | 0;
+        sum0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        maj = (a & b) ^ (a & c) ^ (b & c);
+        t2 = (sum0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (i = 0; i < 8; i++) hex += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+  function toHex(arr){
+    var s = '';
+    for (var i = 0; i < arr.length; i++) s += ('0' + arr[i].toString(16)).slice(-2);
+    return s;
+  }
+  function hashPassword(pw){
+    pw = String(pw == null ? '' : pw);
+    try {
+      if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
+        return window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode(pw))
+          .then(function(buf){ return toHex(new Uint8Array(buf)); })
+          .catch(function(){ return sha256Fallback(pw); });
+      }
+    } catch (e){}
+    return Promise.resolve(sha256Fallback(pw));
+  }
+
+  /* ---------------- PostgREST 요청 ---------------- */
+  function request(path, opt){
+    opt = opt || {};
+    var headers = { apikey: KEY, Accept: 'application/json' };
+    var init = { method: opt.method || 'GET', headers: headers, cache: 'no-store' };
+    if (opt.body !== undefined){
+      headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(opt.body);
+    }
+    if (opt.prefer) headers.Prefer = opt.prefer;
+
+    var ctrl = null, timer = null;
+    if (typeof window.AbortController !== 'undefined'){
+      ctrl = new window.AbortController();
+      init.signal = ctrl.signal;
+    }
+    var run = fetch(BASE + path, init).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e){ data = txt; }
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).catch(function(err){
+      return { ok: false, status: 0, offline: true, error: String((err && err.message) || err) };
+    });
+    var guard = new Promise(function(resolve){
+      timer = setTimeout(function(){
+        try { if (ctrl) ctrl.abort(); } catch (e){}
+        resolve({ ok: false, status: 0, offline: true, error: 'timeout' });
+      }, TIMEOUT);
+    });
+    return Promise.race([run, guard]).then(function(r){
+      clearTimeout(timer);
+      if (r.status === 0){ state.online = false; state.lastError = r.error || 'network'; }
+      else { state.online = true; }
+      return r;
+    });
+  }
+  function rpc(name, body){ return request('/rest/v1/rpc/' + name, { method: 'POST', body: body || {} }); }
+
+  /* ---------------- 사이트 문구 (kronos_site_content) ---------------- */
+  function localContent(){
+    try {
+      var v = JSON.parse(localStorage.getItem(CONTENT_LS) || '{}');
+      return (v && typeof v === 'object') ? v : {};
+    } catch (e){ return {}; }
+  }
+  function saveLocalContent(map){
+    try { localStorage.setItem(CONTENT_LS, JSON.stringify(map)); } catch (e){}
+  }
+  function applyMap(map){
+    if (!map) return 0;
+    var n = 0;
+    $$('[data-edit-key]').forEach(function(el){
+      var k = el.getAttribute('data-edit-key');
+      if (!Object.prototype.hasOwnProperty.call(map, k)) return;
+      var v = map[k];
+      if (v == null) return;
+      v = String(v);
+      if (el.textContent !== v){ el.textContent = v; n++; }
+    });
+    return n;
+  }
+  function signalContent(){
+    if (typeof contentHandler === 'function'){
+      try { contentHandler(contentMap, state.contentSource); } catch (e){}
+    }
+  }
+  function loadContent(){
+    return request('/rest/v1/kronos_site_content?select=key,value').then(function(r){
+      if (r.ok && Array.isArray(r.data)){
+        var map = {};
+        r.data.forEach(function(row){
+          if (row && row.key != null) map[row.key] = row.value == null ? '' : String(row.value);
+        });
+        contentMap = map;
+        state.contentSource = 'db';
+      } else {
+        contentMap = localContent();
+        state.contentSource = 'local';
+      }
+      contentLoaded = true;
+      applyMap(contentMap);
+      signalContent();
+      return { ok: state.contentSource === 'db', source: state.contentSource, map: contentMap, status: r.status, offline: !!r.offline };
+    });
+  }
+
+  /* ---------------- 회원 (kronos_members) ---------------- */
+  function mapMember(row){
+    if (!row) return null;
+    return {
+      phone: row.phone || '',
+      name: row.name || '',
+      address: row.address || '',
+      addressDetail: row.address_detail || '',
+      gender: row.gender || '',
+      birth: row.birth || '',
+      email: row.email || '',
+      club: row.club || '',
+      region: row.region || '',
+      level: row.tier || '',
+      marketing: !!row.agree_marketing,
+      joined: row.created_at ? String(row.created_at).slice(0, 10) : '',
+      updated: row.updated_at || ''
+    };
+  }
+  function signup(payload){
+    return rpc('kronos_member_signup', { p: payload }).then(function(r){
+      if (r.ok && r.data && r.data.ok) return { ok: true, member: mapMember(r.data.member), source: 'db' };
+      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'UNKNOWN' };
+      if (r.status === 404 || r.status === 400){
+        return request('/rest/v1/kronos_members', { method: 'POST', body: payload, prefer: 'return=representation' }).then(function(r2){
+          if (r2.ok){
+            var row = Array.isArray(r2.data) ? r2.data[0] : r2.data;
+            return { ok: true, member: mapMember(row), source: 'db' };
+          }
+          if (r2.status === 409 || (r2.data && r2.data.code === '23505')){
+            var raw = JSON.stringify(r2.data || {});
+            return { ok: false, error: /email/i.test(raw) ? 'DUPLICATE_EMAIL' : 'DUPLICATE_PHONE' };
+          }
+          if (r2.status === 0) return { ok: false, offline: true, error: 'OFFLINE' };
+          return { ok: false, error: 'SERVER', status: r2.status };
+        });
+      }
+      if (r.offline) return { ok: false, offline: true, error: 'OFFLINE' };
+      return { ok: false, error: 'SERVER', status: r.status };
+    });
+  }
+  function login(id, hash){
+    return rpc('kronos_member_login', { p_id: String(id || ''), p_hash: String(hash || '') }).then(function(r){
+      if (r.ok && r.data && r.data.ok) return { ok: true, member: mapMember(r.data.member), source: 'db' };
+      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'NOT_FOUND' };
+      if (r.status === 404 || r.status === 400){
+        var key = String(id || '').trim();
+        var qs = key.indexOf('@') > -1
+          ? 'email=ilike.' + encodeURIComponent(key)
+          : 'phone=eq.' + encodeURIComponent(digits(key));
+        return request('/rest/v1/kronos_members?select=*&' + qs + '&password_hash=eq.' + encodeURIComponent(hash) + '&limit=1').then(function(r2){
+          if (r2.ok && Array.isArray(r2.data) && r2.data.length) return { ok: true, member: mapMember(r2.data[0]), source: 'db' };
+          if (r2.ok) return { ok: false, error: 'NOT_FOUND' };
+          if (r2.status === 0) return { ok: false, offline: true };
+          return { ok: false, error: 'SERVER', status: r2.status };
+        });
+      }
+      if (r.offline) return { ok: false, offline: true };
+      return { ok: false, error: 'SERVER', status: r.status };
+    });
+  }
+  function updateAddress(phone, hash, addr, detail){
+    return rpc('kronos_member_update_address', { p_phone: digits(phone), p_hash: hash, p_address: addr, p_detail: detail }).then(function(r){
+      if (r.ok && r.data && r.data.ok) return { ok: true, source: 'db' };
+      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'NOT_FOUND' };
+      if (r.status === 404 || r.status === 400){
+        return request('/rest/v1/kronos_members?phone=eq.' + encodeURIComponent(digits(phone)), {
+          method: 'PATCH',
+          body: { address: addr, address_detail: detail, updated_at: new Date().toISOString() },
+          prefer: 'return=minimal'
+        }).then(function(r2){
+          if (r2.ok) return { ok: true, source: 'db' };
+          if (r2.status === 0) return { ok: false, offline: true };
+          return { ok: false, error: 'SERVER', status: r2.status };
+        });
+      }
+      if (r.offline) return { ok: false, offline: true };
+      return { ok: false, error: 'SERVER', status: r.status };
+    });
+  }
+
+  /* ---------------- 관리자 ---------------- */
+  function adminCheck(hash){
+    return rpc('kronos_admin_check', { p_hash: String(hash || '') }).then(function(r){
+      if (r.ok && r.data && typeof r.data.ok === 'boolean') return { ok: r.data.ok, source: 'db' };
+      return { ok: String(hash) === ADMIN_HASH, source: 'local' };
+    });
+  }
+  function saveContent(hash, items){
+    return rpc('kronos_site_content_save', { p_password: String(hash || ''), p_items: items }).then(function(r){
+      if (r.ok && r.data && r.data.ok) return { ok: true, saved: r.data.saved || items.length, source: 'db' };
+      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'DENIED' };
+      if (r.status === 404){
+        return request('/rest/v1/kronos_site_content', {
+          method: 'POST', body: items, prefer: 'resolution=merge-duplicates,return=minimal'
+        }).then(function(r2){
+          if (r2.ok) return { ok: true, saved: items.length, source: 'db' };
+          if (r2.status === 0) return { ok: false, offline: true };
+          return { ok: false, error: 'DENIED', status: r2.status };
+        });
+      }
+      if (r.offline) return { ok: false, offline: true };
+      return { ok: false, error: 'SERVER', status: r.status };
+    });
+  }
+
+  /* ---------------- 토스트 (메인 스크립트와 같은 DOM 사용) ---------------- */
+  var toastT = null;
+  function toast(msg, sub){
+    var box = $('#toast'), main = $('#toastMsg'), s = $('#toastSub');
+    if (!box || !main) return;
+    main.childNodes[0].nodeValue = msg;
+    if (s) s.textContent = sub || '';
+    box.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ box.classList.remove('on'); }, 3600);
+  }
+
+  /* ---------------- 관리자 편집 모드 ---------------- */
+  var adminOn = false, adminHash = '', adminSource = 'local', baseline = {};
+  function collectAll(){
+    var m = {};
+    $$('[data-edit-key]').forEach(function(el){ m[el.getAttribute('data-edit-key')] = norm(el.textContent); });
+    return m;
+  }
+  function edits(){
+    var out = [];
+    $$('[data-edit-key]').forEach(function(el){
+      var k = el.getAttribute('data-edit-key');
+      var v = norm(el.textContent);
+      if (Object.prototype.hasOwnProperty.call(baseline, k) && v !== baseline[k]) out.push({ key: k, value: v });
+    });
+    return out;
+  }
+  function markDirty(el){
+    var k = el.getAttribute('data-edit-key');
+    var dirty = Object.prototype.hasOwnProperty.call(baseline, k) && norm(el.textContent) !== baseline[k];
+    el.classList.toggle('adm-dirty', !!dirty);
+  }
+  function enterAdmin(){
+    adminOn = true;
+    document.body.classList.add('adm-mode');
+    $$('[data-edit-key]').forEach(function(el){
+      el.setAttribute('contenteditable', 'true');
+      el.setAttribute('spellcheck', 'false');
+      el.classList.remove('adm-dirty');
+    });
+    baseline = collectAll();
+    var bar = $('#admBar');
+    if (bar){ bar.classList.add('on'); bar.setAttribute('aria-hidden', 'false'); }
+    closeAdminModal();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function exitAdmin(){
+    if (!adminOn) return;
+    var pending = edits().length;
+    adminOn = false;
+    document.body.classList.remove('adm-mode');
+    $$('[data-edit-key]').forEach(function(el){
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+      el.classList.remove('adm-dirty');
+      var k = el.getAttribute('data-edit-key');
+      if (Object.prototype.hasOwnProperty.call(baseline, k)) el.textContent = baseline[k];
+    });
+    var bar = $('#admBar');
+    if (bar){ bar.classList.remove('on'); bar.setAttribute('aria-hidden', 'true'); }
+    toast('관리자 편집 모드를 종료했습니다', pending ? '저장하지 않은 변경 ' + pending + '개는 되돌렸습니다' : '');
+  }
+  function adminErrorMessage(r){
+    if (r.status === 401 || r.status === 403 || r.error === 'DENIED') return 'DB 저장 권한이 없습니다 — Supabase SQL 설치(supabase/setup.sql)를 확인해 주세요';
+    if (r.status === 404) return 'DB 테이블이 없습니다 — Supabase SQL 설치 후 다시 시도해 주세요';
+    return '잠시 후 다시 시도해 주세요';
+  }
+  function doSave(){
+    if (!adminOn) return;
+    var items = edits();
+    if (!items.length){ toast('변경된 문구가 없습니다', '문구를 클릭해 수정한 뒤 저장해 주세요'); return; }
+    var btn = $('#admSave');
+    if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    saveContent(adminHash, items).then(function(r){
+      if (btn){ btn.disabled = false; btn.textContent = '모두 저장'; }
+      if (r.ok){
+        items.forEach(function(it){ contentMap[it.key] = it.value; });
+        baseline = collectAll();
+        $$('[data-edit-key]').forEach(function(el){ el.classList.remove('adm-dirty'); });
+        signalContent();
+        toast('홈페이지 문구 ' + items.length + '개를 저장했습니다', '이제 모든 방문자에게 똑같이 보입니다');
+        return;
+      }
+      if (r.offline){
+        var local = localContent();
+        items.forEach(function(it){ local[it.key] = it.value; contentMap[it.key] = it.value; });
+        saveLocalContent(local);
+        baseline = collectAll();
+        $$('[data-edit-key]').forEach(function(el){ el.classList.remove('adm-dirty'); });
+        signalContent();
+        toast('DB에 연결할 수 없어 이 브라우저에만 저장했습니다', 'Supabase SQL 설치 후 [모두 저장]을 다시 눌러 주세요');
+        return;
+      }
+      if (r.error === 'BAD_PASSWORD'){
+        toast('관리자 비밀번호가 올바르지 않습니다', '다시 로그인해 주세요');
+        exitAdmin();
+        return;
+      }
+      toast('문구를 저장하지 못했습니다', adminErrorMessage(r));
+    });
+  }
+  function openAdminModal(){
+    var m = $('#admModal'), sc = $('#admScrim'), err = $('#admErr'), pw = $('#admPw');
+    if (!m) return;
+    if (err){ err.classList.remove('on'); err.textContent = ''; }
+    if (pw) pw.value = '';
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    setTimeout(function(){ if (pw) pw.focus(); }, 140);
+  }
+  function closeAdminModal(){
+    var m = $('#admModal'), sc = $('#admScrim');
+    if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+    if (sc) sc.classList.remove('on');
+  }
+  function adminErr(msg){
+    var err = $('#admErr');
+    if (!err) return;
+    err.textContent = msg;
+    err.classList.add('on');
+  }
+  function submitAdminPw(){
+    var pwEl = $('#admPw'), btn = $('#admPwOk');
+    var pw = pwEl ? pwEl.value : '';
+    if (!pw){ adminErr('관리자 비밀번호를 입력해 주세요'); return; }
+    if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+    hashPassword(pw).then(function(h){
+      return adminCheck(h).then(function(r){ return { h: h, r: r }; });
+    }).then(function(x){
+      if (btn){ btn.disabled = false; btn.textContent = '편집 모드 시작'; }
+      if (!x.r.ok){ adminErr('관리자 비밀번호가 올바르지 않습니다'); return; }
+      adminHash = x.h;
+      adminSource = x.r.source;
+      if (pwEl) pwEl.value = '';
+      enterAdmin();
+    });
+  }
+
+  function wireAdmin(){
+    var open = $('#adminOpen');
+    if (open) open.addEventListener('click', function(e){ e.preventDefault(); openAdminModal(); });
+    var close = $('#admClose'), cancel = $('#admPwCancel'), sc = $('#admScrim');
+    if (close) close.addEventListener('click', closeAdminModal);
+    if (cancel) cancel.addEventListener('click', closeAdminModal);
+    if (sc) sc.addEventListener('click', closeAdminModal);
+    var form = $('#admPwForm');
+    if (form) form.addEventListener('submit', function(e){ e.preventDefault(); submitAdminPw(); });
+    var save = $('#admSave');
+    if (save) save.addEventListener('click', doSave);
+    var exit = $('#admExit');
+    if (exit) exit.addEventListener('click', exitAdmin);
+
+    document.addEventListener('input', function(e){
+      var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
+      if (el && adminOn) markDirty(el);
+    });
+    document.addEventListener('keydown', function(e){
+      if (!adminOn) return;
+      var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
+      if (!el) return;
+      if (e.key === 'Enter'){ e.preventDefault(); el.blur(); }
+      if (e.key === 'Escape'){ e.preventDefault(); el.blur(); }
+    });
+    document.addEventListener('paste', function(e){
+      if (!adminOn) return;
+      var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
+      if (!el) return;
+      e.preventDefault();
+      var txt = (e.clipboardData || window.clipboardData) ? (e.clipboardData || window.clipboardData).getData('text/plain') : '';
+      txt = norm(txt);
+      try { document.execCommand('insertText', false, txt); }
+      catch (err){ el.textContent = norm(el.textContent + ' ' + txt); }
+      markDirty(el);
+    });
+  }
+
+  /* ---------------- 내보내기 ---------------- */
+  window.KronosDB = {
+    config: { url: BASE, key: KEY },
+    state: state,
+    adminHashDefault: ADMIN_HASH,
+    hashPassword: hashPassword,
+    signup: signup,
+    login: login,
+    updateAddress: updateAddress,
+    adminCheck: adminCheck,
+    saveContent: saveContent,
+    loadContent: loadContent,
+    applyMap: applyMap,
+    getContent: function(){ return contentMap; },
+    getContentSource: function(){ return state.contentSource; },
+    setContentHandler: function(fn){
+      contentHandler = fn;
+      if (contentLoaded) signalContent();
+    },
+    isAdmin: function(){ return adminOn; },
+    isOffline: function(){ return state.online === false; }
+  };
+
+  function init(){
+    wireAdmin();
+    loadContent();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 
 <script>
 (function(){
@@ -1372,6 +2489,7 @@ section{position:relative}
     }
     Object.keys(cart).forEach(function(id){
       var p = PRODUCTS[id], q = cart[id];
+    if (!p) return;
       var row = document.createElement('div');
       row.className = 'ci';
       row.innerHTML =
@@ -1443,6 +2561,30 @@ section{position:relative}
   });
 
   renderCart();
+
+  /* 관리자 편집(DB 문구)과 장바구니 상품명·가격 동기화 */
+  window.KronosDB.setContentHandler(function(map){
+    if (!map) return;
+    var changed = false;
+    Object.keys(PRODUCTS).forEach(function(id){
+      var p = PRODUCTS[id];
+      var nm = map['product.' + id + '.name'];
+      var pr = map['product.' + id + '.price'];
+      if (nm && nm !== p.name){ p.name = nm; changed = true; }
+      if (pr){
+        var n = Number(String(pr).replace(/[^0-9]/g, ''));
+        if (n > 0 && n !== p.price){ p.price = n; changed = true; }
+      }
+    });
+    if (changed) renderCart();
+  });
+
+  /* 공지 배너 닫기 */
+  var noticeBar = $('#noticeBar');
+  if (noticeBar){
+    var noticeClose = $('#noticeClose');
+    if (noticeClose) noticeClose.addEventListener('click', function(){ noticeBar.style.display = 'none'; });
+  }
 
   /* ---------------- scoring demo ---------------- */
   var COURSES = ['A','B','C','D'];
@@ -1684,24 +2826,571 @@ section{position:relative}
     showToast('문의가 접수되었습니다', '정식 오픈 전까지는 시안용 접수 화면입니다');
     e.target.reset();
   });
+
+  /* ============================ AUTH · 로그인 / 회원가입 (체험용) ============================ */
+  var MEMBER_KEY = 'kronos_member_v1', SESSION_KEY = 'kronos_session_v1';
+  var authModal = $('#authModal'), authScrim = $('#authScrim');
+  var authBody = authModal.querySelector('.auth-body');
+  var member = null, session = null;
+
+  function readJSON(store, key){
+    try { var v = store.getItem(key); return v ? JSON.parse(v) : null; } catch(e){ return null; }
+  }
+  function writeJSON(store, key, val){
+    try { if (val) store.setItem(key, JSON.stringify(val)); else store.removeItem(key); } catch(e){}
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  member  = readJSON(localStorage, MEMBER_KEY);
+  session = readJSON(localStorage, SESSION_KEY) || readJSON(sessionStorage, SESSION_KEY);
+
+  function nameLabel(n){ n = n || '회원'; return n === '회원' ? '회원님' : n + ' 님'; }
+  function digits(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '')); }
+  function keyOf(v){ v = String(v || '').trim(); return v.indexOf('@') > -1 ? v.toLowerCase() : digits(v); }
+  function memberMatches(m, id){
+    if (!m) return false;
+    var k = keyOf(id); if (!k) return false;
+    return digits(m.phone) === k || (!!m.email && String(m.email).toLowerCase() === k);
+  }
+  function fmtPhone(v){
+    var d = digits(v).slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+  }
+
+  /* --- 헤더·모바일 메뉴 상태 --- */
+  function renderAuthSlots(){
+    var slot = $('#authSlot'), mob = $('#mobileAuth');
+    if (!slot || !mob) return;
+    if (session){
+      var nm = session.name || '회원';
+      var initial = nm.slice(0,1);
+      var m = memberMatches(member, session.id) ? member : null;
+      var meta = [ (m && m.level) || '', (m && m.region) || '' ].filter(Boolean).join(' · ') || 'KRONOS MEMBERS';
+      slot.innerHTML =
+        '<div class="mem" id="memBox">' +
+          '<button class="mem__btn" id="memBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="회원 메뉴">' +
+            '<span class="mem__av">' + esc(initial) + '</span>' +
+            '<span class="mem__name">' + esc(nameLabel(nm)) + '</span>' +
+            '<span class="mem__caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>' +
+          '</button>' +
+          '<div class="mem__menu" id="memMenu">' +
+            '<div class="mem__hd"><b>' + esc(nameLabel(nm)) + '</b><small>' + esc(meta) + '</small></div>' +
+            '<button type="button" data-mem="mypage">마이페이지</button>' +
+            '<button type="button" class="danger" data-mem="logout">로그아웃</button>' +
+          '</div>' +
+        '</div>';
+      mob.innerHTML =
+        '<div class="mobile-auth">' +
+          '<div class="m-member"><span class="mem__av">' + esc(initial) + '</span>' +
+            '<div><b>' + esc(nameLabel(nm)) + '</b><small>' + esc(meta) + '</small></div></div>' +
+          '<div class="mobile-auth__row">' +
+            '<button type="button" class="m-ghost" data-mem="mypage">마이페이지</button>' +
+            '<button type="button" class="m-ghost danger" data-mem="logout">로그아웃</button>' +
+          '</div>' +
+        '</div>';
+    } else {
+      slot.innerHTML =
+        '<div class="auth-cta" id="authCta">' +
+          '<button type="button" data-authopen="login">로그인</button>' +
+          '<span class="sep" aria-hidden="true"></span>' +
+          '<button type="button" data-authopen="signup">회원가입</button>' +
+        '</div>';
+      mob.innerHTML =
+        '<div class="mobile-auth"><div class="mobile-auth__row">' +
+          '<button type="button" class="m-ghost" data-authopen="login">로그인</button>' +
+          '<button type="button" class="m-gold" data-authopen="signup">회원가입</button>' +
+        '</div></div>';
+    }
+  }
+
+  /* --- 모달 열기 / 닫기 · 탭 --- */
+  function setAuthView(v){
+    authModal.setAttribute('data-view', v);
+    $$('.auth-tab', authModal).forEach(function(t){
+      t.setAttribute('aria-selected', t.dataset.auth === v ? 'true' : 'false');
+    });
+    $$('.auth-pane', authModal).forEach(function(p){
+      p.classList.toggle('on', p.id === 'pane-' + v);
+    });
+    if (authBody) authBody.scrollTop = 0;
+    if (v === 'mypage') fillMypage();
+  }
+  var authLastFocus = null;
+  function openAuth(v){
+    if (v === 'mypage' && !session) v = 'login';
+    authLastFocus = document.activeElement;
+    setAuthView(v || 'login');
+    authScrim.classList.add('on');
+    authModal.classList.add('on');
+    authModal.setAttribute('aria-hidden', 'false');
+    mobileNav.classList.remove('on');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){
+      if (!authModal.classList.contains('on')) return;
+      var f = authModal.querySelector('.auth-pane.on input:not([type="checkbox"])');
+      if (f && window.innerWidth > 760){ try { f.focus({preventScroll:true}); } catch(e){ f.focus(); } }
+    }, 260);
+  }
+  function closeAuth(){
+    authModal.classList.remove('on');
+    authScrim.classList.remove('on');
+    authModal.setAttribute('aria-hidden', 'true');
+    if (!cartEl.classList.contains('on')) document.body.style.overflow = '';
+    if (authLastFocus && document.contains(authLastFocus) && authLastFocus.focus){
+      try { authLastFocus.focus({preventScroll:true}); } catch(e){}
+    }
+    authLastFocus = null;
+  }
+  function doMem(action){
+    var box = $('#memBox');
+    if (box){
+      box.classList.remove('open');
+      var mb = $('#memBtn'); if (mb) mb.setAttribute('aria-expanded', 'false');
+    }
+    if (action === 'logout'){ logout(); return; }
+    if (action === 'mypage'){ openAuth('mypage'); }
+  }
+  function logout(){
+    session = null;
+    writeJSON(localStorage, SESSION_KEY, null);
+    writeJSON(sessionStorage, SESSION_KEY, null);
+    renderAuthSlots();
+    closeAuth();
+    showToast('로그아웃되었습니다', '언제든 다시 로그인할 수 있습니다');
+  }
+
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-authopen]');
+    if (opener){ e.preventDefault(); openAuth(opener.dataset.authopen); return; }
+    var closer = e.target.closest('[data-authclose]');
+    if (closer){ e.preventDefault(); closeAuth(); return; }
+    var memBtnEl = e.target.closest('#memBtn');
+    if (memBtnEl){
+      var box = $('#memBox');
+      var on = box.classList.toggle('open');
+      memBtnEl.setAttribute('aria-expanded', on ? 'true' : 'false');
+      return;
+    }
+    var memAct = e.target.closest('[data-mem]');
+    if (memAct){ e.preventDefault(); doMem(memAct.dataset.mem); return; }
+    if (!e.target.closest('.mem')){
+      var b = $('#memBox');
+      if (b){ b.classList.remove('open'); var mb = $('#memBtn'); if (mb) mb.setAttribute('aria-expanded', 'false'); }
+    }
+  });
+  authScrim.addEventListener('click', closeAuth);
+  $('#authClose').addEventListener('click', closeAuth);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && authModal.classList.contains('on')) closeAuth();
+  });
+  /* 모달 안에서 키보드 포커스가 돌도록 */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab' || !authModal.classList.contains('on')) return;
+    var items = $$('button, input, select, textarea, a[href]', authModal).filter(function(el){
+      return !el.disabled && el.type !== 'hidden' && el.offsetParent !== null;
+    });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (!authModal.contains(document.activeElement)){ e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+  $$('.auth-tab', authModal).forEach(function(t){
+    t.addEventListener('click', function(){ setAuthView(t.dataset.auth); });
+  });
+
+  /* --- 약관 동의 --- */
+  var agreeBoxes = $$('.suAgree');
+  var suAll = $('#suAll');
+  if (suAll){
+    suAll.addEventListener('change', function(){
+      agreeBoxes.forEach(function(c){ c.checked = suAll.checked; });
+      if (suAll.checked) $('#termsWarn').classList.remove('on');
+    });
+    agreeBoxes.forEach(function(c){
+      c.addEventListener('change', function(){
+        suAll.checked = agreeBoxes.every(function(x){ return x.checked; });
+        if ($('#suAgreeTos').checked && $('#suAgreePrivacy').checked) $('#termsWarn').classList.remove('on');
+      });
+    });
+  }
+  $$('.terms__view', authModal).forEach(function(b){
+    b.addEventListener('click', function(){
+      var doc = document.getElementById('term-' + b.dataset.term);
+      if (!doc) return;
+      var open = doc.classList.toggle('on');
+      b.textContent = open ? '접기' : '보기';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* --- 입력 보조 · 오류 표시 --- */
+  function clearFieldErrors(form){ $$('.field.bad', form).forEach(function(f){ f.classList.remove('bad'); }); }
+  function fieldError(id, msg){
+    var el = document.getElementById(id); if (!el) return;
+    var f = el.closest('.field'); if (!f) return;
+    f.classList.add('bad');
+    var p = f.querySelector('.err'); if (p) p.textContent = msg;
+  }
+  $$('#signupForm .field input, #signupForm .field select').forEach(function(el){
+    var clear = function(){ var f = el.closest('.field'); if (f) f.classList.remove('bad'); };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  });
+  $$('#loginForm .field input').forEach(function(el){
+    el.addEventListener('input', function(){ var f = el.closest('.field'); if (f) f.classList.remove('bad'); });
+  });
+  var liId = $('#liId');
+  liId.addEventListener('input', function(){
+    var v = liId.value;
+    if (v && /^[0-9\-\s]+$/.test(v)) liId.value = fmtPhone(v);
+  });
+  var suPhone = $('#suPhone');
+  suPhone.addEventListener('input', function(){
+    suPhone.value = fmtPhone(suPhone.value);
+  });
+  /* 생년월일 콤보 채우기 */
+  (function(){
+    var y = $('#suBy'), m = $('#suBm'), d = $('#suBd'), i, o;
+    if (!y || !m || !d) return;
+    for (i = 1935; i <= 2010; i++){
+      o = document.createElement('option'); o.value = String(i); o.textContent = String(i); y.appendChild(o);
+    }
+    for (i = 1; i <= 12; i++){
+      o = document.createElement('option'); o.value = (i < 10 ? '0' + i : String(i)); o.textContent = i + '월'; m.appendChild(o);
+    }
+    for (i = 1; i <= 31; i++){
+      o = document.createElement('option'); o.value = (i < 10 ? '0' + i : String(i)); o.textContent = i + '일'; d.appendChild(o);
+    }
+  })();
+
+  /* --- 로그인 (Supabase DB 우선 · 연결 실패 시 이 브라우저 계정으로 폴백) --- */
+  function beginSession(m, id, hash, remember){
+    var name = (m && m.name) || (id.indexOf('@') > -1 ? id.split('@')[0] : '회원');
+    session = {
+      id: (m && m.phone) ? m.phone : id, name: name,
+      phone: (m && m.phone) || (id.indexOf('@') > -1 ? '' : id),
+      email: (m && m.email) || (id.indexOf('@') > -1 ? id : ''),
+      hash: hash || '',
+      address: (m && m.address) || '', addressDetail: (m && m.addressDetail) || '',
+      birth: (m && m.birth) || '', gender: (m && m.gender) || '',
+      ts: Date.now(), remember: !!remember
+    };
+    writeJSON(remember ? localStorage : sessionStorage, SESSION_KEY, session);
+    writeJSON(remember ? sessionStorage : localStorage, SESSION_KEY, null);
+  }
+  function finishLogin(offline){
+    var nm = session ? session.name : '회원';
+    renderAuthSlots();
+    closeAuth();
+    $('#liPw').value = '';
+    var remember = $('#liRemember').checked;
+    showToast(nameLabel(nm) + ', 다시 오신 것을 환영합니다',
+      offline ? '오프라인 모드 · 이 브라우저에 저장된 계정으로 로그인했습니다'
+              : (remember ? '로그인 상태가 유지됩니다' : '브라우저를 닫으면 로그아웃됩니다'));
+  }
+  $('#loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    clearFieldErrors(this);
+    var id = liId.value.trim(), pw = $('#liPw').value;
+    if (!id){ fieldError('liId', '휴대폰 번호 또는 이메일을 입력해 주세요'); liId.focus(); return; }
+    if (id.indexOf('@') > -1){
+      if (!isEmail(id)){ fieldError('liId', '이메일 형식을 확인해 주세요'); liId.focus(); return; }
+    } else if (digits(id).length < 10 || digits(id).length > 11){
+      fieldError('liId', '휴대폰 번호 10~11자리 또는 이메일을 입력해 주세요'); liId.focus(); return;
+    }
+    if (!pw){ fieldError('liPw', '비밀번호를 입력해 주세요'); $('#liPw').focus(); return; }
+
+    var remember = $('#liRemember').checked;
+    var btn = this.querySelector('.auth-submit');
+    if (btn){ btn.dataset.label = btn.textContent; btn.disabled = true; btn.textContent = '로그인 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = btn.dataset.label || '로그인'; } };
+
+    window.KronosDB.hashPassword(pw).then(function(hash){
+      return window.KronosDB.login(id, hash).then(function(res){ return { res: res, hash: hash }; });
+    }).then(function(x){
+      if (x.res.ok){
+        member = x.res.member;
+        writeJSON(localStorage, MEMBER_KEY, member);
+        beginSession(member, id, x.hash, remember);
+        finishLogin(false);
+        return;
+      }
+      if (x.res.offline){
+        var local = memberMatches(member, id) ? member : null;
+        if (local && local.passwordHash && local.passwordHash === x.hash){
+          beginSession(local, id, x.hash, remember);
+          finishLogin(true);
+          return;
+        }
+        done();
+        fieldError('liPw', '지금은 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요');
+        return;
+      }
+      done();
+      fieldError('liPw', id.indexOf('@') > -1 ? '이메일 또는 비밀번호가 일치하지 않습니다' : '휴대폰 번호 또는 비밀번호가 일치하지 않습니다');
+    }).catch(function(){
+      done();
+      showToast('로그인 중 문제가 발생했습니다', '잠시 후 다시 시도해 주세요');
+    });
+  });
+
+  /* --- 회원가입 --- */
+  function fillDone(m){
+    $('#doneTitle').textContent = '환영합니다, ' + nameLabel(m.name);
+    $('#doneSub').textContent = '크로노스 멤버스 가입이 완료되어 바로 로그인 상태가 되었습니다. 장바구니와 대회 소식이 회원 계정에 연결됩니다.';
+    var bits = [m.level, m.region, m.gender, m.birth, m.phone].filter(Boolean);
+    $('#doneMeta').innerHTML = bits.map(function(b){ return '<span>' + esc(b) + '</span>'; }).join('');
+  }
+  $('#signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    clearFieldErrors(this);
+    var name = $('#suName').value.trim();
+    var phone = digits($('#suPhone').value);
+    var address = $('#suAddr').value.trim(), addressDetail = $('#suAddrDetail').value.trim();
+    var by = $('#suBy').value, bm = $('#suBm').value, bd = $('#suBd').value;
+    var birth = (by && bm && bd) ? by + '-' + bm + '-' + bd : '';
+    var genderInput = document.querySelector('#signupForm input[name="suGender"]:checked');
+    var gender = genderInput ? genderInput.value : '';
+    var email = $('#suEmail').value.trim();
+    var pw = $('#suPw').value, pw2 = $('#suPw2').value;
+    var region = $('#suRegion').value, level = $('#suLevel').value, club = $('#suClub').value.trim();
+    var fail = null;
+
+    if (name.length < 2){ fieldError('suName', '이름을 2자 이상 입력해 주세요'); fail = fail || $('#suName'); }
+    if (phone.length < 10 || phone.length > 11){ fieldError('suPhone', '휴대폰 번호를 정확히 입력해 주세요 (010-0000-0000)'); fail = fail || $('#suPhone'); }
+    if (address.length < 2){
+      fieldError('suAddr', '배송받으실 주소를 입력해 주세요'); fail = fail || $('#suAddr');
+    } else if (address.length < 5){
+      fieldError('suAddr', '도로명 또는 지번 주소를 정확히 입력해 주세요 (예: 대구광역시 북구 팔달로 123)'); fail = fail || $('#suAddr');
+    }
+    if (!birth){
+      fieldError('suBy', '생년월일을 선택해 주세요'); fail = fail || $('#suBy');
+    } else {
+      var dobj = new Date(Number(by), Number(bm) - 1, Number(bd));
+      if (dobj.getFullYear() !== Number(by) || dobj.getMonth() !== Number(bm) - 1 || dobj.getDate() !== Number(bd)){
+        fieldError('suBy', '올바른 생년월일을 선택해 주세요'); fail = fail || $('#suBy');
+      }
+    }
+    if (!gender){ fieldError('suGenderM', '성별을 선택해 주세요'); fail = fail || $('#suGenderM'); }
+    if (email && !isEmail(email)){ fieldError('suEmail', '이메일 형식을 확인해 주세요 (선택 항목입니다)'); fail = fail || $('#suEmail'); }
+    if (pw.length < 6){ fieldError('suPw', '비밀번호를 6자 이상으로 입력해 주세요'); fail = fail || $('#suPw'); }
+    else if (pw !== pw2){ fieldError('suPw2', '비밀번호가 일치하지 않습니다'); fail = fail || $('#suPw2'); }
+    if (fail){ fail.focus(); return; }
+
+    if (!$('#suAgreeTos').checked || !$('#suAgreePrivacy').checked){
+      $('#termsWarn').classList.add('on');
+      authBody.scrollTop = authBody.scrollHeight;
+      showToast('필수 약관에 동의해 주세요', '이용약관과 개인정보 수집·이용 동의는 필수입니다');
+      return;
+    }
+
+    var now = new Date();
+    var phoneFmt = $('#suPhone').value.trim();
+    var marketing = $('#suAgreeNews').checked;
+    var signupBtn = this.querySelector('.auth-submit');
+    var self = this;
+    if (signupBtn){ signupBtn.dataset.label = signupBtn.textContent; signupBtn.disabled = true; signupBtn.textContent = '가입 처리 중…'; }
+    var restore = function(){ if (signupBtn){ signupBtn.disabled = false; signupBtn.textContent = signupBtn.dataset.label || '가입하고 시작하기'; } };
+
+    window.KronosDB.hashPassword(pw).then(function(hash){
+      var payload = {
+        name: name, phone: phone, password_hash: hash,
+        address: address, address_detail: addressDetail,
+        gender: gender, birth: birth, email: email,
+        club: club, region: region, tier: level,
+        agree_marketing: marketing
+      };
+      return window.KronosDB.signup(payload).then(function(res){ return { res: res, hash: hash }; });
+    }).then(function(x){
+      var res = x.res;
+      if (!res.ok && (res.error === 'DUPLICATE_PHONE' || res.error === 'DUPLICATE_EMAIL')){
+        restore();
+        if (res.error === 'DUPLICATE_EMAIL'){
+          fieldError('suEmail', '이미 가입된 이메일입니다');
+          $('#suEmail').focus();
+          showToast('이미 가입된 이메일입니다', '다른 이메일을 쓰거나 비워 두셔도 됩니다');
+          return;
+        }
+        fieldError('suPhone', '이미 가입된 휴대폰 번호입니다');
+        $('#suPhone').focus();
+        showToast('이미 가입된 휴대폰 번호입니다', '로그인하거나 다른 번호로 가입해 주세요');
+        return;
+      }
+      if (!res.ok && !res.offline){
+        restore();
+        showToast('회원가입을 처리하지 못했습니다', '잠시 후 다시 시도해 주세요');
+        return;
+      }
+
+      var offline = !!res.offline;
+      member = (res.ok && res.member) ? res.member : {
+        name: name, phone: phoneFmt,
+        address: address, addressDetail: addressDetail,
+        birth: birth, gender: gender, email: email,
+        region: region, level: level, club: club,
+        marketing: marketing, passwordHash: x.hash,
+        joined: now.getFullYear() + '-' + ('0'+(now.getMonth()+1)).slice(-2) + '-' + ('0'+now.getDate()).slice(-2)
+      };
+      if (offline) member.passwordHash = x.hash; /* 오프라인 폴백 로그인용 해시 */
+      writeJSON(localStorage, MEMBER_KEY, member);
+      beginSession(member, phone, x.hash, true);
+      session.remember = true;
+      writeJSON(localStorage, SESSION_KEY, session);
+      restore();
+      fillDone(member);
+      setAuthView('done');
+      renderAuthSlots();
+      $$('.term-doc', authModal).forEach(function(d){ d.classList.remove('on'); });
+      $$('.terms__view', authModal).forEach(function(b){ b.textContent = '보기'; });
+      $('#termsWarn').classList.remove('on');
+      self.reset();
+      $('#suLevel').selectedIndex = 0;
+      authBody.scrollTop = 0;
+      showToast(nameLabel(name) + ', 회원가입을 축하합니다',
+        offline ? '회원 서버에 연결할 수 없어 이 브라우저에만 저장했습니다'
+                : '가입 정보가 크로노스 서버(DB)에 저장되었습니다');
+    }).catch(function(){
+      restore();
+      showToast('회원가입 중 문제가 발생했습니다', '잠시 후 다시 시도해 주세요');
+    });
+  });
+
+  /* --- 마이페이지 --- */
+  function fillMypage(){
+    if (!session) return;
+    var m = memberMatches(member, session.id) ? member : null;
+    var nm = session.name || (m && m.name) || '회원';
+    var phone = (m && m.phone) || session.phone || '';
+    var email = (m && m.email) || session.email || '';
+    var addr = (m && m.address) || session.address || '';
+    var addrDetail = (m && m.addressDetail) || session.addressDetail || '';
+    var addrFull = [addr, addrDetail].filter(Boolean).join(' ');
+    $('#mpAv').textContent = nm.slice(0,1);
+    $('#mpName').textContent = nameLabel(nm);
+    $('#mpInfo').textContent = [ (m && m.level) || '', (m && m.region) || '' ].filter(Boolean).join(' · ') || 'KRONOS MEMBERS';
+    var rows = [
+      ['이름', nm],
+      ['휴대폰', phone || '—'],
+      ['주소', addrFull || '—'],
+      ['생년월일', (m && m.birth) || session.birth || '—'],
+      ['성별', (m && m.gender) || session.gender || '—'],
+      ['이메일', email || '미등록 (선택 항목)'],
+      ['거주 지역', (m && m.region) || '—'],
+      ['보유 등급', (m && m.level) || '일반 동호인'],
+      ['소속', (m && m.club) || '—'],
+      ['가입일', (m && m.joined) || '—'],
+      ['소식 알림', m ? (m.marketing ? '수신 동의' : '수신 안 함') : '—']
+    ];
+    $('#mpGrid').innerHTML = rows.map(function(r){
+      var val = '<b>' + esc(r[1]) + '</b>';
+      if (r[0] === '주소' && m) val += '<button type="button" class="mp-edit" data-mpaddr="1">변경</button>';
+      return '<div class="mp-cell' + (r[0] === '주소' ? ' mp-cell--wide' : '') + '"><small>' + esc(r[0]) + '</small>' + val + '</div>';
+    }).join('');
+    var af = $('#mpAddrForm');
+    if (af) af.classList.remove('on');
+  }
+
+  /* --- 마이페이지 · 배송지 주소 변경 --- */
+  $('#mpGrid').addEventListener('click', function(e){
+    if (!e.target.closest('[data-mpaddr]') || !member) return;
+    $('#mpAddrInput').value = member.address || '';
+    $('#mpAddrDetailInput').value = member.addressDetail || '';
+    $('#mpAddrErr').classList.remove('on');
+    $('#mpAddrForm').classList.add('on');
+    try { $('#mpAddrInput').focus({preventScroll:true}); } catch(err){ $('#mpAddrInput').focus(); }
+  });
+  $('#mpAddrForm').addEventListener('submit', function(e){ e.preventDefault(); $('#mpAddrSave').click(); });
+  $('#mpAddrCancel').addEventListener('click', function(){
+    $('#mpAddrForm').classList.remove('on');
+    $('#mpAddrErr').classList.remove('on');
+  });
+  $('#mpAddrSave').addEventListener('click', function(){
+    var a = $('#mpAddrInput').value.trim(), d = $('#mpAddrDetailInput').value.trim();
+    if (a.length < 5){
+      $('#mpAddrErr').textContent = '도로명 또는 지번 주소를 정확히 입력해 주세요 (예: 대구광역시 북구 팔달로 123)';
+      $('#mpAddrErr').classList.add('on');
+      $('#mpAddrInput').focus();
+      return;
+    }
+    if (!member && !session) return;
+    var saveBtn = $('#mpAddrSave');
+    var oldAddr = member ? member.address : '', oldDetail = member ? member.addressDetail : '';
+    if (saveBtn){ saveBtn.disabled = true; saveBtn.textContent = '저장 중…'; }
+    var done = function(){ if (saveBtn){ saveBtn.disabled = false; saveBtn.textContent = '주소 저장'; } };
+    var applyLocal = function(){
+      if (member){ member.address = a; member.addressDetail = d; writeJSON(localStorage, MEMBER_KEY, member); }
+      if (session){ session.address = a; session.addressDetail = d; writeJSON(localStorage, SESSION_KEY, session); }
+      $('#mpAddrErr').classList.remove('on');
+      fillMypage();
+    };
+    var phone = (member && member.phone) || (session && session.phone) || '';
+    var hash = (session && session.hash) || (member && member.passwordHash) || '';
+    if (!phone || !hash){ applyLocal(); done(); showToast('배송지 주소가 저장되었습니다', [a, d].filter(Boolean).join(' ')); return; }
+
+    window.KronosDB.updateAddress(phone, hash, a, d).then(function(res){
+      done();
+      if (res.ok){ applyLocal(); showToast('배송지 주소가 서버에 저장되었습니다', [a, d].filter(Boolean).join(' ')); return; }
+      if (res.offline){
+        applyLocal();
+        showToast('서버에 연결할 수 없어 이 브라우저에만 저장했습니다', [a, d].filter(Boolean).join(' '));
+        return;
+      }
+      if (member){ member.address = oldAddr; member.addressDetail = oldDetail; }
+      $('#mpAddrErr').textContent = '주소를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요';
+      $('#mpAddrErr').classList.add('on');
+    }).catch(function(){ done(); showToast('주소 저장 중 문제가 발생했습니다', '잠시 후 다시 시도해 주세요'); });
+  });
+
+  /* --- 간편 로그인 · 비밀번호 찾기 (시안 안내) --- */
+  $$('.social', authModal).forEach(function(b){
+    b.addEventListener('click', function(){
+      showToast(b.dataset.social + ' 간편 로그인은 준비 중입니다', '시안 단계에서는 휴대폰 번호 또는 이메일로 로그인해 주세요');
+    });
+  });
+  $('#findPw').addEventListener('click', function(){
+    showToast('비밀번호 찾기는 준비 중입니다', '정식 오픈 시 가입한 휴대폰 번호로 재설정 안내를 드립니다');
+  });
+
+  renderAuthSlots();
 })();
 </script>
 
 <script>
 /* ============================ KRONOS SAGA · BGM PLAYER ============================
-   수노 작곡 사가 2트랙을 이어서 무한 반복합니다.
-   음원 파일만 아래 경로에 넣으면 바로 재생됩니다.
-     assets/audio/kronos_saga_1.mp3
-     assets/audio/kronos_saga_2.mp3
+   수노(Suno) 작곡 2트랙을 이어서 무한 반복합니다.
+     1. KRONOS (1:10) · 2. 크로노스 세계로 (2:06)
+   재생 후보를 순서대로 시도합니다.
+     1) assets/audio/kronos_saga_N.m4a — 사이트와 함께 배포하는 음원 (실제로 소리가 나는 파일)
+     2) assets/audio/kronos_saga_N.mp3 — 나중에 MP3로 교체할 경우
+     3) Suno CDN 주소 — 2026-11-27 확인 시 암호화 스트림이라 브라우저에서 재생되지 않음(기록용)
    ============================================================================== */
 (function(){
   'use strict';
   var root = document.getElementById('sagaPlayer');
   if (!root) return;
 
+  var CDN = 'https://d2lwuy8qc234o3.cloudfront.net/1/clip/';
   var TRACKS = [
-    { title: 'KRONOS Saga I',  src: 'assets/audio/kronos_saga_1.mp3' },
-    { title: 'KRONOS Saga II', src: 'assets/audio/kronos_saga_2.mp3' }
+    { title: 'KRONOS',
+      files: [
+        'assets/audio/kronos_saga_2.m4a',
+        'assets/audio/kronos_saga_2.mp3',
+        CDN + 'b8487e7a-03e0-4890-b751-0d9eea534120.m4a'
+      ] },
+    { title: '크로노스 세계로',
+      files: [
+        'assets/audio/kronos_saga_1.m4a',
+        'assets/audio/kronos_saga_1.mp3',
+        CDN + '56fcc9d3-fe68-4da1-9b42-07bd91bafec1.m4a'
+      ] }
   ];
 
   var audio = new Audio();
@@ -1709,7 +3398,11 @@ section{position:relative}
   audio.volume = 0.6;
 
   var idx = 0, repeatAll = true, playing = false, missing = false, started = false;
-  var panel = root.querySelector('.saga__panel');
+  var wantsPlay = false;
+  var tryAt = [0, 0];        /* 다음에 시도할 후보 번호 */
+  var picked = ['', ''];     /* 실제로 골라진 경로 */
+  var fallbackTimer = null;
+
   var playBtn = document.getElementById('sagaPlay');
   var icon = document.getElementById('sagaIcon');
   var titleEl = document.getElementById('sagaTitle');
@@ -1724,12 +3417,15 @@ section{position:relative}
 
   var ICON_PLAY = '<path d="M8 5.5v13l11-6.5z"/>';
   var ICON_PAUSE = '<path d="M8 5h3v14H8zM14 5h3v14h-3z"/>';
+  var HINT_DEFAULT = '수노 작곡 · 2트랙 연속 반복 재생';
 
   function fmt(sec){
     if (!isFinite(sec) || sec < 0) sec = 0;
     var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
+
+  function trackSrc(i){ return picked[i] || TRACKS[i].files[0]; }
 
   function setTrackButtons(){
     trackBtns.forEach(function(b, i){ b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
@@ -1747,53 +3443,97 @@ section{position:relative}
   function showMissing(){
     missing = true;
     root.classList.add('is-missing');
-    hintEl.innerHTML = '음원 준비 중 · <b>assets/audio</b> 폴더에 사가 음원 2곡을 넣으면 바로 재생됩니다';
+    hintEl.innerHTML = '음원을 불러오지 못했습니다 · 잠시 후 <b>재생</b> 버튼을 다시 눌러 주세요';
     setPlayingUI(false);
   }
 
-  function loadCurrent(){
-    if (audio.getAttribute('src') !== TRACKS[idx].src){
-      audio.src = TRACKS[idx].src;
-    }
-  }
-
-  function play(){
-    loadCurrent();
+  function markReady(){
     missing = false;
     root.classList.remove('is-missing');
+  }
+
+  function applySrc(){
+    var s = trackSrc(idx);
+    if (audio.getAttribute('src') !== s) audio.src = s;
+  }
+
+  /* 다음 후보로 넘어갑니다. 더 시도할 후보가 없으면 false. */
+  function nextCandidate(){
+    var list = TRACKS[idx].files || [];
+    while (tryAt[idx] < list.length){
+      var p = list[tryAt[idx]++];
+      try {
+        audio.src = p;
+        picked[idx] = p;
+        return true;
+      } catch(e){}
+    }
+    return false;
+  }
+
+  /* 미디어 실패(error 이벤트·재생 거부)는 한 번만 처리하고, 같은 실패로 인한
+     중복 호출은 타이머로 묶어 넘깁니다. */
+  function queueFallback(){
+    if (fallbackTimer) return;
+    fallbackTimer = setTimeout(function(){
+      fallbackTimer = null;
+      var wasMissing = missing;
+      if (!nextCandidate()){
+        if (!wasMissing) showMissing();
+        return;
+      }
+      markReady();
+      try { audio.load(); } catch(e){}
+      if (wantsPlay) requestPlay();
+    }, 80);
+  }
+
+  function requestPlay(){
+    applySrc();
     var p = audio.play();
-    if (p && p.catch){
+    if (p && p.then){
       p.then(function(){
         started = true;
         setPlayingUI(true);
         hideBubble();
-        hintEl.textContent = '수노 작곡 · 2트랙 연속 반복 재생';
+        hintEl.textContent = HINT_DEFAULT;
       }).catch(function(err){
-        if (err && (err.name === 'NotSupportedError' || err.name === 'NotAllowedError')){
-          if (err.name === 'NotAllowedError'){
-            hintEl.textContent = '브라우저 정책상 재생 버튼을 한 번 더 눌러 주세요';
-            setPlayingUI(false);
-          } else {
-            showMissing();
-          }
-        } else {
-          showMissing();
+        if (err && err.name === 'NotAllowedError'){
+          wantsPlay = false;
+          hintEl.textContent = '브라우저 정책상 재생 버튼을 한 번 더 눌러 주세요';
+          setPlayingUI(false);
+          return;
         }
+        queueFallback();
       });
     }
   }
 
+  function play(){
+    if (missing){                 /* 다시 시도할 때는 1순위부터 */
+      picked[idx] = '';
+      tryAt[idx] = 0;
+    }
+    wantsPlay = true;
+    markReady();
+    requestPlay();
+  }
+
   function pause(){
+    wantsPlay = false;
     audio.pause();
     setPlayingUI(false);
   }
 
-  function toggle(){ playing ? pause() : play(); }
+  function toggle(){
+    if (playing) { pause(); return; }
+    play();
+  }
 
   function next(){
     idx = (idx + 1) % TRACKS.length;
     setTrackButtons();
-    audio.src = TRACKS[idx].src;
+    applySrc();
     if (playing) play();
   }
 
@@ -1817,19 +3557,18 @@ section{position:relative}
     repeatAll = !repeatAll;
     loopBtn.setAttribute('aria-pressed', repeatAll ? 'true' : 'false');
     loopBtn.title = repeatAll ? '2트랙 연속 반복' : '한 곡만 재생';
-    hintEl.textContent = repeatAll ? '수노 작곡 · 2트랙 연속 반복 재생' : '한 곡만 재생 · 반복 꺼짐';
+    hintEl.textContent = repeatAll ? HINT_DEFAULT : '한 곡만 재생 · 반복 꺼짐';
   });
   trackBtns.forEach(function(b){
     b.addEventListener('click', function(){
       var i = Number(b.getAttribute('data-track'));
-      if (i === idx) { if (!playing) play(); return; }
+      if (i === idx){ if (!playing) play(); return; }
       idx = i;
       setTrackButtons();
-      audio.src = TRACKS[idx].src;
-      if (playing) { play(); }
-      else {
-        try { audio.load(); } catch(e){}
-        missing = false; root.classList.remove('is-missing');
+      barEl.style.width = '0%';
+      if (playing){
+        play();
+      } else {
         hintEl.textContent = '재생 버튼을 누르면 ' + TRACKS[idx].title + ' 이 시작됩니다';
       }
     });
@@ -1839,7 +3578,7 @@ section{position:relative}
     if (repeatAll){
       idx = (idx + 1) % TRACKS.length;
       setTrackButtons();
-      audio.src = TRACKS[idx].src;
+      applySrc();
       play();
     } else {
       setPlayingUI(false);
@@ -1853,11 +3592,15 @@ section{position:relative}
     }
   });
   audio.addEventListener('loadedmetadata', function(){
-    missing = false; root.classList.remove('is-missing');
+    markReady();
     if (isFinite(audio.duration)) timeEl.textContent = fmt(audio.duration);
   });
-  audio.addEventListener('error', function(){ if (!missing) showMissing(); });
-  audio.addEventListener('pause', function(){ if (playing) setPlayingUI(false); });
+  audio.addEventListener('canplay', function(){ markReady(); });
+  audio.addEventListener('error', function(){
+    if (fallbackTimer) return;
+    queueFallback();
+  });
+  audio.addEventListener('pause', function(){ if (playing && !fallbackTimer) setPlayingUI(false); });
 
   /* ---- first-visit guidance ---- */
   var minPref = null, hintSeen = null;
