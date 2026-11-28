@@ -1767,6 +1767,7 @@ body.adm-mode .saga__bubble{display:none !important}
   transition:opacity .24s,transform .3s cubic-bezier(.2,.9,.3,1),visibility .24s;
 }
 .adm-data.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.adm-data.is-entries{width:min(1360px,calc(100vw - 24px))}
 .adm-data .adm-modal__hd{flex:none}
 .adm-data__bar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 16px;background:#F4F0E6;border-bottom:1px solid rgba(13,27,42,.08)}
 .adm-data__tabs{display:flex;gap:4px;padding:3px;background:#fff;border:1px solid rgba(13,27,42,.1);border-radius:10px}
@@ -1906,6 +1907,103 @@ body.adm-mode .saga__bubble{display:none !important}
 .mp-entry__cancel[data-confirm="1"]{color:#fff;background:#8A3A2A;border-radius:6px;padding:3px 8px;border-bottom:0}
 .mp-empty{padding:14px;text-align:center;font-size:11.8px;line-height:1.7;color:#9b917c;background:#F8F5EE;border-radius:11px;border:1px dashed rgba(13,27,42,.12)}
 .mp-empty b{color:var(--navy);font-weight:700}
+
+/* ============================================================
+   무통장 입금 확인 · 입금자명 / 입금상태 / 은행 내역 매칭
+   ============================================================ */
+.pay-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.4px;font-weight:800;white-space:nowrap;letter-spacing:.01em}
+.pay-badge--pending{background:#FDF1DE;color:#8A5A16;border:1px solid #EFDCBB}
+.pay-badge--paid{background:linear-gradient(135deg,#F7EFDC,#EADCB8);color:#6B5316;border:1px solid #DFC99A}
+.pay-badge--refund{background:#FBEAE6;color:#8A3A2A;border:1px solid #EAC7BE}
+.pay-badge--refunded{background:#EFF1F2;color:#4A5B6A;border:1px solid #D6DDE2}
+.pay-badge--auto{background:#F2F0F4;color:#6A5674;border:1px solid #DED6E4}
+.mp-entry__pay{margin-left:5px}
+.trn-cancel{display:block;width:100%;margin-top:7px;height:38px;border-radius:10px;border:1px solid rgba(138,58,42,.32);background:#fff;color:#8A3A2A;font-size:11.8px;font-weight:800;transition:.18s}
+.trn-cancel:hover{background:#F7EDEA}
+.trn-cancel[data-confirm="1"]{background:#8A3A2A;color:#fff;border-color:#8A3A2A}
+.trn-done-note{display:none;margin:7px 0 0;font-size:10.6px;line-height:1.5;text-align:center;color:#8A3A2A}
+.trn-done-note.on{display:block}
+.mp-entry__dep{margin-top:4px;font-size:10.8px;color:#9b917c;line-height:1.55}
+.mp-entry__dep b{color:#6B5316;font-weight:800}
+
+.entry-fee-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#F6F2E9;border:1px solid rgba(200,174,125,.34);font-size:11.3px;color:#8b8271}
+.entry-fee-row b{font-size:12.8px;color:var(--navy);font-variant-numeric:tabular-nums}
+.entry-deposit{grid-column:1/-1}
+.entry-fields input[type="text"]{width:100%;border:1px solid rgba(13,27,42,.14);border-radius:10px;padding:10px 12px;font-size:12.8px;font-family:var(--sans);background:#fff;color:var(--ink)}
+.entry-fields input[type="text"]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
+.entry-deposit__hint{margin:6px 0 0;font-size:10.9px;line-height:1.62;color:#8b8271}
+.entry-deposit__hint b{color:#8A6C22}
+.entry-pay-notice{margin-top:8px;padding:9px 11px;border-radius:10px;background:#FBF3DF;border:1px solid #EFE1BC;font-size:11px;line-height:1.62;color:#7a5a1e;word-break:keep-all}
+.entry-pay-notice p{margin:0 0 3px}
+.entry-pay-notice p:last-child{margin-bottom:0}
+.entry-pay-notice b{color:#5d4413;font-weight:800}
+.entry-auto-cancel{font-weight:800;color:#8A3A2A}
+.entry-auto-cancel b{color:#8A3A2A}
+
+.entry-refund{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FBF7EE;border:1px solid rgba(200,174,125,.5)}
+.entry-refund__hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.entry-refund__hd span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#8b8271}
+.entry-refund__hd em{font-style:normal;padding:2px 8px;border-radius:999px;background:#F7EDEA;border:1px solid #E8CDC5;font-size:9.8px;font-weight:800;color:#8A3A2A;white-space:nowrap}
+.entry-refund__list{margin:0;padding-left:15px;font-size:11.4px;line-height:1.74;color:#4A5766;word-break:keep-all}
+.entry-refund__list li{margin:2px 0}
+.entry-refund__list b{color:var(--navy);font-weight:800}
+.entry-refund__list li.is-no b{color:#8A3A2A}
+.entry-agree{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(13,27,42,.14);font-size:11.8px;line-height:1.6;font-weight:700;color:var(--navy);cursor:pointer}
+.entry-agree input{width:16px;height:16px;margin:1px 0 0;flex:none;accent-color:#8A6C22;cursor:pointer}
+.entry-agree b{color:#8A3A2A}
+.entry-agree.is-miss{padding:8px 9px;border-radius:9px;background:#FDF1DE;border-top-color:transparent;outline:1.5px solid #EFDCBB;outline-offset:0}
+
+.adm-data__bank{height:38px;padding:0 14px;border-radius:9px;background:linear-gradient(135deg,#0D1B2A,#16304A);color:#F0E6D4;border:1px solid #0D1B2A;font-size:12.2px;font-weight:700;white-space:nowrap;transition:.18s}
+.adm-data__bank:hover{filter:brightness(1.14)}
+.adm-data__bank[hidden]{display:none}
+.adm-data__expire{height:38px;padding:0 14px;border-radius:9px;background:#fff;border:1px solid rgba(138,58,42,.45);color:#8A3A2A;font-size:12.2px;font-weight:800;white-space:nowrap;transition:.18s}
+.adm-data__expire:hover{background:#F7EDEA}
+.adm-data__expire:disabled{opacity:.55}
+.adm-data__expire[hidden]{display:none}
+.adm-data__expire-hint{font-size:10.4px;line-height:1.45;color:#9b917c;white-space:nowrap}
+.adm-data__expire-hint[hidden]{display:none}
+.adm-notify{flex:none;display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 16px;background:#F9F6EE;border-bottom:1px solid rgba(13,27,42,.08)}
+.adm-notify.on{display:flex}
+.adm-notify label{font-size:10.5px;letter-spacing:.04em;font-weight:800;color:#8b8271;white-space:nowrap}
+.adm-notify input{width:152px;height:32px;border:1px solid rgba(13,27,42,.16);border-radius:8px;padding:0 10px;background:#fff;color:var(--ink);font-size:12.2px;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.adm-notify input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
+.adm-notify__save{height:32px;padding:0 13px;border-radius:8px;background:linear-gradient(135deg,#0D1B2A,#16304A);color:#F0E6D4;border:1px solid #0D1B2A;font-size:11.6px;font-weight:800;white-space:nowrap}
+.adm-notify__save:hover{filter:brightness(1.14)}
+.adm-notify__save:disabled{opacity:.55}
+.adm-notify__hint{font-size:10.6px;line-height:1.5;color:#9b917c;flex:1 1 220px;min-width:160px}
+.adm-pay__btn{height:26px;padding:0 9px;border-radius:7px;border:1px solid rgba(13,27,42,.16);background:#fff;font-size:10.8px;font-weight:800;color:#1E5A3A;white-space:nowrap;transition:.16s}
+.adm-pay__btn:hover{background:#EDF5EF;border-color:#CCE4D5}
+.adm-pay__btn--back{color:#8A5A16}
+.adm-pay__btn--back:hover{background:#FDF1DE;border-color:#EFDCBB}
+.adm-pay__btn:disabled{opacity:.5}
+.adm-table .adm-dep{font-size:11.2px;color:#6B5316;font-weight:700}
+.adm-table .adm-fee{text-align:right;font-variant-numeric:tabular-nums}
+.adm-table--entries th,.adm-table--entries td{padding:8px 7px}
+.adm-table--entries td.tour{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.adm-table--entries td.tour b{display:block;overflow:hidden;text-overflow:ellipsis}
+
+.adm-bank{flex:none;display:none;padding:11px 16px 13px;background:#fff;border-bottom:1px solid rgba(13,27,42,.08)}.adm-bank.on{display:block}
+.adm-bank__drop{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 13px;border:1.5px dashed rgba(200,174,125,.8);border-radius:12px;background:#FBF7EE;font-size:11.6px;line-height:1.6;color:#7a6a4a}
+.adm-bank__drop.is-over{background:#F6EEDC;border-color:var(--gold)}
+.adm-bank__drop b{color:var(--navy)}
+.adm-bank__pick{height:32px;padding:0 13px;border-radius:8px;border:1px solid rgba(13,27,42,.18);background:#fff;font-size:11.6px;font-weight:800;color:var(--navy);white-space:nowrap}
+.adm-bank__hint{font-size:10.8px;color:#9b917c}
+.adm-bank__stat{margin:9px 0 0;font-size:11.4px;line-height:1.65;color:#4A5766}
+.adm-bank__stat b{color:var(--navy)}
+.adm-bank__stat .warn{color:#8A3A2A;font-weight:800}
+.adm-bank__acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.adm-bank__go{height:36px;padding:0 16px;border-radius:9px;background:linear-gradient(135deg,#1F5E3D,#2C7A50);color:#fff;font-size:12.2px;font-weight:800;transition:.18s}
+.adm-bank__go:hover{filter:brightness(1.07)}
+.adm-bank__go:disabled{opacity:.45;cursor:default}
+.adm-bank__close{height:36px;padding:0 14px;border-radius:9px;border:1px solid rgba(13,27,42,.16);background:#fff;color:var(--navy);font-size:12px;font-weight:700}
+.adm-bank__list{display:none;max-height:186px;overflow:auto;margin-top:10px;border:1px solid rgba(13,27,42,.1);border-radius:10px;scrollbar-width:thin}
+.adm-bank__list.on{display:block}
+.adm-bank__list table{width:100%;border-collapse:collapse;font-size:11.2px;white-space:nowrap}
+.adm-bank__list th{position:sticky;top:0;background:#F4F0E6;color:#5d5442;font-size:10.2px;font-weight:800;padding:6px 9px;text-align:left}
+.adm-bank__list td{padding:6px 9px;border-top:1px solid rgba(13,27,42,.06);color:#3B4A5A}
+.adm-bank__list td.warn{color:#8A3A2A;font-weight:800}
+.adm-bank__list td.ok{color:#1E5A3A;font-weight:800}
+
 @media (max-width:760px){
   .adm-data{width:calc(100vw - 12px);max-height:92vh}
   .adm-data__bar{padding:9px 10px;gap:6px}
@@ -1914,6 +2012,8 @@ body.adm-mode .saga__bubble{display:none !important}
   .trn-card h3{font-size:16.5px}
   .entry-fields{grid-template-columns:1fr}
   .entry-body{padding:14px 15px 16px}
+  .adm-bank{padding:9px 10px 11px}
+  .adm-bank__list{max-height:150px}
 }
 </style>
 </head>
@@ -3013,9 +3113,34 @@ body.adm-mode .saga__bubble{display:none !important}
         <label for="entryMemo">메모 · 선택</label>
         <textarea id="entryMemo" maxlength="300" placeholder="동반 참가자, 요청 사항 등을 적어 주세요"></textarea>
       </div>
+      <div class="entry-fee-row">
+        <span>참가비 · 무통장 입금</span>
+        <b id="entryFeeAmt">—</b>
+      </div>
+      <div class="entry-deposit">
+        <label for="entryDepositor">입금자명 (입금 시 사용)</label>
+        <input id="entryDepositor" type="text" maxlength="40" autocomplete="off" placeholder="예: 홍길동1110" />
+        <div class="entry-pay-notice">
+          <p>※ <b>카드 결제는 불가</b>하며 <b>무통장(현금) 계좌이체만</b> 가능합니다.</p>
+          <p>입금 시 동명이인 확인을 위해 반드시 <b>이름+휴대폰 뒷 4자리</b>(예: <b>홍길동1110</b>)로 입금해 주세요.</p>
+          <p class="entry-auto-cancel">접수 후 <b>48시간(이틀)</b> 이내 입금이 확인되지 않으면 자동 취소됩니다.</p>
+        </div>
+      </div>
     </div>
     <p class="entry-err" id="entryErr"></p>
     <p class="entry-hint">접수 후 마이페이지에서 내역을 확인하고 취소할 수 있습니다. 배번·조편성은 대회 본부 확인 후 문자로 안내됩니다.</p>
+    <div class="entry-refund" id="entryRefund">
+      <div class="entry-refund__hd"><span>참가비 환불 규정</span><em>확인 필수</em></div>
+      <ol class="entry-refund__list">
+        <li>대회일 <b>7일 전까지</b> 취소 → <b>100% 전액 환불</b></li>
+        <li class="is-no">대회일 <b>6일 전 ~ 대회 당일</b> 취소 및 불참 → <b>환불 불가</b></li>
+        <li><b>우천·천재지변 등 주최 측 사유</b>로 대회 취소 → <b>100% 전액 환불</b></li>
+      </ol>
+      <label class="entry-agree" id="entryAgreeWrap" for="entryRefundAgree">
+        <input type="checkbox" id="entryRefundAgree" />
+        <span><b>[필수]</b> 위 대회 참가비 환불 규정을 확인하였으며 이에 동의합니다.</span>
+      </label>
+    </div>
     <div class="entry-acts">
       <button class="auth-submit" type="button" id="entrySubmit">접수 완료하기</button>
       <button class="entry-cancel" type="button" id="entryCancel">닫기</button>
@@ -3123,7 +3248,31 @@ body.adm-mode .saga__bubble{display:none !important}
     <input id="admDataSearch" type="search" placeholder="이름 · 연락처 · 소속 검색" aria-label="명단 검색" />
     <select id="admTourFilter" aria-label="대회 선택" hidden><option value="">전체 대회</option></select>
     <span class="adm-data__count" id="admDataCount">—</span>
+    <button type="button" class="adm-data__expire" id="admExpire" hidden title="접수 후 48시간이 지나도록 입금이 확인되지 않은 건을 미입금 자동취소로 정리합니다">48시간 미입금 자동취소 실행</button>
+    <span class="adm-data__expire-hint" id="admExpireHint" hidden>매일 자동 점검 연동 가능(SQL pg_cron 예시 참고)</span>
+    <button type="button" class="adm-data__bank" id="admBankMatch" hidden>은행 입출금 내역 자동 매칭</button>
     <button type="button" class="adm-data__dl" id="admDataDownload">엑셀 파일 다운로드</button>
+  </div>
+  <div class="adm-notify" id="admNotify">
+    <label for="admNotifyPhone">취소·환불 알림 받을 연락처</label>
+    <input id="admNotifyPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" aria-label="취소·환불 알림 받을 연락처" />
+    <button type="button" class="adm-notify__save" id="admNotifySave">저장</button>
+    <span class="adm-notify__hint">취소·환불대기 발생 시 플루토(추후 알림톡 연동 포함)가 알림을 보낼 담당자 번호</span>
+  </div>
+  <div class="adm-bank" id="admBankPanel">
+    <div class="adm-bank__drop" id="admBankDrop">
+      <b>은행 입출금 내역</b>
+      <span>CSV · TSV · TXT 파일을 여기에 끌어다 놓으세요</span>
+      <button type="button" class="adm-bank__pick" id="admBankPick">파일 선택</button>
+      <span class="adm-bank__hint">EUC-KR / UTF-8 자동 인식 · 엑셀(.xlsx)은 [다른 이름으로 저장 →CSV] 후 올려 주세요</span>
+      <input type="file" id="admBankFile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden />
+    </div>
+    <p class="adm-bank__stat" id="admBankStat">파일을 올리면 입금대기 건과 자동으로 맞혀 미리보기를 보여 드립니다. 확인 후 한 번에 입금완료 처리하세요.</p>
+    <div class="adm-bank__list" id="admBankList"></div>
+    <div class="adm-bank__acts">
+      <button type="button" class="adm-bank__go" id="admBankApply" disabled>일괄 입금완료 처리</button>
+      <button type="button" class="adm-bank__close" id="admBankClose">닫기</button>
+    </div>
   </div>
   <p class="adm-data__note" id="admDataNote"></p>
   <div class="adm-data__body" id="admDataBody"></div>
@@ -3835,6 +3984,7 @@ body.adm-mode .saga__bubble{display:none !important}
     var m = $('#admData'), sc = $('#admDataScrim');
     if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
     if (sc) sc.classList.remove('on');
+    closeBankPanel();
   }
   function paintAdmChrome(){
     var isM = adminData.tab === 'members';
@@ -3846,6 +3996,17 @@ body.adm-mode .saga__bubble{display:none !important}
     });
     if (tf) tf.hidden = isM;
     if (se) se.placeholder = isM ? '이름 · 연락처 · 소속 검색' : '이름 · 연락처 · 대회명 검색';
+    var bankBtn = $('#admBankMatch');
+    if (bankBtn) bankBtn.hidden = isM;
+    var modal = $('#admData');
+    if (modal) modal.classList.toggle('is-entries', !isM);
+    var expBtn = $('#admExpire'), expHint = $('#admExpireHint');
+    if (expBtn) expBtn.hidden = isM;
+    if (expHint) expHint.hidden = isM;
+    if (isM) closeBankPanel();
+    var notify = $('#admNotify');
+    if (notify) notify.classList.toggle('on', !isM);
+    if (!isM) paintNotifyPhone();
     var noteEl = $('#admDataNote');
     if (noteEl){
       noteEl.innerHTML = adminData.note || '';
@@ -3897,19 +4058,22 @@ body.adm-mode .saga__bubble{display:none !important}
     } catch (e) { return []; }
   }
   function loadAdmEntries(){
-    if (!adminHash) return;
-    rpc('kronos_admin_list_entries', { p_password: adminHash }).then(function(r){
+    if (!adminHash) return Promise.resolve();
+    return rpc('kronos_admin_list_entries', { p_password: adminHash }).then(function(r){
       var d = r.data || {};
       if (r.ok && d.ok){
-        adminData.entries = Array.isArray(d.entries) ? d.entries : [];
-        adminData.entries = adminData.entries.concat(localEntries());
-        admNote('');
+        adminData.entries = (Array.isArray(d.entries) ? d.entries : []).map(normPayRow)
+          .concat(localEntries().map(normPayRow));
+        var refunds = Number(d.refund_pending_count || 0);
+        admNote(refunds > 0
+          ? '<b>환불대기 ' + refunds + '건</b> — 취소된 입금완료 접수입니다. 아래 명단에서 <b>[환불완료]</b>를 누르면 정리됩니다.'
+          : '');
         paintAdmChrome();
         fillTourFilter();
         renderAdmData();
         return;
       }
-      adminData.entries = localEntries();
+      adminData.entries = localEntries().map(normPayRow);
       if (d.error === 'DENIED'){
         admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 비밀번호를 확인해 주세요.');
       } else if (r.status === 404 || r.status === 400){
@@ -3922,6 +4086,115 @@ body.adm-mode .saga__bubble{display:none !important}
       paintAdmChrome();
       fillTourFilter();
       renderAdmData();
+    });
+  }
+  /* DB·로컬 접수 행의 입금 필드 기본값 정리 */
+  function normPayRow(e){
+    if (!e || typeof e !== 'object') return e;
+    if (!e.payment_status) e.payment_status = 'pending';
+    if (e.depositor_name == null || e.depositor_name === ''){
+      var nm = String(e.member_name || ''), ph = digits(e.member_phone || '');
+      e.depositor_name = nm ? (nm + (ph ? ph.slice(-4) : '')) : '';
+    }
+    if (e.refund_agreed == null) e.refund_agreed = false;
+    return e;
+  }
+  function payBadgeOf(status){
+    var map = {
+      pending:        ['pay-badge--pending',  '입금대기'],
+      paid:           ['pay-badge--paid',     '입금완료'],
+      refund_pending: ['pay-badge--refund',   '환불대기'],
+      refunded:       ['pay-badge--refunded', '환불완료'],
+      auto_cancelled: ['pay-badge--auto',     '미입금 자동취소']
+    };
+    var m = map[status] || map.pending;
+    return '<span class="pay-badge ' + m[0] + '">' + m[1] + '</span>';
+  }
+  function wonKrw(n){
+    if (n === null || n === undefined || n === '' || isNaN(Number(n))) return '—';
+    var s = String(Math.round(Number(n))), out = '';
+    for (var i = 0; i < s.length; i++){
+      if (i && (s.length - i) % 3 === 0) out += ',';
+      out += s[i];
+    }
+    return out + '원';
+  }
+
+  /* ---------------- 취소·환불 알림 받을 연락처 (kronos_site_content · admin.notify_phone) ---------------- */
+  var NOTIFY_KEY = 'admin.notify_phone', NOTIFY_DEFAULT = '010-3803-1110';
+  function prettyTel(v){
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(v || '').trim();
+  }
+  function contentMapRef(){
+    try { return (window.KronosDB && window.KronosDB.getContent) ? window.KronosDB.getContent() : null; } catch (e) { return null; }
+  }
+  function notifyPhoneNow(){
+    var map = contentMapRef(), v = map ? map[NOTIFY_KEY] : '';
+    if (v == null || String(v).trim() === ''){
+      try {
+        var ls = JSON.parse(localStorage.getItem('kronos_site_content_v1') || '{}');
+        if (ls && ls[NOTIFY_KEY]) v = ls[NOTIFY_KEY];
+      } catch (e) {}
+    }
+    return prettyTel(v || NOTIFY_DEFAULT);
+  }
+  function paintNotifyPhone(){
+    var el = $('#admNotifyPhone');
+    if (el) el.value = notifyPhoneNow();
+  }
+  function storeNotifyLocal(pretty){
+    var map = contentMapRef();
+    if (map) map[NOTIFY_KEY] = pretty;
+    try {
+      var ls = JSON.parse(localStorage.getItem('kronos_site_content_v1') || '{}');
+      if (!ls || typeof ls !== 'object') ls = {};
+      ls[NOTIFY_KEY] = pretty;
+      localStorage.setItem('kronos_site_content_v1', JSON.stringify(ls));
+    } catch (e) {}
+  }
+  function saveNotifyPhone(){
+    var el = $('#admNotifyPhone'), btn = $('#admNotifySave');
+    var d = digits(el ? el.value : '');
+    if (d.length < 9 || d.length > 11){
+      toast('연락처를 확인해 주세요', '예: 010-3803-1110');
+      if (el) el.focus();
+      return;
+    }
+    var pretty = prettyTel(d);
+    if (el) el.value = pretty;
+    if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = '저장'; } };
+
+    if (!window.KronosDB || !window.KronosDB.saveContent || !adminHash){
+      storeNotifyLocal(pretty);
+      done();
+      toast('연락처를 이 브라우저에 저장했습니다', pretty + ' · 관리자 로그인 후 다시 저장해 주세요');
+      return;
+    }
+    window.KronosDB.saveContent(adminHash, [{ key: NOTIFY_KEY, value: pretty }]).then(function(res){
+      done();
+      storeNotifyLocal(pretty);
+      if (res && res.ok){
+        toast('취소·환불 알림 연락처를 저장했습니다', pretty + ' · 모든 방문자에게 공유되는 설정(kronos_site_content)');
+        return;
+      }
+      if (res && res.error === 'BAD_PASSWORD'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 연락처를 저장해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      if (res && res.offline){
+        toast('지금은 서버에 저장하지 못했습니다', pretty + ' · 이 브라우저에만 저장했습니다');
+        return;
+      }
+      toast('연락처를 서버에 저장하지 못했습니다', pretty + ' · 이 브라우저에만 저장했습니다');
+    }).catch(function(){
+      done();
+      storeNotifyLocal(pretty);
+      toast('연락처를 서버에 저장하지 못했습니다', pretty + ' · 이 브라우저에만 저장했습니다');
     });
   }
   function fillTourFilter(){
@@ -3983,7 +4256,7 @@ body.adm-mode .saga__bubble{display:none !important}
     var ea = adminData.entries || [];
     var er = ea.filter(function(e){
       if (adminData.tour && String(e.tournament_name || '') !== adminData.tour) return false;
-      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category'], q);
+      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category','depositor_name'], q);
     });
     if (cnt) cnt.textContent = er.length + '건' + (er.length !== ea.length ? ' / 전체 ' + ea.length + '건' : '');
     if (!er.length){
@@ -3992,19 +4265,39 @@ body.adm-mode .saga__bubble{display:none !important}
         '</div>';
       return;
     }
-    body.innerHTML = '<table class="adm-table"><thead><tr>' +
-      ['접수번호','대회명','부문','구분','이름','연락처','소속클럽','상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+    body.innerHTML = '<table class="adm-table adm-table--entries"><thead><tr>' +
+      ['접수번호','대회명','부문','종목','이름','연락처','소속클럽','입금자명','참가비','입금·환불','처리','입금확인','접수상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
       '</tr></thead><tbody>' + er.map(function(e){
         var off = String(e.id).indexOf('local-') === 0;
+        var pay = e.payment_status || 'pending';
+        var canceled = e.status === '취소';
+        var act;
+        if (canceled && pay === 'refund_pending'){
+          act = '<button type="button" class="adm-pay__btn adm-pay__btn--back" data-pay-toggle="' + aesc(e.id) + '" data-pay-next="refunded">환불완료</button>';
+        } else if (canceled){
+          act = '<span style="color:#9b917c">—</span>';
+        } else if (pay === 'pending'){
+          act = '<button type="button" class="adm-pay__btn" data-pay-toggle="' + aesc(e.id) + '" data-pay-next="paid">입금확인</button>';
+        } else if (pay === 'paid'){
+          act = '<button type="button" class="adm-pay__btn adm-pay__btn--back" data-pay-toggle="' + aesc(e.id) + '" data-pay-next="pending">대기전환</button>';
+        } else {
+          act = '<span style="color:#9b917c">—</span>';
+        }
+        var paidAt = pay === 'refunded' ? (e.refunded_at || e.paid_at) : e.paid_at;
         return '<tr>' +
           '<td class="num">' + (off ? '—' : aesc(e.id)) + '</td>' +
-          '<td><b>' + aesc(e.tournament_name || '—') + '</b></td>' +
+          '<td class="tour"><b>' + aesc(e.tournament_name || '—') + '</b>' +
           '<td>' + aesc(e.division || '—') + '</td>' +
           '<td>' + aesc(e.category || '—') + '</td>' +
           '<td>' + aesc(e.member_name || '—') + '</td>' +
           '<td>' + aesc(fmtTel(e.member_phone)) + '</td>' +
           '<td>' + aesc(e.member_club || '—') + '</td>' +
-          '<td><span class="st' + (e.status === '취소' ? ' st--cancel' : '') + '">' + aesc(e.status || '접수완료') + '</span>' + (off ? ' <small style="color:#9b917c">(이 브라우저)</small>' : '') + '</td>' +
+          '<td class="adm-dep">' + aesc(e.depositor_name || '—') + '</td>' +
+          '<td class="adm-fee">' + (e.entry_fee == null ? '—' : aesc(wonKrw(e.entry_fee))) + '</td>' +
+          '<td>' + payBadgeOf(pay) + '</td>' +
+          '<td>' + act + '</td>' +
+          '<td>' + aesc(paidAt ? admDate(paidAt, true) : '—') + '</td>' +
+          '<td><span class="st' + (canceled ? ' st--cancel' : '') + '">' + aesc(e.status || '접수완료') + '</span>' + (off ? ' <small style="color:#9b917c">(이 브라우저)</small>' : '') + '</td>' +
           '<td>' + aesc(admDate(e.created_at, true)) + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table>';
@@ -4025,13 +4318,432 @@ body.adm-mode .saga__bubble{display:none !important}
     }
     var es = adminData.entries || [];
     if (!es.length){ toast('내려받을 접수 내역이 없습니다', '접수 명단을 불러온 뒤 다시 시도해 주세요'); return; }
+    var payLabel = { pending: '입금대기', paid: '입금완료', refund_pending: '환불대기', refunded: '환불완료', auto_cancelled: '미입금 자동취소' };
     var erows = es.map(function(e){
-      return [String(e.id).indexOf('local-') === 0 ? '' : e.id, e.tournament_name || '', e.division || '', e.category || '',
-              e.member_name || '', fmtTel(e.member_phone), e.member_club || '', e.status || '접수완료', admDate(e.created_at, true)];
+      var pay = e.payment_status || 'pending';
+      var stamp = pay === 'refunded' ? (e.refunded_at || e.paid_at) : e.paid_at;
+      return [String(e.id).indexOf('local-') === 0 ? '' : e.id, e.tournament_name || '',
+              e.tournament_date || '', e.division || '', e.category || '',
+              e.member_name || '', fmtTel(e.member_phone), e.member_club || '',
+              e.depositor_name || '', e.entry_fee == null ? '' : e.entry_fee,
+              payLabel[pay] || pay, stamp ? admDate(stamp, true) : '',
+              e.refund_agreed ? '동의' : '미동의',
+              e.status || '접수완료', admDate(e.created_at, true),
+              e.cancelled_at ? admDate(e.cancelled_at, true) : ''];
     });
     downloadCSV('크로노스_대회접수명단_' + ymdNow() + '.csv',
-      ['접수번호','대회명','부문','구분','이름','연락처','소속클럽','상태','접수일'], erows);
+      ['접수번호','대회명','대회일','부문','종목','이름','연락처','소속클럽','입금자명','참가비','입금·환불상태','입금확인일시','환불규정동의','접수상태','접수일','취소일'], erows);
     toast('대회 접수 명단 ' + erows.length + '건을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
+  }
+
+  /* ---------------- 입금확인 · 대기전환 · 환불완료 ---------------- */
+  function findAdmEntry(id){
+    var found = null;
+    (adminData.entries || []).forEach(function(e){ if (!found && String(e.id) === String(id)) found = e; });
+    return found;
+  }
+  function markLocalEntry(id, status){
+    try {
+      var raw = JSON.parse(localStorage.getItem('kronos_entries_v1') || 'null');
+      var items = raw && Array.isArray(raw.items) ? raw.items : (Array.isArray(raw) ? raw : []);
+      var hit = null;
+      items.forEach(function(x){
+        if (String(x.id) !== String(id)) return;
+        x.payment_status = status;
+        if (status === 'paid') x.paid_at = new Date().toISOString();
+        if (status === 'pending') x.paid_at = null;
+        if (status === 'refunded') x.refunded_at = new Date().toISOString();
+        hit = x;
+      });
+      if (hit) localStorage.setItem('kronos_entries_v1', JSON.stringify({ v: 1, items: items }));
+      return hit;
+    } catch (e) { return null; }
+  }
+  function setEntryPayment(id, status, btn){
+    var payLabel = { pending: '입금대기', paid: '입금완료', refund_pending: '환불대기', refunded: '환불완료' };
+    var entry = findAdmEntry(id);
+    if (btn){ btn.disabled = true; btn.textContent = '처리 중…'; }
+    var restore = function(){ if (btn){ btn.disabled = false; btn.textContent = (entry && entry.status === '취소') ? '환불완료' : (status === 'paid' ? '입금확인' : '대기전환'); } };
+
+    if (String(id).indexOf('local-') === 0){
+      var hit = markLocalEntry(id, status);
+      if (hit){
+        if (entry){ entry.payment_status = status; }
+        renderAdmData();
+        toast('이 브라우저 접수 건을 ' + (payLabel[status] || status) + '(으)로 바꿨습니다', 'DB에 저장된 접수는 아닙니다');
+      }
+      return;
+    }
+    if (!adminHash){ restore(); return; }
+
+    rpc('kronos_admin_set_entry_payment', { p_password: adminHash, p_entry_id: Number(id), p_status: status }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        if (entry){
+          entry.payment_status = status;
+          if (d.entry){
+            entry.paid_at = d.entry.paid_at;
+            entry.refunded_at = d.entry.refunded_at;
+          } else if (status === 'paid'){
+            entry.paid_at = new Date().toISOString();
+          }
+        }
+        renderAdmData();
+        toast((entry ? entry.member_name + ' 님' : '접수') + ' — ' + (payLabel[status] || status), status === 'refunded' ? '환불 처리 완료로 기록했습니다' : '');
+        return;
+      }
+      restore();
+      if (d.error === 'DENIED'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 확인해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      if (d.error === 'CANCELED'){ toast('취소된 접수는 입금 처리할 수 없습니다', '환불완료로 정리해 주세요'); return; }
+      if (d.error === 'NOT_FOUND'){ toast('찾을 수 없는 접수입니다', '명단을 다시 불러온 뒤 시도해 주세요'); return; }
+      if (r.status === 404 || r.status === 400){
+        admNote('<b>DB에 입금·환불 처리 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_tournament_payment.sql</code>을 실행해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      toast('상태를 바꾸지 못했습니다', r.offline ? '네트워크 연결을 확인해 주세요' : '잠시 후 다시 시도해 주세요');
+    }).catch(function(){ restore(); toast('상태를 바꾸지 못했습니다', '잠시 후 다시 시도해 주세요'); });
+  }
+
+  /* ---------------- 48시간 미입금 자동취소 ---------------- */
+  function expireLocalUnpaid(hours){
+    try {
+      var raw = JSON.parse(localStorage.getItem('kronos_entries_v1') || 'null');
+      var items = raw && Array.isArray(raw.items) ? raw.items : (Array.isArray(raw) ? raw : []);
+      var cut = Date.now() - hours * 3600 * 1000, n = 0;
+      items.forEach(function(x){
+        if (!x || x.status === '취소') return;
+        if ((x.payment_status || 'pending') !== 'pending') return;
+        if (new Date(x.created_at || 0).getTime() > cut) return;
+        x.status = '취소';
+        x.payment_status = 'auto_cancelled';
+        x.cancelled_at = new Date().toISOString();
+        n++;
+      });
+      if (n) localStorage.setItem('kronos_entries_v1', JSON.stringify({ v: 1, items: items }));
+      return n;
+    } catch (e) { return 0; }
+  }
+  function runExpireUnpaid(){
+    var btn = $('#admExpire');
+    if (btn){ btn.disabled = true; btn.textContent = '점검 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = '48시간 미입금 자동취소 실행'; } };
+    if (!adminHash){ done(); return; }
+    var localN = expireLocalUnpaid(48);
+
+    rpc('kronos_admin_expire_unpaid_entries', { p_password: adminHash, p_hours: 48 }).then(function(r){
+      var d = r.data || {};
+      done();
+      if (r.ok && d.ok){
+        var n = Number(d.count || 0);
+        var names = (d.entries || []).map(function(x){ return (x.member_name || '') + '(' + (x.depositor_name || '-') + ')'; });
+        var total = n + localN;
+        var msg = total
+          ? '<b>미입금 48시간 초과 ' + total + '건을 자동취소했습니다.</b> ' +
+            (names.slice(0, 6).join(', ') || '') + (names.length > 6 ? ' 외 ' + (names.length - 6) + '명' : '') +
+            ' — 취소·환불 알림 연락처로 안내해 주세요.'
+          : '미입금 48시간 초과 접수가 없습니다. (지금은 정리할 접수가 없습니다)';
+        admNote(msg);
+        paintAdmChrome();
+        loadAdmEntries().then(function(){ admNote(msg); paintAdmChrome(); });
+        toast(total ? total + '건을 미입금 자동취소했습니다' : '자동취소할 접수가 없습니다',
+          total ? '48시간 동안 입금이 확인되지 않은 접수입니다 · 회원은 다시 신청할 수 있습니다'
+                : '입금대기 건이 아직 48시간을 넘지 않았습니다');
+        return;
+      }
+      if (d.error === 'DENIED'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 확인해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      if (r.status === 404 || r.status === 400){
+        admNote('<b>DB에 자동취소 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_tournament_payment.sql</code>을 실행해 주세요.');
+        paintAdmChrome();
+        if (localN){ renderAdmData(); toast(localN + '건을 이 브라우저에서 자동취소했습니다', 'DB 접수 건은 SQL 설치 후 정리됩니다'); }
+        return;
+      }
+      if (localN){ renderAdmData(); toast(localN + '건을 이 브라우저에서 자동취소했습니다', r.offline ? '서버에 연결할 수 없습니다' : ''); }
+      else toast('자동취소 점검을 하지 못했습니다', r.offline ? '네트워크 연결을 확인해 주세요' : '잠시 후 다시 시도해 주세요');
+    }).catch(function(){
+      done();
+      if (localN){ renderAdmData(); }
+      toast('자동취소 점검을 하지 못했습니다', '잠시 후 다시 시도해 주세요');
+    });
+  }
+
+  /* ---------------- 은행 입출금 내역 자동 매칭 (CSV/TSV/TXT 자체 파싱) ----------------
+     외부 라이브러리 없이 동작합니다. EUC-KR(은행 기본)·UTF-8 인코딩을 자동 감지하고
+     입금자명·회원이름이 포함된 입금대기 건을 찾아 미리보기 → 일괄 입금완료로 이어집니다. */
+  var bank = { rows: [], matches: [], fileName: '', encoding: '', scanned: 0, unmatched: 0, skippedOut: 0, alreadyPaid: 0, pendingTotal: 0 };
+
+  function bankDecode(buf){
+    try { return { text: new window.TextDecoder('utf-8', { fatal: true }).decode(buf), enc: 'UTF-8' }; } catch (e) {}
+    try { return { text: new window.TextDecoder('euc-kr').decode(buf), enc: 'EUC-KR' }; } catch (e) {}
+    try { return { text: new window.TextDecoder('utf-8').decode(buf), enc: 'UTF-8' }; } catch (e) {}
+    return { text: '', enc: '알 수 없음' };
+  }
+  function bankTrim(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').trim(); }
+  function bankCells(line, delim){
+    if (delim === '\t') return line.split('\t').map(bankTrim);
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++){
+      var ch = line.charAt(i);
+      if (q){
+        if (ch === '"'){ if (line.charAt(i + 1) === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"'){ q = true; }
+      else if (ch === delim){ out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out.map(bankTrim);
+  }
+  function bankSplit(text){
+    var raw = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var lines = raw.split('\n').filter(function(l){ return String(l).trim() !== ''; });
+    if (!lines.length) return [];
+    var probe = lines.slice(0, 12).join('\n');
+    var cands = [['\t', (probe.match(/\t/g) || []).length], [',', (probe.match(/,/g) || []).length], [';', (probe.match(/;/g) || []).length]];
+    cands.sort(function(a, b){ return b[1] - a[1]; });
+    var delim = cands[0][1] > 0 ? cands[0][0] : ',';
+    return lines.map(function(line){ return bankCells(line, delim); });
+  }
+  function bankHeaderIndex(rows){
+    for (var i = 0; i < Math.min(rows.length, 12); i++){
+      if (/(입금|출금|거래|적요|금액|잔액|의뢰|기재내용|날짜|일시)/.test(rows[i].join(' '))) return i;
+    }
+    return -1;
+  }
+  function bankCols(header){
+    var cols = { amount: -1, out: -1, memo: -1, date: -1 };
+    header.forEach(function(c, i){
+      var h = String(c).replace(/\s+/g, '');
+      if (cols.out < 0 && /출금/.test(h) && /금액|출금액/.test(h)){ cols.out = i; return; }
+      if (cols.amount < 0 && /(입금금액|입금액|맡기신금액|거래금액|받은금액|보낸금액|거래액|입금|금액)/.test(h) && !/출금|잔액/.test(h)) cols.amount = i;
+      if (cols.memo < 0 && /(적요|입금자|보낸분|의뢰인|거래내용|기재내용|내용|메모|비고|송금인|성명)/.test(h)) cols.memo = i;
+      if (cols.date < 0 && /(거래일|거래일시|처리일|날짜|일시)/.test(h)) cols.date = i;
+    });
+    return cols;
+  }
+  function bankAmt(v){
+    var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
+    if (!s || s === '-' || s === '.') return null;
+    var n = Number(s);
+    return isFinite(n) ? Math.round(n) : null;
+  }
+  function bankKey(s){ return String(s == null ? '' : s).replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); }
+
+  function bankRead(text){
+    var rows = bankSplit(text);
+    var hi = bankHeaderIndex(rows);
+    var cols = hi >= 0 ? bankCols(rows[hi]) : { amount: -1, out: -1, memo: -1, date: -1 };
+    var data = rows.slice(hi >= 0 ? hi + 1 : 0);
+    var out = [];
+    data.forEach(function(cells){
+      var joined = cells.join(' ');
+      if (!joined.trim()) return;
+      if (/^(합계|총계|소계|잔액|이체한도|조회)/.test(bankTrim(cells[0]))) return;
+      var amt = cols.amount >= 0 ? bankAmt(cells[cols.amount]) : null;
+      /* 입금액·출금액이 나뉜 은행 양식: 출금액만 있으면 출금 거래로 보고 건너뜁니다. */
+      if (amt === null && cols.out >= 0){
+        var o = bankAmt(cells[cols.out]);
+        if (o !== null && o !== 0) amt = -Math.abs(o);
+      }
+      if (amt === null){
+        for (var i = 0; i < cells.length; i++){
+          var a = bankAmt(cells[i]);
+          if (a !== null && Math.abs(a) >= 1000){ amt = a; break; }
+        }
+      }
+      out.push({
+        date: cols.date >= 0 ? bankTrim(cells[cols.date]) : '',
+        memo: cols.memo >= 0 ? bankTrim(cells[cols.memo]) : '',
+        amount: amt,
+        text: joined,
+        key: bankKey(joined)
+      });
+    });
+    return { rows: out, cols: cols, header: hi };
+  }
+
+  function bankMatch(){
+    var all = adminData.entries || [];
+    var pool = all.filter(function(e){ return e.status !== '취소' && (e.payment_status || 'pending') === 'pending'; });
+    var paid = all.filter(function(e){ return e.payment_status === 'paid'; });
+    var matches = [], scanned = 0, unmatched = 0, skippedOut = 0, alreadyPaid = 0;
+    var hit = function(e, key){
+      var dk = bankKey(e.depositor_name), mk = bankKey(e.member_name);
+      return { dep: dk.length >= 2 && key.indexOf(dk) > -1, name: mk.length >= 2 && key.indexOf(mk) > -1 };
+    };
+    bank.rows.forEach(function(r){
+      if (r.amount !== null && r.amount <= 0){ skippedOut++; return; }
+      scanned++;
+      if (!r.key){ unmatched++; return; }
+      var cands = [];
+      pool.forEach(function(e){
+        var h = hit(e, r.key);
+        if (h.dep || h.name) cands.push({ e: e, dep: h.dep });
+      });
+      if (!cands.length){
+        var dupPaid = paid.some(function(e){ var h = hit(e, r.key); return h.dep || h.name; });
+        if (dupPaid) alreadyPaid++; else unmatched++;
+        return;
+      }
+      var typed = cands.filter(function(c){ return c.dep; });
+      var base = typed.length ? typed : cands;
+      var pick = null;
+      if (r.amount !== null){
+        var same = base.filter(function(c){ return Number(c.e.entry_fee) === r.amount; });
+        if (same.length) pick = same[0];
+      }
+      if (!pick) pick = base[0];
+      var fee = pick.e.entry_fee == null ? null : Number(pick.e.entry_fee);
+      matches.push({
+        row: r,
+        entry: pick.e,
+        mismatch: (fee !== null && r.amount !== null && fee !== r.amount),
+        dup: base.length > 1
+      });
+      pool = pool.filter(function(x){ return x !== pick.e; });
+    });
+    bank.matches = matches;
+    bank.scanned = scanned;
+    bank.unmatched = unmatched;
+    bank.skippedOut = skippedOut;
+    bank.alreadyPaid = alreadyPaid;
+    bank.pendingTotal = all.filter(function(e){ return e.status !== '취소' && (e.payment_status || 'pending') === 'pending'; }).length;
+  }
+
+  function renderBankPreview(){
+    var stat = $('#admBankStat'), list = $('#admBankList'), apply = $('#admBankApply');
+    var ms = bank.matches || [];
+    var mismatch = ms.filter(function(m){ return m.mismatch; }).length;
+    if (stat){
+      stat.innerHTML = '<b>' + aesc(bank.fileName || '파일') + '</b> (' + aesc(bank.encoding) + ') · ' +
+        '입금 거래 ' + bank.scanned + '행 확인 · ' +
+        '<b>입금대기 ' + bank.pendingTotal + '건 중 ' + ms.length + '건 일치</b>' +
+        (mismatch ? ' · <span class="warn">금액 불일치 ' + mismatch + '건</span>' : '') +
+        (bank.alreadyPaid ? ' · 이미 입금완료 ' + bank.alreadyPaid + '행' : '') +
+        (bank.unmatched ? ' · 미매칭 ' + bank.unmatched + '행' : '') +
+        (bank.skippedOut ? ' · 출금 ' + bank.skippedOut + '행 제외' : '');
+    }
+    if (apply){
+      apply.disabled = !ms.length;
+      apply.textContent = ms.length ? '일괄 입금완료 처리 (' + ms.length + '건)' : '일괄 입금완료 처리';
+    }
+    if (!list) return;
+    if (!ms.length){ list.innerHTML = ''; list.classList.remove('on'); return; }
+    list.classList.add('on');
+    list.innerHTML = '<table><thead><tr>' +
+      ['거래일시','적요·입금자명','금액','→ 이름 (입금자명)','대회','비고'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + ms.map(function(m){
+        var e = m.entry;
+        var note = m.mismatch ? '<span class="warn">금액 확인</span>' : '<span class="ok">일치</span>';
+        if (m.dup) note += ' <span class="warn">· 동명이인 의심</span>';
+        return '<tr>' +
+          '<td>' + aesc(m.row.date || '—') + '</td>' +
+          '<td>' + aesc(m.row.memo || m.row.text.slice(0, 40)) + '</td>' +
+          '<td>' + aesc(wonKrw(m.row.amount)) + '</td>' +
+          '<td><b>' + aesc(e.member_name || '—') + '</b> (' + aesc(e.depositor_name || '—') + ')</td>' +
+          '<td>' + aesc(e.tournament_name || '—') + '</td>' +
+          '<td>' + note + '</td>' +
+        '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function resetBank(){
+    bank.rows = []; bank.matches = []; bank.scanned = 0; bank.unmatched = 0;
+    bank.skippedOut = 0; bank.alreadyPaid = 0; bank.pendingTotal = 0;
+    bank.fileName = ''; bank.encoding = '';
+    var list = $('#admBankList');
+    if (list){ list.innerHTML = ''; list.classList.remove('on'); }
+    var stat = $('#admBankStat');
+    if (stat) stat.textContent = '파일을 올리면 입금대기 건과 자동으로 맞혀 미리보기를 보여 드립니다. 확인 후 한 번에 입금완료 처리하세요.';
+    var apply = $('#admBankApply');
+    if (apply){ apply.disabled = true; apply.textContent = '일괄 입금완료 처리'; }
+    var f = $('#admBankFile'); if (f) f.value = '';
+  }
+  function openBankPanel(){ var p = $('#admBankPanel'); if (p) p.classList.add('on'); }
+  function closeBankPanel(){
+    var p = $('#admBankPanel'); if (p) p.classList.remove('on');
+    resetBank();
+  }
+  function readBankFile(file){
+    if (!file) return;
+    var name = String(file.name || '파일');
+    var stat = $('#admBankStat');
+    if (/\.(xlsx|xls)$/i.test(name)){
+      if (stat) stat.innerHTML = '<b>' + aesc(name) + '</b> — 엑셀 파일은 브라우저에서 바로 읽지 않습니다. 엑셀에서 <b>[파일 → 다른 이름으로 저장 → CSV(쉼표로 분리)]</b>로 저장한 뒤 그 CSV 파일을 올려 주세요. (한글 · 금액 그대로 넘어갑니다)';
+      return;
+    }
+    var fr = new window.FileReader();
+    fr.onload = function(){
+      var dec = bankDecode(fr.result);
+      var parsed = bankRead(dec.text);
+      bank.fileName = name;
+      bank.encoding = dec.enc;
+      bank.rows = parsed.rows;
+      if (!parsed.rows.length){
+        if (stat) stat.innerHTML = '<b>' + aesc(name) + '</b> — 파일에서 거래 내역을 찾지 못했습니다. 은행에서 내려받은 CSV/텍스트 파일인지 확인해 주세요.';
+        return;
+      }
+      bankMatch();
+      renderBankPreview();
+    };
+    fr.onerror = function(){ toast('파일을 읽지 못했습니다', '다른 파일로 다시 시도해 주세요'); };
+    fr.readAsArrayBuffer(file);
+  }
+
+  function applyBankMatches(){
+    var ms = bank.matches || [];
+    if (!ms.length) return;
+    var btn = $('#admBankApply');
+    if (btn){ btn.disabled = true; btn.textContent = '처리 중…'; }
+    var localIds = [], dbIds = [];
+    ms.forEach(function(m){
+      var id = String(m.entry.id);
+      if (id.indexOf('local-') === 0) localIds.push(id); else dbIds.push(Number(m.entry.id));
+    });
+    localIds.forEach(function(id){ markLocalEntry(id, 'paid'); });
+    var finish = function(){
+      if (btn) btn.disabled = false;
+      closeBankPanel();
+      loadAdmEntries();
+    };
+    if (!dbIds.length){
+      toast(localIds.length + '건을 입금완료로 처리했습니다', '이 브라우저에 저장된 접수 건입니다');
+      finish();
+      return;
+    }
+    if (!adminHash){ if (btn) btn.disabled = false; return; }
+    rpc('kronos_admin_batch_mark_paid', { p_password: adminHash, p_entry_ids: dbIds }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        toast(Number(d.count || 0) + '건을 입금완료로 처리했습니다',
+          (localIds.length ? '이 브라우저 ' + localIds.length + '건 포함 · ' : '') + '대회 접수 명단에 바로 반영됩니다');
+        finish();
+        return;
+      }
+      if (btn){ btn.disabled = false; btn.textContent = '일괄 입금완료 처리 (' + ms.length + '건)'; }
+      if (d.error === 'DENIED'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 확인해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      if (r.status === 404 || r.status === 400){
+        admNote('<b>DB에 일괄 입금확인 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_tournament_payment.sql</code>을 실행해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      toast('일괄 처리하지 못했습니다', r.offline ? '네트워크 연결을 확인해 주세요' : '잠시 후 다시 시도해 주세요');
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = '일괄 입금완료 처리 (' + ms.length + '건)'; }
+      toast('일괄 처리하지 못했습니다', '잠시 후 다시 시도해 주세요');
+    });
   }
 
   /* ---------------- 관리자 비밀번호 변경 ---------------- */
@@ -4117,6 +4829,47 @@ body.adm-mode .saga__bubble{display:none !important}
     var tf = $('#admTourFilter');
     if (tf) tf.addEventListener('change', function(){ adminData.tour = tf.value; renderAdmData(); });
     var dl = $('#admDataDownload'); if (dl) dl.addEventListener('click', admDownload);
+
+    /* 대회 접수 명단 — 입금확인/대기전환/환불완료 버튼 */
+    var body = $('#admDataBody');
+    if (body) body.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-pay-toggle]') : null;
+      if (!b) return;
+      setEntryPayment(b.getAttribute('data-pay-toggle'), b.getAttribute('data-pay-next'), b);
+    });
+
+    /* 은행 입출금 내역 자동 매칭 */
+    var bankBtn = $('#admBankMatch');
+    if (bankBtn) bankBtn.addEventListener('click', function(){
+      var p = $('#admBankPanel');
+      if (p && p.classList.contains('on')) closeBankPanel(); else openBankPanel();
+    });
+    var bankPick = $('#admBankPick'), bankFile = $('#admBankFile');
+    if (bankPick && bankFile) bankPick.addEventListener('click', function(){ bankFile.click(); });
+    if (bankFile) bankFile.addEventListener('change', function(){
+      var f = bankFile.files && bankFile.files[0];
+      if (f) readBankFile(f);
+    });
+    var drop = $('#admBankDrop');
+    if (drop){
+      ['dragenter', 'dragover'].forEach(function(ev){
+        drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.add('is-over'); });
+      });
+      ['dragleave', 'dragend'].forEach(function(ev){
+        drop.addEventListener(ev, function(){ drop.classList.remove('is-over'); });
+      });
+      drop.addEventListener('drop', function(e){
+        e.preventDefault(); e.stopPropagation();
+        drop.classList.remove('is-over');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) readBankFile(f);
+      });
+    }
+    var bankApply = $('#admBankApply'); if (bankApply) bankApply.addEventListener('click', applyBankMatches);
+    var bankClose = $('#admBankClose'); if (bankClose) bankClose.addEventListener('click', closeBankPanel);
+    var expireBtn = $('#admExpire'); if (expireBtn) expireBtn.addEventListener('click', runExpireUnpaid);
+    var notifySave = $('#admNotifySave'); if (notifySave) notifySave.addEventListener('click', saveNotifyPhone);    var notifyPhone = $('#admNotifyPhone');
+    if (notifyPhone) notifyPhone.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); saveNotifyPhone(); } });
     var pc = $('#admPwClose'); if (pc) pc.addEventListener('click', closePwModal);
     var pcan = $('#admPwChangeCancel'); if (pcan) pcan.addEventListener('click', closePwModal);
     var psc = $('#admPwScrim'); if (psc) psc.addEventListener('click', closePwModal);
@@ -6746,6 +7499,54 @@ body.adm-mode .saga__bubble{display:none !important}
     return el;
   }
 
+  /* ---------------- 입금자명 · 참가비 · 환불 규정 ---------------- */
+  function wonText(n){
+    if (n === null || n === undefined || n === '' || isNaN(Number(n))) return '—';
+    var s = String(Math.round(Number(n))), out = '';
+    for (var i = 0; i < s.length; i++){
+      if (i && (s.length - i) % 3 === 0) out += ',';
+      out += s[i];
+    }
+    return out + '원';
+  }
+  /* 대회 카드의 '개인전 50,000원 · 혼성전 50,000원' 문구에서 종목별 참가비를 찾습니다. */
+  function entryFeeOf(tour, category){
+    var txt = String((tour && tour.fee) || '');
+    var m = new RegExp(String(category || '') + '\\s*:?\\s*([0-9][0-9,]*)\\s*원').exec(txt);
+    if (!m) m = /([0-9][0-9,]{2,})\s*원/.exec(txt);
+    if (!m) return null;
+    var n = Number(String(m[1]).replace(/[^0-9]/g, ''));
+    return n > 0 ? n : null;
+  }
+  function depositorDefault(){
+    var s = sessionNow() || {}, m = memberNow() || {};
+    var nm = norm(s.name || m.name || '');
+    var ph = digits(s.phone || m.phone || '');
+    if (!nm) return '';
+    return (nm + (ph ? ph.slice(-4) : '')).slice(0, 40);
+  }
+  function entryDepositorOf(e){
+    var dep = norm((e && e.depositor_name) || '');
+    if (dep) return dep;
+    var nm = norm((e && e.member_name) || '');
+    var ph = digits((e && e.member_phone) || '');
+    return nm ? (nm + (ph ? ph.slice(-4) : '')).slice(0, 40) : '';
+  }
+  function updateEntryFee(){
+    var feeEl = $('#entryFeeAmt');
+    if (!feeEl || !currentTour) return;
+    var cat = $('#entryCategory') ? $('#entryCategory').value : '개인전';
+    var fee = entryFeeOf(currentTour, cat);
+    feeEl.textContent = fee ? wonText(fee) : (norm(currentTour.fee) || '—');
+  }
+  /* 대회 카드의 일시에서 대회일을 YYYY-MM-DD 로 추출 (취소·환불 기한 계산용) */
+  function dateIso(d){
+    if (!d) return null;
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function tourDateIso(tour){ return dateIso(tourStart(tour)); }
+
   /* ---------------- 접수 모달 ---------------- */
   function entryErr(msg){
     var e = $('#entryErr');
@@ -6770,6 +7571,12 @@ body.adm-mode .saga__bubble{display:none !important}
     var dv = $('#entryDivision'), memo = $('#entryMemo');
     paintEntryChoices(tour);
     if (memo) memo.value = '';
+    var depEl = $('#entryDepositor');
+    if (depEl) depEl.value = depositorDefault();
+    var agEl = $('#entryRefundAgree'), agWrap = $('#entryAgreeWrap');
+    if (agEl) agEl.checked = false;
+    if (agWrap) agWrap.classList.remove('is-miss');
+    updateEntryFee();
     entryErr('');
 
     var em = $('#entryModal'), sc = $('#entryScrim');
@@ -6806,19 +7613,53 @@ body.adm-mode .saga__bubble{display:none !important}
     var memo = $('#entryMemo') ? $('#entryMemo').value.trim() : '';
     if (!phone || !hash){ entryErr('로그인 정보를 확인할 수 없습니다. 로그아웃 후 다시 로그인해 주세요.'); return; }
 
+    /* 환불 규정 필수 동의 — 체크하지 않으면 접수 진행 안 됨 */
+    var agEl = $('#entryRefundAgree'), agWrap = $('#entryAgreeWrap');
+    if (!agEl || !agEl.checked){
+      if (agWrap) agWrap.classList.add('is-miss');
+      entryErr('[필수] 참가비 환불 규정을 확인하고 동의에 체크해야 접수할 수 있습니다. 안내문 아래 체크박스를 눌러 주세요.');
+      if (agEl){ try { agEl.focus(); } catch (e) {} }
+      return;
+    }
+    if (agWrap) agWrap.classList.remove('is-miss');
+
+    var depositor = $('#entryDepositor') ? norm($('#entryDepositor').value) : '';
+    if (!depositor) depositor = depositorDefault();
+    var fee = entryFeeOf(currentTour, category);
+
     var btn = $('#entrySubmit');
     if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
     var done = function(){ if (btn){ btn.disabled = false; btn.textContent = '접수 완료하기'; } };
     var tour = currentTour;
 
-    rpc('kronos_entry_submit', {
+    var body = {
       p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
-      p_division: division, p_category: category, p_memo: memo
+      p_division: division, p_category: category, p_memo: memo,
+      p_depositor_name: depositor, p_entry_fee: fee,
+      p_tournament_date: tourDateIso(tour), p_refund_agreed: true
+    };
+    rpc('kronos_entry_submit', body).then(function(r){
+      var d = r.data || {};
+      /* 입금 컬럼 추가 전(예전 6인자 함수) DB라면 — 입금 정보 없이 한 번 더 시도해 접수는 살립니다. */
+      var missingFn = !r.offline && (r.status === 404 || d.code === 'PGRST202' || d.code === '42883' || d.code === '22023');
+      if (!r.ok && missingFn){
+        return rpc('kronos_entry_submit', {
+          p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
+          p_division: division, p_category: category, p_memo: memo
+        }).then(function(r2){ r2.legacy = true; return r2; });
+      }
+      return r;
     }).then(function(r){
       var d = r.data || {};
       if (r.ok && d.ok){
         done();
-        toast('전국대회 참가 접수가 완료되었습니다', tour.name + ' · ' + division + ' · ' + category);
+        if (r.legacy){
+          toast('전국대회 참가 접수가 완료되었습니다', '입금자명은 관리자 명단 SQL(add_tournament_payment.sql) 설치 후 자동 반영됩니다');
+        } else if (fee){
+          toast('전국대회 참가 접수가 완료되었습니다', '입금자명 ' + depositor + ' · 참가비 ' + wonText(fee) + ' — 같은 이름으로 입금해 주세요');
+        } else {
+          toast('전국대회 참가 접수가 완료되었습니다', tour.name + ' · ' + division + ' · ' + category + ' · 입금자명 ' + depositor);
+        }
         closeEntry();
         refreshMine();
         return;
@@ -6840,6 +7681,12 @@ body.adm-mode .saga__bubble{display:none !important}
           member_name: s.name || m.name || '회원',
           member_phone: phone,
           member_club: m.club || '',
+          depositor_name: depositor,
+          payment_status: 'pending',
+          paid_at: null,
+          entry_fee: fee,
+          refund_agreed: true,
+          tournament_date: tourDateIso(tour),
           local: true
         });
         toast('접수 내역을 이 브라우저에 저장했습니다',
@@ -6888,15 +7735,34 @@ body.adm-mode .saga__bubble{display:none !important}
     box.innerHTML = items.map(function(e){
       var off = String(e.id).indexOf('local-') === 0;
       var canceled = e.status === '취소';
+      var pay = e.payment_status || 'pending';
       var bits = [e.division, e.category].filter(Boolean).join(' · ');
+      var dep = entryDepositorOf(e);
+      var payMap = {
+        pending:  { cls: 'pay-badge--pending',  label: '입금대기' },
+        paid:     { cls: 'pay-badge--paid',     label: '입금완료' },
+        refund_pending: { cls: 'pay-badge--refund',   label: '환불대기' },
+        refunded: { cls: 'pay-badge--refunded', label: '환불완료' },
+        auto_cancelled: { cls: 'pay-badge--auto', label: '미입금 자동취소' }
+      };
+      var pm = payMap[pay] || payMap.pending;
+      var payBadge = '<span class="pay-badge mp-entry__pay ' + pm.cls + '">' + pm.label + '</span>';
+      var depTail = '';
+      if (pay === 'paid') depTail = e.paid_at ? ' · ' + aesc(fmtDay(e.paid_at)) + ' 확인' : ' · 확인됨';
+      else if (pay === 'refund_pending') depTail = ' · 100% 환불 대기중';
+      else if (pay === 'refunded') depTail = e.refunded_at ? ' · ' + aesc(fmtDay(e.refunded_at)) + ' 환불완료' : ' · 환불완료';
+      else if (pay === 'auto_cancelled') depTail = ' · 48시간 미입금으로 자동취소 — 다시 접수할 수 있습니다';
+      else if (!canceled) depTail = ' · 같은 이름으로 입금해 주세요';
+      var depLine = dep ? '<div class="mp-entry__dep">입금자명 <b>' + aesc(dep) + '</b>' + depTail + '</div>' : '';
       return '<div class="mp-entry">' +
         '<div>' +
           '<div class="mp-entry__t">' + aesc(e.tournament_name || '전국대회') + '</div>' +
           '<div class="mp-entry__m">' + aesc(bits) + (bits ? ' · ' : '') + aesc(fmtDay(e.created_at)) + (off ? ' · 이 브라우저 저장' : '') + '</div>' +
           (e.memo ? '<div class="mp-entry__m">메모: ' + aesc(e.memo) + '</div>' : '') +
+          depLine +
         '</div>' +
         '<div class="mp-entry__r">' +
-          '<span class="mp-entry__st' + (canceled ? ' mp-entry__st--cancel' : '') + '">' + aesc(e.status || '접수완료') + '</span>' +
+          '<span class="mp-entry__st' + (canceled ? ' mp-entry__st--cancel' : '') + '">' + aesc(e.status || '접수완료') + '</span>' + payBadge +
           (canceled ? '' : '<button type="button" class="mp-entry__cancel" data-entry-cancel="' + aesc(e.id) + '">접수 취소</button>') +
         '</div>' +
       '</div>';
@@ -6904,14 +7770,33 @@ body.adm-mode .saga__bubble{display:none !important}
   }
   function markAppliedCards(){
     var active = {};
-    (state.mine || []).forEach(function(e){ if (e.status !== '취소') active[e.tournament_name] = 1; });
+    (state.mine || []).forEach(function(e){ if (e.status !== '취소') active[e.tournament_name] = e; });
     $$('[data-tour-card]').forEach(function(card){
       var t = tourOf(card);
       var btn = card.querySelector('.trn-apply');
       if (!btn) return;
-      var on = !!active[t.name];
+      var entry = active[t.name] || null;
+      var on = !!entry;
       btn.classList.toggle('is-done', on);
       btn.innerHTML = on ? '접수 완료 · 내역 보기 <span aria-hidden="true">✓</span>' : '접수하기 <span aria-hidden="true">→</span>';
+
+      /* 접수한 대회 카드에는 바로 취소할 수 있는 버튼을 붙입니다. */
+      var cbtn = card.querySelector('.trn-cancel');
+      if (on && entry){
+        if (!cbtn){
+          cbtn = document.createElement('button');
+          cbtn.type = 'button';
+          cbtn.className = 'trn-cancel';
+          if (btn.parentNode) btn.parentNode.insertBefore(cbtn, btn.nextSibling);
+        }
+        cbtn.setAttribute('data-trn-cancel', String(entry.id));
+        cbtn.setAttribute('data-tour-name', t.name);
+        var paid = (entry.payment_status === 'paid');
+        cbtn.textContent = paid ? '접수 취소 (7일 전까지 100% 환불)' : '접수 취소';
+        cbtn.setAttribute('data-confirm', '0');
+      } else if (cbtn && cbtn.parentNode){
+        cbtn.parentNode.removeChild(cbtn);
+      }
     });
   }
   function refreshMine(){
@@ -6941,24 +7826,91 @@ body.adm-mode .saga__bubble{display:none !important}
       markAppliedCards();
     });
   }
+  /* ---------------- 접수 취소 · 환불 규정 연동 ---------------- */
+  function entryById(id){
+    var found = null;
+    (state.mine || []).forEach(function(x){ if (!found && String(x.id) === String(id)) found = x; });
+    return found;
+  }
+  function ymdObj(v){
+    var m = /^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(String(v || ''));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  /* 대회일까지 남은 날 (오늘 = 0, D-6 = 6). 모르면 null */
+  function entryDaysBefore(e){
+    var d = ymdObj(e && e.tournament_date);
+    if (!d && e){
+      var card = cardByName(e.tournament_name || '');
+      if (card) d = tourStart(tourOf(card));
+    }
+    if (!d) return null;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((d.getTime() - today.getTime()) / 86400000);
+  }
+  /* 취소 가능 여부 판정 — 입금·환불 규정과 같은 기준 */
+  function cancelVerdict(e){
+    var pay = (e && e.payment_status) || 'pending';
+    if (pay === 'refunded') return { mode: 'blocked', msg: '이미 환불까지 완료된 접수입니다.' };
+    if (pay === 'refund_pending') return { mode: 'blocked', msg: '이미 취소되어 환불 대기중인 접수입니다.' };
+    if (pay !== 'paid') return { mode: 'cancel', msg: '' };
+    var d = entryDaysBefore(e);
+    if (d === null) return {
+      mode: 'refund',
+      msg: '대회일 정보를 확인하지 못해, 접수 취소 후 운영팀이 환불 여부를 확인합니다.'
+    };
+    if (d < 7) return {
+      mode: 'blocked',
+      msg: '대회일 6일 전~당일은 환불 불가 기간으로 온라인 취소가 제한됩니다. (대회일 ' + d + '일 전)'
+    };
+    return {
+      mode: 'refund',
+      msg: '대회일 7일 전 취소로 100% 환불 대상입니다. 운영팀 확인 후 입금 계좌로 환불 처리됩니다.'
+    };
+  }
   function cancelEntry(id){
     var s = sessionNow();
     if (!s) return;
+    var target = entryById(id);
+    var v = target ? cancelVerdict(target) : { mode: 'cancel', msg: '' };
+    if (v.mode === 'blocked'){ toast('온라인 취소가 제한됩니다', v.msg); refreshMine(); return; }
+
     if (String(id).indexOf('local-') === 0){
       var items = localEntries();
-      items.forEach(function(x){ if (String(x.id) === String(id)) x.status = '취소'; });
+      items.forEach(function(x){
+        if (String(x.id) !== String(id)) return;
+        x.status = '취소';
+        x.cancelled_at = new Date().toISOString();
+        if ((x.payment_status || 'pending') === 'paid' && v.mode === 'refund') x.payment_status = 'refund_pending';
+      });
       saveLocalEntries(items);
-      toast('접수를 취소했습니다', '이 브라우저에 저장된 접수 내역입니다');
+      if (v.mode === 'refund') toast('접수를 취소했습니다 · 100% 환불 대상', v.msg);
+      else toast('접수를 취소했습니다', '입금 전 접수라 환불할 금액이 없습니다');
       refreshMine();
       return;
     }
+
     var phone = digits(s.phone || s.id || ''), hash = String(s.hash || '');
     rpc('kronos_entry_cancel', { p_phone: phone, p_pw_hash: hash, p_entry_id: Number(id) }).then(function(r){
       var d = r.data || {};
-      if (r.ok && d.ok){ toast('접수를 취소했습니다', '대회 본부 명단에도 취소로 반영됩니다'); refreshMine(); return; }
-      if (d.error === 'NOT_FOUND'){ toast('이미 취소되었거나 찾을 수 없는 접수입니다', ''); refreshMine(); return; }
+      if (r.ok && d.ok){
+        if (d.refund_pending) toast('접수를 취소했습니다 · 100% 환불 대상', d.message || v.msg);
+        else toast('접수를 취소했습니다', '입금 전 접수라 환불할 금액이 없습니다');
+        refreshMine();
+        return;
+      }
+      if (d.error === 'REFUND_WINDOW'){
+        toast('온라인 취소가 제한됩니다', d.message || '대회일 6일 전~당일은 환불 불가 기간입니다');
+        refreshMine();
+        return;
+      }
+      if (d.error === 'ALREADY_CANCELED'){ toast('이미 취소된 접수입니다', ''); refreshMine(); return; }
+      if (d.error === 'NOT_FOUND'){ toast('찾을 수 없는 접수입니다', '새로 로그인한 뒤 다시 시도해 주세요'); refreshMine(); return; }
       if (r.offline || r.status === 404) toast('지금은 취소할 수 없습니다', '네트워크 연결과 DB 접수 함수(SQL) 설치를 확인해 주세요');
       else toast('접수를 취소하지 못했습니다', '잠시 후 다시 시도해 주세요');
+      refreshMine();
     }).catch(function(){ toast('접수를 취소하지 못했습니다', '잠시 후 다시 시도해 주세요'); });
   }
 
@@ -6978,6 +7930,10 @@ body.adm-mode .saga__bubble{display:none !important}
     if (ecan) ecan.addEventListener('click', closeEntry);
     if (esc2) esc2.addEventListener('click', closeEntry);
     if (esub) esub.addEventListener('click', submitEntry);
+    var catSel = $('#entryCategory');
+    if (catSel) catSel.addEventListener('change', updateEntryFee);
+    var agEl = $('#entryRefundAgree'), agWrap = $('#entryAgreeWrap');
+    if (agEl) agEl.addEventListener('change', function(){ if (agEl.checked && agWrap) agWrap.classList.remove('is-miss'); });
     document.addEventListener('keydown', function(e){
       if (e.key !== 'Escape') return;
       var em = $('#entryModal');
@@ -6990,17 +7946,27 @@ body.adm-mode .saga__bubble{display:none !important}
     });
 
     document.addEventListener('click', function(e){
-      var b = e.target.closest ? e.target.closest('[data-entry-cancel]') : null;
-      if (!b) return;
-      if (b.getAttribute('data-confirm') !== '1'){
-        b.setAttribute('data-confirm', '1');
-        b.textContent = '한 번 더 누르면 취소';
+      var el = e.target.closest ? e.target.closest('[data-entry-cancel],[data-trn-cancel]') : null;
+      if (!el) return;
+      var onCard = el.hasAttribute('data-trn-cancel');
+      var id = onCard ? el.getAttribute('data-trn-cancel') : el.getAttribute('data-entry-cancel');
+      if (!id) return;
+      var entry = entryById(id);
+      var verdict = entry ? cancelVerdict(entry) : { mode: 'cancel', msg: '' };
+
+      if (el.getAttribute('data-confirm') !== '1'){
+        if (verdict.mode === 'blocked'){ toast('온라인 취소가 제한됩니다', verdict.msg); return; }
+        el.setAttribute('data-confirm', '1');
+        el.textContent = '한 번 더 누르면 취소';
+        if (verdict.mode === 'refund') toast('입금완료 건 · 100% 환불 대상', verdict.msg + ' 한 번 더 누르면 취소됩니다.');
         setTimeout(function(){
-          if (b && b.parentNode){ b.setAttribute('data-confirm', '0'); b.textContent = '접수 취소'; }
-        }, 4200);
+          if (el && el.parentNode){ el.setAttribute('data-confirm', '0'); el.textContent = onCard ? (verdict.mode === 'refund' ? '접수 취소 (7일 전까지 100% 환불)' : '접수 취소') : '접수 취소'; }
+        }, 5000);
         return;
       }
-      cancelEntry(b.getAttribute('data-entry-cancel'));
+      el.setAttribute('data-confirm', '0');
+      el.textContent = '취소 처리 중…';
+      cancelEntry(id);
     });
 
     document.addEventListener('kronos:session', function(){ refreshMine(); });
