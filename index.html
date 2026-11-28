@@ -1748,6 +1748,171 @@ body.adm-mode .saga__bubble{display:none !important}
   .vt-spec b{font-size:17.5px}
   .vt-tab{font-size:11.6px;gap:5px}
 }
+
+/* ============================================================
+   ADMIN DATA · 회원 명단 · 대회 접수 명단 · 비밀번호 변경
+   ============================================================ */
+.adm-bar__btns{flex-wrap:wrap;justify-content:center}
+.adm-bar .adm-tool{border:1px solid rgba(200,174,125,.5);color:#EFE4CE;background:rgba(200,174,125,.10)}
+.adm-bar .adm-tool:hover{background:rgba(200,174,125,.24);color:#fff;border-color:rgba(200,174,125,.8)}
+.adm-bar .adm-tool::before{content:"›";margin-right:4px;color:var(--gold)}
+
+.adm-scrim--top{z-index:235}
+.adm-data{
+  position:fixed;z-index:240;left:50%;top:50%;width:min(1140px,calc(100vw - 24px));max-height:88vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:#FCFBF8;border:1px solid rgba(200,174,125,.5);border-radius:18px;
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.3) inset;
+  opacity:0;pointer-events:none;visibility:hidden;transform:translate(-50%,-46%) scale(.985);
+  transition:opacity .24s,transform .3s cubic-bezier(.2,.9,.3,1),visibility .24s;
+}
+.adm-data.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.adm-data .adm-modal__hd{flex:none}
+.adm-data__bar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 16px;background:#F4F0E6;border-bottom:1px solid rgba(13,27,42,.08)}
+.adm-data__tabs{display:flex;gap:4px;padding:3px;background:#fff;border:1px solid rgba(13,27,42,.1);border-radius:10px}
+.adm-data__tabs button{padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;color:#8b8271;transition:.2s}
+.adm-data__tabs button:hover{color:var(--navy)}
+.adm-data__tabs button[aria-selected="true"]{background:linear-gradient(135deg,#0D1B2A,#16304A);color:#F0E6D4}
+.adm-data__bar input[type="search"]{flex:1 1 190px;min-width:120px;height:38px;border:1px solid rgba(13,27,42,.14);border-radius:9px;padding:0 12px;font-size:12.4px;font-family:var(--sans);background:#fff;color:var(--ink)}
+.adm-data__bar input[type="search"]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
+.adm-data__bar select{height:38px;max-width:230px;border:1px solid rgba(13,27,42,.14);border-radius:9px;padding:0 10px;font-size:12.2px;font-family:var(--sans);background:#fff;color:var(--ink)}
+.adm-data__count{font-size:11.6px;font-weight:700;color:#8b8271;white-space:nowrap}
+.adm-data__dl{height:38px;padding:0 15px;border-radius:9px;background:linear-gradient(135deg,#1F5E3D,#2C7A50);color:#fff;font-size:12.2px;font-weight:700;white-space:nowrap;transition:.2s}
+.adm-data__dl:hover{filter:brightness(1.07)}
+.adm-data__dl:disabled{opacity:.55}
+.adm-data__note{display:none;flex:none;margin:0;padding:9px 16px;font-size:11.4px;line-height:1.6;color:#7a5a1e;background:#FBF3DF;border-bottom:1px solid #EFE1BC}
+.adm-data__note.on{display:block}
+.adm-data__note b{color:#5d4413}
+.adm-data__body{flex:1;overflow:auto;background:#fff;margin:0 16px 16px;border:1px solid rgba(13,27,42,.1);border-radius:12px;scrollbar-width:thin}
+.adm-table{width:100%;border-collapse:collapse;font-size:11.9px;white-space:nowrap}
+.adm-table th{position:sticky;top:0;z-index:1;background:#0D1B2A;color:#E8DCC4;font-weight:600;font-size:10.5px;letter-spacing:.05em;padding:9px 10px;text-align:left}
+.adm-table td{padding:8px 10px;border-bottom:1px solid rgba(13,27,42,.06);color:#3B4A5A;vertical-align:middle}
+.adm-table tbody tr:nth-child(even){background:#FBF9F4}
+.adm-table tbody tr:hover{background:#F7F0DE}
+.adm-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.adm-table td.wrap{white-space:normal;line-height:1.45;max-width:200px;word-break:keep-all}
+.adm-table td.mail{white-space:normal;max-width:168px;word-break:break-all}
+.adm-table--members{table-layout:fixed;min-width:1040px;font-size:11.3px}
+.adm-table--members th,.adm-table--members td{padding:8px 6px;overflow:hidden;text-overflow:ellipsis}
+.adm-table--members td.wrap,.adm-table--members td.mail{white-space:normal;max-width:none;line-height:1.45}
+.adm-table--members td.wrap{word-break:break-all}
+.adm-table--members td.mail{word-break:break-all}
+.adm-table .st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.6px;font-weight:700;background:#EDF5EF;color:#1E5A3A}
+.adm-table .st--cancel{background:#F7EDEA;color:#8A3A2A}
+.adm-empty{padding:46px 18px;text-align:center;color:#9b917c;font-size:12.6px;line-height:1.85;white-space:normal}
+.adm-empty b{display:block;font-family:var(--serif);font-size:14.5px;color:#3B4A5A;margin-bottom:6px}
+.adm-modal--pw{z-index:240}
+.adm-modal__bd .adm-pw-row{margin-bottom:10px}
+.adm-modal__bd .adm-pw-row label{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#8b8271;margin-bottom:5px}
+.adm-modal__bd .adm-pw-help{margin:2px 0 0;font-size:10.8px;line-height:1.65;color:#9b917c}
+
+/* ============================================================
+   전국대회 참가 접수 (#tournaments)
+   ============================================================ */
+.sec--tour{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 460px at 8% 0%,rgba(200,174,125,.16),transparent 62%),
+    linear-gradient(180deg,#FBF9F4 0%,#F7F4EE 100%);
+}
+.trn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.trn-head__seal{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:999px;background:#fff;border:1px solid rgba(200,174,125,.45);font-size:10.6px;font-weight:700;letter-spacing:.06em;color:#8A6C22;white-space:nowrap}
+.trn-head__seal img{width:24px;height:24px;object-fit:contain}
+.trn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.trn-card{position:relative;display:flex;flex-direction:column;padding:22px 20px 18px;border-radius:18px;background:#fff;border:1px solid rgba(13,27,42,.1);box-shadow:var(--shadow-1);transition:transform .25s,box-shadow .3s,border-color .25s}
+.trn-card:hover{transform:translateY(-3px);border-color:rgba(200,174,125,.72);box-shadow:var(--shadow-2)}
+.trn-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.trn-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:#EDF5EF;color:#1E5A3A;border:1px solid #CCE4D5}
+.trn-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.trn-tag--soon{background:#FBF5E6;color:#8A6C22;border-color:#EDDDB4}
+.trn-tag--closing{background:#F7EDEA;color:#8A3A2A;border-color:#E8CDC5}
+.trn-card__no{font-family:var(--serif);font-size:13px;letter-spacing:.18em;color:#c9bda3}
+.trn-card h3{font-family:var(--serif);font-size:17.5px;line-height:1.45;margin:0 0 6px;color:var(--navy);letter-spacing:-.01em}
+.trn-card__host{margin:0 0 14px;font-size:11.2px;line-height:1.6;color:#8b8271}
+.trn-meta{margin:0 0 14px;padding:12px 0 0;border-top:1px dashed rgba(13,27,42,.12);display:grid;gap:7px}
+.trn-meta > div{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:start}
+.trn-meta dt{font-size:10.3px;font-weight:700;letter-spacing:.06em;color:#a29880;padding-top:2px}
+.trn-meta dd{margin:0;font-size:12.2px;line-height:1.55;color:#3B4A5A;font-weight:600}
+.trn-apply{margin-top:auto;height:46px;border-radius:11px;font-size:13.2px;font-weight:800;letter-spacing:.01em;color:#231a05;background:linear-gradient(135deg,#DFC79A,#C8AE7D 60%,#B99B66);box-shadow:0 14px 26px -16px rgba(200,174,125,.95);transition:transform .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.trn-apply:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.trn-apply span{font-size:12px}
+.trn-apply.is-done{background:#EDF5EF;color:#1E5A3A;box-shadow:none;border:1px solid #CCE4D5}
+.trn-card__note{margin:9px 0 0;font-size:10.7px;line-height:1.6;color:#9b917c;text-align:center}
+.trn-foot{display:flex;align-items:center;justify-content:flex-start;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid rgba(13,27,42,.08);font-size:11.6px;line-height:1.7;color:#8b8271}
+.trn-foot p{flex:0 1 600px;margin:0}
+.trn-foot b{color:var(--navy)}
+.trn-foot__acts{display:flex;gap:10px;flex-wrap:wrap}
+.trn-foot__acts button,.trn-foot__acts a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:9px;font-size:11.8px;font-weight:700;border:1px solid rgba(13,27,42,.14);background:#fff;color:var(--navy)}
+.trn-foot__acts .gold{background:linear-gradient(135deg,#0D1B2A,#16304A);color:#F0E6D4;border-color:#0D1B2A}
+@media (max-width:980px){ .trn-grid{grid-template-columns:1fr;gap:12px} }
+
+/* ============================================================
+   대회 접수 모달
+   ============================================================ */
+.entry-scrim{position:fixed;inset:0;z-index:165;background:rgba(7,17,27,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.entry-scrim.on{opacity:1;pointer-events:auto}
+.entry-modal{
+  position:fixed;z-index:170;left:50%;top:50%;width:min(560px,calc(100vw - 22px));max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;background:#FCFBF8;
+  border:1px solid rgba(200,174,125,.5);border-radius:22px;
+  box-shadow:0 60px 110px -40px rgba(0,0,0,.8);
+  opacity:0;pointer-events:none;visibility:hidden;transform:translate(-50%,-46%) scale(.985);
+  transition:opacity .26s,transform .34s cubic-bezier(.2,.9,.3,1),visibility .26s;
+}
+.entry-modal.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.entry-body{padding:16px 20px 20px;overflow-y:auto;scrollbar-width:thin}
+.entry-tour{border-radius:14px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#0D1B2A 0%,#16304A 100%);border:1px solid rgba(200,174,125,.42)}
+.entry-tour small{display:block;font-size:9.4px;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,174,125,.9);font-weight:700;margin-bottom:5px}
+.entry-tour b{display:block;font-family:var(--serif);font-size:16px;line-height:1.45;letter-spacing:-.01em}
+.entry-tour span{display:block;margin-top:6px;font-size:11px;color:rgba(255,255,255,.62);line-height:1.6}
+.entry-me{display:flex;align-items:center;gap:11px;margin:12px 0 0;padding:11px 13px;border-radius:12px;background:#F6F2E9;border:1px solid rgba(200,174,125,.34)}
+.entry-me .mem__av{width:38px;height:38px;font-size:14px}
+.entry-me b{display:block;font-size:13px;color:var(--navy)}
+.entry-me small{display:block;font-size:11px;color:#8b8271;margin-top:2px}
+.entry-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.entry-fields label{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#8b8271;margin-bottom:5px}
+.entry-fields select,.entry-fields textarea{width:100%;border:1px solid rgba(13,27,42,.14);border-radius:10px;padding:10px 12px;font-size:12.8px;font-family:var(--sans);background:#fff;color:var(--ink)}
+.entry-fields select{height:44px;padding:0 10px}
+.entry-fields textarea{resize:vertical;min-height:64px;line-height:1.6}
+.entry-fields select:focus,.entry-fields textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
+.entry-memo{grid-column:1/-1}
+.entry-hint{margin:11px 0 0;font-size:10.9px;line-height:1.65;color:#9b917c}
+.entry-err{display:none;margin:9px 0 0;padding:8px 11px;border-radius:8px;background:#F7EDEA;font-size:11.4px;line-height:1.6;color:#8A3A2A}
+.entry-err.on{display:block}
+.entry-acts{display:flex;gap:8px;margin-top:14px}
+.entry-acts .auth-submit{flex:1}
+.entry-cancel{flex:none;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(13,27,42,.16);background:#fff;color:var(--navy);font-size:13px;font-weight:600}
+.auth-gate{display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#FBF3DF;border:1px solid #EFE1BC;font-size:11.6px;line-height:1.65;color:#7a5a1e}
+.auth-gate.on{display:block}
+.auth-gate b{display:block;color:#5d4413;margin-bottom:2px}
+
+/* ============================================================
+   마이페이지 · 내 대회 접수 내역
+   ============================================================ */
+.mp-entries{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(13,27,42,.14)}
+.mp-entries__hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.mp-entries__hd b{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:.01em}
+.mp-entries__hd span{font-size:11px;font-weight:700;color:#8b8271}
+.mp-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:11px;background:#F8F5EE;border:1px solid rgba(13,27,42,.07);margin-bottom:7px}
+.mp-entry:last-child{margin-bottom:0}
+.mp-entry__t{font-size:12.4px;font-weight:700;color:var(--navy);line-height:1.5}
+.mp-entry__m{font-size:11px;color:#8b8271;margin-top:3px;line-height:1.55}
+.mp-entry__r{flex:none;text-align:right}
+.mp-entry__st{display:inline-block;font-size:10.4px;font-weight:800;padding:2px 8px;border-radius:999px;background:#EDF5EF;color:#1E5A3A}
+.mp-entry__st--cancel{background:#F7EDEA;color:#8A3A2A}
+.mp-entry__cancel{display:block;margin:6px 0 0 auto;font-size:10.8px;font-weight:800;color:#8A3A2A;border-bottom:1px dotted rgba(138,58,42,.5);padding-bottom:1px}
+.mp-entry__cancel[data-confirm="1"]{color:#fff;background:#8A3A2A;border-radius:6px;padding:3px 8px;border-bottom:0}
+.mp-empty{padding:14px;text-align:center;font-size:11.8px;line-height:1.7;color:#9b917c;background:#F8F5EE;border-radius:11px;border:1px dashed rgba(13,27,42,.12)}
+.mp-empty b{color:var(--navy);font-weight:700}
+@media (max-width:760px){
+  .adm-data{width:calc(100vw - 12px);max-height:92vh}
+  .adm-data__bar{padding:9px 10px;gap:6px}
+  .adm-data__tabs button{padding:7px 9px;font-size:11.2px}
+  .adm-data__body{margin:0 8px 8px}
+  .trn-card h3{font-size:16.5px}
+  .entry-fields{grid-template-columns:1fr}
+  .entry-body{padding:14px 15px 16px}
+}
 </style>
 </head>
 <body>
@@ -1763,6 +1928,7 @@ body.adm-mode .saga__bubble{display:none !important}
       <a href="#story">브랜드 스토리</a>
       <a href="#store">제품 스토어</a>
       <a href="#scoring">스마트 대회 플랫폼</a>
+      <a href="#tournaments">전국대회 접수</a>
       <a href="#records">명예의 전당</a>
       <a href="#value-tools">진단 · 룰사전</a>
       <a href="#support">고객지원</a>
@@ -1783,6 +1949,7 @@ body.adm-mode .saga__bubble{display:none !important}
   <a href="#story">브랜드 스토리</a>
   <a href="#store">제품 스토어</a>
   <a href="#scoring">스마트 대회 플랫폼</a>
+  <a href="#tournaments">전국대회 접수</a>
   <a href="#records">명예의 전당</a>
   <a href="#value-tools">맞춤 진단 · 룰 사전</a>
   <a href="#support">고객지원</a>
@@ -2081,7 +2248,7 @@ body.adm-mode .saga__bubble{display:none !important}
                 </div>
                 <div class="full"><button class="sw-submit" type="submit" style="width:100%">온라인 참가 접수하기 <span aria-hidden="true">→</span></button></div>
               </div>
-              <p class="enroll-note">시안용 접수 화면입니다. 정식 접수는 대회 공고와 함께 오픈됩니다.</p>
+              <p class="enroll-note">시안용 화면입니다. 실제 접수는 <a href="#tournaments" style="color:#8A6C22;font-weight:700;border-bottom:1px dotted rgba(138,108,34,.55)">전국대회 접수 창구</a>에서 회원 로그인 후 진행해 주세요.</p>
               <div class="enroll-done" id="joinDone"></div>
             </form>
           </div>
@@ -2098,6 +2265,81 @@ body.adm-mode .saga__bubble{display:none !important}
           <span>공식 공인구 인증 업체 · 연맹 공식 전국대회·경기 운영 및 스마트 스코어링 시스템 총괄 대행</span>
           <a class="scoring-partner__link" href="https://kppgf.org" target="_blank" rel="noopener">연맹 공식 홈페이지 · kppgf.org <i aria-hidden="true">↗</i></a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TOURNAMENTS ============================ -->
+<section class="sec sec--tour" id="tournaments">
+  <div class="wrap">
+    <div class="trn-head rv">
+      <div class="sec-head">
+        <span class="kicker">KPPGF × KRONOS Championship</span>
+        <h2 data-edit-key="trn.title">전국대회 참가 접수</h2>
+        <p data-edit-key="trn.lede">크로노스가 운영하는 KPPGF 공식 전국대회 접수 창구입니다. 회원 로그인 후 바로 접수할 수 있고, 접수 내역과 취소는 마이페이지에서 처리됩니다. 참가 명단은 대회 본부 리더보드와 같은 기록 시스템으로 이어집니다.</p>
+      </div>
+      <span class="trn-head__seal"><img src="assets/img/kppgf_medal.png" alt="KPPGF 연맹 엠블럼" />연맹 공식 대회 · 크로노스 운영</span>
+    </div>
+
+    <div class="trn-grid">
+      <article class="trn-card rv" data-tour-card="1">
+        <div class="trn-card__top">
+          <span class="trn-tag">접수 중</span>
+          <span class="trn-card__no">01</span>
+        </div>
+        <h3 data-edit-key="trn.1.name">제1회 KPPGF × KRONOS 전국 파크골프 선수권대회</h3>
+        <p class="trn-card__host" data-edit-key="trn.1.host">(사)대한프로파크골프연맹 · 크로노스 공동 주최</p>
+        <dl class="trn-meta">
+          <div><dt>일시</dt><dd data-edit-key="trn.1.date">2027. 4. 17.(토) ~ 4. 18.(일)</dd></div>
+          <div><dt>장소</dt><dd data-edit-key="trn.1.place">대구 스타디움 파크골프장</dd></div>
+          <div><dt>접수 마감</dt><dd data-edit-key="trn.1.due">2027. 3. 31.(수) 18:00</dd></div>
+          <div><dt>참가비</dt><dd data-edit-key="trn.1.fee">개인전 50,000원 · 단체전 150,000원</dd></div>
+        </dl>
+        <button class="trn-apply" type="button" data-apply="1">접수하기 <span aria-hidden="true">→</span></button>
+        <p class="trn-card__note" data-edit-key="trn.1.note">회원 로그인 후 접수 · 마이페이지에서 확인·취소</p>
+      </article>
+
+      <article class="trn-card rv" data-tour-card="2">
+        <div class="trn-card__top">
+          <span class="trn-tag trn-tag--soon">접수 예정</span>
+          <span class="trn-card__no">02</span>
+        </div>
+        <h3 data-edit-key="trn.2.name">2027 영남일보배 전국 파크골프 페스티벌</h3>
+        <p class="trn-card__host" data-edit-key="trn.2.host">영남일보 · (사)대한프로파크골프연맹 · 크로노스</p>
+        <dl class="trn-meta">
+          <div><dt>일시</dt><dd data-edit-key="trn.2.date">2027. 5. 22.(토) ~ 5. 23.(일)</dd></div>
+          <div><dt>장소</dt><dd data-edit-key="trn.2.place">경주 보문호 파크골프장</dd></div>
+          <div><dt>접수 마감</dt><dd data-edit-key="trn.2.due">2027. 4. 30.(금) 18:00</dd></div>
+          <div><dt>참가비</dt><dd data-edit-key="trn.2.fee">개인전 40,000원 · 단체전 120,000원</dd></div>
+        </dl>
+        <button class="trn-apply" type="button" data-apply="2">접수하기 <span aria-hidden="true">→</span></button>
+        <p class="trn-card__note" data-edit-key="trn.2.note">회원 로그인 후 접수 · 마이페이지에서 확인·취소</p>
+      </article>
+
+      <article class="trn-card rv" data-tour-card="3">
+        <div class="trn-card__top">
+          <span class="trn-tag trn-tag--closing">마감 임박</span>
+          <span class="trn-card__no">03</span>
+        </div>
+        <h3 data-edit-key="trn.3.name">제2회 KPPGF 회장배 시니어 파크골프 대회</h3>
+        <p class="trn-card__host" data-edit-key="trn.3.host">(사)대한프로파크골프연맹 주최 · 크로노스 운영</p>
+        <dl class="trn-meta">
+          <div><dt>일시</dt><dd data-edit-key="trn.3.date">2027. 9. 11.(토)</dd></div>
+          <div><dt>장소</dt><dd data-edit-key="trn.3.place">구미 낙동강 파크골프장</dd></div>
+          <div><dt>접수 마감</dt><dd data-edit-key="trn.3.due">2027. 8. 20.(금) 18:00</dd></div>
+          <div><dt>참가비</dt><dd data-edit-key="trn.3.fee">개인전 40,000원 · 단체전 120,000원</dd></div>
+        </dl>
+        <button class="trn-apply" type="button" data-apply="3">접수하기 <span aria-hidden="true">→</span></button>
+        <p class="trn-card__note" data-edit-key="trn.3.note">회원 로그인 후 접수 · 마이페이지에서 확인·취소</p>
+      </article>
+    </div>
+
+    <div class="trn-foot">
+      <p><b>접수 안내</b> 전국대회 접수는 크로노스 회원만 가능합니다. 접수·취소는 마이페이지에서 직접 처리되고, 명단은 대회 본부에서 실시간으로 확인합니다.</p>
+      <div class="trn-foot__acts">
+        <button type="button" class="gold" data-trn-mypage>내 접수 내역 보기 <span aria-hidden="true">→</span></button>
+        <a href="#scoring">스마트 스코어링 보기</a>
       </div>
     </div>
   </div>
@@ -2442,6 +2684,7 @@ body.adm-mode .saga__bubble{display:none !important}
   </div>
 
   <div class="auth-body">
+    <p class="auth-gate" id="authGate"></p>
 
     <!-- 로그인 -->
     <section class="auth-pane on" id="pane-login" role="tabpanel" aria-labelledby="tab-login">
@@ -2704,6 +2947,10 @@ body.adm-mode .saga__bubble{display:none !important}
           </div>
         </div>
       </form>
+      <div class="mp-entries" id="mpEntries">
+        <div class="mp-entries__hd"><b>내 대회 접수 내역</b><span id="mpEntryCount">0 건</span></div>
+        <div id="mpEntryList"></div>
+      </div>
       <p class="auth-note"><b>회원 정보 저장</b>회원 정보는 크로노스 회원 서버(Supabase)에 안전하게 저장됩니다.</p>
       <div style="margin-top:14px"><button class="auth-submit" type="button" data-authclose="1">쇼핑 계속하기</button></div>
       <button class="auth-logout" type="button" data-mem="logout">로그아웃</button>
@@ -2721,6 +2968,59 @@ body.adm-mode .saga__bubble{display:none !important}
       </div>
     </section>
 
+  </div>
+</div>
+
+<!-- ============================ 전국대회 참가 접수 모달 ============================ -->
+<div class="entry-scrim" id="entryScrim"></div>
+<div class="entry-modal" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryTitle" aria-hidden="true">
+  <div class="auth-hd">
+    <div class="auth-hd__brand">
+      <span class="auth-hd__seal"><img src="assets/brand/emblem_bronze.jpg" alt="" /></span>
+      <span class="auth-hd__txt">
+        <b id="entryTitle">전국대회 참가 접수</b>
+        <span>KPPGF × KRONOS CHAMPIONSHIP</span>
+      </span>
+    </div>
+    <button class="auth-x" id="entryClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="entry-body">
+    <div class="entry-tour">
+      <small>접수 대회</small>
+      <b id="entryTourName">전국대회</b>
+      <span id="entryTourMeta"></span>
+    </div>
+    <div class="entry-me">
+      <span class="mem__av" id="entryAv">회</span>
+      <div><b id="entryName">회원</b><small id="entryClub">소속 미등록</small></div>
+    </div>
+    <div class="entry-fields">
+      <div>
+        <label for="entryDivision">참가 부문</label>
+        <select id="entryDivision">
+          <option value="일반부">일반부</option>
+          <option value="시니어부">시니어부 (65세 이상)</option>
+          <option value="프로부">프로부</option>
+        </select>
+      </div>
+      <div>
+        <label for="entryCategory">종목</label>
+        <select id="entryCategory">
+          <option value="개인전">개인전</option>
+          <option value="단체전">단체전 (4인 1조)</option>
+        </select>
+      </div>
+      <div class="entry-memo">
+        <label for="entryMemo">메모 · 선택</label>
+        <textarea id="entryMemo" maxlength="300" placeholder="동반 참가자, 요청 사항 등을 적어 주세요"></textarea>
+      </div>
+    </div>
+    <p class="entry-err" id="entryErr"></p>
+    <p class="entry-hint">접수 후 마이페이지에서 내역을 확인하고 취소할 수 있습니다. 배번·조편성은 대회 본부 확인 후 문자로 안내됩니다.</p>
+    <div class="entry-acts">
+      <button class="auth-submit" type="button" id="entrySubmit">접수 완료하기</button>
+      <button class="entry-cancel" type="button" id="entryCancel">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -2801,8 +3101,55 @@ body.adm-mode .saga__bubble{display:none !important}
   <span class="adm-bar__state"><i aria-hidden="true"></i>편집 모드 ON</span>
   <span class="adm-bar__hint">문구를 클릭해 수정하세요</span>
   <div class="adm-bar__btns">
+    <button type="button" class="adm-tool" id="admMembers" title="가입 회원 전체 명단 · 엑셀(CSV) 다운로드">회원 명단 · 엑셀</button>
+    <button type="button" class="adm-tool" id="admEntries" title="전국대회 접수자 전체 명단 · 엑셀(CSV) 다운로드">대회 접수 명단</button>
+    <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경">비밀번호 변경</button>
     <button type="button" class="adm-exit" id="admExit">편집 종료</button>
     <button type="button" class="adm-save" id="admSave">모두 저장</button>
+  </div>
+</div>
+
+<!-- 관리자 · 회원 명단 · 대회 접수 명단 -->
+<div class="adm-scrim adm-scrim--top" id="admDataScrim"></div>
+<div class="adm-data" id="admData" role="dialog" aria-modal="true" aria-labelledby="admDataTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="admDataTitle">회원 명단</b><span id="admDataSub">KRONOS ADMIN · MEMBERS</span></div>
+    <button class="adm-x" id="admDataClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="adm-data__bar">
+    <div class="adm-data__tabs" role="tablist" aria-label="관리자 명단 선택">
+      <button type="button" role="tab" data-adm-tab="members" aria-selected="true">회원 명단</button>
+      <button type="button" role="tab" data-adm-tab="entries" aria-selected="false">대회 접수 명단</button>
+    </div>
+    <input id="admDataSearch" type="search" placeholder="이름 · 연락처 · 소속 검색" aria-label="명단 검색" />
+    <select id="admTourFilter" aria-label="대회 선택" hidden><option value="">전체 대회</option></select>
+    <span class="adm-data__count" id="admDataCount">—</span>
+    <button type="button" class="adm-data__dl" id="admDataDownload">엑셀 파일 다운로드</button>
+  </div>
+  <p class="adm-data__note" id="admDataNote"></p>
+  <div class="adm-data__body" id="admDataBody"></div>
+</div>
+
+<!-- 관리자 · 비밀번호 변경 -->
+<div class="adm-scrim adm-scrim--top" id="admPwScrim"></div>
+<div class="adm-modal adm-modal--pw" id="admPwModal" role="dialog" aria-modal="true" aria-labelledby="admPwTitle" aria-hidden="true">
+  <div class="adm-modal__hd">
+    <div><b id="admPwTitle">관리자 비밀번호 변경</b><span>KRONOS ADMIN · PASSWORD</span></div>
+    <button class="adm-x" id="admPwClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="adm-modal__bd">
+    <p>지금 쓰는 관리자 비밀번호를 확인한 뒤 새 비밀번호로 바꿉니다. 바꾸면 바로 다음 로그인부터 새 비밀번호가 적용됩니다.</p>
+    <form id="admPwChangeForm" novalidate>
+      <div class="adm-pw-row"><label for="admPwCur">현재 비밀번호</label><input id="admPwCur" type="password" autocomplete="current-password" placeholder="현재 관리자 비밀번호" /></div>
+      <div class="adm-pw-row"><label for="admPwNew">새 비밀번호</label><input id="admPwNew" type="password" autocomplete="new-password" placeholder="6자 이상" /></div>
+      <div class="adm-pw-row"><label for="admPwNew2">새 비밀번호 확인</label><input id="admPwNew2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" /></div>
+      <p class="adm-err" id="admPwErr"></p>
+      <div class="adm-actions">
+        <button type="button" class="adm-cancel" id="admPwChangeCancel">취소</button>
+        <button type="submit" class="adm-ok" id="admPwChangeOk">비밀번호 변경</button>
+      </div>
+      <p class="adm-pw-help">비밀번호는 SHA-256 해시로만 저장됩니다. 새 비밀번호를 잊으면 Supabase SQL Editor에서 직접 되돌려야 합니다.</p>
+    </form>
   </div>
 </div>
 
@@ -3276,6 +3623,8 @@ body.adm-mode .saga__bubble{display:none !important}
     });
     var bar = $('#admBar');
     if (bar){ bar.classList.remove('on'); bar.setAttribute('aria-hidden', 'true'); }
+    closeAdmData();
+    closePwModal();
     toast('관리자 편집 모드를 종료했습니다', pending ? '저장하지 않은 변경 ' + pending + '개는 되돌렸습니다' : '');
   }
   function adminErrorMessage(r){
@@ -3368,6 +3717,7 @@ body.adm-mode .saga__bubble{display:none !important}
     if (save) save.addEventListener('click', doSave);
     var exit = $('#admExit');
     if (exit) exit.addEventListener('click', exitAdmin);
+    wireAdminData();
 
     document.addEventListener('input', function(e){
       var el = e.target && e.target.closest ? e.target.closest('[data-edit-key]') : null;
@@ -3395,6 +3745,389 @@ body.adm-mode .saga__bubble{display:none !important}
       try { document.execCommand('insertText', false, txt); }
       catch (err){ el.textContent = norm(el.textContent + ' ' + txt); }
       markDirty(el);
+    });
+  }
+
+  /* ---------------- 관리자 운영 도구 · 회원 명단 / 대회 접수 명단 ---------------- */
+  function aesc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function ymdNow(){
+    var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+  function admDate(v, withTime){
+    if (!v) return '—';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v).slice(0, 10) || '—';
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    var s = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    if (withTime) s += ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    return s;
+  }
+  function fmtTel(v){
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d || '—';
+  }
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function downloadCSV(filename, header, rows){
+    var lines = [header.map(csvCell).join(',')];
+    rows.forEach(function(r){ lines.push(r.map(csvCell).join(',')); });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+  }
+
+  var adminData = { tab: 'members', members: [], entries: [], query: '', tour: '', note: '' };
+
+  function localMemberRows(){
+    var m = null;
+    try { m = JSON.parse(localStorage.getItem('kronos_member_v1') || 'null'); } catch (e) { m = null; }
+    if (!m || !m.name) return [];
+    return [{
+      phone: digits(m.phone),
+      name: m.name || '',
+      gender: m.gender || '',
+      birth: m.birth || '',
+      address: m.address || '',
+      address_detail: m.addressDetail || '',
+      email: m.email || '',
+      club: m.club || '',
+      region: m.region || '',
+      tier: m.level || '',
+      agree_marketing: !!m.marketing,
+      created_at: m.joined ? m.joined + 'T00:00:00' : ''
+    }];
+  }
+
+  function admNote(html){
+    adminData.note = html || '';
+  }
+
+  function openAdmData(tab){
+    if (!adminOn) return;
+    adminData.tab = (tab === 'entries') ? 'entries' : 'members';
+    adminData.query = '';
+    adminData.tour = '';
+    var se = $('#admDataSearch'); if (se) se.value = '';
+    var tf = $('#admTourFilter'); if (tf) tf.value = '';
+    var m = $('#admData'), sc = $('#admDataScrim');
+    if (!m) return;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    paintAdmChrome();
+    loadAdmData(adminData.tab);
+  }
+  function closeAdmData(){
+    var m = $('#admData'), sc = $('#admDataScrim');
+    if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+    if (sc) sc.classList.remove('on');
+  }
+  function paintAdmChrome(){
+    var isM = adminData.tab === 'members';
+    var title = $('#admDataTitle'), sub = $('#admDataSub'), tf = $('#admTourFilter'), se = $('#admDataSearch');
+    if (title) title.textContent = isM ? '회원 명단' : '대회 접수 명단';
+    if (sub) sub.textContent = isM ? 'KRONOS ADMIN · MEMBERS' : 'KRONOS ADMIN · CHAMPIONSHIP ENTRIES';
+    $$('[data-adm-tab]').forEach(function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-adm-tab') === adminData.tab ? 'true' : 'false');
+    });
+    if (tf) tf.hidden = isM;
+    if (se) se.placeholder = isM ? '이름 · 연락처 · 소속 검색' : '이름 · 연락처 · 대회명 검색';
+    var noteEl = $('#admDataNote');
+    if (noteEl){
+      noteEl.innerHTML = adminData.note || '';
+      noteEl.classList.toggle('on', !!adminData.note);
+    }
+  }
+  function showAdmLoading(){
+    var body = $('#admDataBody');
+    if (body) body.innerHTML = '<div class="adm-empty">명단을 불러오는 중…</div>';
+    var cnt = $('#admDataCount'); if (cnt) cnt.textContent = '—';
+  }
+  function loadAdmData(tab){
+    showAdmLoading();
+    admNote('');
+    paintAdmChrome();
+    if (tab === 'entries') return loadAdmEntries();
+    return loadAdmMembers();
+  }
+  function loadAdmMembers(){
+    if (!adminHash) return;
+    rpc('kronos_admin_list_members', { p_password: adminHash }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        adminData.members = Array.isArray(d.members) ? d.members : [];
+        admNote('');
+        paintAdmChrome();
+        renderAdmData();
+        return;
+      }
+      adminData.members = localMemberRows();
+      if (d.error === 'DENIED'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 비밀번호를 확인해 주세요. 지금은 이 브라우저에 저장된 회원만 보입니다.');
+      } else if (r.status === 404 || r.status === 400){
+        admNote('<b>DB에 회원 명단 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_admin_and_tournament.sql</code>을 한 번 실행하면 가입한 회원 전체가 여기에 표시됩니다. 지금은 이 브라우저에 저장된 회원만 보입니다.');
+      } else if (r.offline){
+        admNote('<b>회원 서버에 연결할 수 없습니다.</b> 네트워크를 확인한 뒤 다시 열어 주세요. 지금은 이 브라우저에 저장된 회원만 보입니다.');
+      } else {
+        admNote('<b>회원 명단을 불러오지 못했습니다.</b> 잠시 후 다시 시도해 주세요. 지금은 이 브라우저에 저장된 회원만 보입니다.');
+      }
+      paintAdmChrome();
+      renderAdmData();
+    });
+  }
+  function localEntries(){
+    try {
+      var raw = JSON.parse(localStorage.getItem('kronos_entries_v1') || 'null');
+      var items = raw && Array.isArray(raw.items) ? raw.items : (Array.isArray(raw) ? raw : []);
+      return items.filter(function(x){ return x && x.tournament_name; });
+    } catch (e) { return []; }
+  }
+  function loadAdmEntries(){
+    if (!adminHash) return;
+    rpc('kronos_admin_list_entries', { p_password: adminHash }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        adminData.entries = Array.isArray(d.entries) ? d.entries : [];
+        adminData.entries = adminData.entries.concat(localEntries());
+        admNote('');
+        paintAdmChrome();
+        fillTourFilter();
+        renderAdmData();
+        return;
+      }
+      adminData.entries = localEntries();
+      if (d.error === 'DENIED'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 비밀번호를 확인해 주세요.');
+      } else if (r.status === 404 || r.status === 400){
+        admNote('<b>DB에 대회 접수 명단 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_admin_and_tournament.sql</code>을 한 번 실행해 주세요. 지금은 이 브라우저에 저장된 접수 내역만 보입니다.');
+      } else if (r.offline){
+        admNote('<b>회원 서버에 연결할 수 없습니다.</b> 네트워크를 확인한 뒤 다시 열어 주세요.');
+      } else {
+        admNote('<b>대회 접수 명단을 불러오지 못했습니다.</b> 잠시 후 다시 시도해 주세요.');
+      }
+      paintAdmChrome();
+      fillTourFilter();
+      renderAdmData();
+    });
+  }
+  function fillTourFilter(){
+    var tf = $('#admTourFilter');
+    if (!tf) return;
+    var names = [], seen = {};
+    adminData.entries.forEach(function(e){
+      var n = String(e.tournament_name || '').trim();
+      if (n && !seen[n]){ seen[n] = 1; names.push(n); }
+    });
+    tf.innerHTML = '<option value="">전체 대회 (' + adminData.entries.length + '건)</option>' + names.map(function(n){
+      return '<option value="' + aesc(n) + '">' + aesc(n) + '</option>';
+    }).join('');
+    tf.value = adminData.tour || '';
+  }
+  function matchQuery(row, keys, q){
+    if (!q) return true;
+    return keys.some(function(k){ return String(row[k] == null ? '' : row[k]).toLowerCase().indexOf(q) > -1; });
+  }
+  function renderAdmData(){
+    var body = $('#admDataBody');
+    if (!body) return;
+    var q = norm(adminData.query).toLowerCase();
+    var cnt = $('#admDataCount');
+    if (adminData.tab === 'members'){
+      var all = adminData.members || [];
+      var rows = all.filter(function(m){ return matchQuery(m, ['name','phone','club','region','email'], q); });
+      if (cnt) cnt.textContent = rows.length + '명' + (rows.length !== all.length ? ' / 전체 ' + all.length + '명' : '');
+      if (!rows.length){
+        body.innerHTML = '<div class="adm-empty"><b>표시할 회원이 없습니다</b>' +
+          (all.length ? '검색어를 지우거나 다른 이름으로 찾아 보세요.' : '아직 가입한 회원이 없습니다. (또는 회원 명단 함수 SQL을 아직 설치하지 않았습니다)') +
+          '</div>';
+        return;
+      }
+      body.innerHTML = '<table class="adm-table adm-table--members"><colgroup>' +
+        [38,60,96,34,78,165,95,145,90,52,82,44,78].map(function(w){ return '<col style="width:' + w + 'px" />'; }).join('') +
+        '</colgroup><thead><tr>' +
+        ['번호','이름','연락처','성별','생년월일','기본주소','상세주소','이메일','소속클럽','거주지역','등급','마케팅','가입일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + rows.map(function(m, i){
+          return '<tr>' +
+            '<td class="num">' + (i + 1) + '</td>' +
+            '<td><b>' + aesc(m.name) + '</b></td>' +
+            '<td>' + aesc(fmtTel(m.phone)) + '</td>' +
+            '<td>' + aesc(m.gender || '—') + '</td>' +
+            '<td>' + aesc(m.birth || '—') + '</td>' +
+            '<td class="wrap">' + aesc(m.address || '—') + '</td>' +
+            '<td class="wrap">' + aesc(m.address_detail || '—') + '</td>' +
+            '<td class="mail">' + aesc(m.email || '—') + '</td>' +
+            '<td>' + aesc(m.club || '—') + '</td>' +
+            '<td>' + aesc(m.region || '—') + '</td>' +
+            '<td>' + aesc(m.tier || '—') + '</td>' +
+            '<td>' + (m.agree_marketing ? '동의' : '미동의') + '</td>' +
+            '<td>' + aesc(admDate(m.created_at)) + '</td>' +
+          '</tr>';
+        }).join('') + '</tbody></table>';
+      return;
+    }
+
+    var ea = adminData.entries || [];
+    var er = ea.filter(function(e){
+      if (adminData.tour && String(e.tournament_name || '') !== adminData.tour) return false;
+      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category'], q);
+    });
+    if (cnt) cnt.textContent = er.length + '건' + (er.length !== ea.length ? ' / 전체 ' + ea.length + '건' : '');
+    if (!er.length){
+      body.innerHTML = '<div class="adm-empty"><b>표시할 접수 내역이 없습니다</b>' +
+        (ea.length ? '대회 필터나 검색어를 바꿔 보세요.' : '아직 접수한 회원이 없습니다. (또는 접수 명단 함수 SQL을 아직 설치하지 않았습니다)') +
+        '</div>';
+      return;
+    }
+    body.innerHTML = '<table class="adm-table"><thead><tr>' +
+      ['접수번호','대회명','부문','구분','이름','연락처','소속클럽','상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + er.map(function(e){
+        var off = String(e.id).indexOf('local-') === 0;
+        return '<tr>' +
+          '<td class="num">' + (off ? '—' : aesc(e.id)) + '</td>' +
+          '<td><b>' + aesc(e.tournament_name || '—') + '</b></td>' +
+          '<td>' + aesc(e.division || '—') + '</td>' +
+          '<td>' + aesc(e.category || '—') + '</td>' +
+          '<td>' + aesc(e.member_name || '—') + '</td>' +
+          '<td>' + aesc(fmtTel(e.member_phone)) + '</td>' +
+          '<td>' + aesc(e.member_club || '—') + '</td>' +
+          '<td><span class="st' + (e.status === '취소' ? ' st--cancel' : '') + '">' + aesc(e.status || '접수완료') + '</span>' + (off ? ' <small style="color:#9b917c">(이 브라우저)</small>' : '') + '</td>' +
+          '<td>' + aesc(admDate(e.created_at, true)) + '</td>' +
+        '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+  function admDownload(){
+    if (adminData.tab === 'members'){
+      var ms = adminData.members || [];
+      if (!ms.length){ toast('내려받을 회원이 없습니다', '명단을 불러온 뒤 다시 시도해 주세요'); return; }
+      var rows = ms.map(function(m, i){
+        return [i + 1, m.name || '', fmtTel(m.phone), m.gender || '', m.birth || '',
+                m.address || '', m.address_detail || '', m.email || '', m.club || '',
+                m.region || '', m.tier || '', m.agree_marketing ? '동의' : '미동의', admDate(m.created_at)];
+      });
+      downloadCSV('크로노스_회원명단_' + ymdNow() + '.csv',
+        ['번호','이름','연락처','성별','생년월일','기본주소','상세주소','이메일','소속클럽','거주지역','등급','마케팅동의','가입일'], rows);
+      toast('회원 명단 ' + rows.length + '명을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
+      return;
+    }
+    var es = adminData.entries || [];
+    if (!es.length){ toast('내려받을 접수 내역이 없습니다', '접수 명단을 불러온 뒤 다시 시도해 주세요'); return; }
+    var erows = es.map(function(e){
+      return [String(e.id).indexOf('local-') === 0 ? '' : e.id, e.tournament_name || '', e.division || '', e.category || '',
+              e.member_name || '', fmtTel(e.member_phone), e.member_club || '', e.status || '접수완료', admDate(e.created_at, true)];
+    });
+    downloadCSV('크로노스_대회접수명단_' + ymdNow() + '.csv',
+      ['접수번호','대회명','부문','구분','이름','연락처','소속클럽','상태','접수일'], erows);
+    toast('대회 접수 명단 ' + erows.length + '건을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
+  }
+
+  /* ---------------- 관리자 비밀번호 변경 ---------------- */
+  function admPwErr(msg){
+    var e = $('#admPwErr');
+    if (!e) return;
+    if (!msg){ e.textContent = ''; e.classList.remove('on'); return; }
+    e.textContent = msg;
+    e.classList.add('on');
+  }
+  function openPwModal(){
+    if (!adminOn) return;
+    ['#admPwCur', '#admPwNew', '#admPwNew2'].forEach(function(s){ var el = $(s); if (el) el.value = ''; });
+    admPwErr('');
+    var m = $('#admPwModal'), sc = $('#admPwScrim');
+    if (!m) return;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    setTimeout(function(){ var el = $('#admPwCur'); if (el) el.focus(); }, 150);
+  }
+  function closePwModal(){
+    var m = $('#admPwModal'), sc = $('#admPwScrim');
+    if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+    if (sc) sc.classList.remove('on');
+  }
+  function submitPwChange(){
+    var curEl = $('#admPwCur'), n1El = $('#admPwNew'), n2El = $('#admPwNew2');
+    var cur = curEl ? curEl.value : '';
+    var n1 = n1El ? n1El.value : '';
+    var n2 = n2El ? n2El.value : '';
+    admPwErr('');
+    if (!cur){ admPwErr('현재 관리자 비밀번호를 입력해 주세요'); if (curEl) curEl.focus(); return; }
+    if (n1.length < 6){ admPwErr('새 비밀번호를 6자 이상으로 입력해 주세요'); if (n1El) n1El.focus(); return; }
+    if (n1 !== n2){ admPwErr('새 비밀번호가 일치하지 않습니다'); if (n2El) n2El.focus(); return; }
+    if (n1 === cur){ admPwErr('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); if (n1El) n1El.focus(); return; }
+
+    var btn = $('#admPwChangeOk');
+    if (btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = '비밀번호 변경'; } };
+
+    Promise.all([hashPassword(cur), hashPassword(n1)]).then(function(hs){
+      return rpc('kronos_admin_change_password', { p_old_hash: hs[0], p_new_hash: hs[1] }).then(function(r){ return { r: r, h: hs[1] }; });
+    }).then(function(x){
+      done();
+      var d = x.r.data || {};
+      if (x.r.ok && d.ok){
+        adminHash = x.h;
+        ADMIN_HASH = x.h;
+        closePwModal();
+        toast('관리자 비밀번호를 변경했습니다', '다음부터 새 비밀번호로 관리자 모드에 들어오세요');
+        return;
+      }
+      if (d.error === 'BAD_PASSWORD'){ admPwErr('현재 비밀번호가 올바르지 않습니다'); return; }
+      if (d.error === 'INVALID_HASH'){ admPwErr('새 비밀번호 형식이 올바르지 않습니다'); return; }
+      if (x.r.status === 404 || x.r.status === 400){
+        admPwErr('DB에 비밀번호 변경 함수가 아직 없습니다 — Supabase에서 supabase/add_admin_and_tournament.sql을 실행해 주세요');
+        return;
+      }
+      if (x.r.offline){ admPwErr('지금은 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요'); return; }
+      admPwErr('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요');
+    }).catch(function(){ done(); admPwErr('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요'); });
+  }
+  function wireAdminData(){
+    var mb = $('#admMembers'); if (mb) mb.addEventListener('click', function(){ openAdmData('members'); });
+    var eb = $('#admEntries'); if (eb) eb.addEventListener('click', function(){ openAdmData('entries'); });
+    var pb = $('#admPwChange'); if (pb) pb.addEventListener('click', openPwModal);
+    var dc = $('#admDataClose'); if (dc) dc.addEventListener('click', closeAdmData);
+    var ds = $('#admDataScrim'); if (ds) ds.addEventListener('click', closeAdmData);
+    $$('[data-adm-tab]').forEach(function(t){
+      t.addEventListener('click', function(){
+        adminData.tab = t.getAttribute('data-adm-tab') === 'entries' ? 'entries' : 'members';
+        adminData.query = '';
+        adminData.tour = '';
+        var se = $('#admDataSearch'); if (se) se.value = '';
+        var tf = $('#admTourFilter'); if (tf) tf.value = '';
+        paintAdmChrome();
+        loadAdmData(adminData.tab);
+      });
+    });
+    var se = $('#admDataSearch');
+    if (se) se.addEventListener('input', function(){ adminData.query = se.value; renderAdmData(); });
+    var tf = $('#admTourFilter');
+    if (tf) tf.addEventListener('change', function(){ adminData.tour = tf.value; renderAdmData(); });
+    var dl = $('#admDataDownload'); if (dl) dl.addEventListener('click', admDownload);
+    var pc = $('#admPwClose'); if (pc) pc.addEventListener('click', closePwModal);
+    var pcan = $('#admPwChangeCancel'); if (pcan) pcan.addEventListener('click', closePwModal);
+    var psc = $('#admPwScrim'); if (psc) psc.addEventListener('click', closePwModal);
+    var pf = $('#admPwChangeForm');
+    if (pf) pf.addEventListener('submit', function(e){ e.preventDefault(); submitPwChange(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      var pm = $('#admPwModal'), dm = $('#admData');
+      if (pm && pm.classList.contains('on')){ closePwModal(); return; }
+      if (dm && dm.classList.contains('on')) closeAdmData();
     });
   }
 
@@ -4004,7 +4737,10 @@ body.adm-mode .saga__bubble{display:none !important}
       p.classList.toggle('on', p.id === 'pane-' + v);
     });
     if (authBody) authBody.scrollTop = 0;
-    if (v === 'mypage') fillMypage();
+    if (v === 'mypage'){
+      fillMypage();
+      try { document.dispatchEvent(new CustomEvent('kronos:mypage')); } catch (e) {}
+    }
   }
   var authLastFocus = null;
   function openAuth(v){
@@ -4027,6 +4763,7 @@ body.adm-mode .saga__bubble{display:none !important}
     authModal.classList.remove('on');
     authScrim.classList.remove('on');
     authModal.setAttribute('aria-hidden', 'true');
+    try { document.dispatchEvent(new CustomEvent('kronos:authclose')); } catch (e) {}
     if (!cartEl.classList.contains('on')) document.body.style.overflow = '';
     if (authLastFocus && document.contains(authLastFocus) && authLastFocus.focus){
       try { authLastFocus.focus({preventScroll:true}); } catch(e){}
@@ -5783,6 +6520,417 @@ body.adm-mode .saga__bubble{display:none !important}
     openCert: openCert,
     draw: drawCert,
     sample: sampleRecord
+  };
+})();
+</script>
+
+<script>
+/* ============================ KRONOS × KPPGF · 전국대회 참가 접수 ============================
+   - 회원(로그인)만 접수 : 비회원이 [접수하기]를 누르면 로그인·회원가입 안내 후,
+                          로그인이 끝나면 같은 대회 접수 모달로 이어집니다.
+   - 저장 : Supabase RPC(kronos_entry_submit / kronos_entry_my_list / kronos_entry_cancel)
+            함수가 없거나 오프라인이면 localStorage(kronos_entries_v1)로 동작합니다.
+   - 마이페이지 : 내 대회 접수 내역 조회 · 취소
+   ========================================================================================== */
+(function(){
+  'use strict';
+
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var SESSION_KEY = 'kronos_session_v1', MEMBER_KEY = 'kronos_member_v1';
+  var LS_ENTRIES = 'kronos_entries_v1';
+  var CFG = (window.KronosDB && window.KronosDB.config) || {};
+  var BASE = String(CFG.url || '').replace(/\/+$/, '');
+  var KEY = String(CFG.key || '');
+  var TIMEOUT = 9000;
+
+  var pendingTour = null, currentTour = null;
+  var state = { mine: [] };
+
+  function readJSON(store, key){
+    try { var v = store.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function sessionNow(){ return readJSON(localStorage, SESSION_KEY) || readJSON(sessionStorage, SESSION_KEY); }
+  function memberNow(){ return readJSON(localStorage, MEMBER_KEY); }
+  function digits(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function norm(s){ return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function aesc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtTel(v){
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d;
+  }
+  function fmtDay(v){
+    if (!v) return '';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v).slice(0, 10);
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+  var toastT = null;
+  function toast(msg, sub){
+    var box = $('#toast'), main = $('#toastMsg'), s = $('#toastSub');
+    if (!box || !main) return;
+    if (main.childNodes[0]) main.childNodes[0].nodeValue = msg; else main.textContent = msg;
+    if (s) s.textContent = sub || '';
+    box.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ box.classList.remove('on'); }, 4200);
+  }
+
+  function rpc(name, body){
+    if (!BASE || !KEY) return Promise.resolve({ ok: false, status: 0, offline: true });
+    var headers = { apikey: KEY, 'Content-Type': 'application/json', Accept: 'application/json' };
+    var init = { method: 'POST', headers: headers, body: JSON.stringify(body || {}), cache: 'no-store' };
+    var ctrl = null, timer = null;
+    if (typeof window.AbortController !== 'undefined'){
+      ctrl = new window.AbortController();
+      init.signal = ctrl.signal;
+    }
+    var run = fetch(BASE + '/rest/v1/rpc/' + name, init).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).catch(function(err){
+      return { ok: false, status: 0, offline: true, error: String((err && err.message) || err) };
+    });
+    var guard = new Promise(function(resolve){
+      timer = setTimeout(function(){
+        try { if (ctrl) ctrl.abort(); } catch (e) {}
+        resolve({ ok: false, status: 0, offline: true, error: 'timeout' });
+      }, TIMEOUT);
+    });
+    return Promise.race([run, guard]).then(function(r){ clearTimeout(timer); return r; });
+  }
+
+  /* ---------------- 로컬 저장 ---------------- */
+  function localEntries(){
+    var raw = readJSON(localStorage, LS_ENTRIES);
+    var items = raw && Array.isArray(raw.items) ? raw.items : (Array.isArray(raw) ? raw : []);
+    return items.filter(function(x){ return x && x.tournament_name; });
+  }
+  function saveLocalEntries(items){
+    try { localStorage.setItem(LS_ENTRIES, JSON.stringify({ v: 1, items: items })); } catch (e) {}
+  }
+  function saveLocalEntry(o){
+    var items = localEntries();
+    items.unshift(o);
+    saveLocalEntries(items);
+    return o;
+  }
+
+  /* ---------------- 대회 카드 읽기 ---------------- */
+  function tourOf(card){
+    var nameEl = card.querySelector('h3');
+    var meta = [];
+    $$('.trn-meta > div', card).forEach(function(d){
+      var dt = d.querySelector('dt'), dd = d.querySelector('dd');
+      if (dt && dd) meta.push({ label: norm(dt.textContent), value: norm(dd.textContent) });
+    });
+    var pick = function(lbl){
+      for (var i = 0; i < meta.length; i++){ if (meta[i].label === lbl) return meta[i].value; }
+      return '';
+    };
+    return {
+      key: card.getAttribute('data-tour-card') || '',
+      name: nameEl ? norm(nameEl.textContent) : '전국대회',
+      date: pick('일시'),
+      place: pick('장소'),
+      due: pick('접수 마감'),
+      fee: pick('참가비')
+    };
+  }
+  function cardByName(name){
+    var found = null;
+    $$('[data-tour-card]').forEach(function(card){
+      if (!found && tourOf(card).name === name) found = card;
+    });
+    return found;
+  }
+
+  /* ---------------- 접수 모달 ---------------- */
+  function entryErr(msg){
+    var e = $('#entryErr');
+    if (!e) return;
+    if (!msg){ e.textContent = ''; e.classList.remove('on'); return; }
+    e.textContent = msg; e.classList.add('on');
+  }
+  function openEntry(tour){
+    var s = sessionNow();
+    if (!s){ openGate(tour); return; }
+    currentTour = tour;
+    var m = memberNow() || {};
+    var nm = s.name || m.name || '회원';
+    var club = m.club || s.club || '';
+    var phone = digits(s.phone || m.phone || '');
+    var sets = function(sel, txt){ var el = $(sel); if (el) el.textContent = txt; };
+    sets('#entryTourName', tour.name);
+    sets('#entryTourMeta', [tour.date, tour.place, tour.due ? '접수 마감 ' + tour.due : ''].filter(Boolean).join(' · '));
+    sets('#entryAv', nm.slice(0, 1));
+    sets('#entryName', nm + ' 님');
+    sets('#entryClub', [club || '소속 미등록', phone ? fmtTel(phone) : ''].filter(Boolean).join(' · '));
+    var dv = $('#entryDivision'), ct = $('#entryCategory'), memo = $('#entryMemo');
+    if (dv) dv.value = '일반부';
+    if (ct) ct.value = '개인전';
+    if (memo) memo.value = '';
+    entryErr('');
+    var em = $('#entryModal'), sc = $('#entryScrim');
+    if (!em) return;
+    em.classList.add('on');
+    em.setAttribute('aria-hidden', 'false');
+    if (sc) sc.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ if (dv) dv.focus(); }, 200);
+  }
+  function closeEntry(){
+    var em = $('#entryModal'), sc = $('#entryScrim');
+    if (em){ em.classList.remove('on'); em.setAttribute('aria-hidden', 'true'); }
+    if (sc) sc.classList.remove('on');
+    if (!$('#authModal') || !$('#authModal').classList.contains('on')) document.body.style.overflow = '';
+    currentTour = null;
+  }
+  function submitEntry(){
+    var s = sessionNow();
+    if (!s || !currentTour){ entryErr('로그인이 필요합니다. 다시 로그인해 주세요.'); return; }
+    var phone = digits(s.phone || (memberNow() || {}).phone || '');
+    var hash = String(s.hash || '');
+    var division = $('#entryDivision') ? $('#entryDivision').value : '일반부';
+    var category = $('#entryCategory') ? $('#entryCategory').value : '개인전';
+    var memo = $('#entryMemo') ? $('#entryMemo').value.trim() : '';
+    if (!phone || !hash){ entryErr('로그인 정보를 확인할 수 없습니다. 로그아웃 후 다시 로그인해 주세요.'); return; }
+
+    var btn = $('#entrySubmit');
+    if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = '접수 완료하기'; } };
+    var tour = currentTour;
+
+    rpc('kronos_entry_submit', {
+      p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
+      p_division: division, p_category: category, p_memo: memo
+    }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        done();
+        toast('전국대회 참가 접수가 완료되었습니다', tour.name + ' · ' + division + ' · ' + category);
+        closeEntry();
+        refreshMine();
+        return;
+      }
+      if (d.error === 'DUPLICATE'){ done(); entryErr('이미 같은 대회·부문·종목으로 접수하셨습니다. 마이페이지에서 내역을 확인해 주세요.'); return; }
+      if (d.error === 'NOT_FOUND'){ done(); entryErr('회원 정보를 확인하지 못했습니다. 로그아웃 후 다시 로그인해 주세요.'); return; }
+      if (d.error === 'INVALID_TOURNAMENT'){ done(); entryErr('대회 정보를 확인할 수 없습니다. 페이지를 새로 고친 뒤 다시 시도해 주세요.'); return; }
+      if (r.offline || r.status === 0 || r.status === 404){
+        done();
+        var m = memberNow() || {};
+        saveLocalEntry({
+          id: 'local-' + Date.now(),
+          tournament_name: tour.name,
+          division: division,
+          category: category,
+          memo: memo,
+          status: '접수완료',
+          created_at: new Date().toISOString(),
+          member_name: s.name || m.name || '회원',
+          member_phone: phone,
+          member_club: m.club || '',
+          local: true
+        });
+        toast('접수 내역을 이 브라우저에 저장했습니다',
+          (r.status === 404 ? 'DB 접수 함수(SQL) 설치 전입니다' : '지금은 회원 서버에 연결할 수 없습니다') + ' · 마이페이지에서 확인할 수 있습니다');
+        closeEntry();
+        refreshMine();
+        return;
+      }
+      done();
+      entryErr('접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }).catch(function(){
+      done();
+      entryErr('접수 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------------- 비회원 차단 → 로그인 → 접수 이어가기 ---------------- */
+  function openGate(tour){
+    pendingTour = tour;
+    var gate = $('#authGate');
+    if (gate){
+      gate.innerHTML = '<b>전국대회 접수는 회원가입 및 로그인 후 신청하실 수 있습니다</b>' +
+        aesc(tour.name) + ' — 로그인하시면 바로 접수 창구로 이어집니다.';
+      gate.classList.add('on');
+    }
+    toast('로그인이 필요합니다', '전국대회 접수는 회원가입 및 로그인 후 신청하실 수 있습니다');
+    document.dispatchEvent(new CustomEvent('kronos:auth', { detail: { view: 'login' } }));
+  }
+
+  /* ---------------- 내 접수 내역 ---------------- */
+  function renderMyEntries(list){
+    var box = $('#mpEntryList'), cnt = $('#mpEntryCount');
+    if (!box) return;
+    var s = sessionNow();
+    if (!s){
+      if (cnt) cnt.textContent = '0 건';
+      box.innerHTML = '<div class="mp-empty">로그인하면 내 대회 접수 내역을 확인할 수 있습니다.</div>';
+      return;
+    }
+    var items = list || state.mine || [];
+    if (cnt) cnt.textContent = items.length + ' 건';
+    if (!items.length){
+      box.innerHTML = '<div class="mp-empty">아직 접수한 대회가 없습니다. <b>전국대회 접수</b> 창구에서 참가 신청을 해보세요.</div>';
+      return;
+    }
+    box.innerHTML = items.map(function(e){
+      var off = String(e.id).indexOf('local-') === 0;
+      var canceled = e.status === '취소';
+      var bits = [e.division, e.category].filter(Boolean).join(' · ');
+      return '<div class="mp-entry">' +
+        '<div>' +
+          '<div class="mp-entry__t">' + aesc(e.tournament_name || '전국대회') + '</div>' +
+          '<div class="mp-entry__m">' + aesc(bits) + (bits ? ' · ' : '') + aesc(fmtDay(e.created_at)) + (off ? ' · 이 브라우저 저장' : '') + '</div>' +
+          (e.memo ? '<div class="mp-entry__m">메모: ' + aesc(e.memo) + '</div>' : '') +
+        '</div>' +
+        '<div class="mp-entry__r">' +
+          '<span class="mp-entry__st' + (canceled ? ' mp-entry__st--cancel' : '') + '">' + aesc(e.status || '접수완료') + '</span>' +
+          (canceled ? '' : '<button type="button" class="mp-entry__cancel" data-entry-cancel="' + aesc(e.id) + '">접수 취소</button>') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  function markAppliedCards(){
+    var active = {};
+    (state.mine || []).forEach(function(e){ if (e.status !== '취소') active[e.tournament_name] = 1; });
+    $$('[data-tour-card]').forEach(function(card){
+      var t = tourOf(card);
+      var btn = card.querySelector('.trn-apply');
+      if (!btn) return;
+      var on = !!active[t.name];
+      btn.classList.toggle('is-done', on);
+      btn.innerHTML = on ? '접수 완료 · 내역 보기 <span aria-hidden="true">✓</span>' : '접수하기 <span aria-hidden="true">→</span>';
+    });
+  }
+  function refreshMine(){
+    var s = sessionNow();
+    if (!s){
+      state.mine = [];
+      renderMyEntries([]);
+      markAppliedCards();
+      return Promise.resolve();
+    }
+    var phone = digits(s.phone || s.id || '');
+    var hash = String(s.hash || '');
+    if (!phone || !hash){
+      state.mine = localEntries();
+      renderMyEntries();
+      markAppliedCards();
+      return Promise.resolve();
+    }
+    return rpc('kronos_entry_my_list', { p_phone: phone, p_pw_hash: hash }).then(function(r){
+      var d = r.data || {};
+      state.mine = (r.ok && d.ok && Array.isArray(d.entries) ? d.entries : []).concat(localEntries());
+      renderMyEntries();
+      markAppliedCards();
+    }).catch(function(){
+      state.mine = localEntries();
+      renderMyEntries();
+      markAppliedCards();
+    });
+  }
+  function cancelEntry(id){
+    var s = sessionNow();
+    if (!s) return;
+    if (String(id).indexOf('local-') === 0){
+      var items = localEntries();
+      items.forEach(function(x){ if (String(x.id) === String(id)) x.status = '취소'; });
+      saveLocalEntries(items);
+      toast('접수를 취소했습니다', '이 브라우저에 저장된 접수 내역입니다');
+      refreshMine();
+      return;
+    }
+    var phone = digits(s.phone || s.id || ''), hash = String(s.hash || '');
+    rpc('kronos_entry_cancel', { p_phone: phone, p_pw_hash: hash, p_entry_id: Number(id) }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){ toast('접수를 취소했습니다', '대회 본부 명단에도 취소로 반영됩니다'); refreshMine(); return; }
+      if (d.error === 'NOT_FOUND'){ toast('이미 취소되었거나 찾을 수 없는 접수입니다', ''); refreshMine(); return; }
+      if (r.offline || r.status === 404) toast('지금은 취소할 수 없습니다', '네트워크 연결과 DB 접수 함수(SQL) 설치를 확인해 주세요');
+      else toast('접수를 취소하지 못했습니다', '잠시 후 다시 시도해 주세요');
+    }).catch(function(){ toast('접수를 취소하지 못했습니다', '잠시 후 다시 시도해 주세요'); });
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function wire(){
+    $$('[data-tour-card]').forEach(function(card){
+      var btn = card.querySelector('.trn-apply');
+      if (!btn) return;
+      btn.addEventListener('click', function(){
+        var t = tourOf(card);
+        if (!sessionNow()){ openGate(t); return; }
+        openEntry(t);
+      });
+    });
+    var ec = $('#entryClose'), ecan = $('#entryCancel'), esc2 = $('#entryScrim'), esub = $('#entrySubmit');
+    if (ec) ec.addEventListener('click', closeEntry);
+    if (ecan) ecan.addEventListener('click', closeEntry);
+    if (esc2) esc2.addEventListener('click', closeEntry);
+    if (esub) esub.addEventListener('click', submitEntry);
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      var em = $('#entryModal');
+      if (em && em.classList.contains('on')) closeEntry();
+    });
+
+    var myBtn = $('[data-trn-mypage]');
+    if (myBtn) myBtn.addEventListener('click', function(){
+      document.dispatchEvent(new CustomEvent('kronos:auth', { detail: { view: sessionNow() ? 'mypage' : 'login' } }));
+    });
+
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-entry-cancel]') : null;
+      if (!b) return;
+      if (b.getAttribute('data-confirm') !== '1'){
+        b.setAttribute('data-confirm', '1');
+        b.textContent = '한 번 더 누르면 취소';
+        setTimeout(function(){
+          if (b && b.parentNode){ b.setAttribute('data-confirm', '0'); b.textContent = '접수 취소'; }
+        }, 4200);
+        return;
+      }
+      cancelEntry(b.getAttribute('data-entry-cancel'));
+    });
+
+    document.addEventListener('kronos:session', function(){ refreshMine(); });
+    document.addEventListener('kronos:mypage', function(){ refreshMine(); });
+    document.addEventListener('kronos:authclose', function(){
+      var gate = $('#authGate');
+      if (gate){ gate.classList.remove('on'); gate.innerHTML = ''; }
+      var t = pendingTour;
+      pendingTour = null;
+      if (t && sessionNow()) setTimeout(function(){ openEntry(t); }, 160);
+    });
+    window.addEventListener('storage', function(e){
+      if (!e.key || e.key === SESSION_KEY || e.key === LS_ENTRIES) refreshMine();
+    });
+  }
+
+  function init(){
+    if (!$('#tournaments')) return;
+    wire();
+    refreshMine();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.KronosEntry = {
+    state: state,
+    open: function(i){ var c = $('[data-tour-card="' + i + '"]'); if (c) openEntry(tourOf(c)); },
+    refresh: refreshMine,
+    mine: function(){ return state.mine; },
+    local: localEntries
   };
 })();
 </script>
