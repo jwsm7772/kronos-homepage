@@ -1877,6 +1877,8 @@ body.adm-mode .saga__bubble{display:none !important}
 .entry-fields select:focus,.entry-fields textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
 .entry-memo{grid-column:1/-1}
 .entry-hint{margin:11px 0 0;font-size:10.9px;line-height:1.65;color:#9b917c}
+.entry-note{display:none;margin:-2px 0 0;grid-column:1/-1;font-size:11px;line-height:1.55;font-weight:700;color:#8A3A2A}
+.entry-note.on{display:block}
 .entry-err{display:none;margin:9px 0 0;padding:8px 11px;border-radius:8px;background:#F7EDEA;font-size:11.4px;line-height:1.6;color:#8A3A2A}
 .entry-err.on{display:block}
 .entry-acts{display:flex;gap:8px;margin-top:14px}
@@ -2238,12 +2240,10 @@ body.adm-mode .saga__bubble{display:none !important}
               <div class="enroll">
                 <div><label for="jName">이름</label><input id="jName" type="text" placeholder="홍길동" required /></div>
                 <div><label for="jClub">소속</label><input id="jClub" type="text" placeholder="대구 연합" required /></div>
-                <div class="full"><label for="jDiv">참가 부문</label>
+                <div class="full"><label for="jDiv">참가 부문 · 종목</label>
                   <select id="jDiv">
-                    <option>남자부 일반</option>
-                    <option>여자부 일반</option>
-                    <option>시니어부 (65세 이상)</option>
-                    <option>단체전 (4인 1조)</option>
+                    <option>일반부 · 개인전</option>
+                    <option>일반부 · 혼성전</option>
                   </select>
                 </div>
                 <div class="full"><button class="sw-submit" type="submit" style="width:100%">온라인 참가 접수하기 <span aria-hidden="true">→</span></button></div>
@@ -2294,7 +2294,7 @@ body.adm-mode .saga__bubble{display:none !important}
           <div><dt>일시</dt><dd data-edit-key="trn.1.date">2027. 4. 17.(토) ~ 4. 18.(일)</dd></div>
           <div><dt>장소</dt><dd data-edit-key="trn.1.place">대구 스타디움 파크골프장</dd></div>
           <div><dt>접수 마감</dt><dd data-edit-key="trn.1.due">2027. 3. 31.(수) 18:00</dd></div>
-          <div><dt>참가비</dt><dd data-edit-key="trn.1.fee">개인전 50,000원 · 단체전 150,000원</dd></div>
+          <div><dt>참가비</dt><dd data-edit-key="trn.1.fee">개인전 50,000원 · 혼성전 50,000원</dd></div>
         </dl>
         <button class="trn-apply" type="button" data-apply="1">접수하기 <span aria-hidden="true">→</span></button>
         <p class="trn-card__note" data-edit-key="trn.1.note">회원 로그인 후 접수 · 마이페이지에서 확인·취소</p>
@@ -2311,7 +2311,7 @@ body.adm-mode .saga__bubble{display:none !important}
           <div><dt>일시</dt><dd data-edit-key="trn.2.date">2027. 5. 22.(토) ~ 5. 23.(일)</dd></div>
           <div><dt>장소</dt><dd data-edit-key="trn.2.place">경주 보문호 파크골프장</dd></div>
           <div><dt>접수 마감</dt><dd data-edit-key="trn.2.due">2027. 4. 30.(금) 18:00</dd></div>
-          <div><dt>참가비</dt><dd data-edit-key="trn.2.fee">개인전 40,000원 · 단체전 120,000원</dd></div>
+          <div><dt>참가비</dt><dd data-edit-key="trn.2.fee">개인전 40,000원 · 혼성전 40,000원</dd></div>
         </dl>
         <button class="trn-apply" type="button" data-apply="2">접수하기 <span aria-hidden="true">→</span></button>
         <p class="trn-card__note" data-edit-key="trn.2.note">회원 로그인 후 접수 · 마이페이지에서 확인·취소</p>
@@ -2328,7 +2328,7 @@ body.adm-mode .saga__bubble{display:none !important}
           <div><dt>일시</dt><dd data-edit-key="trn.3.date">2027. 9. 11.(토)</dd></div>
           <div><dt>장소</dt><dd data-edit-key="trn.3.place">구미 낙동강 파크골프장</dd></div>
           <div><dt>접수 마감</dt><dd data-edit-key="trn.3.due">2027. 8. 20.(금) 18:00</dd></div>
-          <div><dt>참가비</dt><dd data-edit-key="trn.3.fee">개인전 40,000원 · 단체전 120,000원</dd></div>
+          <div><dt>참가비</dt><dd data-edit-key="trn.3.fee">개인전 40,000원 · 혼성전 40,000원</dd></div>
         </dl>
         <button class="trn-apply" type="button" data-apply="3">접수하기 <span aria-hidden="true">→</span></button>
         <p class="trn-card__note" data-edit-key="trn.3.note">회원 로그인 후 접수 · 마이페이지에서 확인·취소</p>
@@ -2999,17 +2999,16 @@ body.adm-mode .saga__bubble{display:none !important}
         <label for="entryDivision">참가 부문</label>
         <select id="entryDivision">
           <option value="일반부">일반부</option>
-          <option value="시니어부">시니어부 (65세 이상)</option>
-          <option value="프로부">프로부</option>
         </select>
       </div>
       <div>
         <label for="entryCategory">종목</label>
         <select id="entryCategory">
           <option value="개인전">개인전</option>
-          <option value="단체전">단체전 (4인 1조)</option>
+          <option value="혼성전">혼성전</option>
         </select>
       </div>
+      <p class="entry-note" id="entryDivisionNote"></p>
       <div class="entry-memo">
         <label for="entryMemo">메모 · 선택</label>
         <textarea id="entryMemo" maxlength="300" placeholder="동반 참가자, 요청 사항 등을 적어 주세요"></textarea>
@@ -6655,6 +6654,98 @@ body.adm-mode .saga__bubble{display:none !important}
     return found;
   }
 
+  /* ---------------- 참가 부문 · 종목 · 만 나이 자격 검증 ---------------- */
+  /* 회원정보 생년월일(YYYY-MM-DD)로 만 나이를 계산해 부문 자격을 판정합니다.
+     지금은 일반부만 노출하지만, 시니어부·프로부를 다시 열 때 DIVISION_DEFS의 active만
+     true로 바꾸면 만 65세 자격 검증이 그대로 동작합니다 (시니어 전용 대회 포함). */
+  var SENIOR_AGE = 65;
+  var AGE_RULE_MSG = '만 65세 이상 회원만 신청 가능합니다 (회원 생년월일 기준)';
+  var DIVISION_DEFS = [
+    { value: '일반부', label: '일반부', minAge: 0, active: true },
+    { value: '시니어부', label: '시니어부 (65세 이상)', minAge: SENIOR_AGE, active: false },
+    { value: '프로부', label: '프로부', minAge: 0, active: false }
+  ];
+  var CATEGORY_DEFS = [
+    { value: '개인전', label: '개인전', active: true },
+    { value: '혼성전', label: '혼성전', active: true }
+  ];
+  function memberBirth(){
+    var s = sessionNow() || {}, m = memberNow() || {};
+    return String(s.birth || m.birth || '').trim();
+  }
+  function parseYmd(v){
+    var t = String(v || '').replace(/[^0-9]/g, '');
+    if (t.length !== 8) return null;
+    var y = Number(t.slice(0, 4)), mo = Number(t.slice(4, 6)), d = Number(t.slice(6, 8));
+    var dt = new Date(y, mo - 1, d);
+    if (!y || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function fullAgeOn(birth, ref){
+    var b = parseYmd(birth);
+    if (!b || !ref) return null;
+    var a = ref.getFullYear() - b.getFullYear();
+    var passed = (ref.getMonth() > b.getMonth()) || (ref.getMonth() === b.getMonth() && ref.getDate() >= b.getDate());
+    return passed ? a : a - 1;
+  }
+  function tourStart(tour){
+    var m = /(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/.exec(String((tour && tour.date) || ''));
+    if (!m) return null;
+    var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(dt.getTime()) ? null : dt;
+  }
+  function isSeniorTour(tour){ return /시니어/.test(String((tour && tour.name) || '')); }
+  function entryEligibility(tour){
+    var birth = memberBirth();
+    var ref = tourStart(tour) || new Date();
+    var age = fullAgeOn(birth, ref);
+    var senior = isSeniorTour(tour);
+    return {
+      birth: birth, age: age, ref: ref, seniorTour: senior,
+      minAge: senior ? SENIOR_AGE : 0,
+      blocked: senior && (age === null || age < SENIOR_AGE)
+    };
+  }
+  function paintEntryChoices(tour){
+    var dv = $('#entryDivision'), ct = $('#entryCategory'), note = $('#entryDivisionNote');
+    var el = entryEligibility(tour);
+    if (dv){
+      var keep = dv.value || '일반부', opts = [], i, def, need, ok;
+      for (i = 0; i < DIVISION_DEFS.length; i++){
+        def = DIVISION_DEFS[i];
+        if (!def.active) continue;
+        need = Math.max(def.minAge || 0, el.minAge || 0);
+        ok = !need || (el.age !== null && el.age >= need);
+        opts.push({ value: def.value, label: ok ? def.label : def.label + ' · 신청 불가', disabled: !ok });
+      }
+      if (!opts.length) opts.push({ value: '일반부', label: '일반부', disabled: false });
+      dv.innerHTML = opts.map(function(o){
+        return '<option value="' + aesc(o.value) + '"' + (o.disabled ? ' disabled' : '') + '>' + aesc(o.label) + '</option>';
+      }).join('');
+      var usable = opts.filter(function(o){ return !o.disabled; });
+      var pick = usable.filter(function(o){ return o.value === keep; })[0] || usable[0];
+      if (pick) dv.value = pick.value; else dv.selectedIndex = 0;
+    }
+    if (ct){
+      ct.innerHTML = CATEGORY_DEFS.filter(function(d){ return d.active; }).map(function(d){
+        return '<option value="' + aesc(d.value) + '">' + aesc(d.label) + '</option>';
+      }).join('');
+      ct.value = '개인전';
+    }
+    if (note){
+      var msg = '';
+      if (el.blocked) msg = AGE_RULE_MSG + (el.age !== null ? ' · 회원 만 ' + el.age + '세' : ' · 회원 생년월일 미등록');
+      note.textContent = msg;
+      note.classList.toggle('on', !!msg);
+    }
+    var btn = $('#entrySubmit');
+    if (btn){
+      btn.disabled = !!el.blocked;
+      btn.textContent = el.blocked ? '만 65세 이상만 신청 가능' : '접수 완료하기';
+    }
+    return el;
+  }
+
   /* ---------------- 접수 모달 ---------------- */
   function entryErr(msg){
     var e = $('#entryErr');
@@ -6676,11 +6767,11 @@ body.adm-mode .saga__bubble{display:none !important}
     sets('#entryAv', nm.slice(0, 1));
     sets('#entryName', nm + ' 님');
     sets('#entryClub', [club || '소속 미등록', phone ? fmtTel(phone) : ''].filter(Boolean).join(' · '));
-    var dv = $('#entryDivision'), ct = $('#entryCategory'), memo = $('#entryMemo');
-    if (dv) dv.value = '일반부';
-    if (ct) ct.value = '개인전';
+    var dv = $('#entryDivision'), memo = $('#entryMemo');
+    paintEntryChoices(tour);
     if (memo) memo.value = '';
     entryErr('');
+
     var em = $('#entryModal'), sc = $('#entryScrim');
     if (!em) return;
     em.classList.add('on');
@@ -6701,6 +6792,15 @@ body.adm-mode .saga__bubble{display:none !important}
     if (!s || !currentTour){ entryErr('로그인이 필요합니다. 다시 로그인해 주세요.'); return; }
     var phone = digits(s.phone || (memberNow() || {}).phone || '');
     var hash = String(s.hash || '');
+    var dvSel = $('#entryDivision');
+    if (dvSel && dvSel.options[dvSel.selectedIndex] && dvSel.options[dvSel.selectedIndex].disabled){
+      entryErr(AGE_RULE_MSG); return;
+    }
+    var el = entryEligibility(currentTour);
+    if (el.blocked){
+      entryErr(AGE_RULE_MSG + (el.age !== null ? ' · 회원 만 ' + el.age + '세' : ' · 회원 생년월일 미등록'));
+      return;
+    }
     var division = $('#entryDivision') ? $('#entryDivision').value : '일반부';
     var category = $('#entryCategory') ? $('#entryCategory').value : '개인전';
     var memo = $('#entryMemo') ? $('#entryMemo').value.trim() : '';
