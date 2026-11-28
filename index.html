@@ -1913,6 +1913,25 @@ body.adm-on .saga__bubble{display:none !important}
 .entry-err.on{display:block}
 .entry-acts{display:flex;gap:8px;margin-top:14px}
 .entry-acts .auth-submit{flex:1}
+/* 참가 일차 선택 — 일차별 정원 · 선착순 마감 */
+.entry-days{margin-top:14px}
+.entry-days__hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.entry-days__hd label{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#8b8271}
+.entry-days__cap{font-size:10.2px;font-weight:800;color:#8A6C22;letter-spacing:.02em;white-space:nowrap}
+.entry-days__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:1px}
+.day-chip{position:relative;display:grid;gap:1px;padding:8px 10px;border-radius:11px;border:1px solid rgba(13,27,42,.13);background:#fff;text-align:left;color:var(--ink);transition:.16s;min-width:0;cursor:pointer}
+.day-chip:hover{border-color:rgba(200,174,125,.9)}
+.day-chip b{font-size:12.6px;font-weight:800;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding-right:2px}
+.day-chip span{font-size:10.4px;color:#8b8271;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.day-chip em{font-style:normal;font-size:10.6px;font-weight:800;color:#1E5A3A;font-variant-numeric:tabular-nums}
+.day-chip.is-on{border-color:var(--gold);background:#FBF6EA;box-shadow:0 0 0 3px rgba(200,174,125,.18)}
+.day-chip.is-on em{color:#8A6C22}
+.day-chip.is-full{opacity:.66;background:#F4F1EA;cursor:not-allowed}
+.day-chip.is-full b{color:#6f6858}
+.day-chip.is-full em{color:#8A3A2A}
+.day-chip__badge{position:absolute;top:6px;right:6px;padding:1px 6px;border-radius:999px;background:#F7EDEA;color:#8A3A2A;font-size:9.2px;font-weight:800;font-style:normal;border:1px solid #E8CDC5;line-height:1.5}
+.entry-days__note{display:none;margin:7px 0 0;font-size:10.6px;line-height:1.6;color:#9b917c}
+.entry-days__note.on{display:block}
 .entry-cancel{flex:none;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(13,27,42,.16);background:#fff;color:var(--navy);font-size:13px;font-weight:600}
 .auth-gate{display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#FBF3DF;border:1px solid #EFE1BC;font-size:11.6px;line-height:1.65;color:#7a5a1e}
 .auth-gate.on{display:block}
@@ -2000,12 +2019,49 @@ body.adm-on .saga__bubble{display:none !important}
 .adm-notify__save:hover{filter:brightness(1.14)}
 .adm-notify__save:disabled{opacity:.55}
 .adm-notify__hint{font-size:10.6px;line-height:1.5;color:#9b917c;flex:1 1 220px;min-width:160px}
+/* 📅 일차별 정원 현황 · 설정 */
+.adm-cap{flex:none;display:block;background:#fff;border-bottom:1px solid rgba(13,27,42,.08)}
+.adm-cap[hidden]{display:none}
+.adm-cap__hd{display:flex;align-items:center;gap:9px;width:100%;padding:10px 16px;background:#F4F0E6;text-align:left}
+.adm-cap__hd:hover{background:#EFE9DC}
+.adm-cap__ttl{font-size:12.4px;font-weight:800;color:var(--navy);white-space:nowrap}
+.adm-cap__sum{flex:1;min-width:0;font-size:11.2px;font-weight:700;color:#8A6C22;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-cap__chev{font-size:11px;color:#8b8271;transition:transform .2s}
+.adm-cap__hd[aria-expanded="true"] .adm-cap__chev{transform:rotate(180deg)}
+.adm-cap__bd{padding:11px 16px 13px;border-top:1px solid rgba(13,27,42,.08)}
+.adm-cap__bd[hidden]{display:none}
+.adm-cap__top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-cap__top label{font-size:10.5px;letter-spacing:.04em;font-weight:800;color:#8b8271;white-space:nowrap}
+.adm-cap__top select{height:33px;max-width:330px;border:1px solid rgba(13,27,42,.16);border-radius:8px;padding:0 9px;font-size:12px;font-family:var(--sans);background:#fff;color:var(--ink)}
+.adm-cap__hint{flex:1 1 240px;min-width:180px;font-size:10.6px;line-height:1.5;color:#9b917c}
+.adm-cap__list{display:grid;gap:6px;margin-top:6px;max-height:249px;max-width:1040px;overflow:auto;scrollbar-width:thin}
+.adm-cap__cols{display:grid;grid-template-columns:22px 92px minmax(110px,380px) 78px 74px 96px 26px;gap:6px;align-items:center;max-width:1040px;padding:0 8px;font-size:10px;font-weight:800;letter-spacing:.03em;color:#a29880}
+.adm-cap__row{display:grid;grid-template-columns:22px 92px minmax(110px,380px) 78px 74px 96px 26px;gap:6px;align-items:center;max-width:1040px;padding:6px 8px;border:1px solid rgba(13,27,42,.1);border-radius:9px;background:#FCFBF8}
+.adm-cap__no{width:22px;font-size:10.6px;font-weight:800;color:#a29880;text-align:center;font-variant-numeric:tabular-nums}
+.adm-cap__row input[type="text"],.adm-cap__row input[type="number"]{width:100%;height:31px;border:1px solid rgba(13,27,42,.14);border-radius:7px;padding:0 8px;font-size:12px;font-family:var(--sans);background:#fff;color:var(--ink);min-width:0}
+.adm-cap__row input[type="text"]:focus,.adm-cap__row input[type="number"]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,174,125,.18)}
+.adm-cap__row .adm-cap__label{font-weight:700}
+.adm-cap__row .adm-cap__cap{text-align:right;font-variant-numeric:tabular-nums}
+.adm-cap__open{display:inline-flex;align-items:center;gap:4px;font-size:10.8px;font-weight:700;color:#4A5766;white-space:nowrap}
+.adm-cap__open input{width:14px;height:14px}
+.adm-cap__now{text-align:right;font-size:10.8px;font-weight:800;color:#1E5A3A;white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm-cap__now.is-full{color:#8A3A2A}
+.adm-cap__del{width:26px;height:26px;border-radius:7px;border:1px solid rgba(13,27,42,.12);background:#fff;color:#8A3A2A;font-size:12px;font-weight:800;line-height:1}
+.adm-cap__del:hover{background:#F7EDEA}
+.adm-cap__acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.adm-cap__add{height:33px;padding:0 12px;border-radius:8px;border:1px dashed rgba(13,27,42,.24);background:#fff;color:var(--navy);font-size:11.6px;font-weight:800}
+.adm-cap__add:hover{border-color:var(--navy);background:#F6F2E9}
+.adm-cap__save{height:33px;padding:0 15px;border-radius:8px;background:linear-gradient(135deg,#1F5E3D,#2C7A50);color:#fff;font-size:11.8px;font-weight:800}
+.adm-cap__save:hover{filter:brightness(1.07)}
+.adm-cap__save:disabled{opacity:.5}
+.adm-cap__msg{font-size:10.8px;line-height:1.5;color:#9b917c}
 .adm-pay__btn{height:26px;padding:0 9px;border-radius:7px;border:1px solid rgba(13,27,42,.16);background:#fff;font-size:10.8px;font-weight:800;color:#1E5A3A;white-space:nowrap;transition:.16s}
 .adm-pay__btn:hover{background:#EDF5EF;border-color:#CCE4D5}
 .adm-pay__btn--back{color:#8A5A16}
 .adm-pay__btn--back:hover{background:#FDF1DE;border-color:#EFDCBB}
 .adm-pay__btn:disabled{opacity:.5}
 .adm-table .adm-dep{font-size:11.2px;color:#6B5316;font-weight:700}
+.adm-table .adm-day{font-size:11.2px;color:#5d5442;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 .adm-table .adm-fee{text-align:right;font-variant-numeric:tabular-nums}
 .adm-table--entries th,.adm-table--entries td{padding:8px 7px}
 .adm-table--entries td.tour{max-width:230px;overflow:hidden;text-overflow:ellipsis}
@@ -2043,6 +2099,14 @@ body.adm-on .saga__bubble{display:none !important}
   .entry-body{padding:14px 15px 16px}
   .adm-bank{padding:9px 10px 11px}
   .adm-bank__list{max-height:150px}
+  .adm-cap__hd{padding:9px 10px}
+  .adm-cap__bd{padding:9px 10px 11px}
+  .adm-cap__cols{display:none}
+  .adm-cap__row{display:flex;flex-wrap:wrap}
+  .adm-cap__row .adm-cap__label{flex:0 0 70px;width:70px}
+  .adm-cap__row .adm-cap__date{flex:1 1 100%;width:auto}
+  .adm-cap__row .adm-cap__cap{flex:0 0 66px;width:66px}
+  .adm-cap__now{flex:1 1 auto;text-align:right}
 }
 </style>
 </head>
@@ -3130,6 +3194,14 @@ body.adm-on .saga__bubble{display:none !important}
       <span class="mem__av" id="entryAv">회</span>
       <div><b id="entryName">회원</b><small id="entryClub">소속 미등록</small></div>
     </div>
+    <div class="entry-days" id="entryDays">
+      <div class="entry-days__hd">
+        <label id="entryDaysLabel">참가 일차</label>
+        <span class="entry-days__cap" id="entryDaysCap">일차별 정원 · 선착순 마감</span>
+      </div>
+      <div class="entry-days__list" id="entryDayList" role="radiogroup" aria-labelledby="entryDaysLabel"></div>
+      <p class="entry-days__note" id="entryDaysNote"></p>
+    </div>
     <div class="entry-fields">
       <div>
         <label for="entryDivision">참가 부문</label>
@@ -3292,6 +3364,30 @@ body.adm-on .saga__bubble{display:none !important}
     <span class="adm-data__expire-hint" id="admExpireHint" hidden>매일 자동 점검 연동 가능(SQL pg_cron 예시 참고)</span>
     <button type="button" class="adm-data__bank" id="admBankMatch" hidden>은행 입출금 내역 자동 매칭</button>
     <button type="button" class="adm-data__dl" id="admDataDownload">엑셀 파일 다운로드</button>
+  </div>
+  <!-- 📅 일차별 정원 현황 · 설정 (대회 접수 명단 탭) -->
+  <div class="adm-cap" id="admCapPanel" hidden>
+    <button type="button" class="adm-cap__hd" id="admCapToggle" aria-expanded="false" aria-controls="admCapBody">
+      <span class="adm-cap__ttl">📅 일차별 정원 현황 · 설정</span>
+      <span class="adm-cap__sum" id="admCapSum">—</span>
+      <i class="adm-cap__chev" aria-hidden="true">▾</i>
+    </button>
+    <div class="adm-cap__bd" id="admCapBody" hidden>
+      <div class="adm-cap__top">
+        <label for="admCapTour">대회</label>
+        <select id="admCapTour" aria-label="일차·정원을 설정할 대회"></select>
+        <span class="adm-cap__hint">일차 정원이 차면 접수가 자동으로 마감되고, 본인 취소나 48시간 미입금 자동취소로 빈자리가 나면 그 일차가 다시 열립니다.</span>
+      </div>
+      <div class="adm-cap__cols" aria-hidden="true">
+        <span></span><span>일차 이름</span><span>날짜명 (예: 2027-04-17)</span><span>정원</span><span>접수</span><span>현재 / 정원</span><span></span>
+      </div>
+      <div class="adm-cap__list" id="admCapList"></div>
+      <div class="adm-cap__acts">
+        <button type="button" class="adm-cap__add" id="admCapAdd">＋ 일차 추가</button>
+        <button type="button" class="adm-cap__save" id="admCapSave">일차 · 정원 저장</button>
+        <span class="adm-cap__msg" id="admCapMsg"></span>
+      </div>
+    </div>
   </div>
   <div class="adm-notify" id="admNotify">
     <label for="admNotifyPhone">취소·환불 알림 받을 연락처</label>
@@ -4142,6 +4238,8 @@ body.adm-on .saga__bubble{display:none !important}
     var expBtn = $('#admExpire'), expHint = $('#admExpireHint');
     if (expBtn) expBtn.hidden = isM;
     if (expHint) expHint.hidden = isM;
+    var capPanel = $('#admCapPanel');
+    if (capPanel) capPanel.hidden = isM;
     if (isM) closeBankPanel();
     var notify = $('#admNotify');
     if (notify) notify.classList.toggle('on', !isM);
@@ -4210,6 +4308,7 @@ body.adm-on .saga__bubble{display:none !important}
         paintAdmChrome();
         fillTourFilter();
         renderAdmData();
+        loadAdmCap(admCap.tour || adminData.tour || '');
         return;
       }
       adminData.entries = localEntries().map(normPayRow);
@@ -4225,6 +4324,7 @@ body.adm-on .saga__bubble{display:none !important}
       paintAdmChrome();
       fillTourFilter();
       renderAdmData();
+      loadAdmCap(admCap.tour || adminData.tour || '');
     });
   }
   /* DB·로컬 접수 행의 입금 필드 기본값 정리 */
@@ -4349,6 +4449,258 @@ body.adm-on .saga__bubble{display:none !important}
     }).join('');
     tf.value = adminData.tour || '';
   }
+
+  /* ---------------- 📅 일차별 정원 현황 · 설정 -------------
+     대회 접수 명단 탭 위쪽 패널에서 일차 수(7일·10일 등)·날짜명·정원을 직접 고칩니다.
+     · 서버(kronos_entry_day_counts)에 등록된 일차가 있으면 현재/정원을 그대로 보여 주고,
+     · 아직 없으면 7일 기본 틀(각 750명)을 보여 주어 바로 저장할 수 있게 합니다. */
+  var admCap = { tour: '', days: [], source: 'default', loaded: false };
+  var CAP_DEFAULT_COUNT = 7, CAP_DEFAULT_CAP = 750;
+  function capDefaultDays(){
+    var out = [], i;
+    for (i = 1; i <= CAP_DEFAULT_COUNT; i++){
+      out.push({ day_label: i + '일차', play_date: i + '일차', capacity: CAP_DEFAULT_CAP,
+                 is_open: true, sort_order: i, current_count: 0, remaining: CAP_DEFAULT_CAP });
+    }
+    return out;
+  }
+  function capTourNames(){
+    var names = [], seen = {};
+    var push = function(n){
+      n = norm(n);
+      if (!n || seen[n]) return;
+      seen[n] = 1; names.push(n);
+    };
+    (adminData.entries || []).forEach(function(e){ push(e.tournament_name); });
+    $$('[data-tour-card] h3').forEach(function(h){ push(h.textContent); });
+    if (!names.length && admCap.tour) push(admCap.tour);
+    return names;
+  }
+  function capNum(v){
+    var only = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    if (!only) return CAP_DEFAULT_CAP;
+    var n = Number(only);
+    if (!isFinite(n) || n <= 0) return 1;
+    return Math.max(1, Math.min(100000, Math.floor(n)));
+  }
+  function capSumText(){
+    var list = $('#admCapList'), sum = $('#admCapSum');
+    if (!list || !sum) return;
+    var rows = list.querySelectorAll('[data-cap-row]');
+    if (!rows.length){ sum.textContent = '등록된 일차가 없습니다'; return; }
+    var capTotal = 0;
+    Array.prototype.forEach.call(rows, function(row){
+      var el = row.querySelector('[data-cap="capacity"]');
+      capTotal += capNum(el ? el.value : '');
+    });
+    var usedTotal = 0;
+    Array.prototype.forEach.call(rows, function(row){
+      var el = row.querySelector('.adm-cap__now');
+      var m = el ? /^(\d+)/.exec(norm(el.textContent)) : null;
+      if (m) usedTotal += Number(m[1]);
+    });
+    sum.textContent = rows.length + '개 일차 · 정원 ' + capTotal.toLocaleString('ko-KR') + '명 · 접수 ' + usedTotal.toLocaleString('ko-KR') + '명' +
+      (admCap.source === 'default' ? ' · 기본 7일 틀(저장 전)' : '');
+  }
+  function renderAdmCap(){
+    var list = $('#admCapList');
+    if (!list) return;
+    var days = admCap.days || [];
+    list.innerHTML = days.map(function(d, i){
+      var cap = Number(d.capacity) || CAP_DEFAULT_CAP;
+      var now = Number(d.current_count) || 0;
+      var full = !d.is_open || now >= cap;
+      return '<div class="adm-cap__row" data-cap-row="' + i + '">' +
+        '<span class="adm-cap__no">' + (i + 1) + '</span>' +
+        '<input type="text" class="adm-cap__label" data-cap="day_label" maxlength="40" value="' + aesc(d.day_label || '') + '" aria-label="' + (i + 1) + '번째 일차 이름" placeholder="1일차" />' +
+        '<input type="text" class="adm-cap__date" data-cap="play_date" maxlength="80" value="' + aesc(d.play_date || '') + '" aria-label="' + (i + 1) + '번째 일차 날짜" placeholder="예: 1일차 (일정 추후 공지) 또는 2027-04-17" />' +
+        '<input type="number" class="adm-cap__cap" data-cap="capacity" min="1" max="100000" step="10" value="' + cap + '" aria-label="' + (i + 1) + '번째 일차 정원" />' +
+        '<label class="adm-cap__open"><input type="checkbox" data-cap="is_open"' + (d.is_open ? ' checked' : '') + ' /> 접수중</label>' +
+        '<span class="adm-cap__now' + (full ? ' is-full' : '') + '">' + now + ' / ' + cap + '명</span>' +
+        '<button type="button" class="adm-cap__del" data-cap-del="' + i + '" aria-label="' + (i + 1) + '번째 일차 지우기">✕</button>' +
+      '</div>';
+    }).join('');
+    if (!days.length){
+      list.innerHTML = '<p class="adm-cap__msg">등록된 일차가 없습니다. [＋ 일차 추가]로 1일차부터 만들어 주세요.</p>';
+    }
+    try { list.scrollTop = 0; } catch (e) {}
+    capSumText();
+  }
+  function loadAdmCap(tour){
+    var sel = $('#admCapTour');
+    var names = capTourNames();
+    if (sel){
+      sel.innerHTML = names.map(function(n){ return '<option value="' + aesc(n) + '">' + aesc(n) + '</option>'; }).join('');
+      if (!tour) tour = (adminData.tour && names.indexOf(adminData.tour) > -1) ? adminData.tour : (admCap.tour || names[0] || '');
+      if (tour && names.indexOf(tour) < 0){ sel.innerHTML += '<option value="' + aesc(tour) + '">' + aesc(tour) + '</option>'; }
+      sel.value = tour || '';
+    }
+    admCap.tour = tour || '';
+    var msg = $('#admCapMsg'); if (msg) msg.textContent = '';
+    if (!adminHash || !admCap.tour){
+      admCap.days = capDefaultDays();
+      admCap.source = 'default';
+      renderAdmCap();
+      return Promise.resolve();
+    }
+    var reqTour = admCap.tour;
+    return rpc('kronos_entry_day_counts', { p_tournament_name: reqTour }).then(function(r){
+      if (reqTour !== admCap.tour) return;
+      var list = (r && r.ok && Array.isArray(r.data)) ? r.data : [];
+      if (list.length){
+        admCap.days = list.map(function(d, i){
+          var cap = Number(d.capacity) || CAP_DEFAULT_CAP;
+          return {
+            day_label: String(d.day_label || ((i + 1) + '일차')),
+            play_date: String(d.play_date || d.day_label || ''),
+            capacity: cap,
+            is_open: d.is_open !== false,
+            sort_order: Number(d.sort_order) || (i + 1),
+            current_count: Number(d.current_count) || 0,
+            remaining: (d.remaining == null ? Math.max(0, cap - (Number(d.current_count) || 0)) : Number(d.remaining))
+          };
+        });
+        admCap.days.sort(function(a, b){ return (a.sort_order - b.sort_order); });
+        admCap.source = 'server';
+      } else {
+        admCap.days = capDefaultDays();
+        admCap.source = 'default';
+      }
+      renderAdmCap();
+    }).catch(function(){
+      admCap.days = capDefaultDays();
+      admCap.source = 'default';
+      renderAdmCap();
+    });
+  }
+  function readAdmCap(){
+    var rows = $$('#admCapList [data-cap-row]');
+    var out = [];
+    rows.forEach(function(row, i){
+      var val = function(k){
+        var el = row.querySelector('[data-cap="' + k + '"]');
+        return el ? el.value : '';
+      };
+      var label = norm(val('day_label'));
+      if (!label) return;
+      var pdate = norm(val('play_date')) || label;
+      var openEl = row.querySelector('[data-cap="is_open"]');
+      out.push({
+        day_label: label,
+        play_date: pdate,
+        capacity: capNum(val('capacity')),
+        is_open: !openEl || openEl.checked,
+        sort_order: i + 1
+      });
+    });
+    return out;
+  }
+  function addAdmCapRow(){
+    var days = readAdmCap();
+    var n = days.length + 1;
+    days.push({ day_label: n + '일차', play_date: n + '일차', capacity: CAP_DEFAULT_CAP,
+                is_open: true, sort_order: n, current_count: 0 });
+    admCap.days = days;
+    renderAdmCap();
+    var list = $('#admCapList');
+    var rows = list ? list.querySelectorAll('[data-cap-row]') : [];
+    if (rows.length){
+      try { rows[rows.length - 1].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      var input = rows[rows.length - 1].querySelector('[data-cap="day_label"]');
+      if (input){ try { input.focus(); } catch (e) {} }
+    }
+  }
+  function saveAdmCap(){
+    if (!adminHash) return;
+    var tour = admCap.tour;
+    if (!tour){ toast('대회를 먼저 골라 주세요', '대회 접수 명단에 대회가 있어야 일차를 저장할 수 있습니다'); return; }
+    var days = readAdmCap();
+    if (!days.length){ toast('일차를 한 개 이상 만들어 주세요', '예: 1일차 · 정원 750명'); return; }
+    var btn = $('#admCapSave'), msg = $('#admCapMsg');
+    if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = '일차 · 정원 저장'; } };
+    rpc('kronos_admin_save_tournament_days', { p_password: adminHash, p_tournament_name: tour, p_days: days }).then(function(r){
+      done();
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        var saved = Array.isArray(d.days) ? d.days.length : days.length;
+        toast('일차별 정원을 저장했습니다', saved + '개 일차 · ' + tour);
+        admCap.source = 'server';
+        loadAdmCap(tour).then(function(){
+          var m2 = $('#admCapMsg');
+          if (m2) m2.textContent = '저장 완료 · ' + saved + '개 일차';
+        });
+        if (typeof fillTourFilter === 'function') fillTourFilter();
+        return;
+      }
+      if (d.error === 'DENIED'){
+        if (msg) msg.textContent = '관리자 비밀번호가 거부되었습니다';
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 확인해 주세요.');
+        paintAdmChrome();
+        return;
+      }
+      if (r.status === 404 || r.status === 400){
+        if (msg) msg.textContent = 'DB에 일차·정원 함수가 없습니다';
+        admNote('<b>DB에 일차별 정원 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_tournament_capacity.sql</code>을 실행해 주세요.');
+        paintAdmChrome();
+        toast('일차·정원을 저장하지 못했습니다', 'add_tournament_capacity.sql 설치가 필요합니다');
+        return;
+      }
+      if (msg) msg.textContent = r.offline ? '서버에 연결할 수 없습니다' : '저장하지 못했습니다';
+      toast('일차·정원을 저장하지 못했습니다', r.offline ? '네트워크 연결을 확인해 주세요' : '잠시 후 다시 시도해 주세요');
+    }).catch(function(){
+      done();
+      if (msg) msg.textContent = '저장하지 못했습니다';
+      toast('일차·정원을 저장하지 못했습니다', '잠시 후 다시 시도해 주세요');
+    });
+  }
+  function wireAdmCap(){
+    var toggle = $('#admCapToggle'), body = $('#admCapBody');
+    if (toggle && body) toggle.addEventListener('click', function(){
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      body.hidden = open;
+      if (!open && !admCap.tour) loadAdmCap('');
+    });
+    var sel = $('#admCapTour');
+    if (sel) sel.addEventListener('change', function(){ loadAdmCap(sel.value); });
+    var addBtn = $('#admCapAdd');
+    if (addBtn) addBtn.addEventListener('click', addAdmCapRow);
+    var saveBtn = $('#admCapSave');
+    if (saveBtn) saveBtn.addEventListener('click', saveAdmCap);
+    var list = $('#admCapList');
+    if (list){
+      list.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-cap-del]') : null;
+        if (!b) return;
+        var row = b.closest ? b.closest('[data-cap-row]') : null;
+        if (row && row.parentNode) row.parentNode.removeChild(row);
+        Array.prototype.forEach.call(list.querySelectorAll('[data-cap-row]'), function(r2, i){
+          var no = r2.querySelector('.adm-cap__no');
+          if (no) no.textContent = String(i + 1);
+        });
+        capSumText();
+      });
+      list.addEventListener('input', function(e){
+        var t = e.target;
+        if (!t || t.getAttribute('data-cap') !== 'capacity') return;
+        var row = t.closest ? t.closest('[data-cap-row]') : null;
+        var nowEl = row ? row.querySelector('.adm-cap__now') : null;
+        if (!nowEl) return;
+        var m = /^(\d+)/.exec(norm(nowEl.textContent));
+        var now = m ? Number(m[1]) : 0;
+        var cap = capNum(t.value);
+        var openEl = row.querySelector('[data-cap="is_open"]');
+        nowEl.textContent = now + ' / ' + cap + '명';
+        nowEl.classList.toggle('is-full', (!openEl || openEl.checked) ? (now >= cap) : true);
+        capSumText();
+      });
+      list.addEventListener('change', function(e){
+        var t = e.target;
+        if (t && t.getAttribute('data-cap') === 'is_open') capSumText();
+      });
+    }
+  }
   function matchQuery(row, keys, q){
     if (!q) return true;
     return keys.some(function(k){ return String(row[k] == null ? '' : row[k]).toLowerCase().indexOf(q) > -1; });
@@ -4395,7 +4747,7 @@ body.adm-on .saga__bubble{display:none !important}
     var ea = adminData.entries || [];
     var er = ea.filter(function(e){
       if (adminData.tour && String(e.tournament_name || '') !== adminData.tour) return false;
-      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category','depositor_name'], q);
+      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category','play_date','depositor_name'], q);
     });
     if (cnt) cnt.textContent = er.length + '건' + (er.length !== ea.length ? ' / 전체 ' + ea.length + '건' : '');
     if (!er.length){
@@ -4405,7 +4757,7 @@ body.adm-on .saga__bubble{display:none !important}
       return;
     }
     body.innerHTML = '<table class="adm-table adm-table--entries"><thead><tr>' +
-      ['접수번호','대회명','부문','종목','이름','연락처','소속클럽','입금자명','참가비','입금·환불','처리','입금확인','접수상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+      ['접수번호','대회명','부문','종목','참가 일차','이름','연락처','소속클럽','입금자명','참가비','입금·환불','처리','입금확인','접수상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
       '</tr></thead><tbody>' + er.map(function(e){
         var off = String(e.id).indexOf('local-') === 0;
         var pay = e.payment_status || 'pending';
@@ -4428,6 +4780,7 @@ body.adm-on .saga__bubble{display:none !important}
           '<td class="tour"><b>' + aesc(e.tournament_name || '—') + '</b>' +
           '<td>' + aesc(e.division || '—') + '</td>' +
           '<td>' + aesc(e.category || '—') + '</td>' +
+          '<td class="adm-day">' + aesc(e.play_date || '—') + '</td>' +
           '<td>' + aesc(e.member_name || '—') + '</td>' +
           '<td>' + aesc(fmtTel(e.member_phone)) + '</td>' +
           '<td>' + aesc(e.member_club || '—') + '</td>' +
@@ -4463,6 +4816,7 @@ body.adm-on .saga__bubble{display:none !important}
       var stamp = pay === 'refunded' ? (e.refunded_at || e.paid_at) : e.paid_at;
       return [String(e.id).indexOf('local-') === 0 ? '' : e.id, e.tournament_name || '',
               e.tournament_date || '', e.division || '', e.category || '',
+              e.play_date || '',
               e.member_name || '', fmtTel(e.member_phone), e.member_club || '',
               e.depositor_name || '', e.entry_fee == null ? '' : e.entry_fee,
               payLabel[pay] || pay, stamp ? admDate(stamp, true) : '',
@@ -4471,7 +4825,7 @@ body.adm-on .saga__bubble{display:none !important}
               e.cancelled_at ? admDate(e.cancelled_at, true) : ''];
     });
     downloadCSV('크로노스_대회접수명단_' + ymdNow() + '.csv',
-      ['접수번호','대회명','대회일','부문','종목','이름','연락처','소속클럽','입금자명','참가비','입금·환불상태','입금확인일시','환불규정동의','접수상태','접수일','취소일'], erows);
+      ['접수번호','대회명','대회일','부문','종목','참가 일차','이름','연락처','소속클럽','입금자명','참가비','입금·환불상태','입금확인일시','환불규정동의','접수상태','접수일','취소일'], erows);
     toast('대회 접수 명단 ' + erows.length + '건을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
   }
 
@@ -4966,7 +5320,7 @@ body.adm-on .saga__bubble{display:none !important}
     var se = $('#admDataSearch');
     if (se) se.addEventListener('input', function(){ adminData.query = se.value; renderAdmData(); });
     var tf = $('#admTourFilter');
-    if (tf) tf.addEventListener('change', function(){ adminData.tour = tf.value; renderAdmData(); });
+    if (tf) tf.addEventListener('change', function(){ adminData.tour = tf.value; renderAdmData(); if (tf.value) loadAdmCap(tf.value); });
     var dl = $('#admDataDownload'); if (dl) dl.addEventListener('click', admDownload);
 
     /* 대회 접수 명단 — 입금확인/대기전환/환불완료 버튼 */
@@ -5007,6 +5361,7 @@ body.adm-on .saga__bubble{display:none !important}
     var bankApply = $('#admBankApply'); if (bankApply) bankApply.addEventListener('click', applyBankMatches);
     var bankClose = $('#admBankClose'); if (bankClose) bankClose.addEventListener('click', closeBankPanel);
     var expireBtn = $('#admExpire'); if (expireBtn) expireBtn.addEventListener('click', runExpireUnpaid);
+    wireAdmCap();
     var notifySave = $('#admNotifySave'); if (notifySave) notifySave.addEventListener('click', saveNotifyPhone);    var notifyPhone = $('#admNotifyPhone');
     if (notifyPhone) notifyPhone.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); saveNotifyPhone(); } });
     var pc = $('#admPwClose'); if (pc) pc.addEventListener('click', closePwModal);
@@ -7591,6 +7946,8 @@ body.adm-on .saga__bubble{display:none !important}
 
   var pendingTour = null, currentTour = null;
   var state = { mine: [] };
+  /* 참가 일차 · 일차별 정원(선착순 마감) */
+  var entryDays = [], dayPick = '', daysSource = 'default';
 
   function readJSON(store, key){
     try { var v = store.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
@@ -7784,12 +8141,140 @@ body.adm-on .saga__bubble{display:none !important}
       note.textContent = msg;
       note.classList.toggle('on', !!msg);
     }
-    var btn = $('#entrySubmit');
-    if (btn){
-      btn.disabled = !!el.blocked;
-      btn.textContent = el.blocked ? '만 65세 이상만 신청 가능' : '접수 완료하기';
-    }
+    syncEntrySubmit();
     return el;
+  }
+
+  /* ---------------- 참가 일차 · 일차별 정원 (선착순 마감) --------------
+     · 서버(kronos_entry_day_counts)에 등록된 일차가 있으면 그 목록을 쓰고,
+       아직 미등록이거나 SQL 설치 전이면 기본 7일차 틀(1일차~7일차 · 각 750명)을 보여 줍니다.
+     · 잔여가 0명이거나 접수가 닫힌 일차는 [마감] 배지와 함께 고를 수 없습니다.
+     · 접수할 때 고른 일차 값을 p_play_date 로 보내고, DB가 그 일차 정원을 검사합니다. */
+  var DAY_DEFAULT_COUNT = 7, DAY_DEFAULT_CAP = 750;
+  function defaultEntryDays(){
+    var out = [], i;
+    for (i = 1; i <= DAY_DEFAULT_COUNT; i++){
+      out.push({
+        day_label: i + '일차', play_date: i + '일차', capacity: DAY_DEFAULT_CAP,
+        is_open: true, sort_order: i, current_count: 0, remaining: DAY_DEFAULT_CAP
+      });
+    }
+    return out;
+  }
+  function normEntryDays(list){
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function(d, i){
+      if (!d || typeof d !== 'object') return;
+      var cap = Math.floor(Number(d.capacity));
+      if (!isFinite(cap) || cap <= 0) cap = DAY_DEFAULT_CAP;
+      cap = Math.max(1, Math.min(100000, cap));
+      var used = Math.floor(Number(d.current_count));
+      if (!isFinite(used) || used < 0) used = 0;
+      var left = Math.floor(Number(d.remaining));
+      if (!isFinite(left)) left = Math.max(0, cap - used);
+      var label = norm(d.day_label) || ((i + 1) + '일차');
+      out.push({
+        day_label: label,
+        play_date: norm(d.play_date) || label,
+        capacity: cap,
+        is_open: d.is_open !== false,
+        sort_order: Number(d.sort_order) || (i + 1),
+        current_count: used,
+        remaining: Math.max(0, left)
+      });
+    });
+    out.sort(function(a, b){ return (a.sort_order - b.sort_order) || String(a.day_label).localeCompare(String(b.day_label)); });
+    return out;
+  }
+  function dayUsable(d){ return !!d && d.is_open !== false && d.remaining > 0; }
+  function pickedDay(){
+    var found = null, first = null;
+    entryDays.forEach(function(d){
+      if (!found && d.play_date === dayPick) found = d;
+      if (!first && dayUsable(d)) first = d;
+    });
+    if (found && dayUsable(found)) return found;
+    return first;
+  }
+  function dayStatText(d){
+    if (d.is_open === false) return '정원 ' + d.capacity + '명 · 접수 마감';
+    if (d.remaining <= 0) return '잔여 0 / ' + d.capacity + '명';
+    return '잔여 ' + d.remaining + ' / ' + d.capacity + '명';
+  }
+  function syncEntrySubmit(){
+    var btn = $('#entrySubmit');
+    if (!btn) return;
+    var el = entryEligibility(currentTour || {});
+    if (el.blocked){
+      btn.disabled = true;
+      btn.textContent = '만 65세 이상만 신청 가능';
+      return;
+    }
+    if (!entryDays.some(dayUsable)){
+      btn.disabled = true;
+      btn.textContent = '정원 마감';
+      return;
+    }
+    btn.disabled = false;
+    btn.textContent = '접수 완료하기';
+  }
+  function paintEntryDays(){
+    var box = $('#entryDayList'), note = $('#entryDaysNote');
+    if (!box) return;
+    var pick = pickedDay();
+    if (pick) dayPick = pick.play_date;
+    box.innerHTML = entryDays.map(function(d, i){
+      var full = !dayUsable(d);
+      var on = !full && pick && pick.play_date === d.play_date;
+      var closed = d.is_open === false;
+      return '<button type="button" class="day-chip' + (on ? ' is-on' : '') + (full ? ' is-full' : '') + '"' +
+        ' role="radio" aria-checked="' + (on ? 'true' : 'false') + '"' +
+        ' data-day="' + i + '" data-day-state="' + (closed ? 'closed' : (full ? 'full' : 'open')) + '"' +
+        (full ? ' disabled aria-disabled="true"' : '') +
+        ' title="' + aesc(d.day_label + ' · ' + dayStatText(d) + ' (' + d.current_count + '/' + d.capacity + '명)') + '">' +
+        (full ? '<i class="day-chip__badge">마감</i>' : '') +
+        '<b>' + aesc(d.day_label) + '</b>' +
+        '<span>' + aesc(d.play_date === d.day_label ? '일정 추후 공지' : d.play_date) + '</span>' +
+        '<em>' + aesc(dayStatText(d)) + '</em>' +
+      '</button>';
+    }).join('');
+    box.setAttribute('data-days-source', daysSource);
+    box.setAttribute('data-days-count', String(entryDays.length));
+    if (note){
+      var msg = daysSource === 'default'
+        ? '아직 일차별 일정이 등록되지 않아 기본 7일 틀(1일차~7일차 · 각 ' + DAY_DEFAULT_CAP + '명)로 안내합니다. 확정된 일정은 대회 본부 안내를 따릅니다.'
+        : '';
+      note.textContent = msg;
+      note.classList.toggle('on', !!msg);
+    }
+    syncEntrySubmit();
+  }
+  function pickDayIndex(i){
+    var d = entryDays[i];
+    if (!dayUsable(d)) return;
+    dayPick = d.play_date;
+    paintEntryDays();
+  }
+  function loadEntryDays(tour){
+    entryDays = defaultEntryDays();
+    daysSource = 'default';
+    dayPick = '';
+    paintEntryDays();
+    if (!tour || !tour.name) return Promise.resolve();
+    var tourName = tour.name;
+    return rpc('kronos_entry_day_counts', { p_tournament_name: tourName }).then(function(r){
+      if (!currentTour || currentTour.name !== tourName) return;
+      var list = (r && r.ok && Array.isArray(r.data)) ? normEntryDays(r.data) : [];
+      if (list.length){
+        entryDays = list;
+        daysSource = 'server';
+      } else {
+        entryDays = defaultEntryDays();
+        daysSource = 'default';
+      }
+      dayPick = '';
+      paintEntryDays();
+    }).catch(function(){ paintEntryDays(); });
   }
 
   /* ---------------- 입금자명 · 참가비 · 환불 규정 ---------------- */
@@ -7862,6 +8347,7 @@ body.adm-on .saga__bubble{display:none !important}
     sets('#entryName', nm + ' 님');
     sets('#entryClub', [club || '소속 미등록', phone ? fmtTel(phone) : ''].filter(Boolean).join(' · '));
     var dv = $('#entryDivision'), memo = $('#entryMemo');
+    loadEntryDays(tour);
     paintEntryChoices(tour);
     if (memo) memo.value = '';
     var depEl = $('#entryDepositor');
@@ -7906,6 +8392,20 @@ body.adm-on .saga__bubble{display:none !important}
     var memo = $('#entryMemo') ? $('#entryMemo').value.trim() : '';
     if (!phone || !hash){ entryErr('로그인 정보를 확인할 수 없습니다. 로그아웃 후 다시 로그인해 주세요.'); return; }
 
+    /* 참가 일차 — 잔여석이 없거나 닫힌 일차는 보낼 수 없습니다. */
+    var day = pickedDay();
+    if (!day){
+      entryErr('모든 일차의 정원이 마감되었습니다. 빈자리가 생기면 다시 신청해 주세요.');
+      loadEntryDays(currentTour);
+      return;
+    }
+    if (!dayUsable(day)){
+      entryErr('선택하신 일차의 정원이 마감되었습니다. 다른 일차를 선택해 주세요.');
+      loadEntryDays(currentTour);
+      return;
+    }
+    dayPick = day.play_date;
+
     /* 환불 규정 필수 동의 — 체크하지 않으면 접수 진행 안 됨 */
     var agEl = $('#entryRefundAgree'), agWrap = $('#entryAgreeWrap');
     if (!agEl || !agEl.checked){
@@ -7929,32 +8429,57 @@ body.adm-on .saga__bubble{display:none !important}
       p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
       p_division: division, p_category: category, p_memo: memo,
       p_depositor_name: depositor, p_entry_fee: fee,
+      p_tournament_date: tourDateIso(tour), p_refund_agreed: true,
+      p_play_date: day.play_date
+    };
+    /* 일차 SQL(add_tournament_capacity.sql) 설치 전 DB — 참가 일차만 빼고 한 번 더 */
+    var bodyNoDay = {
+      p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
+      p_division: division, p_category: category, p_memo: memo,
+      p_depositor_name: depositor, p_entry_fee: fee,
       p_tournament_date: tourDateIso(tour), p_refund_agreed: true
     };
-    rpc('kronos_entry_submit', body).then(function(r){
+    /* 입금 SQL(add_tournament_payment.sql) 설치 전 DB — 입금 정보 없이 한 번 더 */
+    var bodyLegacy = {
+      p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
+      p_division: division, p_category: category, p_memo: memo
+    };
+    var missingFn = function(r){
       var d = r.data || {};
-      /* 입금 컬럼 추가 전(예전 6인자 함수) DB라면 — 입금 정보 없이 한 번 더 시도해 접수는 살립니다. */
-      var missingFn = !r.offline && (r.status === 404 || d.code === 'PGRST202' || d.code === '42883' || d.code === '22023');
-      if (!r.ok && missingFn){
-        return rpc('kronos_entry_submit', {
-          p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
-          p_division: division, p_category: category, p_memo: memo
-        }).then(function(r2){ r2.legacy = true; return r2; });
-      }
+      return !r.offline && (r.status === 404 || d.code === 'PGRST202' || d.code === '42883' || d.code === '22023');
+    };
+    rpc('kronos_entry_submit', body).then(function(r){
+      if (missingFn(r)) return rpc('kronos_entry_submit', bodyNoDay).then(function(r2){ r2.noDay = true; return r2; });
+      return r;
+    }).then(function(r){
+      if (missingFn(r)) return rpc('kronos_entry_submit', bodyLegacy).then(function(r2){ r2.legacy = true; return r2; });
       return r;
     }).then(function(r){
       var d = r.data || {};
       if (r.ok && d.ok){
         done();
+        var dayTag = (r.legacy || r.noDay) ? '' : day.play_date;
         if (r.legacy){
           toast('전국대회 참가 접수가 완료되었습니다', '입금자명은 관리자 명단 SQL(add_tournament_payment.sql) 설치 후 자동 반영됩니다');
         } else if (fee){
-          toast('전국대회 참가 접수가 완료되었습니다', '입금자명 ' + depositor + ' · 참가비 ' + wonText(fee) + ' — 같은 이름으로 입금해 주세요');
+          toast('전국대회 참가 접수가 완료되었습니다', (dayTag ? dayTag + ' · ' : '') + '입금자명 ' + depositor + ' · 참가비 ' + wonText(fee) + ' — 같은 이름으로 입금해 주세요');
         } else {
-          toast('전국대회 참가 접수가 완료되었습니다', tour.name + ' · ' + division + ' · ' + category + ' · 입금자명 ' + depositor);
+          toast('전국대회 참가 접수가 완료되었습니다', tour.name + (dayTag ? ' · ' + dayTag : '') + ' · ' + division + ' · ' + category + ' · 입금자명 ' + depositor);
         }
         closeEntry();
         refreshMine();
+        return;
+      }
+      if (d.error === 'CAPACITY_FULL'){
+        done();
+        entryErr(d.message || '선택하신 일차의 정원이 마감되었습니다. 다른 일차를 선택하거나 빈자리가 생기면 다시 신청해 주세요.');
+        loadEntryDays(tour);
+        return;
+      }
+      if (d.error === 'DAY_CLOSED'){
+        done();
+        entryErr(d.message || '선택하신 일차는 접수가 마감되었습니다. 다른 일차를 선택해 주세요.');
+        loadEntryDays(tour);
         return;
       }
       if (d.error === 'DUPLICATE'){ done(); entryErr('이미 같은 대회·부문·종목으로 접수하셨습니다. 마이페이지에서 내역을 확인해 주세요.'); return; }
@@ -7969,6 +8494,7 @@ body.adm-on .saga__bubble{display:none !important}
           division: division,
           category: category,
           memo: memo,
+          play_date: day.play_date,
           status: '접수완료',
           created_at: new Date().toISOString(),
           member_name: s.name || m.name || '회원',
@@ -8051,6 +8577,7 @@ body.adm-on .saga__bubble{display:none !important}
         '<div>' +
           '<div class="mp-entry__t">' + aesc(e.tournament_name || '전국대회') + '</div>' +
           '<div class="mp-entry__m">' + aesc(bits) + (bits ? ' · ' : '') + aesc(fmtDay(e.created_at)) + (off ? ' · 이 브라우저 저장' : '') + '</div>' +
+          (e.play_date ? '<div class="mp-entry__m">참가 일차 <b>' + aesc(e.play_date) + '</b></div>' : '') +
           (e.memo ? '<div class="mp-entry__m">메모: ' + aesc(e.memo) + '</div>' : '') +
           depLine +
         '</div>' +
@@ -8223,6 +8750,13 @@ body.adm-on .saga__bubble{display:none !important}
     if (ecan) ecan.addEventListener('click', closeEntry);
     if (esc2) esc2.addEventListener('click', closeEntry);
     if (esub) esub.addEventListener('click', submitEntry);
+    var dayList = $('#entryDayList');
+    if (dayList) dayList.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-day]') : null;
+      if (!b || b.disabled) return;
+      pickDayIndex(Number(b.getAttribute('data-day')));
+      entryErr('');
+    });
     var catSel = $('#entryCategory');
     if (catSel) catSel.addEventListener('change', updateEntryFee);
     var agEl = $('#entryRefundAgree'), agWrap = $('#entryAgreeWrap');
@@ -8289,7 +8823,10 @@ body.adm-on .saga__bubble{display:none !important}
     open: function(i){ var c = $('[data-tour-card="' + i + '"]'); if (c) openEntry(tourOf(c)); },
     refresh: refreshMine,
     mine: function(){ return state.mine; },
-    local: localEntries
+    local: localEntries,
+    days: function(){ return entryDays.slice(); },
+    day: function(){ return dayPick; },
+    daySource: function(){ return daysSource; }
   };
 })();
 </script>
