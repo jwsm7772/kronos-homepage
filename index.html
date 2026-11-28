@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>KRONOS | K-파크골프의 새로운 기준</title>
-<meta name="description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. (사)대한프로파크골프연맹(KPPGF) 공식 공인구·공식 대회 파트너. 프리미엄 파크골프 볼·모자와 KPPGF × KRONOS 스마트 스코어링." />
+<meta name="description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. (사)대한프로파크골프연맹(KPPGF) 공식 공인구 인증 업체이자, 연맹 공식 전국대회·경기 운영과 스마트 스코어링 시스템을 총괄 대행하는 공식 운영 파트너. 프리미엄 파크골프 볼·모자와 KPPGF × KRONOS 스마트 스코어링." />
 <meta name="theme-color" content="#0D1B2A" />
 <link rel="icon" type="image/jpeg" href="assets/brand/emblem_bronze.jpg" />
 <style>
@@ -538,6 +538,97 @@ section{position:relative}
 .sc-kpis b.ok{color:#8FE3B6}
 .sc-kpis b.no{color:#E8A08C}
 .sc-none{padding:34px 14px;text-align:center;font-size:12px;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* 18홀 스마트 스코어링 · KPPGF 제20조 백카운트 */
+.scoring-foot{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.scoring-foot .flow{margin-top:0}
+.scoring-partner{
+  display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;max-width:660px;
+  border-radius:12px;border:1px solid rgba(200,174,125,.34);background:rgba(200,174,125,.07);
+}
+.scoring-partner img{width:34px;height:34px;object-fit:contain;flex:none;filter:brightness(1.12)}
+.scoring-partner b{display:block;font-size:12px;color:var(--gold);letter-spacing:.02em;font-weight:600;margin-bottom:2px}
+.scoring-partner span{display:block;font-size:11.8px;line-height:1.65;color:rgba(255,255,255,.62)}
+.scoring-partner__link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;font-weight:600;color:var(--gold);border-bottom:1px solid rgba(200,174,125,.4);padding-bottom:1px;transition:.2s;align-self:flex-start}
+.scoring-partner__link:hover{color:#F3E8D2;border-color:#F3E8D2}
+.scoring-partner__link i{font-style:normal}
+.sc-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sc-chip{
+  padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:600;
+  color:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.14);transition:.2s;
+}
+.sc-chip:hover{color:#fff;border-color:rgba(200,174,125,.5)}
+.sc-chip[aria-pressed="true"]{background:rgba(200,174,125,.2);border-color:rgba(200,174,125,.62);color:#F5EAD6}
+.sc-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px}
+.sc-sum div{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:9px 8px 8px;min-width:0}
+.sc-sum small{display:block;font-size:8px;letter-spacing:.13em;color:rgba(255,255,255,.36);text-transform:uppercase;margin-bottom:3px;white-space:nowrap}
+.sc-sum b{display:block;font-family:var(--serif);font-size:17px;line-height:1.1;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-sum b.under{color:#8FE3B6}
+.sc-sum b.over{color:#E8A08C}
+.sc-sum em{font-style:normal;font-size:9.5px;letter-spacing:0;color:rgba(255,255,255,.4);margin-left:2px;font-family:var(--sans)}
+.sc-nine-wrap{margin-bottom:12px}
+.sc-nine-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 5px;font-size:10px;color:rgba(255,255,255,.42);letter-spacing:.06em}
+.sc-nine-cap b{color:rgba(255,255,255,.72);font-weight:600;letter-spacing:.02em}
+.sc-nine{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.sc-nine th{font-size:8.5px;letter-spacing:.04em;color:rgba(255,255,255,.34);font-weight:600;padding:0 0 2px;text-align:center}
+.sc-nine th.lbl{width:30px;text-align:left;color:rgba(200,174,125,.8);font-size:8.5px;letter-spacing:.1em}
+.sc-nine td{padding:0;text-align:center}
+.sc-nine tr.par td{font-size:9px;color:rgba(255,255,255,.3);padding:0 0 3px;font-variant-numeric:tabular-nums}
+.sc-nine tr.par td.lbl{color:rgba(200,174,125,.55);font-size:8px;letter-spacing:.08em;text-align:left}
+.sc-in{
+  width:100%;height:31px;border-radius:7px;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.05);color:#fff;text-align:center;font-size:12.5px;font-weight:600;
+  font-variant-numeric:tabular-nums;padding:0;transition:.15s;
+  -moz-appearance:textfield;appearance:textfield;
+}
+.sc-in::-webkit-outer-spin-button,.sc-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sc-in:hover{border-color:rgba(200,174,125,.45)}
+.sc-in:focus{outline:none;border-color:rgba(200,174,125,.8);background:rgba(200,174,125,.16)}
+.sc-in.under{color:#8FE3B6;border-color:rgba(143,227,182,.34)}
+.sc-in.over{color:#E8A08C;border-color:rgba(232,160,140,.26)}
+.sc-in.hio{background:rgba(212,175,55,.26);border-color:#D4AF37;color:#FFE9AE;box-shadow:0 0 0 2px rgba(212,175,55,.16)}
+.sc-hio{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 12px;
+  border-radius:10px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.12);
+}
+.sc-hio[hidden]{display:none}
+.sc-hio b{font-size:12px;color:#FFE9AE;white-space:nowrap}
+.sc-hio span{font-size:10.5px;color:rgba(255,255,255,.6);line-height:1.5;flex:1;min-width:120px}
+.sc-hio button{
+  font-size:10.5px;font-weight:700;color:#231a05;background:linear-gradient(135deg,#DFC79A,#C8AE7D);
+  border-radius:999px;padding:7px 12px;white-space:nowrap;
+}
+.sc-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.sc-acts .sw-submit{flex:1}
+.sc-reset{
+  height:44px;padding:0 14px;border-radius:999px;font-size:11.5px;font-weight:600;
+  color:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.16);transition:.2s;white-space:nowrap;
+}
+.sc-reset:hover{color:#fff;border-color:rgba(200,174,125,.5)}
+.sc-bhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.sc-tie-note{font-size:10.5px;line-height:1.6;color:rgba(200,174,125,.9);letter-spacing:.01em}
+.sc-live{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.1em;color:#8FE3B6;font-weight:600;white-space:nowrap}
+.sc-live i{width:5px;height:5px;border-radius:50%;background:#3ED598;animation:pulse 2s infinite}
+.sc-lb-wrap{overflow-x:auto;margin:0 -2px}
+.sc-lb{min-width:420px}
+.sc-lb th{white-space:nowrap}
+.sc-lb td{padding:7px 5px}
+.sc-lb .sc-bk{font-size:11px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.sc-lb tr.tied td{background:rgba(200,174,125,.055)}
+.sc-lb tr.tied td:first-child{box-shadow:inset 2px 0 0 rgba(200,174,125,.55)}
+.sc-lb tr.sc-row{cursor:pointer}
+.sc-lb tr.sc-row:hover td{background:rgba(255,255,255,.045)}
+.sc-tie{
+  display:inline-block;margin-left:5px;font-size:8.5px;font-weight:700;letter-spacing:.06em;
+  color:#231a05;background:rgba(200,174,125,.85);border-radius:3px;padding:1px 4px;vertical-align:1px;
+}
+.sc-bfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:rgba(255,255,255,.35)}
+@media (max-width:560px){
+  .sc-sum{grid-template-columns:1fr 1fr}
+  .sc-nine{border-spacing:2px}
+  .sc-in{height:33px;font-size:13px}
+  .sc-nine th.lbl,.sc-nine tr.par td.lbl{width:24px}
+}
 
 /* 접수 */
 .enroll{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1708,7 +1799,7 @@ body.adm-mode .saga__bubble{display:none !important}
           <span class="wordmark">KRONOS</span>
         </h1>
         <p class="hero__lede" data-edit-key="hero.lede">한국의 시간을 담은 파크골프 브랜드, 크로노스
-(사)대한프로파크골프연맹 공식 공인구와 대회 파트너로 시작해,
+(사)대한프로파크골프연맹 공식 공인구 인증 업체이자 전국대회·경기 운영을 맡은 공식 파트너로,
 공 하나의 균형부터 대회의 기록까지 바꿉니다.</p>
         <div class="hero__cta">
           <a class="btn btn--gold" href="#store">제품 보러가기 <span class="btn__ico">→</span></a>
@@ -1719,7 +1810,7 @@ body.adm-mode .saga__bubble{display:none !important}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
             kronosparkgolf.com
           </span>
-          <span class="hero__cert"><img class="hero__kppgf" src="assets/img/kppgf_medal.png" alt="사단법인 대한프로파크골프연맹 엠블럼" /><span><b>KPPGF 공식 공인구 · 공식 대회 파트너</b><br />KOREA PRO PARK GOLF FEDERATION</span></span>
+          <span class="hero__cert"><img class="hero__kppgf" src="assets/img/kppgf_medal.png" alt="사단법인 대한프로파크골프연맹 엠블럼" /><span><b>KPPGF 공식 공인구 인증 · 전국대회 운영 파트너</b><br />KOREA PRO PARK GOLF FEDERATION</span></span>
         </div>
       </div>
       <div class="heroemblem">
@@ -1917,78 +2008,65 @@ body.adm-mode .saga__bubble{display:none !important}
   <div class="wrap">
     <div class="scoring-grid">
       <div class="scoring-info rv">
-        <span class="kicker kicker--light">Smart Tournament</span>
+        <span class="kicker kicker--light">Smart Tournament · Official Operation</span>
         <h2>KPPGF × KRONOS<br />스마트 스코어링</h2>
-        <p class="lede">전자 채점기 대신 스마트폰으로. 36홀 홀별 타수를 현장에서 입력하면 본부 리더보드가 백카운트 규정대로 순위를 다시 세웁니다.</p>
+        <p class="lede">전자 채점기 대신 스마트폰으로. 18홀 홀별 타수를 현장에서 입력하면 본부 리더보드가 KPPGF 규정집 제20조 백카운트대로 순위를 다시 세웁니다. 연맹 공식 전국대회의 기록 운영은 크로노스가 총괄 대행합니다.</p>
         <ul class="feat">
-          <li><span class="n">01</span><div><b>36홀 실시간 홀별 타수 기록</b><span>A·B·C·D 코스 36홀, 기록원이 맡은 홀과 조를 골라 입력</span></div></li>
-          <li><span class="n">02</span><div><b>본부 백카운트 리더보드</b><span>동타 시 D→C→B→A 코스 합계, 이후 홀 역순으로 자동 정렬</span></div></li>
-          <li><span class="n">03</span><div><b>선수별 스코어카드 조회</b><span>배번·이름으로 36홀 스코어카드와 컷 통과 여부 즉시 확인</span></div></li>
-          <li><span class="n">04</span><div><b>온라인 참가 접수</b><span>접수부터 배번 부여까지 한 흐름으로 연결</span></div></li>
+          <li><span class="n">01</span><div><b>18홀 홀별 타수 입력</b><span>전반·후반 9홀, KPPGF 4-4-1 시스템(파3 4개·파4 4개·파5 1개 = 파33) 두 코스 66타 기준</span></div></li>
+          <li><span class="n">02</span><div><b>제20조 백카운트 자동 순위</b><span>동타 시 3홀 → 6홀 → 9홀 → 18홀 역순으로 비교하고, 끝까지 같으면 서든데스</span></div></li>
+          <li><span class="n">03</span><div><b>입력 즉시 재계산</b><span>타수를 고치면 합계·파 대비·순위·백카운트가 그 자리에서 다시 계산</span></div></li>
+          <li><span class="n">04</span><div><b>명예의 전당 기록관 연동</b><span>홀인원·베스트 스코어를 명예의 전당과 내 파크골프 기록관에 바로 잇습니다</span></div></li>
         </ul>
-        <a class="btn btn--gold" href="assets/scoring/index.html" target="_blank" rel="noopener">36홀 전체 시스템 체험하기 <span class="btn__ico">↗</span></a>
-        <div class="scoring-kppgf"><img src="assets/img/kppgf_medal.png" alt="KPPGF 연맹 엠블럼" /><span><b>KPPGF 공식 연동</b> · 연맹 백카운트 규정 그대로</span></div>
-        <div class="flow" aria-hidden="true"><span>참가 접수</span><i>→</i><span>배번 부여</span><i>→</i><span>홀 기록</span><i>→</i><span>본부 리더보드</span><i>→</i><span>시상</span></div>
       </div>
 
       <div class="widget rv" id="widget">
         <div class="widget__bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="ttl">KRONOS · Scoring Demo</span>
+          <span class="ttl">KRONOS · Smart Scoring 18H</span>
           <span class="live"><i></i>LIVE</span>
         </div>
-        <div class="sw-tabs" role="tablist" aria-label="스코어링 미리보기 화면">
-          <button class="sw-tab" role="tab" data-sw="lb" aria-selected="true">본부 리더보드</button>
-          <button class="sw-tab" role="tab" data-sw="rec" aria-selected="false">홀 기록원</button>
-          <button class="sw-tab" role="tab" data-sw="look" aria-selected="false">선수 조회</button>
-          <button class="sw-tab" role="tab" data-sw="join" aria-selected="false">참가 접수</button>
+        <div class="sw-tabs" role="tablist" aria-label="스마트 스코어링 화면">
+          <button class="sw-tab" role="tab" data-sc-tab="card" aria-selected="true">스코어카드</button>
+          <button class="sw-tab" role="tab" data-sc-tab="board" aria-selected="false">본부 리더보드</button>
+          <button class="sw-tab" role="tab" data-sc-tab="join" aria-selected="false">대회 접수</button>
         </div>
         <div class="sw-body">
 
-          <!-- 리더보드 -->
-          <div class="sw-pane on" id="sw-lb" role="tabpanel">
-            <div class="lb-head">
-              <div class="lb-cuts" role="group" aria-label="리더보드 필터">
-                <button class="mini" data-cut="all" aria-pressed="true">전체</button>
-                <button class="mini" data-cut="cut" aria-pressed="false">상위 50% 결선</button>
-                <button class="mini" data-cut="award" aria-pressed="false">시상 대상</button>
-              </div>
-              <span class="sw-hint" id="lbNote">13홀 진행 · 동타 시 백카운트</span>
+          <!-- 스코어카드 -->
+          <div class="sw-pane on" id="sc-card" role="tabpanel">
+            <div class="sc-chips" id="scChips" role="group" aria-label="선수 선택"></div>
+            <div class="sc-sum" id="scSum"></div>
+            <div class="sc-nine-wrap">
+              <div id="scNineFront"></div>
+              <div id="scNineBack"></div>
             </div>
-            <table class="lb">
-              <thead>
-                <tr><th>순위</th><th>선수</th><th class="num">총타수</th><th class="num">THRU</th></tr>
-              </thead>
-              <tbody id="lbBody"></tbody>
-            </table>
-            <div class="lb-foot"><span id="lbCount">12명 참가</span><span>2026 전국 파크골프 선수권대회 · 예선</span></div>
+            <div class="sc-hio" id="scHio" hidden></div>
+            <div class="sc-acts">
+              <button class="sw-submit" type="button" id="scToRoom">명예의 전당 기록관에 등록 <span aria-hidden="true">→</span></button>
+              <button class="sc-reset" type="button" id="scReset">샘플 초기화</button>
+            </div>
+            <p class="sw-hint">시연용 샘플 데이터입니다. 홀 타수를 고치면 합계·순위·백카운트가 즉시 다시 계산됩니다.</p>
           </div>
 
-          <!-- 홀 기록 -->
-          <div class="sw-pane" id="sw-rec" role="tabpanel">
-            <div class="hole-top" id="courseChips" role="group" aria-label="코스 선택"></div>
-            <div class="holes" id="holeChips" role="group" aria-label="홀 선택"></div>
-            <div class="group-row" id="groupChips" role="group" aria-label="조 선택"><span class="lbl">조</span></div>
-            <div class="rec-hd"><b id="recTitle">A-1 <em>PAR 3</em></b><span id="recSub">1조 · 김도현 외 3명</span></div>
-            <div class="rec-rows" id="recRows"></div>
-            <div class="sw-actions">
-              <button class="sw-submit" id="recSubmit">본부로 전송 <span aria-hidden="true">→</span></button>
-              <span class="sw-hint">입력 즉시 저장 ·<br />전송 시 리더보드 반영</span>
+          <!-- 본부 리더보드 -->
+          <div class="sw-pane" id="sc-board" role="tabpanel">
+            <div class="sc-bhead">
+              <span class="sc-tie-note" id="scTieNote"></span>
+              <span class="sc-live"><i></i>입력 즉시 반영</span>
             </div>
-          </div>
-
-          <!-- 선수 조회 -->
-          <div class="sw-pane" id="sw-look" role="tabpanel">
-            <form class="lookup-form" id="lookForm">
-              <input id="lookInput" type="text" inputmode="search" placeholder="배번 또는 이름 (예: 101, 김도현)" aria-label="배번 또는 이름" />
-              <button type="submit">조회</button>
-            </form>
-            <div class="quick" id="quickChips"></div>
-            <div id="lookResult"></div>
+            <div class="sc-lb-wrap">
+              <table class="lb sc-lb">
+                <thead>
+                  <tr><th>순위</th><th>선수</th><th class="num">총타</th><th class="num">파</th><th class="num" title="마지막 3홀 합계">3H</th><th class="num" title="마지막 6홀 합계">6H</th><th class="num" title="마지막 9홀 합계">9H</th></tr>
+                </thead>
+                <tbody id="scBoardBody"></tbody>
+              </table>
+            </div>
+            <div class="sc-bfoot"><span>18홀 · 파 66 (전반 33 + 후반 33)</span><span>KPPGF 규정집 제20조 ①</span></div>
           </div>
 
           <!-- 참가 접수 -->
-          <div class="sw-pane" id="sw-join" role="tabpanel">
+          <div class="sw-pane" id="sc-join" role="tabpanel">
             <form id="joinForm">
               <div class="enroll">
                 <div><label for="jName">이름</label><input id="jName" type="text" placeholder="홍길동" required /></div>
@@ -2008,6 +2086,17 @@ body.adm-mode .saga__bubble{display:none !important}
             </form>
           </div>
 
+        </div>
+      </div>
+    </div>
+
+    <div class="scoring-foot rv">
+      <div class="scoring-partner">
+        <img src="assets/img/kppgf_medal.png" alt="KPPGF 연맹 엠블럼" />
+        <div>
+          <b>(사)대한프로파크골프연맹 공식 파트너</b>
+          <span>공식 공인구 인증 업체 · 연맹 공식 전국대회·경기 운영 및 스마트 스코어링 시스템 총괄 대행</span>
+          <a class="scoring-partner__link" href="https://kppgf.org" target="_blank" rel="noopener">연맹 공식 홈페이지 · kppgf.org <i aria-hidden="true">↗</i></a>
         </div>
       </div>
     </div>
@@ -2095,7 +2184,7 @@ body.adm-mode .saga__bubble{display:none !important}
         <h2 style="font-size:clamp(1.8rem,2.8vw,2.5rem);margin:18px 0 20px"><span data-edit-key="story.title.a">K는 코리아에서</span><br /><span data-edit-key="story.title.b">시작됩니다</span></h2>
         <p><b>크로노스(KRONOS)</b>는 그리스 신화의 시간의 신에서 이름을 가져왔습니다. 시간은 기록으로 남고, 기록은 다음 라운드를 바꿉니다. 공 하나의 무게중심부터 대회 36홀의 스코어까지 같은 원칙으로 다룹니다.</p>
         <p>앞의 <b>K</b>는 코리아입니다. 세계가 주목하는 K-스포츠의 문법으로 파크골프를 다시 정리하겠다는 뜻을 담았습니다. 샴페인 골드의 날개 K는 그 시간이 더 멀리 날아가기를 바라는 마음입니다.</p>
-        <p>(사)대한프로파크골프연맹(KPPGF)의 <b>공식 공인구·공식 대회 파트너</b>로서, 용품과 대회 운영, 전자 스코어링을 한 흐름으로 연결합니다.</p>
+        <p>(사)대한프로파크골프연맹(KPPGF)의 <b>공식 공인구 인증 업체</b>이자, 연맹 <b>공식 전국대회·경기 운영과 스마트 스코어링 시스템을 총괄 대행하는 공식 운영 파트너</b>로서, 용품과 대회 운영, 전자 스코어링을 한 흐름으로 연결합니다.</p>
       </div>
     </div>
 
@@ -2113,7 +2202,7 @@ body.adm-mode .saga__bubble{display:none !important}
       <div class="pillar rv">
         <span class="no">03</span>
         <h3>KPPGF 파트너십</h3>
-        <p>(사)대한프로파크골프연맹 공식 공인구·공식 대회 파트너. 전국 대회의 접수·기록·시상까지 함께 운영합니다.</p>
+        <p>(사)대한프로파크골프연맹 공식 공인구 인증 업체이자 전국대회·경기 운영 대행 파트너. 접수·기록·백카운트·시상까지 크로노스 시스템으로 운영합니다.</p>
       </div>
     </div>
 
@@ -2125,7 +2214,7 @@ body.adm-mode .saga__bubble{display:none !important}
       </span>
       <div class="partner__txt">
         <b>(사)대한프로파크골프연맹 × 크로노스</b>
-        <p>KPPGF 공식 공인구·공인클럽 지정, 전국 대회 공식 용품 파트너, 그리고 KPPGF × KRONOS 전자 스코어링 시스템의 공동 운영.</p>
+        <p>KPPGF 공식 공인구 인증, 연맹 공식 전국대회·경기 운영 및 스마트 스코어링 시스템 총괄 대행. 참가 접수부터 백카운트 순위 확정·시상까지 크로노스가 운영합니다.</p>
       </div>
       <span class="partner__badge">Official Partner</span>
     </div>
@@ -2278,7 +2367,7 @@ body.adm-mode .saga__bubble{display:none !important}
         <div class="footer__brand">
           <img class="footer__wm" src="assets/brand/wordmark_ivory.png" alt="KRONOS 크로노스" />
         </div>
-        <p>K-파크골프의 새로운 기준.<br />(사)대한프로파크골프연맹 공식 공인구 · 공식 대회 파트너.</p>
+        <p>K-파크골프의 새로운 기준.<br />(사)대한프로파크골프연맹 공식 공인구 인증 · 전국대회 운영·스코어링 총괄 대행.</p>
         <p class="domain-chip">kronosparkgolf.com</p>
         <p class="footer__partner"><img src="assets/img/kppgf_medal.png" alt="KPPGF 연맹 엠블럼" /><span>KPPGF × KRONOS · OFFICIAL PARTNER</span></p>
       </div>
@@ -3552,227 +3641,255 @@ body.adm-mode .saga__bubble{display:none !important}
     if (noticeClose) noticeClose.addEventListener('click', function(){ noticeBar.style.display = 'none'; });
   }
 
-  /* ---------------- scoring demo ---------------- */
-  var COURSES = ['A','B','C','D'];
-  var PARS = {A:[3,4,3,4,5,3,4,3,4], B:[4,3,5,3,4,4,3,5,3], C:[3,5,4,3,4,3,5,4,3], D:[4,3,4,5,3,4,3,4,5]};
-  var PLAYERS = [
-    {no:101,name:'김도현',club:'대구 연합',grp:1},
-    {no:102,name:'박서준',club:'경북 파크골프협회',grp:1},
-    {no:103,name:'이하늘',club:'구미 클럽',grp:1},
-    {no:104,name:'정민석',club:'대구 연합',grp:1},
-    {no:105,name:'최유진',club:'포항 파크골프',grp:2},
-    {no:106,name:'강태윤',club:'칠곡 클럽',grp:2},
-    {no:107,name:'윤세라',club:'경산 연합',grp:2},
-    {no:108,name:'한지훈',club:'안동 클럽',grp:2},
-    {no:109,name:'오세림',club:'대구 연합',grp:3},
-    {no:110,name:'배준영',club:'김천 클럽',grp:3},
-    {no:111,name:'신유빈',club:'포항 파크골프',grp:3},
-    {no:112,name:'임재현',club:'영천 클럽',grp:3}
+  /* ============================================================
+     SMART SCORING · 18홀 · KPPGF 규정집 제20조 백카운트
+     ============================================================ */
+  var SC_PAR = [3,4,3,4,5,3,4,3,4, 4,3,4,3,4,5,3,4,3];
+  var SC_TOTPAR = 66;
+  var SC_SEED = [
+    {no:101,name:'김도현',club:'대구 연합',s:[4,4,1,5,6,3,5,3,4, 4,3,4,3,4,5,3,4,3]},
+    {no:102,name:'윤세라',club:'경산 연합',s:[4,4,3,4,5,3,4,3,4, 4,3,4,3,4,5,3,4,4]},
+    {no:103,name:'박서준',club:'경북 파크골프협회',s:[3,4,3,4,5,3,4,3,4, 4,3,4,3,5,5,4,4,3]},
+    {no:104,name:'정민석',club:'대구 연합',s:[4,4,3,5,5,3,4,3,4, 5,3,4,3,4,5,3,4,4]},
+    {no:105,name:'이하늘',club:'구미 클럽',s:[4,4,4,4,5,3,4,3,4, 4,3,4,3,5,5,3,4,4]},
+    {no:106,name:'강태윤',club:'칠곡 클럽',s:[4,4,4,4,5,4,4,4,4, 4,3,3,4,4,5,4,4,4]},
+    {no:107,name:'한지훈',club:'안동 클럽',s:[4,4,4,4,5,3,4,4,4, 4,3,4,3,5,5,4,4,4]},
+    {no:108,name:'최유진',club:'포항 파크골프',s:[4,4,4,4,5,3,4,3,4, 4,4,4,4,4,5,4,4,4]}
   ];
-  /* 시드 스코어: A 9홀 + B 4홀 = 대부분 13홀 기록된 상태 (일부는 진행 중) */
-  var ROUND_HOLES = ['A1','A2','A3','A4','A5','A6','A7','A8','A9','B1','B2','B3','B4'];
-  var scores = {};
-  function rand01(seed){ var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-  PLAYERS.forEach(function(p, i){
-    var thruN = 13 - (i === 9 ? 1 : (i === 11 ? 2 : 0));
-    ROUND_HOLES.slice(0, thruN).forEach(function(k, h){
-      var par = PARS[k[0]][Number(k[1])-1];
-      var r = rand01((i + 1) * 13.7 + h * 4.3 + 1.7);
-      var d = r < .07 ? -1 : r < .60 ? 0 : r < .85 ? 1 : r < .96 ? 2 : 3;  /* 버디~더블보기 */
-      scores[p.no + '|' + k] = Math.max(1, par + d);
-    });
-  });
-
-  function holeKeys(c){ var a=[]; for (var i=1;i<=9;i++) a.push(c+i); return a; }
-  function stats(p){
-    var tot=0, thru=0, byCourse={};
-    COURSES.forEach(function(c){
-      var s=0, n=0;
-      holeKeys(c).forEach(function(k){ var v=scores[p.no+'|'+k]; if (v){ s+=v; n++; } });
-      byCourse[c]=s; tot+=s; thru+=n;
-    });
-    return {tot:tot, thru:thru, by:byCourse};
+  function scCloneSeed(){
+    return SC_SEED.map(function(p){ return {no:p.no, name:p.name, club:p.club, s:p.s.slice()}; });
   }
-  function board(){
-    var rows = PLAYERS.map(function(p){
-      var s = stats(p);
-      /* 백카운트: D→C→B→A 합계, 이후 D9..D1 역순 */
-      var seq = [s.by.D, s.by.C, s.by.B, s.by.A];
-      var rev = [];
-      ['D','C','B','A'].forEach(function(c){ for (var i=9;i>=1;i--) rev.push(scores[p.no+'|'+c+i] || 0); });
-      return {p:p, s:s, seq:seq, rev:rev};
-    });
-    rows.sort(function(a,b){
-      if (a.s.tot !== b.s.tot) return a.s.tot - b.s.tot;
-      for (var i=0;i<4;i++) if (a.seq[i] !== b.seq[i]) return a.seq[i] - b.seq[i];  /* 백카운트: 뒤 코스 합계가 적은 선수가 상위 */
-      for (var j=0;j<a.rev.length;j++) if (a.rev[j] !== b.rev[j]) return a.rev[j] - b.rev[j];
+  var scData = scCloneSeed();
+  var scSel = 0;
+  var scPendingRecord = null;
+
+  function scSum(a, from, to){
+    var t = 0; for (var i = from; i < to; i++) t += (a[i] || 0); return t;
+  }
+  function scInfo(p){
+    var front = scSum(p.s, 0, 9), back = scSum(p.s, 9, 18), tot = front + back;
+    return {
+      front: front, back: back, tot: tot, diff: tot - SC_TOTPAR,
+      bk: [scSum(p.s, 15, 18), scSum(p.s, 12, 18), scSum(p.s, 9, 18), tot]
+    };
+  }
+  function scDiff(v){ return v === 0 ? 'E' : (v > 0 ? '+' + v : String(v)); }
+  function scRows(){
+    var rows = scData.map(function(p, i){ var x = scInfo(p); x.p = p; x.i = i; return x; });
+    rows.sort(function(a, b){
+      if (a.tot !== b.tot) return a.tot - b.tot;
+      for (var k = 0; k < 3; k++) if (a.bk[k] !== b.bk[k]) return a.bk[k] - b.bk[k];
       return a.p.no - b.p.no;
+    });
+    var prevTot = null, prevRank = 0;
+    rows.forEach(function(r, i){
+      r.rank = (prevTot === r.tot) ? prevRank : i + 1;
+      r.tied = rows.filter(function(o){ return o.tot === r.tot; }).length > 1;
+      prevTot = r.tot; prevRank = r.rank;
     });
     return rows;
   }
-  var cutFilter = 'all';
-  function renderBoard(){
-    var rows = board();
-    var cutIdx = Math.floor(rows.length/2);      /* 상위 50% */
-    var body = $('#lbBody'); body.innerHTML = '';
-    rows.forEach(function(r, i){
-      if (i === cutIdx && cutFilter !== 'award'){
-        var tr = document.createElement('tr'); tr.className = 'cut-row';
-        tr.innerHTML = '<td colspan="4"><div class="cut-line">결선 진출 커트라인 · 상위 50%</div></td>';
-        body.appendChild(tr);
+  function scTieSummary(rows){
+    var groups = {}, order = [];
+    rows.forEach(function(r){
+      if (!groups[r.tot]){ groups[r.tot] = []; order.push(r.tot); }
+      groups[r.tot].push(r);
+    });
+    var parts = [];
+    order.forEach(function(t){
+      var g = groups[t];
+      if (g.length < 2) return;
+      var steps = [];
+      for (var i = 1; i < g.length; i++){
+        var a = g[i-1], b = g[i], s = 18;
+        if (a.bk[0] !== b.bk[0]) s = 3;
+        else if (a.bk[1] !== b.bk[1]) s = 6;
+        else if (a.bk[2] !== b.bk[2]) s = 9;
+        if (steps.indexOf(s) < 0) steps.push(s);
       }
-      if (cutFilter === 'cut' && i >= cutIdx) return;
-      if (cutFilter === 'award' && i >= 8) return;
-      var tr2 = document.createElement('tr');
-      var rk = i+1;
-      tr2.innerHTML =
-        '<td><span class="rank '+(rk<=3?'rk'+rk:'')+'">'+rk+'</span></td>' +
-        '<td><span class="pname">'+r.p.name+'</span><span class="pclub">'+r.p.no+' · '+r.p.club+'</span></td>' +
-        '<td class="num"><span class="tot">'+r.s.tot+'</span></td>' +
-        '<td class="num">'+r.s.thru+'</td>';
-      body.appendChild(tr2);
+      var label = steps.map(function(n){ return n === 18 ? '서든데스' : n + '홀'; }).join('·');
+      parts.push(t + '타 ' + g.length + '명 → ' + label + ' 백카운트');
     });
-    var thru = Math.max.apply(null, rows.map(function(r){ return r.s.thru; }));
-    $('#lbCount').textContent = '12명 참가 · 최대 ' + thru + '홀 진행';
-    $('#lbNote').textContent = thru + '홀 진행 · 동타 시 백카운트';
+    return parts.length ? ('동타 ' + parts.length + '구간 · ' + parts.join(' / ')) : '현재 동타 없음 — 총타수 순서';
   }
-  $$('.mini[data-cut]').forEach(function(b){
-    b.addEventListener('click', function(){
-      $$('.mini[data-cut]').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-      b.setAttribute('aria-pressed','true');
-      cutFilter = b.dataset.cut;
-      renderBoard();
-    });
-  });
-  renderBoard();
 
-  /* --- tabs --- */
-  $$('.sw-tab').forEach(function(t){
-    t.addEventListener('click', function(){
-      $$('.sw-tab').forEach(function(x){ x.setAttribute('aria-selected','false'); });
-      t.setAttribute('aria-selected','true');
-      $$('.sw-pane').forEach(function(p){ p.classList.remove('on'); });
-      $('#sw-' + t.dataset.sw).classList.add('on');
-      if (t.dataset.sw === 'rec') renderRec();
-      if (t.dataset.sw === 'look') renderLook('101');
-    });
-  });
-
-  /* --- hole recorder --- */
-  var recCourse = 'A', recHole = 1, recGrp = 1, draft = {};
-  function currentHoleKey(){ return recCourse + recHole; }
-  function renderCourseChips(){
-    var box = $('#courseChips'); box.innerHTML = '';
-    COURSES.forEach(function(c){
+  function scRenderChips(){
+    var box = $('#scChips'); if (!box) return;
+    box.innerHTML = '';
+    scData.forEach(function(p, i){
       var b = document.createElement('button');
-      b.type='button'; b.className='cchip'; b.textContent=c;
-      b.setAttribute('aria-pressed', c===recCourse ? 'true':'false');
-      b.addEventListener('click', function(){ recCourse=c; renderRec(); });
+      b.type = 'button'; b.className = 'sc-chip'; b.textContent = p.name;
+      b.setAttribute('aria-pressed', i === scSel ? 'true' : 'false');
+      b.addEventListener('click', function(){ scSel = i; scRenderCard(); });
       box.appendChild(b);
     });
   }
-  function renderHoleChips(){
-    var box = $('#holeChips'); box.innerHTML = '';
-    for (var i=1;i<=9;i++){
-      var key = recCourse + i;
-      var done = PLAYERS.some(function(p){ return scores[p.no+'|'+key]; });
-      var b = document.createElement('button');
-      b.type='button'; b.className='hchip'+(done?' done':'');
-      b.innerHTML = i + '<small>P' + PARS[recCourse][i-1] + '</small>';
-      b.setAttribute('aria-pressed', i===recHole ? 'true':'false');
-      b.addEventListener('click', function(n){ return function(){ recHole = n; renderRec(); }; }(i));
-      box.appendChild(b);
+  function scPaintSummary(){
+    var box = $('#scSum'); if (!box) return;
+    var p = scData[scSel], x = scInfo(p), rows = scRows(), rank = 1, tied = false;
+    rows.forEach(function(r){ if (r.i === scSel){ rank = r.rank; tied = r.tied; } });
+    var cls = x.diff < 0 ? ' under' : (x.diff > 0 ? ' over' : '');
+    box.innerHTML =
+      '<div><small>총타수</small><b>' + x.tot + '<em>타</em></b></div>' +
+      '<div><small>파 대비</small><b class="' + (cls ? cls.slice(1) : '') + '">' + scDiff(x.diff) + '<em>파66</em></b></div>' +
+      '<div><small>현재 순위</small><b>' + (tied ? 'T' : '') + rank + '<em>/ ' + scData.length + '명</em></b></div>' +
+      '<div><small>백카운트 3H</small><b>' + x.bk[0] + '<em>타</em></b></div>';
+  }
+  function scRenderNine(sel, off, label){
+    var box = $(sel); if (!box) return;
+    var p = scData[scSel], s = p.s;
+    var sum = scSum(s, off, off + 9), par = scSum(SC_PAR, off, off + 9);
+    var html = '<div class="sc-nine-cap"><b>' + label + '</b><span>' + sum + '타 · 파 ' + par + '</span></div>';
+    html += '<table class="sc-nine"><thead><tr><th class="lbl"></th>';
+    for (var i = 1; i <= 9; i++) html += '<th>' + i + '</th>';
+    html += '</tr></thead><tbody><tr class="par"><td class="lbl">PAR</td>';
+    for (i = 0; i < 9; i++) html += '<td>' + SC_PAR[off + i] + '</td>';
+    html += '</tr><tr>';
+    for (i = 0; i < 9; i++){
+      var idx = off + i, v = s[idx], pr = SC_PAR[idx];
+      var cls = 'sc-in' + (v < pr ? ' under' : '') + (v > pr ? ' over' : '') + (v === 1 ? ' hio' : '');
+      html += '<td><input class="' + cls + '" type="number" inputmode="numeric" min="1" max="20" step="1" value="' + v + '" data-i="' + idx + '" aria-label="' + (idx + 1) + '번 홀 타수" /></td>';
     }
+    html += '</tr></tbody></table>';
+    box.innerHTML = html;
   }
-  function groupPlayers(){ return PLAYERS.filter(function(p){ return p.grp === recGrp; }); }
-  function renderGroupChips(){
-    var box = $('#groupChips');
-    box.querySelectorAll('.gchip').forEach(function(b){ b.remove(); });
-    [1,2,3].forEach(function(g){
-      var b = document.createElement('button');
-      b.type='button'; b.className='gchip'; b.textContent = g + '조';
-      b.setAttribute('aria-pressed', g===recGrp ? 'true':'false');
-      b.addEventListener('click', function(){ recGrp = g; renderRec(); });
-      box.appendChild(b);
-    });
+  function scPaintHio(){
+    var box = $('#scHio'); if (!box) return;
+    var p = scData[scSel], holes = [];
+    p.s.forEach(function(v, i){ if (v === 1) holes.push(i + 1); });
+    if (!holes.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<b>🎯 홀인원 · ' + holes.join(', ') + '번 홀</b>' +
+      '<span>명예의 전당과 내 파크골프 기록관에 남겨 보세요.</span>' +
+      '<button type="button">기록관에 등록 →</button>';
+    box.querySelector('button').addEventListener('click', function(){ scToRecord(true, holes[0]); });
   }
-  function renderRec(){
-    renderCourseChips(); renderHoleChips(); renderGroupChips();
-    var key = currentHoleKey(), par = PARS[recCourse][recHole-1];
-    $('#recTitle').innerHTML = recCourse + '-' + recHole + ' <em>PAR ' + par + '</em>';
-    var g = groupPlayers();
-    $('#recSub').textContent = recGrp + '조 · ' + g.length + '명';
-    var rows = $('#recRows'); rows.innerHTML = '';
-    g.forEach(function(p){
-      var v = (draft[p.no + '|' + key] != null) ? draft[p.no+'|'+key] : (scores[p.no+'|'+key] || par);
-      var row = document.createElement('div'); row.className='rec-row';
-      row.innerHTML = '<span class="who"><i>' + p.no + '</i>' + p.name + '</span>' +
-        '<button class="rd" data-p="'+p.no+'" data-d="-1" aria-label="타수 줄이기">−</button>' +
-        '<span class="stroke">'+v+'</span>' +
-        '<button class="rd" data-p="'+p.no+'" data-d="1" aria-label="타수 늘리기">+</button>';
-      rows.appendChild(row);
+  function scRenderBoard(){
+    var body = $('#scBoardBody'); if (!body) return;
+    var rows = scRows(), html = '';
+    rows.forEach(function(r){
+      html += '<tr class="sc-row' + (r.tied ? ' tied' : '') + '" data-i="' + r.i + '" tabindex="0">' +
+        '<td><span class="rank ' + (r.rank <= 3 ? 'rk' + r.rank : '') + '">' + (r.tied ? 'T' : '') + r.rank + '</span></td>' +
+        '<td><span class="pname">' + r.p.name + '</span><span class="pclub">' + r.p.no + ' · ' + r.p.club + '</span></td>' +
+        '<td class="num"><span class="tot">' + r.tot + '</span></td>' +
+        '<td class="num">' + scDiff(r.diff) + '</td>' +
+        '<td class="num sc-bk">' + r.bk[0] + '</td>' +
+        '<td class="num sc-bk">' + r.bk[1] + '</td>' +
+        '<td class="num sc-bk">' + r.bk[2] + '</td>' +
+      '</tr>';
     });
-    rows.onclick = function(e){
-      var b = e.target.closest('button[data-p]'); if (!b) return;
-      var no = Number(b.dataset.p), k = no + '|' + key;
-      var cur = (draft[k] != null) ? draft[k] : (scores[k] || par);
-      var nv = Math.max(1, Math.min(15, cur + Number(b.dataset.d)));
-      draft[k] = nv;
-      var row = b.parentNode, out = row.querySelector('.stroke');
-      out.textContent = nv;
-      draft[k] = nv;
-    };
+    body.innerHTML = html;
+    var note = $('#scTieNote');
+    if (note) note.textContent = scTieSummary(rows);
   }
-  $('#recSubmit').addEventListener('click', function(){
-    var key = currentHoleKey(), n = 0;
-    Object.keys(draft).forEach(function(k){
-      if (k.split('|')[1] === key){ scores[k] = draft[k]; delete draft[k]; n++; }
-    });
-    if (!n){ showToast('변경된 타수가 없습니다', recCourse + '-' + recHole + ' 홀에서 타수를 먼저 고쳐 주세요'); return; }
-    renderBoard(); renderRec();
-    showToast(recCourse + '-' + recHole + ' 홀 기록 전송 완료', n + '명의 타수가 본부 리더보드에 반영되었습니다');
-  });
+  function scRenderCard(){
+    scRenderChips();
+    scPaintSummary();
+    scRenderNine('#scNineFront', 0, '전반 9홀');
+    scRenderNine('#scNineBack', 9, '후반 9홀');
+    scPaintHio();
+    scRenderBoard();
+  }
 
-  /* --- lookup --- */
-  function renderLook(query){
-    var box = $('#lookResult');
-    var q = (query||'').trim();
-    if (!q){ box.innerHTML = '<div class="sc-card"><div class="sc-none">배번(101~112) 또는 이름을 입력해 주세요.<br />예: 101, 김도현</div></div>'; return; }
-    var p = PLAYERS.filter(function(x){ return String(x.no) === q || x.name === q || x.name.indexOf(q) > -1; })[0];
-    if (!p){ box.innerHTML = '<div class="sc-card"><div class="sc-none">일치하는 선수가 없습니다.<br />배번은 101~112, 이름은 2글자 이상 입력해 주세요.</div></div>'; return; }
-    var rows = board();
-    var idx = rows.findIndex(function(r){ return r.p.no === p.no; });
-    var s = stats(p);
-    var cut = Math.floor(PLAYERS.length/2);
-    var head = '<div class="sc-hd"><div class="who"><b>'+p.name+'</b><span class="no">NO. '+p.no+' · '+p.club+'</span></div>' +
-      '<div class="sc-kpis"><div><b>'+s.tot+'</b><small>총타수</small></div><div><b>'+(idx+1)+'</b><small>순위</small></div><div>'+(idx < cut ? '<b class="ok">통과</b>' : '<b class="no">미통과</b>')+'<small>컷오프</small></div></div></div>';
-    var html = '<table class="sc-table"><thead><tr><th>홀</th>';
-    for (var i=1;i<=9;i++) html += '<th>'+i+'</th>';
-    html += '<th>합</th></tr></thead><tbody>';
-    COURSES.forEach(function(c){
-      html += '<tr><th>'+c+'</th>';
-      var sum=0;
-      holeKeys(c).forEach(function(k){ var v=scores[p.no+'|'+k]; if (v){ sum+=v; html+='<td>'+v+'</td>'; } else html+='<td class="empty">–</td>'; });
-      html += '<td><b>'+sum+'</b></td></tr>';
-      html += '<tr class="par"><td>PAR</td>';
-      PARS[c].forEach(function(pp){ html += '<td>'+pp+'</td>'; });
-      html += '<td>'+PARS[c].reduce(function(a,b){return a+b;},0)+'</td></tr>';
-    });
-    html += '</tbody></table>';
-    box.innerHTML = '<div class="sc-card">'+head+'<div class="sc-scroll">'+html+'</div></div>';
+  function scFillRecord(){
+    if (!scPendingRecord) return;
+    var form = document.getElementById('hofForm');
+    if (!form) return;
+    var d = scPendingRecord; scPendingRecord = null;
+    var f = document.getElementById('hofStrokes');
+    if (f){ f.value = d.tot; f.dispatchEvent(new Event('input', {bubbles:true})); }
+    var c = document.getElementById('hofCourse');
+    if (c && !c.value) c.value = '크로노스 스마트 스코어링 (시연)';
+    var r = document.querySelector('input[name="hofType"][value="18"]');
+    if (r) r.checked = true;
+    if (d.hio){ var h = document.getElementById('hofHio'); if (h) h.checked = true; }
+    if (form.scrollIntoView) form.scrollIntoView({behavior:'smooth', block:'center'});
+    showToast('스코어카드를 기록관 등록 양식에 채웠습니다', d.name + ' · ' + d.tot + '타' + (d.hio ? ' · 홀인원 ' + d.hole + '번 홀' : ''));
   }
-  $('#lookForm').addEventListener('submit', function(e){
-    e.preventDefault(); renderLook($('#lookInput').value);
-  });
-  (function(){
-    var quick = $('#quickChips');
-    PLAYERS.slice(0,4).forEach(function(p){
-      var b = document.createElement('button'); b.type='button'; b.textContent = p.name;
-      b.addEventListener('click', function(){ $('#lookInput').value = p.name; renderLook(p.name); });
-      quick.appendChild(b);
+  function scToRecord(isHio, hole){
+    var p = scData[scSel], x = scInfo(p);
+    scPendingRecord = {name:p.name, tot:x.tot, hio:!!isHio, hole:hole};
+    var rec = document.getElementById('records');
+    if (rec && rec.scrollIntoView) rec.scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){
+      var cta = document.querySelector('[data-hof-cta]');
+      if (cta) cta.click();
+      setTimeout(function(){
+        if (document.getElementById('hofForm')) scFillRecord();
+        else showToast('로그인하면 시연 스코어가 기록관에 연결됩니다', '명예의 전당 기록관은 크로노스 회원 로그인 후 이용할 수 있습니다');
+      }, 420);
+    }, 380);
+  }
+
+  var scWidget = $('#widget');
+  if (scWidget){
+    $$('.sw-tab', scWidget).forEach(function(t){
+      t.addEventListener('click', function(){
+        $$('.sw-tab', scWidget).forEach(function(x){ x.setAttribute('aria-selected', 'false'); });
+        t.setAttribute('aria-selected', 'true');
+        $$('.sw-pane', scWidget).forEach(function(p){ p.classList.remove('on'); });
+        var key = t.getAttribute('data-sc-tab');
+        var pane = document.getElementById('sc-' + key);
+        if (pane) pane.classList.add('on');
+        if (key === 'board') scRenderBoard();
+        if (key === 'card') scRenderCard();
+      });
     });
-  })();
-  renderLook('101');
+  }
+
+  var scCardPane = $('#sc-card');
+  if (scCardPane){
+    scCardPane.addEventListener('input', function(e){
+      var inp = e.target;
+      if (!inp || !inp.classList || !inp.classList.contains('sc-in')) return;
+      var i = Number(inp.getAttribute('data-i'));
+      var v = parseInt(inp.value, 10);
+      if (!isFinite(v) || v < 1) return;
+      if (v > 20){ v = 20; inp.value = '20'; }
+      scData[scSel].s[i] = v;
+      var par = SC_PAR[i];
+      inp.className = 'sc-in' + (v < par ? ' under' : '') + (v > par ? ' over' : '') + (v === 1 ? ' hio' : '');
+      scPaintSummary();
+      scPaintHio();
+      scRenderBoard();
+    });
+    scCardPane.addEventListener('focusout', function(e){
+      var inp = e.target;
+      if (!inp || !inp.classList || !inp.classList.contains('sc-in')) return;
+      var i = Number(inp.getAttribute('data-i'));
+      var v = parseInt(inp.value, 10);
+      if (!isFinite(v) || v < 1) inp.value = scData[scSel].s[i];
+    });
+  }
+
+  var scBoardBody = $('#scBoardBody');
+  if (scBoardBody){
+    scBoardBody.addEventListener('click', function(e){
+      var tr = e.target.closest('tr[data-i]'); if (!tr) return;
+      scSel = Number(tr.getAttribute('data-i'));
+      var tab = document.querySelector('.sw-tab[data-sc-tab="card"]');
+      if (tab) tab.click();
+    });
+    scBoardBody.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var tr = e.target.closest('tr[data-i]'); if (!tr) return;
+      e.preventDefault();
+      scSel = Number(tr.getAttribute('data-i'));
+      var tab = document.querySelector('.sw-tab[data-sc-tab="card"]');
+      if (tab) tab.click();
+    });
+  }
+
+  var scToRoomBtn = $('#scToRoom');
+  if (scToRoomBtn) scToRoomBtn.addEventListener('click', function(){ scToRecord(false, null); });
+  var scResetBtn = $('#scReset');
+  if (scResetBtn) scResetBtn.addEventListener('click', function(){
+    scData = scCloneSeed(); scSel = 0; scRenderCard();
+    showToast('샘플 스코어를 초기화했습니다', '동타 3구간이 백카운트로 갈리는 시연 데이터입니다');
+  });
+  document.addEventListener('kronos:session', function(){ setTimeout(scFillRecord, 600); });
+
+  if ($('#scSum')) scRenderCard();
 
   /* --- join --- */
   $('#joinForm').addEventListener('submit', function(e){
@@ -5483,7 +5600,7 @@ body.adm-mode .saga__bubble{display:none !important}
       txt('ISSUED ' + fmtDate(todayStr()), 1378, 988, { size: 10, color: 'rgba(247,244,238,.46)', sans: true, align: 'right' });
       txt('kronosparkgolf.com', 1378, 1010, { size: 10, color: 'rgba(200,174,125,.5)', sans: true, align: 'right' });
 
-      txt('(사)대한프로파크골프연맹 공식 공인구 · 공식 대회 파트너', W / 2, 1044, { size: 11, weight: 500, track: 3, color: 'rgba(247,244,238,.4)', sans: true });
+      txt('(사)대한프로파크골프연맹 공식 공인구 인증 · 전국대회 운영 파트너', W / 2, 1044, { size: 11, weight: 500, track: 3, color: 'rgba(247,244,238,.4)', sans: true });
 
       if (sample){
         ctx.save();
