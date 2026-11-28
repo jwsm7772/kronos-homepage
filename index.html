@@ -710,6 +710,13 @@ section{position:relative}
 .field textarea{resize:vertical;min-height:96px;line-height:1.7}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(200,174,125,.16)}
 .contact-card .btn{width:100%;margin-top:6px}
+.contact-card .field--2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.contact-card .field--2{grid-template-columns:1fr;gap:0}}
+.contact-mem{display:none;margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#EDF5EF;border:1px solid #D6E6DA;font-size:11.4px;line-height:1.6;color:#21513A}
+.contact-mem.on{display:block}
+.contact-mem b{font-weight:800}
+.c-err{display:none;margin:0 0 10px;font-size:11.6px;line-height:1.6;color:#8A3A2A;font-weight:700}
+.c-err.on{display:block}
 
 /* ============================ FOOTER ============================ */
 .footer{background:var(--navy-deep);color:rgba(255,255,255,.62);padding:66px 0 30px;font-size:13px}
@@ -1973,6 +1980,12 @@ body.adm-on .saga__bubble{display:none !important}
 .trn-done-note.on{display:block}
 .mp-entry__dep{margin-top:4px;font-size:10.8px;color:#9b917c;line-height:1.55}
 .mp-entry__dep b{color:#6B5316;font-weight:800}
+/* 내 문의 내역 — 문의 내용·관리자 답변 */
+.mp-inq__body{margin-top:4px;color:#5d5442;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.mp-inq__ans{margin-top:7px;padding:8px 10px;border-radius:8px;background:#EDF5EF;border:1px solid #D6E6DA;font-size:11px;line-height:1.6;color:#21513A;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.mp-inq__ans b{display:block;margin-bottom:2px;font-size:10.2px;font-weight:800;color:#1E5A3A}
+.mp-inq__st--wait{background:#FDF1DE;color:#8A5A16}
+#mpInqList .mp-entry > div:first-child{flex:1 1 auto;min-width:0}
 
 .entry-fee-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#F6F2E9;border:1px solid rgba(200,174,125,.34);font-size:11.3px;color:#8b8271}
 .entry-fee-row b{font-size:12.8px;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -2063,9 +2076,44 @@ body.adm-on .saga__bubble{display:none !important}
 .adm-table .adm-dep{font-size:11.2px;color:#6B5316;font-weight:700}
 .adm-table .adm-day{font-size:11.2px;color:#5d5442;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 .adm-table .adm-fee{text-align:right;font-variant-numeric:tabular-nums}
-.adm-table--entries th,.adm-table--entries td{padding:8px 7px}
-.adm-table--entries td.tour{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.adm-table--entries th,.adm-table--entries td{padding:8px 6px}
+.adm-table--entries td.tour{max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .adm-table--entries td.tour b{display:block;overflow:hidden;text-overflow:ellipsis}
+/* 접수자 메모 — 줄바꿈 유지 · 기본 3줄 말줄임 · [더보기]로 전체 확인 */
+.adm-table--entries td.adm-memo{white-space:normal;width:220px;min-width:170px;max-width:230px;word-break:break-word;overflow-wrap:anywhere}
+.adm-memo__txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;max-height:4.6em;font-size:11.2px;line-height:1.52;color:#4A5766}
+.adm-memo__txt.is-open{display:block;-webkit-line-clamp:none;max-height:none;overflow:visible}
+.adm-memo__more{display:inline-block;margin-top:4px;padding:0;border:0;background:none;font-size:10.4px;font-weight:800;color:#1E5A3A;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.adm-memo__more:hover{color:#8A5A16}
+.adm-memo__none{color:#9b917c}
+/* 문의 관리 — 문의 카드 + 바로 답변 */
+.adm-inq{display:flex;flex-direction:column;gap:10px;padding:12px}
+.adm-inq__item{padding:12px 13px;border:1px solid rgba(13,27,42,.1);border-radius:12px;background:#fff}
+.adm-inq__item.is-pending{border-left:3px solid #C8AE7D;background:#FEFCF7}
+.adm-inq__hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.adm-inq__no{font-size:10.8px;font-weight:800;color:#9b917c;font-variant-numeric:tabular-nums}
+.adm-inq__cat{padding:2px 8px;border-radius:999px;background:#FBF3E3;color:#6B5316;font-size:10.4px;font-weight:800}
+.adm-inq__mem{padding:2px 7px;border-radius:999px;background:#EDF0F7;color:#2F4664;font-size:10.2px;font-weight:800}
+.adm-inq__guest{padding:2px 7px;border-radius:999px;background:#F1EEE7;color:#7A7263;font-size:10.2px;font-weight:800}
+.adm-inq__st{padding:2px 8px;border-radius:999px;font-size:10.4px;font-weight:800}
+.adm-inq__st--wait{background:#FDF1DE;color:#8A5A16}
+.adm-inq__st--done{background:#EDF5EF;color:#1E5A3A}
+.adm-inq__date{margin-left:auto;font-size:10.8px;color:#9b917c;font-variant-numeric:tabular-nums}
+.adm-inq__ttl{margin:2px 0 0;font-size:12.8px;font-weight:800;color:#0D1B2A;line-height:1.45;word-break:break-word;overflow-wrap:anywhere}
+.adm-inq__meta{margin-top:3px;font-size:11px;color:#8b8271;line-height:1.55;word-break:break-word}
+.adm-inq__body{margin-top:7px;padding:9px 11px;border-radius:9px;background:#F8F5EE;font-size:11.8px;line-height:1.65;color:#3B4A5A;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-height:168px;overflow:auto}
+.adm-inq__ans{margin-top:8px;padding:9px 11px;border-radius:9px;background:#EDF5EF;border:1px solid #D6E6DA;font-size:11.6px;line-height:1.65;color:#21513A;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.adm-inq__ans b{display:block;margin-bottom:3px;font-size:10.6px;font-weight:800;color:#1E5A3A}
+.adm-inq__form{margin-top:9px}
+.adm-inq__form textarea{width:100%;min-height:62px;resize:vertical;padding:9px 11px;border:1px solid rgba(13,27,42,.16);border-radius:9px;background:#fff;font-family:var(--sans);font-size:11.8px;line-height:1.6;color:var(--ink)}
+.adm-inq__form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,174,125,.16)}
+.adm-inq__acts{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
+.adm-inq__save{height:30px;padding:0 13px;border-radius:8px;background:linear-gradient(135deg,#1F5E3D,#2C7A50);color:#fff;font-size:11.4px;font-weight:800;transition:.16s}
+.adm-inq__save:hover{filter:brightness(1.07)}
+.adm-inq__save:disabled{opacity:.5}
+.adm-inq__clear{height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(13,27,42,.16);background:#fff;color:#8A5A16;font-size:11.2px;font-weight:700}
+.adm-inq__clear[data-confirm="1"]{background:#8A5A16;color:#fff;border-color:#8A5A16}
+.adm-inq__msg{font-size:11px;font-weight:700;color:#8A3A2A}
 
 .adm-bank{flex:none;display:none;padding:11px 16px 13px;background:#fff;border-bottom:1px solid rgba(13,27,42,.08)}.adm-bank.on{display:block}
 .adm-bank__drop{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 13px;border:1.5px dashed rgba(200,174,125,.8);border-radius:12px;background:#FBF7EE;font-size:11.6px;line-height:1.6;color:#7a6a4a}
@@ -2776,8 +2824,12 @@ body.adm-on .saga__bubble{display:none !important}
       <div class="contact-card rv">
         <h3>문의하기</h3>
         <p>영업일 기준 1~2일 내에 답변드립니다.</p>
-        <form id="contactForm">
-          <div class="field"><label for="cName">이름</label><input id="cName" type="text" placeholder="이름을 입력해 주세요" required /></div>
+        <form id="contactForm" novalidate>
+          <div class="field"><label for="cName">이름</label><input id="cName" type="text" maxlength="60" placeholder="이름을 입력해 주세요" required /></div>
+          <div class="field--2">
+            <div class="field"><label for="cPhone">연락처</label><input id="cPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" required /></div>
+            <div class="field"><label for="cEmail">이메일 <em class="opt">선택</em></label><input id="cEmail" type="email" maxlength="120" placeholder="답변 받을 메일" /></div>
+          </div>
           <div class="field"><label for="cType">문의 유형</label>
             <select id="cType">
               <option>제품 구매 문의</option>
@@ -2786,8 +2838,11 @@ body.adm-on .saga__bubble{display:none !important}
               <option>기타</option>
             </select>
           </div>
-          <div class="field"><label for="cBody">문의 내용</label><textarea id="cBody" placeholder="문의 내용을 적어 주세요" required></textarea></div>
-          <button class="btn btn--dark" type="submit">문의 접수하기</button>
+          <div class="field"><label for="cTitle">제목 <em class="opt">선택</em></label><input id="cTitle" type="text" maxlength="200" placeholder="한 줄로 요약해 주세요" /></div>
+          <div class="field"><label for="cBody">문의 내용</label><textarea id="cBody" maxlength="4000" placeholder="문의 내용을 적어 주세요" required></textarea></div>
+          <p class="contact-mem" id="cMemberNote">로그인 회원으로 접수됩니다 — 답변은 <b>마이페이지 · 내 문의 내역</b>에서 바로 확인하실 수 있습니다.</p>
+          <p class="c-err" id="cErr" role="alert"></p>
+          <button class="btn btn--dark" type="submit" id="cSubmit">문의 접수하기</button>
         </form>
       </div>
     </div>
@@ -3151,6 +3206,10 @@ body.adm-on .saga__bubble{display:none !important}
         <div class="mp-entries__hd"><b>내 대회 접수 내역</b><span id="mpEntryCount">0 건</span></div>
         <div id="mpEntryList"></div>
       </div>
+      <div class="mp-entries" id="mpInquiries">
+        <div class="mp-entries__hd"><b>내 문의 내역</b><span id="mpInqCount">0 건</span></div>
+        <div id="mpInqList"></div>
+      </div>
       <p class="auth-note"><b>회원 정보 저장</b>회원 정보는 크로노스 회원 서버(Supabase)에 안전하게 저장됩니다.</p>
       <div style="margin-top:14px"><button class="auth-submit" type="button" data-authclose="1">쇼핑 계속하기</button></div>
       <button class="auth-logout" type="button" data-mem="logout">로그아웃</button>
@@ -3338,6 +3397,7 @@ body.adm-on .saga__bubble{display:none !important}
     <button type="button" class="adm-tool" id="admEditToggle" aria-pressed="false" title="문구 편집 모드를 켜고 끕니다 — 켜야만 홈페이지 문구가 수정됩니다"><span class="adm-ico" aria-hidden="true">✏️</span>문구 편집<span class="adm-switch" aria-hidden="true">OFF</span></button>
     <button type="button" class="adm-tool" id="admMembers" title="가입 회원 전체 명단 · 엑셀(CSV) 다운로드"><span class="adm-ico" aria-hidden="true">👥</span>회원 명단 · 엑셀</button>
     <button type="button" class="adm-tool" id="admEntries" title="전국대회 접수자 전체 명단 · 엑셀(CSV) 다운로드"><span class="adm-ico" aria-hidden="true">🏆</span>대회 접수 명단</button>
+    <button type="button" class="adm-tool" id="admInquiries" title="고객 문의 확인 · 답변 등록"><span class="adm-ico" aria-hidden="true">💬</span>문의 관리</button>
     <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경"><span class="adm-ico" aria-hidden="true">🔑</span>비밀번호 변경</button>
     <button type="button" class="adm-undo" id="admUndo" hidden>원래대로</button>
     <button type="button" class="adm-save" id="admSave" hidden disabled>모두 저장</button>
@@ -3356,9 +3416,15 @@ body.adm-on .saga__bubble{display:none !important}
     <div class="adm-data__tabs" role="tablist" aria-label="관리자 명단 선택">
       <button type="button" role="tab" data-adm-tab="members" aria-selected="true">회원 명단</button>
       <button type="button" role="tab" data-adm-tab="entries" aria-selected="false">대회 접수 명단</button>
+      <button type="button" role="tab" data-adm-tab="inquiries" aria-selected="false">문의 관리</button>
     </div>
     <input id="admDataSearch" type="search" placeholder="이름 · 연락처 · 소속 검색" aria-label="명단 검색" />
     <select id="admTourFilter" aria-label="대회 선택" hidden><option value="">전체 대회</option></select>
+    <select id="admInqFilter" aria-label="문의 상태" hidden>
+      <option value="">전체 문의</option>
+      <option value="pending">답변 대기</option>
+      <option value="answered">답변 완료</option>
+    </select>
     <span class="adm-data__count" id="admDataCount">—</span>
     <button type="button" class="adm-data__expire" id="admExpire" hidden title="접수 후 48시간이 지나도록 입금이 확인되지 않은 건을 미입금 자동취소로 정리합니다">48시간 미입금 자동취소 실행</button>
     <span class="adm-data__expire-hint" id="admExpireHint" hidden>매일 자동 점검 연동 가능(SQL pg_cron 예시 참고)</span>
@@ -4174,7 +4240,7 @@ body.adm-on .saga__bubble{display:none !important}
     setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
   }
 
-  var adminData = { tab: 'members', members: [], entries: [], query: '', tour: '', note: '' };
+  var adminData = { tab: 'members', members: [], entries: [], inquiries: [], query: '', tour: '', inq: '', inqPending: 0, inqAnswered: 0, note: '' };
 
   function localMemberRows(){
     var m = null;
@@ -4202,11 +4268,13 @@ body.adm-on .saga__bubble{display:none !important}
 
   function openAdmData(tab){
     if (!adminOn) return;
-    adminData.tab = (tab === 'entries') ? 'entries' : 'members';
+    adminData.tab = (tab === 'entries' || tab === 'inquiries') ? tab : 'members';
     adminData.query = '';
     adminData.tour = '';
+    adminData.inq = '';
     var se = $('#admDataSearch'); if (se) se.value = '';
     var tf = $('#admTourFilter'); if (tf) tf.value = '';
+    var inf = $('#admInqFilter'); if (inf) inf.value = '';
     var m = $('#admData'), sc = $('#admDataScrim');
     if (!m) return;
     m.classList.add('on');
@@ -4222,28 +4290,32 @@ body.adm-on .saga__bubble{display:none !important}
     closeBankPanel();
   }
   function paintAdmChrome(){
-    var isM = adminData.tab === 'members';
+    var tab = adminData.tab;
+    var isM = tab === 'members', isI = tab === 'inquiries', isE = !isM && !isI;
     var title = $('#admDataTitle'), sub = $('#admDataSub'), tf = $('#admTourFilter'), se = $('#admDataSearch');
-    if (title) title.textContent = isM ? '회원 명단' : '대회 접수 명단';
-    if (sub) sub.textContent = isM ? 'KRONOS ADMIN · MEMBERS' : 'KRONOS ADMIN · CHAMPIONSHIP ENTRIES';
+    var inf = $('#admInqFilter');
+    if (title) title.textContent = isM ? '회원 명단' : (isI ? '문의 관리' : '대회 접수 명단');
+    if (sub) sub.textContent = isM ? 'KRONOS ADMIN · MEMBERS' : (isI ? 'KRONOS ADMIN · CUSTOMER INQUIRIES' : 'KRONOS ADMIN · CHAMPIONSHIP ENTRIES');
     $$('[data-adm-tab]').forEach(function(t){
       t.setAttribute('aria-selected', t.getAttribute('data-adm-tab') === adminData.tab ? 'true' : 'false');
     });
-    if (tf) tf.hidden = isM;
-    if (se) se.placeholder = isM ? '이름 · 연락처 · 소속 검색' : '이름 · 연락처 · 대회명 검색';
+    if (tf) tf.hidden = !isE;
+    if (inf) inf.hidden = !isI;
+    if (se) se.placeholder = isM ? '이름 · 연락처 · 소속 검색'
+      : (isI ? '이름 · 연락처 · 제목 · 문의 내용 검색' : '이름 · 연락처 · 대회명 · 메모 검색');
     var bankBtn = $('#admBankMatch');
-    if (bankBtn) bankBtn.hidden = isM;
+    if (bankBtn) bankBtn.hidden = !isE;
     var modal = $('#admData');
     if (modal) modal.classList.toggle('is-entries', !isM);
     var expBtn = $('#admExpire'), expHint = $('#admExpireHint');
-    if (expBtn) expBtn.hidden = isM;
-    if (expHint) expHint.hidden = isM;
+    if (expBtn) expBtn.hidden = !isE;
+    if (expHint) expHint.hidden = !isE;
     var capPanel = $('#admCapPanel');
-    if (capPanel) capPanel.hidden = isM;
-    if (isM) closeBankPanel();
+    if (capPanel) capPanel.hidden = !isE;
+    if (!isE) closeBankPanel();
     var notify = $('#admNotify');
-    if (notify) notify.classList.toggle('on', !isM);
-    if (!isM) paintNotifyPhone();
+    if (notify) notify.classList.toggle('on', isE);
+    if (isE) paintNotifyPhone();
     var noteEl = $('#admDataNote');
     if (noteEl){
       noteEl.innerHTML = adminData.note || '';
@@ -4260,6 +4332,7 @@ body.adm-on .saga__bubble{display:none !important}
     admNote('');
     paintAdmChrome();
     if (tab === 'entries') return loadAdmEntries();
+    if (tab === 'inquiries') return loadAdmInquiries();
     return loadAdmMembers();
   }
   function loadAdmMembers(){
@@ -4338,6 +4411,137 @@ body.adm-on .saga__bubble{display:none !important}
     if (e.refund_agreed == null) e.refund_agreed = false;
     return e;
   }
+
+  /* ---------------- 문의 관리 (고객 문의 ↔ 관리자 답변) ---------------- */
+  function inqNote(){
+    var pend = (adminData.inquiries || []).filter(function(x){ return x.status !== 'answered'; }).length;
+    adminData.inqPending = pend;
+    admNote(pend > 0
+      ? '<b>답변 대기 ' + pend + '건</b> — 답변을 입력하고 <b>[답변 저장]</b>을 누르면 접수자의 마이페이지 · 내 문의 내역에 바로 표시됩니다.'
+      : ((adminData.inquiries || []).length ? '모든 문의에 답변을 마쳤습니다 — 접수자에게 바로 표시됩니다.' : ''));
+    paintAdmChrome();
+  }
+  function loadAdmInquiries(){
+    if (!adminHash) return Promise.resolve();
+    var body = $('#admDataBody');
+    if (body) body.innerHTML = '<div class="adm-empty">문의를 불러오는 중…</div>';
+    return rpc('kronos_admin_list_inquiries', { p_password: adminHash }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        adminData.inquiries = Array.isArray(d.inquiries) ? d.inquiries : [];
+        adminData.inqAnswered = Number(d.answered_count || 0);
+        inqNote();
+        renderAdmData();
+        return;
+      }
+      adminData.inquiries = [];
+      if (d.error === 'DENIED'){
+        admNote('<b>DB가 관리자 비밀번호를 거부했습니다.</b> 관리자 모드를 다시 열어 비밀번호를 확인해 주세요.');
+      } else if (r.status === 404 || r.status === 400){
+        admNote('<b>DB에 문의 함수가 아직 없습니다.</b> Supabase SQL Editor에서 <code>supabase/add_inquiries.sql</code>을 한 번 실행해 주세요. 실행하면 홈페이지 문의 폼과 이 화면이 바로 연결됩니다.');
+      } else if (r.offline){
+        admNote('<b>회원 서버에 연결할 수 없습니다.</b> 네트워크를 확인한 뒤 다시 열어 주세요.');
+      } else {
+        admNote('<b>문의 목록을 불러오지 못했습니다.</b> 잠시 후 다시 시도해 주세요.');
+      }
+      paintAdmChrome();
+      renderAdmData();
+    });
+  }
+  function inqBadge(status){
+    return status === 'answered'
+      ? '<span class="adm-inq__st adm-inq__st--done">답변 완료</span>'
+      : '<span class="adm-inq__st adm-inq__st--wait">답변 대기</span>';
+  }
+  function renderAdmInquiries(){
+    var body = $('#admDataBody');
+    if (!body) return;
+    var q = norm(adminData.query).toLowerCase();
+    var flt = adminData.inq || '';
+    var all = adminData.inquiries || [];
+    var list = all.filter(function(x){
+      if (flt === 'pending' && x.status === 'answered') return false;
+      if (flt === 'answered' && x.status !== 'answered') return false;
+      return matchQuery(x, ['author_name', 'author_phone', 'author_email', 'title', 'content', 'category'], q);
+    });
+    var cnt = $('#admDataCount');
+    if (cnt) cnt.textContent = list.length + '건' + (list.length !== all.length ? ' / 전체 ' + all.length + '건' : '');
+    if (!list.length){
+      body.innerHTML = '<div class="adm-empty"><b>' + (all.length ? '조건에 맞는 문의가 없습니다' : '아직 접수된 문의가 없습니다') + '</b>' +
+        (all.length ? '상태 필터를 [전체 문의]로 바꾸거나 검색어를 지워 보세요.'
+                    : '홈페이지 [고객지원 · 문의]의 문의하기 폼으로 접수된 내용이 여기에 표시됩니다.') + '</div>';
+      return;
+    }
+    body.innerHTML = '<div class="adm-inq">' + list.map(function(x){
+      var answered = x.status === 'answered';
+      return '<article class="adm-inq__item' + (answered ? '' : ' is-pending') + '" data-inq-id="' + aesc(x.id) + '">' +
+        '<div class="adm-inq__hd">' +
+          '<span class="adm-inq__no">#' + aesc(x.id) + '</span>' +
+          '<span class="adm-inq__cat">' + aesc(x.category || '기타') + '</span>' +
+          (x.is_member ? '<span class="adm-inq__mem">회원</span>' : '<span class="adm-inq__guest">비회원</span>') +
+          inqBadge(x.status) +
+          '<span class="adm-inq__date">' + aesc(admDate(x.created_at, true)) + '</span>' +
+        '</div>' +
+        '<p class="adm-inq__ttl">' + aesc(x.title || '(제목 없음)') + '</p>' +
+        '<div class="adm-inq__meta">' + aesc(x.author_name || '—') + ' · ' + aesc(fmtTel(x.author_phone)) +
+          (x.author_email ? ' · ' + aesc(x.author_email) : '') + '</div>' +
+        '<div class="adm-inq__body">' + aesc(x.content || '') + '</div>' +
+        (answered && x.answer
+          ? '<div class="adm-inq__ans"><b>보낸 답변' + (x.answered_at ? ' · ' + aesc(admDate(x.answered_at, true)) : '') + '</b>' + aesc(x.answer) + '</div>'
+          : '') +
+        '<div class="adm-inq__form">' +
+          '<textarea rows="3" maxlength="4000" data-inq-answer placeholder="답변을 입력해 주세요 — 저장하면 접수자의 마이페이지 · 내 문의 내역에 바로 표시됩니다">' + aesc(x.answer || '') + '</textarea>' +
+          '<div class="adm-inq__acts">' +
+            '<button type="button" class="adm-inq__save" data-inq-save="' + aesc(x.id) + '">' + (answered ? '답변 수정 저장' : '답변 저장') + '</button>' +
+            (answered ? '<button type="button" class="adm-inq__clear" data-inq-clear="' + aesc(x.id) + '">답변 삭제</button>' : '') +
+            '<span class="adm-inq__msg" hidden></span>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('') + '</div>';
+  }
+  function saveInqReply(id, answer, btn, clear){
+    var card = btn && btn.closest ? btn.closest('.adm-inq__item') : null;
+    var msg = card ? card.querySelector('.adm-inq__msg') : null;
+    var done = function(){ if (btn) btn.disabled = false; };
+    var fail = function(text){
+      done();
+      if (msg){ msg.hidden = false; msg.textContent = text; }
+    };
+    if (!adminHash){ return; }
+    if (btn) btn.disabled = true;
+    rpc('kronos_admin_reply_inquiry', { p_password: adminHash, p_id: Number(id), p_answer: clear ? '' : answer }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok && d.inquiry){
+        (adminData.inquiries || []).forEach(function(x){
+          if (String(x.id) !== String(id)) return;
+          x.status = d.inquiry.status;
+          x.answer = d.inquiry.answer || '';
+          x.answered_at = d.inquiry.answered_at || null;
+        });
+        inqNote();
+        renderAdmData();
+        toast(clear ? '답변을 삭제했습니다' : '답변을 저장했습니다',
+          clear ? '이 문의는 다시 답변 대기로 바뀌었습니다'
+                : '접수자의 마이페이지 · 내 문의 내역에 바로 표시됩니다');
+        return;
+      }
+      if (d.error === 'DENIED'){
+        fail('관리자 비밀번호가 거부되었습니다 — 다시 로그인해 주세요');
+        toast('답변을 저장하지 못했습니다', 'DB가 관리자 비밀번호를 거부했습니다');
+        return;
+      }
+      if (d.error === 'NOT_FOUND'){ fail('문의를 찾을 수 없습니다'); toast('문의를 찾을 수 없습니다', '목록을 새로 불러온 뒤 다시 시도해 주세요'); return; }
+      if (r.offline || r.status === 404 || r.status === 400 || r.status === 0){
+        fail('지금은 저장할 수 없습니다 (연결·SQL 설치 확인)');
+        toast('답변을 저장하지 못했습니다', 'supabase/add_inquiries.sql 설치와 네트워크를 확인해 주세요');
+        return;
+      }
+      fail('저장하지 못했습니다');
+      toast('답변을 저장하지 못했습니다', '잠시 후 다시 시도해 주세요');
+    }).catch(function(){ fail('저장하지 못했습니다'); toast('답변을 저장하지 못했습니다', '잠시 후 다시 시도해 주세요'); });
+  }
+
   function payBadgeOf(status){
     var map = {
       pending:        ['pay-badge--pending',  '입금대기'],
@@ -4710,6 +4914,7 @@ body.adm-on .saga__bubble{display:none !important}
     if (!body) return;
     var q = norm(adminData.query).toLowerCase();
     var cnt = $('#admDataCount');
+    if (adminData.tab === 'inquiries'){ renderAdmInquiries(); return; }
     if (adminData.tab === 'members'){
       var all = adminData.members || [];
       var rows = all.filter(function(m){ return matchQuery(m, ['name','phone','club','region','email'], q); });
@@ -4747,7 +4952,7 @@ body.adm-on .saga__bubble{display:none !important}
     var ea = adminData.entries || [];
     var er = ea.filter(function(e){
       if (adminData.tour && String(e.tournament_name || '') !== adminData.tour) return false;
-      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category','play_date','depositor_name'], q);
+      return matchQuery(e, ['member_name','member_phone','member_club','tournament_name','division','category','play_date','depositor_name','memo'], q);
     });
     if (cnt) cnt.textContent = er.length + '건' + (er.length !== ea.length ? ' / 전체 ' + ea.length + '건' : '');
     if (!er.length){
@@ -4757,11 +4962,13 @@ body.adm-on .saga__bubble{display:none !important}
       return;
     }
     body.innerHTML = '<table class="adm-table adm-table--entries"><thead><tr>' +
-      ['접수번호','대회명','부문','종목','참가 일차','이름','연락처','소속클럽','입금자명','참가비','입금·환불','처리','입금확인','접수상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+      ['접수번호','대회명','부문','종목','참가 일차','이름','연락처','소속클럽','메모','입금자명','참가비','입금·환불','처리','입금확인','접수상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
       '</tr></thead><tbody>' + er.map(function(e){
         var off = String(e.id).indexOf('local-') === 0;
         var pay = e.payment_status || 'pending';
         var canceled = e.status === '취소';
+        var memo = String(e.memo == null ? '' : e.memo).replace(/\r\n?/g, '\n').trim();
+        var memoLong = memo.length > 60 || memo.indexOf('\n') > -1;
         var act;
         if (canceled && pay === 'refund_pending'){
           act = '<button type="button" class="adm-pay__btn adm-pay__btn--back" data-pay-toggle="' + aesc(e.id) + '" data-pay-next="refunded">환불완료</button>';
@@ -4777,13 +4984,17 @@ body.adm-on .saga__bubble{display:none !important}
         var paidAt = pay === 'refunded' ? (e.refunded_at || e.paid_at) : e.paid_at;
         return '<tr>' +
           '<td class="num">' + (off ? '—' : aesc(e.id)) + '</td>' +
-          '<td class="tour"><b>' + aesc(e.tournament_name || '—') + '</b>' +
+          '<td class="tour"><b>' + aesc(e.tournament_name || '—') + '</b></td>' +
           '<td>' + aesc(e.division || '—') + '</td>' +
           '<td>' + aesc(e.category || '—') + '</td>' +
           '<td class="adm-day">' + aesc(e.play_date || '—') + '</td>' +
           '<td>' + aesc(e.member_name || '—') + '</td>' +
           '<td>' + aesc(fmtTel(e.member_phone)) + '</td>' +
           '<td>' + aesc(e.member_club || '—') + '</td>' +
+          '<td class="adm-memo">' + (memo
+            ? '<div class="adm-memo__txt" title="' + aesc(memo) + '">' + aesc(memo) + '</div>' +
+              (memoLong ? '<button type="button" class="adm-memo__more" data-memo-toggle aria-expanded="false">더보기</button>' : '')
+            : '<span class="adm-memo__none">—</span>') + '</td>' +
           '<td class="adm-dep">' + aesc(e.depositor_name || '—') + '</td>' +
           '<td class="adm-fee">' + (e.entry_fee == null ? '—' : aesc(wonKrw(e.entry_fee))) + '</td>' +
           '<td>' + payBadgeOf(pay) + '</td>' +
@@ -4795,6 +5006,20 @@ body.adm-on .saga__bubble{display:none !important}
       }).join('') + '</tbody></table>';
   }
   function admDownload(){
+    if (adminData.tab === 'inquiries'){
+      var iq = adminData.inquiries || [];
+      if (!iq.length){ toast('내려받을 문의가 없습니다', '문의 목록을 불러온 뒤 다시 시도해 주세요'); return; }
+      var irows = iq.map(function(x){
+        return [x.id, admDate(x.created_at, true), x.author_name || '', fmtTel(x.author_phone),
+                x.author_email || '', x.category || '', x.title || '', x.content || '',
+                x.status === 'answered' ? '답변완료' : '답변대기', x.answer || '',
+                x.answered_at ? admDate(x.answered_at, true) : ''];
+      });
+      downloadCSV('크로노스_문의_' + ymdNow() + '.csv',
+        ['번호','접수일시','이름','연락처','이메일','유형','제목','문의내용','상태','답변','답변일시'], irows);
+      toast('문의 ' + irows.length + '건을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
+      return;
+    }
     if (adminData.tab === 'members'){
       var ms = adminData.members || [];
       if (!ms.length){ toast('내려받을 회원이 없습니다', '명단을 불러온 뒤 다시 시도해 주세요'); return; }
@@ -4818,6 +5043,7 @@ body.adm-on .saga__bubble{display:none !important}
               e.tournament_date || '', e.division || '', e.category || '',
               e.play_date || '',
               e.member_name || '', fmtTel(e.member_phone), e.member_club || '',
+              String(e.memo || '').replace(/\r\n?/g, '\n').trim(),
               e.depositor_name || '', e.entry_fee == null ? '' : e.entry_fee,
               payLabel[pay] || pay, stamp ? admDate(stamp, true) : '',
               e.refund_agreed ? '동의' : '미동의',
@@ -4825,7 +5051,7 @@ body.adm-on .saga__bubble{display:none !important}
               e.cancelled_at ? admDate(e.cancelled_at, true) : ''];
     });
     downloadCSV('크로노스_대회접수명단_' + ymdNow() + '.csv',
-      ['접수번호','대회명','대회일','부문','종목','참가 일차','이름','연락처','소속클럽','입금자명','참가비','입금·환불상태','입금확인일시','환불규정동의','접수상태','접수일','취소일'], erows);
+      ['접수번호','대회명','대회일','부문','종목','참가 일차','이름','연락처','소속클럽','메모','입금자명','참가비','입금·환불상태','입금확인일시','환불규정동의','접수상태','접수일','취소일'], erows);
     toast('대회 접수 명단 ' + erows.length + '건을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
   }
 
@@ -5303,16 +5529,20 @@ body.adm-on .saga__bubble{display:none !important}
   function wireAdminData(){
     var mb = $('#admMembers'); if (mb) mb.addEventListener('click', function(){ openAdmData('members'); });
     var eb = $('#admEntries'); if (eb) eb.addEventListener('click', function(){ openAdmData('entries'); });
+    var ib = $('#admInquiries'); if (ib) ib.addEventListener('click', function(){ openAdmData('inquiries'); });
     var pb = $('#admPwChange'); if (pb) pb.addEventListener('click', openPwModal);
     var dc = $('#admDataClose'); if (dc) dc.addEventListener('click', closeAdmData);
     var ds = $('#admDataScrim'); if (ds) ds.addEventListener('click', closeAdmData);
     $$('[data-adm-tab]').forEach(function(t){
       t.addEventListener('click', function(){
-        adminData.tab = t.getAttribute('data-adm-tab') === 'entries' ? 'entries' : 'members';
+        var k = t.getAttribute('data-adm-tab');
+        adminData.tab = (k === 'entries' || k === 'inquiries') ? k : 'members';
         adminData.query = '';
         adminData.tour = '';
+        adminData.inq = '';
         var se = $('#admDataSearch'); if (se) se.value = '';
         var tf = $('#admTourFilter'); if (tf) tf.value = '';
+        var inf = $('#admInqFilter'); if (inf) inf.value = '';
         paintAdmChrome();
         loadAdmData(adminData.tab);
       });
@@ -5321,11 +5551,52 @@ body.adm-on .saga__bubble{display:none !important}
     if (se) se.addEventListener('input', function(){ adminData.query = se.value; renderAdmData(); });
     var tf = $('#admTourFilter');
     if (tf) tf.addEventListener('change', function(){ adminData.tour = tf.value; renderAdmData(); if (tf.value) loadAdmCap(tf.value); });
+    var inf = $('#admInqFilter');
+    if (inf) inf.addEventListener('change', function(){ adminData.inq = inf.value; renderAdmData(); });
     var dl = $('#admDataDownload'); if (dl) dl.addEventListener('click', admDownload);
 
     /* 대회 접수 명단 — 입금확인/대기전환/환불완료 버튼 */
     var body = $('#admDataBody');
     if (body) body.addEventListener('click', function(e){
+      var sv = e.target.closest ? e.target.closest('[data-inq-save]') : null;
+      if (sv){
+        var card = sv.closest('.adm-inq__item');
+        var ta = card ? card.querySelector('[data-inq-answer]') : null;
+        var txt = ta ? ta.value.trim() : '';
+        if (!txt){
+          var m = card ? card.querySelector('.adm-inq__msg') : null;
+          if (m){ m.hidden = false; m.textContent = '답변 내용을 입력해 주세요'; }
+          if (ta) ta.focus();
+          return;
+        }
+        saveInqReply(sv.getAttribute('data-inq-save'), txt, sv, false);
+        return;
+      }
+      var cl = e.target.closest ? e.target.closest('[data-inq-clear]') : null;
+      if (cl){
+        if (cl.getAttribute('data-confirm') !== '1'){
+          cl.setAttribute('data-confirm', '1');
+          cl.textContent = '한 번 더 누르면 답변 삭제';
+          setTimeout(function(){
+            if (!cl.parentNode) return;
+            cl.setAttribute('data-confirm', '0');
+            cl.textContent = '답변 삭제';
+          }, 5000);
+          return;
+        }
+        saveInqReply(cl.getAttribute('data-inq-clear'), '', cl, true);
+        return;
+      }
+      var m = e.target.closest ? e.target.closest('[data-memo-toggle]') : null;
+      if (m){
+        var cell = m.closest('.adm-memo'), txt = cell ? cell.querySelector('.adm-memo__txt') : null;
+        if (txt){
+          var open = txt.classList.toggle('is-open');
+          m.textContent = open ? '접기' : '더보기';
+          m.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        return;
+      }
       var b = e.target.closest ? e.target.closest('[data-pay-toggle]') : null;
       if (!b) return;
       setEntryPayment(b.getAttribute('data-pay-toggle'), b.getAttribute('data-pay-next'), b);
@@ -5382,6 +5653,7 @@ body.adm-on .saga__bubble{display:none !important}
     config: { url: BASE, key: KEY },
     state: state,
     adminHashDefault: ADMIN_HASH,
+    rpc: rpc,
     hashPassword: hashPassword,
     signup: signup,
     login: login,
@@ -5884,11 +6156,127 @@ body.adm-on .saga__bubble{display:none !important}
     showToast('참가 접수가 완료되었습니다', '시안용 화면입니다 — 실제 접수는 대회 공고와 함께 오픈됩니다');
   });
 
-  /* --- contact --- */
+  /* --- contact · 문의 접수 (DB kronos_inquiry_submit / 연결 안 되면 이 브라우저 저장) --- */
+  var INQ_KEY = 'kronos_inquiries_v1';
+  function inqSession(){
+    try {
+      var s = readJSON(localStorage, SESSION_KEY) || readJSON(sessionStorage, SESSION_KEY);
+      return (s && (s.phone || s.id)) ? s : null;
+    } catch (e) { return null; }
+  }
+  function inqLocalRead(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(INQ_KEY) || 'null');
+      return raw && Array.isArray(raw.items) ? raw.items : (Array.isArray(raw) ? raw : []);
+    } catch (e) { return []; }
+  }
+  function inqLocalSave(o){
+    try {
+      var items = inqLocalRead();
+      items.unshift(o);
+      localStorage.setItem(INQ_KEY, JSON.stringify({ v: 1, items: items }));
+    } catch (e) {}
+  }
+  function prettyPhone(v){
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(v || '').trim();
+  }
+  function contactErr(msg){
+    var el = $('#cErr');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('on', !!msg);
+  }
+  /* 로그인 상태면 이름·연락처·이메일을 자동으로 채웁니다. */
+  function contactPrefill(){
+    var s = inqSession(), note = $('#cMemberNote');
+    if (!s){ if (note) note.classList.remove('on'); return; }
+    var nm = $('#cName'), ph = $('#cPhone'), em = $('#cEmail');
+    if (nm && !nm.value.trim()) nm.value = s.name || '';
+    if (ph && !ph.value.trim()) ph.value = prettyPhone(s.phone || s.id || '');
+    if (em && !em.value.trim()) em.value = s.email || '';
+    if (note) note.classList.add('on');
+  }
+  document.addEventListener('kronos:session', contactPrefill);
+  setTimeout(contactPrefill, 0);   /* 이 블록 뒤쪽에서 세션·키가 준비된 다음 실행 */
+  /* 입력을 다시 시작하면 이전 오류 안내를 지웁니다. */
+  ['#cName', '#cPhone', '#cEmail', '#cBody'].forEach(function(sel){
+    var el = $(sel);
+    if (el) el.addEventListener('input', function(){ contactErr(''); });
+  });
+
   $('#contactForm').addEventListener('submit', function(e){
     e.preventDefault();
-    showToast('문의가 접수되었습니다', '정식 오픈 전까지는 시안용 접수 화면입니다');
-    e.target.reset();
+    var form = this;
+    var name  = ($('#cName').value || '').trim();
+    var phone = digits($('#cPhone').value || '');
+    var email = ($('#cEmail').value || '').trim();
+    var cat   = ($('#cType').value || '기타').trim();
+    var title = ($('#cTitle').value || '').trim();
+    var body  = ($('#cBody').value || '').trim();
+
+    contactErr('');
+    if (!name){ contactErr('이름을 입력해 주세요'); $('#cName').focus(); return; }
+    if (phone.length < 9 || phone.length > 11){ contactErr('연락처를 정확히 입력해 주세요 (010-0000-0000)'); $('#cPhone').focus(); return; }
+    if (email && !isEmail(email)){ contactErr('이메일 형식을 확인해 주세요'); $('#cEmail').focus(); return; }
+    if (body.length < 5){ contactErr('문의 내용을 5자 이상 적어 주세요'); $('#cBody').focus(); return; }
+
+    var btn = $('#cSubmit'), label = btn ? btn.textContent : '';
+    if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
+    var done = function(){ if (btn){ btn.disabled = false; btn.textContent = label; } };
+    var s = inqSession();
+
+    var cleared = function(){
+      form.reset();
+      contactPrefill();
+      try { document.dispatchEvent(new CustomEvent('kronos:inquiry')); } catch (err) {}
+    };
+    var saveLocal = function(){
+      done();
+      inqLocalSave({
+        id: 'local-' + Date.now(), author_name: name, author_phone: phone, author_email: email,
+        category: cat, title: title || body.slice(0, 60), content: body,
+        status: 'pending', answer: '', answered_at: null,
+        created_at: new Date().toISOString(), is_member: !!s, local: true
+      });
+      cleared();
+      showToast('문의를 이 브라우저에 저장했습니다',
+        '지금은 회원 서버에 연결할 수 없습니다 · supabase/add_inquiries.sql 을 실행하면 DB로 접수됩니다');
+    };
+
+    var api = window.KronosDB && window.KronosDB.rpc;
+    if (!api){ saveLocal(); return; }
+
+    api('kronos_inquiry_submit', {
+      p_name: name, p_phone: phone, p_email: email, p_category: cat,
+      p_title: title, p_content: body,
+      p_member_phone: s ? digits(s.phone || s.id || '') : null,
+      p_pw_hash: s ? String(s.hash || '') : null
+    }).then(function(r){
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        done();
+        cleared();
+        showToast('문의가 접수되었습니다', s
+          ? '답변은 마이페이지 · 내 문의 내역에서 확인하실 수 있습니다'
+          : '영업일 기준 1~2일 안에 남겨 주신 연락처로 안내드립니다');
+        return;
+      }
+      if (d.error === 'DUPLICATE'){
+        done();
+        showToast('이미 접수된 문의입니다', '같은 내용이 1분 안에 접수되어 한 건으로 처리했습니다');
+        return;
+      }
+      if (d.error === 'CONTENT_REQUIRED'){ done(); contactErr('문의 내용을 입력해 주세요'); return; }
+      if (d.error === 'NAME_REQUIRED'){ done(); contactErr('이름을 입력해 주세요'); return; }
+      if (d.error === 'PHONE_INVALID'){ done(); contactErr('연락처를 정확히 입력해 주세요'); return; }
+      if (d.error === 'EMAIL_INVALID'){ done(); contactErr('이메일 형식을 확인해 주세요'); return; }
+      if (!r || r.offline || r.status === 404 || r.status === 400 || r.status === 0){ saveLocal(); return; }
+      done();
+      showToast('문의를 접수하지 못했습니다', '잠시 후 다시 시도해 주세요');
+    }).catch(function(){ saveLocal(); });
   });
 
   /* ============================ AUTH · 로그인 / 회원가입 (체험용) ============================ */
@@ -7945,7 +8333,7 @@ body.adm-on .saga__bubble{display:none !important}
   var TIMEOUT = 9000;
 
   var pendingTour = null, currentTour = null;
-  var state = { mine: [] };
+  var state = { mine: [], inquiries: [] };
   /* 참가 일차 · 일차별 정원(선착순 마감) */
   var entryDays = [], dayPick = '', daysSource = 'default';
 
@@ -8646,6 +9034,66 @@ body.adm-on .saga__bubble{display:none !important}
       markAppliedCards();
     });
   }
+  /* ---------------- 내 문의 내역 (고객 문의 ↔ 관리자 답변) ---------------- */
+  var LS_INQ = 'kronos_inquiries_v1';
+  function localInquiries(){
+    try {
+      var raw = readJSON(localStorage, LS_INQ);
+      var items = raw && Array.isArray(raw.items) ? raw.items : (Array.isArray(raw) ? raw : []);
+      return items.filter(function(x){ return x && x.content; });
+    } catch (e) { return []; }
+  }
+  function renderMyInquiries(list){
+    var box = $('#mpInqList'), cnt = $('#mpInqCount');
+    if (!box) return;
+    var s = sessionNow();
+    if (!s){
+      if (cnt) cnt.textContent = '—';
+      box.innerHTML = '<div class="mp-empty">로그인하면 내가 남긴 문의와 관리자 답변을 여기에서 확인할 수 있습니다.</div>';
+      return;
+    }
+    var items = list || state.inquiries || [];
+    if (cnt) cnt.textContent = items.length + ' 건';
+    if (!items.length){
+      box.innerHTML = '<div class="mp-empty">아직 문의한 내용이 없습니다. <b>고객지원 · 문의</b>에서 궁금한 점을 남겨 보세요.</div>';
+      return;
+    }
+    box.innerHTML = items.map(function(x){
+      var answered = x.status === 'answered';
+      var off = String(x.id).indexOf('local-') === 0 || !!x.local;
+      return '<div class="mp-entry">' +
+        '<div>' +
+          '<div class="mp-entry__t">' + aesc(x.title || x.category || '문의') + '</div>' +
+          '<div class="mp-entry__m">' + aesc(x.category || '문의') + ' · ' + aesc(fmtDay(x.created_at)) + (off ? ' · 이 브라우저 저장' : '') + '</div>' +
+          '<div class="mp-entry__m mp-inq__body">' + aesc(x.content || '') + '</div>' +
+          (answered && x.answer
+            ? '<div class="mp-inq__ans"><b>관리자 답변' + (x.answered_at ? ' · ' + aesc(fmtDay(x.answered_at)) : '') + '</b>' + aesc(x.answer) + '</div>'
+            : '') +
+        '</div>' +
+        '<div class="mp-entry__r"><span class="mp-entry__st' + (answered ? '' : ' mp-inq__st--wait') + '">' +
+          (answered ? '답변 완료' : '답변 대기') + '</span></div>' +
+      '</div>';
+    }).join('');
+  }
+  var inqOff = false;   /* 문의 함수(SQL) 미설치·연결 실패 시 반복 요청 방지 */
+  function refreshInquiries(){
+    var box = $('#mpInqList');
+    if (!box) return Promise.resolve();
+    var s = sessionNow();
+    if (!s){ state.inquiries = []; renderMyInquiries([]); return Promise.resolve(); }
+    var phone = digits(s.phone || s.id || ''), hash = String(s.hash || '');
+    var merge = function(db){
+      state.inquiries = (db || []).concat(localInquiries());
+      renderMyInquiries();
+    };
+    if (!phone || !hash || inqOff){ merge([]); return Promise.resolve(); }
+    return rpc('kronos_my_inquiries', { p_phone: phone, p_hash: hash }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok){ merge(Array.isArray(d.inquiries) ? d.inquiries : []); return; }
+      if (r.status === 404 || r.status === 400) inqOff = true;
+      merge([]);
+    }).catch(function(){ merge([]); });
+  }
   /* ---------------- 접수 취소 · 환불 규정 연동 ---------------- */
   function entryById(id){
     var found = null;
@@ -8796,8 +9244,9 @@ body.adm-on .saga__bubble{display:none !important}
       cancelEntry(id);
     });
 
-    document.addEventListener('kronos:session', function(){ refreshMine(); });
-    document.addEventListener('kronos:mypage', function(){ refreshMine(); });
+    document.addEventListener('kronos:session', function(){ refreshMine(); refreshInquiries(); });
+    document.addEventListener('kronos:mypage', function(){ refreshMine(); refreshInquiries(); });
+    document.addEventListener('kronos:inquiry', refreshInquiries);
     document.addEventListener('kronos:authclose', function(){
       var gate = $('#authGate');
       if (gate){ gate.classList.remove('on'); gate.innerHTML = ''; }
@@ -8806,7 +9255,7 @@ body.adm-on .saga__bubble{display:none !important}
       if (t && sessionNow()) setTimeout(function(){ openEntry(t); }, 160);
     });
     window.addEventListener('storage', function(e){
-      if (!e.key || e.key === SESSION_KEY || e.key === LS_ENTRIES) refreshMine();
+      if (!e.key || e.key === SESSION_KEY || e.key === LS_ENTRIES || e.key === LS_INQ){ refreshMine(); refreshInquiries(); }
     });
   }
 
@@ -8823,6 +9272,8 @@ body.adm-on .saga__bubble{display:none !important}
     open: function(i){ var c = $('[data-tour-card="' + i + '"]'); if (c) openEntry(tourOf(c)); },
     refresh: refreshMine,
     mine: function(){ return state.mine; },
+    inquiries: refreshInquiries,
+    myInquiries: function(){ return state.inquiries; },
     local: localEntries,
     days: function(){ return entryDays.slice(); },
     day: function(){ return dayPick; },
