@@ -83,16 +83,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-hei
   border-bottom-color:rgba(13,27,42,.11);
   box-shadow:0 12px 34px -26px rgba(13,27,42,.5);
 }
-.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
-.brand{display:flex;align-items:center;gap:15px;flex:none}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;height:78px}
+/* 상단 헤더는 본문(1200px)보다 조금 넓게(1280px) 써서 메뉴·장바구니·회원 배지가 한 줄에 다 들어오게 한다 */
+.site-header .wrap.hd{max-width:1280px}
+@media (min-width:1181px){ .site-header .wrap.hd{padding:0 30px} }
+.brand{display:flex;align-items:center;gap:10px;flex:none}
 .brand__wm{height:21px;width:auto;display:block}
 .brand__kr{
-  display:inline-flex;align-items:center;font-size:10px;letter-spacing:.26em;color:#8d8776;
-  padding-left:15px;border-left:1px solid rgba(13,27,42,.16);line-height:1;text-transform:uppercase;
+  display:inline-flex;align-items:center;font-size:10px;letter-spacing:.2em;color:#8d8776;
+  padding-left:10px;border-left:1px solid rgba(13,27,42,.16);line-height:1;text-transform:uppercase;
 }
-.nav{display:flex;align-items:center;gap:34px}
+.nav{display:flex;align-items:center;gap:18px}
 .nav a{
-  position:relative;font-size:14px;color:#3a4653;letter-spacing:.01em;white-space:nowrap;
+  position:relative;font-size:13.2px;color:#3a4653;letter-spacing:.01em;white-space:nowrap;
   padding:6px 0;transition:color .25s;
 }
 .nav a::after{
@@ -101,10 +104,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-hei
 }
 .nav a:hover{color:var(--navy)}
 .nav a:hover::after{right:0}
-.hd__actions{display:flex;align-items:center;gap:10px;flex:none}
+.hd__actions{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
 .cart-btn{
   position:relative;display:inline-flex;align-items:center;justify-content:center;
-  width:44px;height:44px;border-radius:50%;color:var(--navy);
+  width:42px;height:42px;border-radius:50%;color:var(--navy);
   border:1px solid rgba(13,27,42,.16);transition:.25s;
 }
 .cart-btn:hover{border-color:var(--gold);color:var(--gold-deep);background:rgba(200,174,125,.12)}
@@ -825,20 +828,21 @@ section{position:relative}
 
 /* 로그인 후 회원 배지 */
 .mem{position:relative}
+.mem{min-width:0}
 .mem__btn{
-  display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 13px 0 6px;
+  display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 11px 0 5px;min-width:0;max-width:100%;
   border-radius:999px;border:1px solid rgba(200,174,125,.52);background:rgba(255,255,255,.6);transition:.22s;
 }
 .mem__btn:hover{border-color:var(--gold);box-shadow:0 10px 24px -18px rgba(13,27,42,.6)}
 .mem__av{
-  width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;
+  width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
   background:linear-gradient(140deg,#1B3148,#0A1622);color:#F4EBD9;
   font-family:var(--sans);font-size:12.5px;font-weight:600;border:1px solid rgba(200,174,125,.55);
   letter-spacing:0;
 }
 .mem__av{overflow:hidden}
 .mem__av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.mem__name{font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+.mem__name{font-size:12.3px;font-weight:600;color:var(--navy);white-space:nowrap;max-width:96px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 .mem__caret{display:inline-flex;color:#8b8271;transition:transform .22s}
 .mem.open .mem__caret{transform:rotate(180deg)}
 .mem__menu{
@@ -1745,9 +1749,10 @@ body.adm-on .saga__bubble{display:none !important}
   .nav{display:none}
   .menu-btn{display:inline-flex}
 }
-@media (min-width:1181px) and (max-width:1330px){
-  .nav{gap:20px}
-  .nav a{font-size:13px}
+/* 1181~1279px 노트북: 서브텍스트를 접고 메뉴를 한 단계 조여 배지까지 한 줄에 넣는다 */
+@media (min-width:1181px) and (max-width:1279px){
+  .nav{gap:14px}
+  .nav a{font-size:12.5px}
   .brand__kr{display:none}
 }
 @media (max-width:1080px){
@@ -3753,7 +3758,7 @@ body.lb-lock{overflow:hidden}
       <div class="vt-search">
         <span class="vt-search__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></span>
         <label class="sr" for="vtSearch">구장 규칙 검색</label>
-        <input type="search" id="vtSearch" placeholder="예: OB, 해저드, 헛스윙, 마크, 백카운트" autocomplete="off" />
+        <input type="search" id="vtSearch" placeholder="예: OB, 해저드, 헛스윙, 마크, 동타 시 백카운트" autocomplete="off" />
         <button class="vt-search__clear" type="button" id="vtSearchClear" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="vt-tagrow" id="vtTags">
@@ -3813,7 +3818,7 @@ body.lb-lock{overflow:hidden}
         <div class="club-step">
           <span class="club-step__no">①</span>
           <div class="club-step__bd">
-            <b>총무 한 분만 로그인하세요 — 조편성 &amp; 스코어카드 인쇄</b>
+            <b>총무(경기위원장 등) 한 분만 로그인하세요 — 조편성 &amp; 스코어카드 인쇄</b>
             <p>모임 이름 · 홀수(18·27·36) · 코스(A·B·D…)를 고르고 <b>회원 명단</b>을 한 줄에 한 명씩 넣은 뒤
             <b>조편성 방식</b>(전체 랜덤 · 지정+랜덤 · 수동)을 고르고 <b>[🖨 스코어카드 인쇄]</b>를 누르면 끝입니다.
             스코어카드는 <b>A4 4면 반접기</b>(1장 = 1조) 한 가지로 나옵니다.
@@ -3826,6 +3831,7 @@ body.lb-lock{overflow:hidden}
             <b>경기 후 집계 — 둘 중 편한 방법 <em>1개만</em> 하세요</b>
             <p><b>㉮ 조장</b>이 카드 위 <b>QR 코드를 폰 카메라로 찍어</b> 우리 조 점수만 넣기
             <u>(조장은 로그인 필요 없음 · 카드에 인쇄된 PIN 4자리만 입력)</u><br />
+            → 조장이 보낸 점수는 <b>총무(경기위원장 등) 화면 ④번 순위표에 자동 합산</b>되며, <b>[📋 카톡 공유용 순위 복사]</b>나 <b>[🏆 순위표·시상표 A4 인쇄]</b>로 바로 공유·출력할 수 있습니다.<br />
             <b>㉯ 총무</b>가 화면에서 <b>총합 숫자만</b> 쭉 적어 넣기 — 순위와 백카운트가 자동으로 계산됩니다.</p>
             <span class="warn"><b>주의:</b> 종이 스코어카드를 사진으로 찍어 자동 판독하는 기능은 아닙니다. 반드시 <b>QR 입력</b> 또는 <b>숫자 입력</b>으로 넣어 주세요.</span>
           </div>
@@ -4613,7 +4619,7 @@ body.lb-lock{overflow:hidden}
         <button type="submit" class="adm-ok" id="admPwOk">관리자 모드 시작</button>
       </div>
     </form>
-    <p class="adm-tip"><b>👑 대표자 마스터</b> — 홈페이지 편집 · 비밀번호 변경 · 일차별 정원까지 모두. 들어와도 문구 편집은 <b>잠김(OFF)</b> 상태라 바로 바뀌지 않습니다. (초기 <code>kronos2026</code>)<br /><b>🧑‍💼 직원용 실무</b> — 회원 명단 · 대회 접수 명단(일차별 정원 포함) · 🎲 조편성 관리(무작위 조편성·결선 선발·양 사이트 동시 공지) · 문의 관리(답변·삭제). 홈페이지 내용과 비밀번호는 바뀌지 않습니다. (초기 <code>staff2026</code>)<br />정식 오픈 전에 두 비밀번호를 꼭 바꿔 주세요.</p>
+    <p class="adm-tip"><b>👑 대표자 마스터</b> — 홈페이지 편집 · 비밀번호 변경 · 일차별 정원까지 모두. 들어와도 문구 편집은 <b>잠김(OFF)</b> 상태라 바로 바뀌지 않습니다.<br /><b>🧑‍💼 직원용 실무</b> — 회원 명단 · 대회 접수 명단(일차별 정원 포함) · 🎲 조편성 관리(무작위 조편성·결선 선발·양 사이트 동시 공지) · 문의 관리(답변·삭제). 홈페이지 내용과 비밀번호는 바뀌지 않습니다.<br /><b>초기 비밀번호는 운영 담당자에게 따로 전달받아</b> 사용하고, 정식 오픈 전에 두 비밀번호를 꼭 바꿔 주세요.</p>
   </div>
 </div>
 <div class="adm-bar" id="admBar" role="region" aria-label="관리자 메뉴" aria-hidden="true">
@@ -5070,8 +5076,8 @@ body.lb-lock{overflow:hidden}
   var BASE = String(CFG.url || '').replace(/\/+$/, '');
   var KEY = String(CFG.key || '');
   var CONTENT_LS = 'kronos_site_content_v1';
-  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* sha256('kronos2026') — 대표자 마스터 */
-  var STAFF_HASH = '7448477c642e607e214fc8f12e1e68389c59f142459fea8c074b324acb553100'; /* sha256('staff2026') — 직원용 실무(DB 미설치 시 대조용) */
+  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* 마스터 비밀번호 해시(평문 미기재) — 대표자 마스터 */
+  var STAFF_HASH = '7448477c642e607e214fc8f12e1e68389c59f142459fea8c074b324acb553100'; /* 직원 비밀번호 해시(평문 미기재) — 직원용 실무(DB 미설치 시 대조용) */
   var TIMEOUT = 9000;
 
   var state = { online: null, contentSource: 'default', lastError: '' };
@@ -18435,7 +18441,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       body:['연습 스윙 중 클럽 헤드에 공이 맞아 티에서 떨어진 경우, 그리고 스트로크한 공이 티잉 구역 안에 멈춘 경우는 1타를 가산하고 다시 티샷합니다.',
             '반대로 티 위에 공을 놓지 않고 스트로크한 경우와, 의도한 스윙이 헛스윙이 된 경우는 무벌타입니다.'],
       ref:'별표5(2-다·라·마·사)'},
-    {q:'동타일 때 순위는 어떻게 정하나요? (백카운트)', badge:'순위 규정', tone:'info', cat:'대회·장비', tags:['백카운트','카운트백','동타','순위','서든데스','컷오프'],
+    {q:'동타 시 백카운트 — 순위는 어떻게 정하나요?', badge:'순위 규정', tone:'info', cat:'대회·장비', tags:['동타 시 백카운트','백카운트','카운트백','동타','순위','서든데스','컷오프'],
       tip:'마지막 코스 합산 → 마지막 홀 역순, 같으면 서든데스',
       body:['경기 종료 후 동타면 대회 요강이 정한 방식으로 순위를 정합니다. 백 카운트(Back Count)는 추가 경기 없이 스코어카드 기록으로 순위를 가립니다.',
             '① 마지막 코스 합산이 적은 선수가 위입니다 — 36홀은 D→C→B 코스 순, 27홀은 C→B 코스 순, 18홀은 후반 9홀(10~18번 홀) 합산 순.',
@@ -18481,7 +18487,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       ref:'규정 제40조·제41조'}
   ];
 
-  var POPULAR = ['OB','해저드','헛스윙','마크','백카운트','분실구','언플레이어블','카트도로'];
+  var POPULAR = ['OB','해저드','헛스윙','마크','동타 시 백카운트','분실구','언플레이어블','카트도로'];
   var state = {q:'', cat:'all'};
   var listEl = $('#vtList'), countEl = $('#vtCount'), searchEl = $('#vtSearch'), clearEl = $('#vtSearchClear'), tagsEl = $('#vtTags');
 
