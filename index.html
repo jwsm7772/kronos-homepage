@@ -3831,7 +3831,7 @@ body.lb-lock{overflow:hidden}
             <b>경기 후 집계 — 둘 중 편한 방법 <em>1개만</em> 하세요</b>
             <p><b>㉮ 조장</b>이 카드 위 <b>QR 코드를 폰 카메라로 찍어</b> 우리 조 점수만 넣기
             <u>(조장은 로그인 필요 없음 · 카드에 인쇄된 PIN 4자리만 입력)</u><br />
-            → 조장이 보낸 점수는 <b>총무(경기위원장 등) 화면 ④번 순위표에 자동 합산</b>되며, <b>[📋 카톡 공유용 순위 복사]</b>나 <b>[🏆 순위표·시상표 A4 인쇄]</b>로 바로 공유·출력할 수 있습니다.<br />
+            → 조장이 보낸 점수는 <b>총무(경기위원장 등) 화면 ④번 순위표에 자동 합산</b>되며, <b>[📋 카톡 공유용 순위 복사]</b>나 <b>[🏆 순위표·시상표 A4 인쇄]</b>로 바로 공유·출력할 수 있습니다. <u>(조편성을 완료하면 아래에 ④번 화면이 자동으로 열립니다)</u><br />
             <b>㉯ 총무</b>가 화면에서 <b>총합 숫자만</b> 쭉 적어 넣기 — 순위와 백카운트가 자동으로 계산됩니다.</p>
             <span class="warn"><b>주의:</b> 종이 스코어카드를 사진으로 찍어 자동 판독하는 기능은 아닙니다. 반드시 <b>QR 입력</b> 또는 <b>숫자 입력</b>으로 넣어 주세요.</span>
           </div>
@@ -4610,16 +4610,15 @@ body.lb-lock{overflow:hidden}
     <button class="adm-x" id="admClose" type="button" aria-label="닫기">✕</button>
   </div>
   <div class="adm-modal__bd">
-    <p>비밀번호를 확인하면 <b>관리자 메뉴</b>가 열립니다. <b>대표자 마스터 또는 직원용 비밀번호</b>를 입력하세요 — 입력한 비밀번호로 권한이 자동으로 나뉩니다.</p>
+    <p>비밀번호를 확인하면 <b>관리자 메뉴</b>가 열립니다. <b>대표자 마스터 또는 관리자 비밀번호</b>를 입력하세요 — 입력한 비밀번호로 권한이 자동으로 나뉩니다.</p>
     <form id="admPwForm" novalidate>
-      <input id="admPw" type="password" autocomplete="current-password" placeholder="대표자 마스터 또는 직원용 비밀번호" aria-label="대표자 마스터 또는 직원용 비밀번호" />
+      <input id="admPw" type="password" autocomplete="current-password" placeholder="대표자 마스터 또는 관리자 비밀번호" aria-label="대표자 마스터 또는 관리자 비밀번호" />
       <p class="adm-err" id="admErr"></p>
       <div class="adm-actions">
         <button type="button" class="adm-cancel" id="admPwCancel">취소</button>
         <button type="submit" class="adm-ok" id="admPwOk">관리자 모드 시작</button>
       </div>
     </form>
-    <p class="adm-tip"><b>👑 대표자 마스터</b> — 홈페이지 편집 · 비밀번호 변경 · 일차별 정원까지 모두. 들어와도 문구 편집은 <b>잠김(OFF)</b> 상태라 바로 바뀌지 않습니다.<br /><b>🧑‍💼 직원용 실무</b> — 회원 명단 · 대회 접수 명단(일차별 정원 포함) · 🎲 조편성 관리(무작위 조편성·결선 선발·양 사이트 동시 공지) · 문의 관리(답변·삭제). 홈페이지 내용과 비밀번호는 바뀌지 않습니다.<br /><b>초기 비밀번호는 운영 담당자에게 따로 전달받아</b> 사용하고, 정식 오픈 전에 두 비밀번호를 꼭 바꿔 주세요.</p>
   </div>
 </div>
 <div class="adm-bar" id="admBar" role="region" aria-label="관리자 메뉴" aria-hidden="true">
