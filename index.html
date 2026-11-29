@@ -6,7 +6,29 @@
 <title>KRONOS | K-파크골프의 새로운 기준</title>
 <meta name="description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. (사)대한프로파크골프연맹(KPPGF) 공식 공인구 인증 업체이자, 연맹 공식 전국대회·경기 운영과 스마트 스코어링 시스템을 총괄 대행하는 공식 운영 파트너. 프리미엄 파크골프 볼·모자와 KPPGF × KRONOS 스마트 스코어링." />
 <meta name="theme-color" content="#0D1B2A" />
-<link rel="icon" type="image/jpeg" href="assets/brand/emblem_bronze.jpg" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="크로노스" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KRONOS 크로노스" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="KRONOS | K-파크골프의 새로운 기준" />
+<meta property="og:description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. KPPGF 공식 공인구 인증, 전국대회 접수·클럽 조편성·스마트 스코어링을 한 곳에서." />
+<meta property="og:url" content="https://kronosparkgolf.com/" />
+<meta property="og:image" content="https://kronosparkgolf.com/assets/img/og_kronos.png" />
+<meta property="og:image:secure_url" content="https://kronosparkgolf.com/assets/img/og_kronos.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="크로노스 — 날개 K 엠블럼과 KRONOS 워드마크" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KRONOS | K-파크골프의 새로운 기준" />
+<meta name="twitter:description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. 전국대회 접수·클럽 조편성·스마트 스코어링." />
+<meta name="twitter:image" content="https://kronosparkgolf.com/assets/img/og_kronos.png" />
 <style>
 /* ============================================================
    KRONOS — 1차 시안 (single page)
@@ -2480,6 +2502,14 @@ body.sc-mode{overflow:hidden}
 .sc-hole input:focus{outline:none;border-color:#B4945C;box-shadow:0 0 0 3px rgba(200,174,125,.22);background:#FFFDF6}
 .sc-hole.is-start input{background:#F6E4BE;border-color:#C9A96A}
 .sc-hole__par{font-size:8px;color:#B3BBC8;line-height:1.1}
+/* 🔒 이중 잠금 — 이미 기록된 홀은 본부(관리자)만 수정 */
+.sc-hole.is-locked{background:#EDEFF2}
+.sc-hole.is-locked input{background:#E3E8EF;border-color:rgba(13,27,42,.1);color:#4A5668;cursor:not-allowed}
+.sc-hole.is-locked input:focus{box-shadow:none;background:#E3E8EF;border-color:rgba(13,27,42,.1)}
+.sc-hole__lock{font-size:8px;line-height:1;margin-left:2px;font-style:normal}
+.sc-ent__lock{padding:0 12px 8px;font-size:11.4px;line-height:1.7;color:#5D4413;background:#FBF7EC;border-top:1px solid rgba(200,174,125,.4);border-bottom:1px solid rgba(200,174,125,.4);margin:0 0 8px}
+.sc-ent__lock[hidden]{display:none !important}
+.sc-ent__lock b{color:#16243E}
 .sc-ent__empty{padding:20px;text-align:center;font-size:12px;color:#9B917C}
 .sc-ent__foot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-top:1px solid rgba(13,27,42,.12);padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(13,27,42,.6)}
 .sc-ent__foot[hidden]{display:none !important}
@@ -2576,6 +2606,38 @@ body.sc-mode{overflow:hidden}
 .refm__ft button.primary{background:linear-gradient(135deg,#0D1B2A,#16304A);color:#F6EEDC;border-color:#0D1B2A;margin-left:auto}
 .adm-grp__btn--ref{background:linear-gradient(135deg,#122A22,#16304A);color:#F0E6D4;border-color:#122A22}
 .adm-grp__srctag.is-ref{background:#122A22;color:#DCEFE4}
+
+/* --- 📥 점수 일괄 반영(업로드) --- */
+.bulk__box{width:min(960px,100%)}
+.bulk__box .refm__bd{flex:1 1 auto;min-height:0}
+.bulk__guide{background:#FBF7EC;border:1px solid rgba(200,174,125,.45);border-radius:10px;padding:8px 10px}
+.bulk__guide code{font-size:10px;background:#fff;border:1px solid rgba(13,27,42,.1);border-radius:4px;padding:0 3px;color:#16243E;word-break:break-all}
+.bulk__row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bulk__file{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:10px;border:1px solid rgba(13,27,42,.2);background:#fff;font-size:12px;font-weight:800;color:#16243E;cursor:pointer}
+.bulk__file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.bulk__row button{height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(13,27,42,.18);background:#fff;font-size:11.6px;font-weight:800;color:#16243E}
+.bulk__text{width:100%;box-sizing:border-box;border:1px solid rgba(13,27,42,.18);border-radius:10px;padding:9px 11px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.6;color:#16243E;background:#fff;resize:vertical}
+.bulk__opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.bulk__opt{display:flex;gap:7px;align-items:flex-start;border:1px solid rgba(200,174,125,.5);background:#fff;border-radius:11px;padding:8px 11px;font-size:11.4px;color:#16243E;flex:1 1 260px;cursor:pointer}
+.bulk__opt input{margin-top:2px}
+.bulk__opt b{display:block;font-size:12px}
+.bulk__opt em{display:block;font-style:normal;font-size:10.4px;color:#8b8271;margin-top:2px}
+.bulk__sum{font-size:11.4px;line-height:1.7;color:#3B4A5A;margin:2px 0 8px}
+.bulk__sum b{color:#16243E}
+.bulk__sum .bad{color:#A8321E;font-weight:800}
+.bulk__sum .ok{color:#1E6B44;font-weight:800}
+.bulk__prev{max-height:240px;overflow:auto;border:1px solid rgba(13,27,42,.1);border-radius:10px}
+.bulk__prev table{width:100%;border-collapse:collapse;font-size:11px}
+.bulk__prev th{position:sticky;top:0;background:#F1ECE0;color:#5D4413;font-size:10px;text-align:left;padding:6px 7px;white-space:nowrap}
+.bulk__prev td{padding:5px 7px;border-bottom:1px solid rgba(13,27,42,.07);color:#3B4A5A;vertical-align:top}
+.bulk__prev tr.bad td{background:#FDF2EF}
+.bulk__prev tr.keep td{background:#FBF9F2;color:#8b8271}
+.bulk__prev td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bulk__prev td.st{font-weight:800;white-space:nowrap}
+.bulk__prev td.st.ok{color:#1E6B44}
+.bulk__prev td.st.bad{color:#A8321E}
+.bulk__prev td.st.keep{color:#8A6C22}
+
 @media (max-width:640px){
   .ref-grp__no{font-size:18px;min-width:52px}
   .ref-step{width:60px;height:60px}
@@ -3064,6 +3126,109 @@ body.lb-lock{overflow:hidden}
 .adm-table--club td.tour{white-space:normal;min-width:150px}
 .adm-table--clubcodes td,.adm-table--clubcodes th{white-space:nowrap}
 
+/* ============================ 앱처럼 바탕화면에 추가 (PWA) ============================ */
+.app-add-btn{
+  display:none;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(200,174,125,.62);background:rgba(200,174,125,.15);
+  color:var(--navy);font-size:12.4px;font-weight:600;letter-spacing:.01em;
+  transition:background .22s,color .22s,border-color .22s;white-space:nowrap;
+}
+.app-add-btn:hover{background:var(--navy);color:#F4EBD9;border-color:var(--navy)}
+.is-app .app-add-btn,.is-app .mnav-app,.is-app .app-invite{display:none!important}
+.app-add-btn .ico{width:14px;height:14px;flex:none;display:block}
+@media (min-width:1180px){ .app-add-btn{display:inline-flex} }
+
+.app-invite{
+  background:linear-gradient(180deg,#F4EFE4 0%,#E9E2D2 100%);
+  border-top:1px solid rgba(200,174,125,.55);border-bottom:1px solid rgba(13,27,42,.10);
+  padding:24px 0;
+}
+.app-invite__in{display:flex;align-items:center;gap:20px}
+.app-invite__ico{
+  width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;
+  box-shadow:0 14px 28px -14px rgba(13,27,42,.6),0 0 0 1px rgba(200,174,125,.55);
+}
+.app-invite__ico img{width:100%;height:100%;display:block}
+.app-invite__txt{min-width:0;flex:1 1 auto}
+.app-invite__txt b{display:block;font-family:var(--serif);font-size:17px;color:var(--navy);letter-spacing:-.01em}
+.app-invite__txt span{display:block;margin-top:4px;font-size:12.6px;color:var(--muted);line-height:1.6}
+.app-invite__btn{flex:none;height:48px;padding:0 24px;font-size:13.6px}
+.app-invite__btn .ico{width:16px;height:16px;flex:none;display:block}
+
+.mobile-nav .mnav-app{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  margin-top:8px;padding:14px 4px;font-size:15px;font-weight:600;color:#7a5d1f;
+  border-top:1px solid rgba(13,27,42,.10);
+}
+
+.appm-scrim{
+  position:fixed;inset:0;z-index:170;background:rgba(7,17,27,.66);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.appm-scrim.on{opacity:1;pointer-events:auto}
+.appm{
+  position:fixed;z-index:175;left:50%;top:50%;width:min(520px,calc(100vw - 24px));max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;background:#FCFBF8;
+  border:1px solid rgba(200,174,125,.55);border-radius:22px;
+  box-shadow:0 60px 110px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.35) inset;
+  opacity:0;pointer-events:none;visibility:hidden;transform:translate(-50%,-46%) scale(.985);
+  transition:opacity .26s,transform .34s cubic-bezier(.2,.9,.3,1),visibility .26s;
+}
+.appm.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.appm__hd{
+  flex:none;display:flex;align-items:center;gap:12px;padding:13px 16px;
+  background:linear-gradient(135deg,#0D1B2A 0%,#13263B 58%,#16304A 100%);color:#fff;
+}
+.appm__hd img{width:42px;height:42px;border-radius:11px;flex:none;border:1px solid rgba(200,174,125,.6)}
+.appm__hd b{display:block;font-family:var(--serif);font-size:15.5px;letter-spacing:.01em}
+.appm__hd span{display:block;font-size:8.5px;letter-spacing:.22em;color:rgba(200,174,125,.95);text-transform:uppercase;margin-top:3px}
+.appm__x{
+  margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.22);transition:.2s;
+}
+.appm__x:hover{background:rgba(255,255,255,.1);color:#fff}
+.appm__bd{padding:18px 18px 20px;overflow-y:auto;scrollbar-width:thin}
+.appm__lead{margin:0 0 14px;font-size:13.4px;line-height:1.7;color:#4a5460}
+.appm__lead b{color:var(--navy)}
+.appm__primary{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:9px;height:54px;border-radius:14px;
+  background:linear-gradient(135deg,#D8BE8C 0%,#C8AE7D 45%,#B99B66 100%);color:#231a05;
+  font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 16px 32px -16px rgba(140,111,51,.95),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.appm__primary[hidden]{display:none}
+.appm__primary .ico{width:18px;height:18px;flex:none;display:block}
+.appm__primary:active{transform:translateY(1px)}
+.appm__note{margin:9px 0 0;font-size:11.6px;color:#8b8271;text-align:center}
+.appm__note[hidden]{display:none}
+.appm__tabs{display:flex;gap:6px;margin:16px 0 14px;padding:4px;background:#F1ECE1;border-radius:12px}
+.appm__tab{flex:1;height:40px;border-radius:9px;font-size:12.6px;font-weight:700;color:#8b8271;transition:.2s}
+.appm__tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 4px 12px -6px rgba(13,27,42,.42)}
+.appm__pane{display:none}
+.appm__pane.on{display:block;animation:fade .3s ease}
+.appm__steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.appm__steps li{display:flex;gap:12px;padding:13px 14px 13px 13px;background:#fff;border:1px solid rgba(13,27,42,.09);border-radius:13px}
+.appm__steps .n{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#EADFC6;
+  font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:1px;
+}
+.appm__steps p{margin:0;font-size:13.3px;line-height:1.68;color:#22303d}
+.appm__steps b{color:#0D1B2A}
+.appm__steps .k{
+  display:inline-block;padding:1px 7px;margin:0 1px;border-radius:6px;background:#F1ECE1;
+  border:1px solid rgba(200,174,125,.55);font-size:12.2px;font-weight:700;color:#5d5443;white-space:nowrap;
+}
+.appm__tip{
+  margin:12px 0 0;padding:11px 13px;border-radius:11px;background:rgba(200,174,125,.14);
+  border:1px solid rgba(200,174,125,.42);font-size:12.1px;line-height:1.65;color:#5d5443;
+}
+.appm__tip b{color:#4a3d1d}
+@media (max-width:620px){
+  .app-invite__in{flex-direction:column;align-items:stretch;gap:14px}
+  .app-invite__txt b{font-size:15.6px}
+  .app-invite__btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -3086,6 +3251,7 @@ body.lb-lock{overflow:hidden}
       <a href="#support">고객지원</a>
     </nav>
     <div class="hd__actions">
+      <button type="button" class="app-add-btn" data-app-install aria-label="크로노스 앱처럼 바탕화면에 추가"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.6"/><path d="M12 6.3v6.2"/><path d="M9.4 10 12 12.6 14.6 10"/><path d="M10.4 18.7h3.2"/></svg> 앱으로 추가</button>
       <button class="cart-btn" id="cartBtn" aria-label="장바구니 열기">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 7h12l-1.2 9.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>
@@ -3106,6 +3272,7 @@ body.lb-lock{overflow:hidden}
   <a href="#value-tools">맞춤 진단 · 룰 사전</a>
   <a href="#club">클럽 조편성 · 스코어카드</a>
   <a href="#support">고객지원</a>
+  <button type="button" class="mnav-app" data-app-install><svg class="ico" style="width:17px;height:17px;flex:none" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.6"/><path d="M12 6.3v6.2"/><path d="M9.4 10 12 12.6 14.6 10"/><path d="M10.4 18.7h3.2"/></svg> 홈 화면에 앱처럼 추가</button>
   <div id="mobileAuth"></div>
 </div>
 
@@ -4084,6 +4251,18 @@ body.lb-lock{overflow:hidden}
   </div>
 </section>
 
+<!-- ============================ 앱처럼 추가 (밴드) ============================ -->
+<section class="app-invite" id="app-invite" aria-labelledby="appInviteTitle">
+  <div class="wrap app-invite__in">
+    <span class="app-invite__ico"><img src="assets/img/icon-192.png" alt="크로노스 앱 아이콘" /></span>
+    <div class="app-invite__txt">
+      <b id="appInviteTitle">크로노스, 휴대폰 바탕화면에 앱처럼 담아 두세요</b>
+      <span>아이콘만 누르면 바로 열립니다 · 주소창 없이 화면이 꽉 차서 보여 더 편합니다</span>
+    </div>
+    <button type="button" class="btn btn--gold app-invite__btn" data-app-install><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.6"/><path d="M12 6.3v6.2"/><path d="M9.4 10 12 12.6 14.6 10"/><path d="M10.4 18.7h3.2"/></svg> 앱처럼 바탕화면에 추가</button>
+  </div>
+</section>
+
 <!-- ============================ FOOTER ============================ -->
 <footer class="footer">
   <div class="wrap">
@@ -4126,6 +4305,43 @@ body.lb-lock{overflow:hidden}
     </div>
   </div>
 </footer>
+
+<!-- ============================ 앱 추가 안내 모달 ============================ -->
+<div class="appm-scrim" id="appmScrim"></div>
+<div class="appm" id="appm" role="dialog" aria-modal="true" aria-labelledby="appmTitle" aria-hidden="true">
+  <div class="appm__hd">
+    <img src="assets/img/icon-192.png" alt="" />
+    <div>
+      <b id="appmTitle">바탕화면에 앱처럼 추가</b>
+      <span>Add to Home Screen</span>
+    </div>
+    <button type="button" class="appm__x" id="appmClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="appm__bd">
+    <p class="appm__lead">아이콘만 누르면 <b>크로노스</b>가 바로 열립니다. 주소창 없이 화면이 꽉 차서 보여 어르신도 쉽게 쓰실 수 있습니다.</p>
+    <button type="button" class="appm__primary" id="appmInstall" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.6"/><path d="M12 6.3v6.2"/><path d="M9.4 10 12 12.6 14.6 10"/><path d="M10.4 18.7h3.2"/></svg> 지금 바로 설치하기</button>
+    <p class="appm__note" id="appmNote" hidden>위 버튼이 안 보이면 아래 순서대로 해 주세요.</p>
+    <div class="appm__tabs" role="tablist" aria-label="휴대폰 종류">
+      <button type="button" class="appm__tab" role="tab" aria-selected="true" data-appm-tab="android">안드로이드 (삼성·크롬)</button>
+      <button type="button" class="appm__tab" role="tab" aria-selected="false" data-appm-tab="ios">아이폰 (사파리)</button>
+    </div>
+    <div class="appm__pane on" data-appm-pane="android" role="tabpanel">
+      <ol class="appm__steps">
+        <li><span class="n">1</span><p>화면 <b>아래쪽</b> 또는 <b>오른쪽 위</b>의 <b>메뉴(⋮)</b>를 누릅니다. <span class="k">삼성 인터넷</span>은 맨 아래, <span class="k">크롬</span>은 오른쪽 위입니다.</p></li>
+        <li><span class="n">2</span><p><b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다. (크롬은 <b>홈 화면에 추가</b>)</p></li>
+        <li><span class="n">3</span><p>이름이 <b>크로노스</b>인지 보고 <b>추가</b>를 누르면 바탕화면에 아이콘이 생깁니다.</p></li>
+      </ol>
+    </div>
+    <div class="appm__pane" data-appm-pane="ios" role="tabpanel">
+      <ol class="appm__steps">
+        <li><span class="n">1</span><p><b>사파리(Safari)</b>로 <b>kronosparkgolf.com</b>을 엽니다. 카톡 안에서 열렸다면 오른쪽 위 <b>⋯</b> → <b>사파리로 열기</b>를 먼저 눌러 주세요.</p></li>
+        <li><span class="n">2</span><p>화면 <b>아래 가운데</b>의 <b>공유 버튼</b>(네모에 화살표 ↑)을 누릅니다.</p></li>
+        <li><span class="n">3</span><p>목록을 조금 내려 <b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 누릅니다.</p></li>
+      </ol>
+    </div>
+    <p class="appm__tip"><b>알아 두세요:</b> 홈 화면 아이콘 이름은 <b>크로노스</b>로 표시됩니다. 누르면 주소창 없이 앱처럼 열리고, 홈페이지 내용이 바뀌면 늘 최신 화면이 보입니다.</p>
+  </div>
+</div>
 
 <!-- ============================ CART ============================ -->
 <div class="scrim" id="scrim"></div>
@@ -4885,6 +5101,44 @@ body.lb-lock{overflow:hidden}
   </div>
 </div>
 
+<!-- ============================ 📥 점수 일괄 반영(업로드) ============================ -->
+<div class="refm" id="bulkModal" hidden role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+  <div class="refm__box bulk__box">
+    <div class="refm__hd">
+      <div>
+        <b id="bulkTitle">📥 점수 일괄 반영(업로드)</b>
+        <span id="bulkSub">종이 스코어카드·엑셀 CSV 또는 JSON을 붙여 넣으면 조편성 명단과 실시간 순위표에 한 번에 반영합니다.</span>
+      </div>
+      <button type="button" class="x" id="bulkX" aria-label="닫기">✕</button>
+    </div>
+    <div class="refm__bd">
+      <p class="refm__note" id="bulkScope"></p>
+      <p class="refm__note bulk__guide">
+        <b>CSV</b> — 첫 줄 머리글에 <code>조 · 이름 · 1 · 2 … 18</code> (또는 <code>group_no · slot · member_name · hole1~hole18</code>)을 쓰면 그 열을 찾아 읽습니다. 머리글이 없으면 <code>조, 이름, 1홀~18홀</code> 순서로 읽습니다.<br />
+        <b>JSON</b> — <code>[{ "day_label":"1일차", "division":"남자부", "course":"AB", "group_no":3, "slot":2, "member_name":"홍길동", "hole_scores":{"1":4,"2":4,"18":5} }]</code> 처럼 조·순번으로 찾거나 이름으로 찾습니다.
+      </p>
+      <div class="bulk__row">
+        <label class="bulk__file"><input type="file" id="bulkFile" accept=".csv,text/csv,.json,application/json" /><span>📄 CSV · JSON 파일 선택</span></label>
+        <button type="button" id="bulkTpl">⬇ 샘플 템플릿(CSV)</button>
+      </div>
+      <textarea id="bulkText" class="bulk__text" rows="8" spellcheck="false" placeholder="여기에 CSV 또는 JSON을 붙여 넣으세요.&#10;예) 조,이름,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18&#10;    3,홍길동,4,4,5,3,4,4,5,3,4,4,5,3,4,4,5,3,4"></textarea>
+      <div class="bulk__opts" role="radiogroup" aria-label="반영 방식">
+        <label class="bulk__opt"><input type="radio" name="bulkMode" id="bulkModeFill" value="fill" checked />
+          <span><b>빈 홀만 채우기</b><em>이미 기록된 홀은 그대로 둡니다 (기본)</em></span></label>
+        <label class="bulk__opt"><input type="radio" name="bulkMode" id="bulkModeOver" value="overwrite" />
+          <span><b>기존 점수도 덮어쓰기</b><em>관리자 권한 — 올린 값으로 바꿉니다 (빈칸은 그 홀만 삭제)</em></span></label>
+      </div>
+      <div class="bulk__sum" id="bulkSum"></div>
+      <div class="bulk__prev" id="bulkPrev"></div>
+    </div>
+    <div class="refm__ft">
+      <button type="button" id="bulkParse">🔍 미리보기</button>
+      <button type="button" class="primary" id="bulkApply" disabled>✅ 반영하기</button>
+      <button type="button" id="bulkClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- 인쇄 미리보기 전용 뷰 -->
 <div class="sc-view" id="scView" hidden aria-label="인쇄 미리보기">
   <div class="sc-view__hd">
@@ -4930,6 +5184,8 @@ body.lb-lock{overflow:hidden}
   </div>
 
   <p class="sc-ent__msg" id="scEntMsg" hidden></p>
+
+  <p class="sc-ent__lock" id="scEntLock" hidden></p>
 
   <div class="sc-ent__list" id="scEntList" hidden></div>
 
@@ -8313,6 +8569,7 @@ body.lb-lock{overflow:hidden}
       '<button type="button" class="adm-grp__btn adm-grp__btn--par" id="grpParSet">⛳ 구장별 PAR 설정</button>' +
       '<button type="button" class="adm-grp__btn adm-grp__btn--ref" id="grpRefSheets">⚖️ 홀 전담 심판 링크/PIN</button>' +
       '<button type="button" class="adm-grp__btn" id="grpScoreCsv">📥 점수 CSV 불러오기</button>' +
+      '<button type="button" class="adm-grp__btn adm-grp__btn--bulk" id="grpScoreBulk">📥 점수 일괄 반영(업로드)</button>' +
       '<button type="button" class="adm-grp__btn" id="grpRankPrint">🏆 순위표 A4 인쇄</button>' +
       '<button type="button" class="adm-grp__btn" id="grpRankPublish">📢 최종 순위 동시 공지</button>' +
       '<button type="button" class="adm-grp__btn adm-grp__btn--live' + (grp.settings && grp.settings.live_on ? ' is-on' : '') + '" id="grpLiveToggle">📡 실시간 순위 공개 ' + (grp.settings && grp.settings.live_on ? 'ON' : 'OFF') + '</button>' +
@@ -8868,6 +9125,7 @@ body.lb-lock{overflow:hidden}
       if (t.id === 'grpParSet'){ parOpen(); return; }
       if (t.id === 'grpRefSheets'){ refSheetOpen(); return; }
       if (t.id === 'grpScoreCsv'){ scOpenCsv(); return; }
+      if (t.id === 'grpScoreBulk'){ scBulkOpen(); return; }
       if (t.id === 'grpRankPrint'){ scRankPrintOpen(); return; }
       if (t.id === 'grpRankPublish'){ scRankNotice(); return; }
       if (t.id === 'grpLiveToggle'){ scLiveToggle(); return; }
@@ -10550,6 +10808,26 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     });
   }
   function scEntParOf(h, course){ return scParAt(course, h); }
+  /* 이미 DB 에 기록된 홀(>= 1타) — 관리자 비밀번호로 연 경우가 아니면 잠깁니다. */
+  function scEntHoleLocked(p, h){
+    if (scEnt.passwordHash) return false;
+    var hs = (p && p.hole_scores && typeof p.hole_scores === 'object') ? p.hole_scores : {};
+    var v = hs[h];
+    if (v === null || v === undefined || v === '') return false;
+    var n = Number(String(v).replace(/[^0-9]/g, ''));
+    return isFinite(n) && n >= 1;
+  }
+  function scEntLockPaint(){
+    var el = $('#scEntLock');
+    if (!el) return;
+    var players = scEnt.data && Array.isArray(scEnt.data.players) ? scEnt.data.players : [];
+    var locked = 0;
+    players.forEach(function(p){ for (var h = 1; h <= 18; h++){ if (scEntHoleLocked(p, h)) locked++; } });
+    el.hidden = !locked;
+    el.innerHTML = locked
+      ? '🔒 이미 기록된 <b>' + locked + '개 홀</b>은 잠겨 있습니다 — 심판/기존 입력 완료 홀은 <b>본부(관리자)</b>만 수정할 수 있습니다. 빈 홀에만 입력해 주세요.'
+      : '';
+  }
   function scEntryRender(){
     var d = scEnt.data || {}, players = Array.isArray(d.players) ? d.players : [];
     var start = scStartHole(d.group_no);
@@ -10571,16 +10849,19 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '<div class="sc-pl__grid">';
       for (var h = 1; h <= 18; h++){
         var v = (hs[h] !== null && hs[h] !== undefined) ? hs[h] : '';
-        html += '<label class="sc-hole' + (h === start ? ' is-start' : '') + (h === 10 ? ' is-back' : '') + '">' +
-          '<span class="sc-hole__n">' + h + '</span>' +
+        var locked = scEntHoleLocked(p, h);
+        html += '<label class="sc-hole' + (h === start ? ' is-start' : '') + (h === 10 ? ' is-back' : '') + (locked ? ' is-locked' : '') + '">' +
+          '<span class="sc-hole__n">' + h + (locked ? '<em class="sc-hole__lock" aria-hidden="true">🔒</em>' : '') + '</span>' +
           '<input type="text" inputmode="numeric" maxlength="2" autocomplete="off" ' +
-            'data-slot="' + slot + '" data-hole="' + h + '" value="' + aesc(String(v)) + '" aria-label="' + slot + '번 선수 ' + h + '번홀 타수">' +
+            'data-slot="' + slot + '" data-hole="' + h + '"' + (locked ? ' data-locked="1" readonly aria-readonly="true" title="이미 기록된 홀 — 수정은 대회 본부(관리자)만"' : '') +
+            ' value="' + aesc(String(v)) + '" aria-label="' + slot + '번 선수 ' + h + '번홀 타수' + (locked ? ' (잠금)' : '') + '">' +
           '<span class="sc-hole__par">' + scEntParOf(h, d.course) + '</span></label>';
       }
       html += '</div></div>';
     }
     if (!html) html = '<p class="sc-ent__empty">이 조에 배정된 선수가 없습니다.</p>';
     $('#scEntList').innerHTML = html;
+    scEntLockPaint();
     scEntryCalc();
     $('#scEntBtn').disabled = false;
     $('#scEntBtn').textContent = '본부로 점수 전송';
@@ -10619,13 +10900,21 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   function scEntrySubmit(kind){
     if (scEnt.busy) return;
     var rows = [], missing = [], players = scEnt.data && Array.isArray(scEnt.data.players) ? scEnt.data.players : [];
+    var lockedTotal = 0, lockedHoles = {};
     players.forEach(function(p){
       var block = $('#scEntList .sc-pl[data-slot="' + Number(p.slot) + '"]');
       if (!block) return;
       var loaded = (p && p.hole_scores && typeof p.hole_scores === 'object') ? p.hole_scores : {};
-      var holes = {}, n = 0, cleared = 0;
+      var holes = {}, n = 0, cleared = 0, lockedN = 0;
       block.querySelectorAll('input[data-hole]').forEach(function(inp){
         var h = inp.getAttribute('data-hole');
+        /* 🔒 이미 기록된 홀은 DB가 그대로 유지합니다 — 보내지 않습니다(관리자만 수정). */
+        if (inp.getAttribute('data-locked') === '1'){
+          lockedTotal++;
+          lockedN++;
+          lockedHoles[h] = 1;
+          return;
+        }
         var v = scHoleVal(inp.value);
         var was = scHoleVal(loaded[h]);
         if (v !== null){
@@ -10637,10 +10926,16 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         }
       });
       if (n === 0 && cleared === 0) return;
-      if (n < 18) missing.push((p.member_name || ('선수' + p.slot)) + ' ' + n + '/18홀');
+      if (n + lockedN < 18) missing.push((p.member_name || ('선수' + p.slot)) + ' ' + (n + lockedN) + '/18홀');
       rows.push({ slot: Number(p.slot), hole_scores: holes });
     });
-    if (!rows.length){ scEntryMsg('입력된 타수가 없습니다. 홀 타수를 입력해 주세요.', 'bad'); return; }
+    if (!rows.length){
+      if (lockedTotal){
+        scEntryMsg('🔒 이 조의 홀은 이미 모두 본부로 전송되어 잠겨 있습니다 — 수정은 대회 본부(마스터/직원)만 할 수 있습니다.', 'bad');
+        return;
+      }
+      scEntryMsg('입력된 타수가 없습니다. 홀 타수를 입력해 주세요.', 'bad'); return;
+    }
     var anyVal = rows.some(function(r){ return Object.keys(r.hole_scores).some(function(k){ return r.hole_scores[k] !== null; }); });
     if (!anyVal && kind === 'final'){ scEntryMsg('입력된 타수가 없습니다. 홀 타수를 입력해 주세요.', 'bad'); return; }
     if (kind === 'final' && missing.length && !window.confirm('아직 다 채우지 않은 선수가 있습니다:\n' + missing.join('\n') + '\n\n그대로 전송할까요?')) return;
@@ -10654,6 +10949,10 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     rpc('kronos_grouping_score_submit', body).then(function(r){
       scEnt.busy = false;
       var d = r.data || {};
+      var lockList = function(arr){
+        return (Array.isArray(arr) ? arr : []).map(function(x){ return Number(x); }).filter(function(x){ return x > 0; })
+          .sort(function(a, b){ return a - b; }).join('·');
+      };
       if (r.ok && d.ok){
         if (Array.isArray(d.players)) scEnt.data.players = d.players;
         var keepValues = {};
@@ -10662,26 +10961,34 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         });
         scEntryRender();
         $$('#scEntList input[data-hole]').forEach(function(inp){
+          if (inp.getAttribute('data-locked') === '1') return;
           var k = inp.getAttribute('data-slot') + ':' + inp.getAttribute('data-hole');
           if (keepValues[k] !== undefined) inp.value = keepValues[k];
         });
+        scEntryCalc();
         $('#scEntBtn').textContent = '본부로 점수 전송';
         $('#scEntSave').textContent = '중간 저장';
+        var lockedNote = (lockedTotal || Number(d.locked) > 0)
+          ? ' 🔒 이미 기록된 ' + (Object.keys(lockedHoles).length || Number(d.locked)) + '개 홀(' +
+            (lockList(Object.keys(lockedHoles)) || lockList(d.locked_holes)) + '번)은 잠겨 있어 기존 값을 그대로 두었습니다 — 수정은 본부(관리자)만 할 수 있습니다.'
+          : '';
         if (kind === 'save'){
           $('#scEntNote').innerHTML = '중간 저장되었습니다 — 본부 순위표에 <b>지금까지 타수</b>가 바로 반영됩니다. 남은 홀을 입력하고 [본부로 점수 전송]을 눌러 마무리해 주세요.';
-          scEntryMsg('중간 저장 완료 — ' + (d.saved || rows.length) + '명 · 홀별 타수 누적 저장', 'ok');
+          scEntryMsg('중간 저장 완료 — ' + (d.saved || rows.length) + '명 · 홀별 타수 누적 저장' + lockedNote, 'ok');
         } else {
           scEnt.done = true;
           $('#scEntBtn').disabled = true;
           $('#scEntBtn').textContent = '✓ 본부로 전송 완료';
-          $('#scEntNote').innerHTML = '점수가 <b>대회 본부</b>로 전송되었습니다. 화면을 닫아도 됩니다. (수정이 필요하면 다시 입력하고 [전송]을 눌러 주세요.)';
-          scEntryMsg('전송 완료 — ' + (d.saved || rows.length) + '명의 타수를 저장했습니다.', 'ok');
+          $('#scEntNote').innerHTML = '점수가 <b>대회 본부</b>로 전송되었습니다. 화면을 닫아도 됩니다. (수정이 필요하면 본부(마스터/직원)에게 요청해 주세요.)';
+          scEntryMsg('전송 완료 — ' + (d.saved || rows.length) + '명의 타수를 저장했습니다.' + lockedNote, 'ok');
           try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e){}
         }
         return;
       }
       if (btn){ btn.disabled = false; btn.textContent = kind === 'save' ? '중간 저장' : '본부로 점수 전송'; }
-      if (d.error === 'PIN_REQUIRED') scEntryMsg('확인 코드가 만료되었습니다. 새로고침 후 다시 시도해 주세요.', 'bad');
+      if (d.error === 'ALREADY_LOCKED'){
+        scEntryMsg('🔒 ' + (lockList(d.locked_holes) || '이미 기록된') + '번 홀은 이미 본부로 전송되어 잠겨 있습니다 — 수정은 대회 본부(마스터/직원)만 할 수 있습니다.', 'bad');
+      } else if (d.error === 'PIN_REQUIRED') scEntryMsg('확인 코드가 만료되었습니다. 새로고침 후 다시 시도해 주세요.', 'bad');
       else scEntryMsg('저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'bad');
     }).catch(function(){
       scEnt.busy = false;
@@ -11206,6 +11513,451 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       document.body.appendChild(inp);
     }
     inp.click();
+  }
+
+  /* ---------------- 📥 점수 일괄 반영(업로드) ----------------
+     CSV 파일·붙여넣기(CSV/JSON) → 파싱 미리보기(매칭·오류 표시) →
+     [빈 홀만 채우기] / [기존 점수도 덮어쓰기(관리자 권한)] 선택 →
+     kronos_admin_batch_score_submit 으로 200줄씩 나눠 저장(총타·백카운트 자동 재계산). */
+  var bulk = { wired: false, mode: 'fill', rows: [], previews: [], payload: [], parsed: false, busy: false };
+
+  function scBulkScopeNow(){
+    var stage = grp.stage === 'final' ? 'final' : 'prelim';
+    var round = stage === 'final' ? (Number(grp.round) || 1) : 0;
+    var day = stage === 'final' ? ('결선 ' + round + '일차') : String(grp.day || '');
+    return { stage: stage, round: round, day: day };
+  }
+  function scBulkOpen(){
+    var m = $('#bulkModal');
+    if (!m) return;
+    if (!grp.tour){ toast('대회를 먼저 고르세요', '조편성 관리에서 대회·일차를 고른 뒤 다시 눌러 주세요'); return; }
+    if (!adminHash){ toast('관리자 로그인이 필요합니다', '대표자 마스터 또는 직원용 비밀번호로 관리자 모드를 열어 주세요'); return; }
+    bulk.mode = 'fill';
+    bulk.rows = []; bulk.previews = []; bulk.payload = []; bulk.parsed = false; bulk.busy = false;
+    var sc = scBulkScopeNow();
+    var label = (sc.stage === 'final' ? ('결선 ' + sc.round + '일차') : (sc.day || '일차 미지정'));
+    $('#bulkScope').innerHTML = '<b>' + aesc(grp.tour) + '</b> · ' + aesc(label) +
+      ' — 일차·부문·코스가 빈 줄은 이 범위로 채웁니다. 다른 일차 자료도 함께 넣을 수 있습니다.';
+    var t = $('#bulkText'); if (t) t.value = '';
+    var f = $('#bulkFile'); if (f) f.value = '';
+    $('#bulkSum').innerHTML = 'CSV/JSON을 붙여 넣고 <b>[🔍 미리보기]</b>를 누르면 선수 매칭 결과가 나옵니다.';
+    $('#bulkPrev').innerHTML = '';
+    $('#bulkApply').disabled = true;
+    $('#bulkApply').textContent = '✅ 반영하기';
+    if ($('#bulkModeFill')) $('#bulkModeFill').checked = true;
+    if ($('#bulkModeOver')) $('#bulkModeOver').checked = false;
+    m.hidden = false;
+    scBulkWire();
+  }
+  function scBulkClose(){
+    var m = $('#bulkModal');
+    if (m) m.hidden = true;
+  }
+  function scBulkWire(){
+    if (bulk.wired) return;
+    bulk.wired = true;
+    var x = $('#bulkX'); if (x) x.addEventListener('click', scBulkClose);
+    var c = $('#bulkClose'); if (c) c.addEventListener('click', scBulkClose);
+    var m = $('#bulkModal');
+    if (m) m.addEventListener('click', function(e){ if (e.target === m) scBulkClose(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      var mm = $('#bulkModal');
+      if (mm && !mm.hidden) scBulkClose();
+    });
+    var f = $('#bulkFile');
+    if (f) f.addEventListener('change', function(){
+      var file = f.files && f.files[0];
+      f.value = '';
+      if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function(){
+        var box = $('#bulkText');
+        if (box) box.value = String(rd.result || '');
+        scBulkParse();
+      };
+      rd.readAsText(file, 'utf-8');
+    });
+    var tpl = $('#bulkTpl'); if (tpl) tpl.addEventListener('click', scBulkTemplate);
+    var ps = $('#bulkParse'); if (ps) ps.addEventListener('click', scBulkParse);
+    var ap = $('#bulkApply'); if (ap) ap.addEventListener('click', scBulkApply);
+    ['bulkModeFill', 'bulkModeOver'].forEach(function(id){
+      var el = $('#' + id);
+      if (!el) return;
+      el.addEventListener('change', function(){
+        bulk.mode = ($('#bulkModeOver') && $('#bulkModeOver').checked) ? 'overwrite' : 'fill';
+        if (bulk.parsed) scBulkPreview();
+      });
+    });
+  }
+  function scBulkTemplate(){
+    var sc = scBulkScopeNow();
+    var rows = grpScopeRows(sc.stage, sc.round, sc.day).slice(0, 3);
+    var head = ['조', '이름', '순번'];
+    for (var h = 1; h <= 18; h++) head.push(h);
+    var lines = [head.join(',')];
+    var blank = function(){ var a = []; for (var i = 1; i <= 18; i++) a.push(''); return a; };
+    if (rows.length){
+      rows.forEach(function(r){ lines.push([r.group_no, r.member_name, r.slot].concat(blank()).join(',')); });
+    } else {
+      lines.push([1, '홍길동', 1].concat(blank()).join(','));
+      lines.push([1, '김파크', 2].concat(blank()).join(','));
+    }
+    var text = lines.join('\r\n');
+    var box = $('#bulkText');
+    if (box) box.value = text;
+    try {
+      downloadCSV('크로노스_점수일괄반영_템플릿_' + ymdNow() + '.csv', head,
+        (rows.length ? rows : [{ group_no: 1, member_name: '홍길동', slot: 1 }, { group_no: 1, member_name: '김파크', slot: 2 }])
+          .map(function(r){ return [r.group_no, r.member_name, r.slot].concat(blank()); }));
+    } catch (e){}
+    var status = $('#bulkSum');
+    if (status) status.innerHTML = '샘플 템플릿을 내려받고 입력칸에 넣었습니다 — <b>1~18홀</b> 칸에 타수를 적고 [🔍 미리보기]를 눌러 주세요. 부문·코스·타임이 섞여 있으면 머리글에 <code>division · course · start_time · day_label</code> 열을 더하세요.';
+  }
+  function scBulkHoleMap(src){
+    var out = {};
+    if (!src) return out;
+    if (Array.isArray(src)){
+      src.forEach(function(v, i){ var n = scHoleVal(v); if (i < 18 && n !== null) out[i + 1] = n; });
+      return out;
+    }
+    if (typeof src !== 'object') return out;
+    Object.keys(src).forEach(function(k){
+      var m = /(\d{1,2})/.exec(String(k));
+      if (!m) return;
+      var h = Number(m[1]);
+      if (h < 1 || h > 18) return;
+      var n = scHoleVal(src[k]);
+      if (n !== null) out[h] = n;
+    });
+    return out;
+  }
+  function scBulkParseCsv(text){
+    var rows = scParseCsv(text);
+    var out = [], errors = [];
+    if (!rows.length) return { rows: out, errors: ['CSV 에서 읽을 줄이 없습니다.'] };
+    var head = rows[0].map(function(x){ return String(x).replace(/\s+/g, ''); });
+    var hasHead = head.some(function(h){ return /이름|성명|선수|name/i.test(h); }) ||
+                  head.some(function(h){ return /^1홀?$|^hole1$/i.test(h); });
+    var idx = { name: -1, group: -1, slot: -1, division: -1, course: -1, start: -1, day: -1, stage: -1, round: -1, holes: {} };
+    if (hasHead){
+      head.forEach(function(h, i){
+        var low = h.toLowerCase();
+        if (/^(?:이름|성명|선수명?|name)$/.test(low)){ if (idx.name < 0) idx.name = i; return; }
+        if (/조번호|^조$|^그룹$|group/.test(low)){ if (idx.group < 0) idx.group = i; return; }
+        if (/순번|^번$|^slot$|^no$/.test(low)){ if (idx.slot < 0) idx.slot = i; return; }
+        if (/부문|division/.test(low)){ idx.division = i; return; }
+        if (/코스|course/.test(low)){ idx.course = i; return; }
+        if (/타임|시간|시각|start/.test(low)){ idx.start = i; return; }
+        if (/일차|day/.test(low)){ idx.day = i; return; }
+        if (/단계|stage/.test(low)){ idx.stage = i; return; }
+        if (/회차|round/.test(low)){ idx.round = i; return; }
+        var m = /^(?:홀)?(\d{1,2})(?:홀|번)?$/.exec(h) || /^hole(\d{1,2})$/i.exec(low);
+        if (m){
+          var n = Number(m[1]);
+          if (n >= 1 && n <= 18 && !idx.holes[n]) idx.holes[n] = i;
+        }
+      });
+    }
+    var first = rows[hasHead ? 1 : 0] || [];
+    var holeStart = -1;
+    if (!Object.keys(idx.holes).length){
+      /* 머리글이 없거나 홀 열 이름이 다를 때: 첫 칸이 숫자면 조, 다음이 이름, 그 뒤 18칸이 1~18홀 */
+      var numericFirst = /^\d+$/.test(String(first[0] || '').replace(/[^0-9]/g, '')) && String(first[0] || '').trim() !== '';
+      if (idx.name < 0) idx.name = numericFirst ? 1 : 0;
+      if (idx.group < 0) idx.group = numericFirst ? 0 : -1;
+      holeStart = Math.max(idx.name, idx.group) + 1;
+    }
+    for (var r = hasHead ? 1 : 0; r < rows.length; r++){
+      var row = rows[r] || [];
+      if (!row.length) continue;
+      if (String(row[0] || '').trim().charAt(0) === '#') continue;
+      var name = String(idx.name >= 0 ? (row[idx.name] || '') : '').trim();
+      var holes = {};
+      for (var h = 1; h <= 18; h++){
+        var col = idx.holes[h] !== undefined ? idx.holes[h] : (holeStart >= 0 ? holeStart + h - 1 : -1);
+        if (col < 0 || col >= row.length) continue;
+        var v = scHoleVal(row[col]);
+        if (v !== null) holes[h] = v;
+      }
+      if (!name && !Object.keys(holes).length) continue;
+      if (!Object.keys(holes).length){ errors.push((r + 1) + '번째 줄 — 타수가 비어 있습니다'); continue; }
+      if (!name){ errors.push((r + 1) + '번째 줄 — 이름이 비어 있습니다'); continue; }
+      out.push({
+        member_name: name,
+        group_no: idx.group >= 0 ? String(row[idx.group] || '').replace(/[^0-9]/g, '') : '',
+        slot: idx.slot >= 0 ? String(row[idx.slot] || '').replace(/[^0-9]/g, '') : '',
+        division: idx.division >= 0 ? String(row[idx.division] || '').trim() : '',
+        course: idx.course >= 0 ? String(row[idx.course] || '').trim() : '',
+        start_time: idx.start >= 0 ? String(row[idx.start] || '').trim() : '',
+        day_label: idx.day >= 0 ? String(row[idx.day] || '').trim() : '',
+        stage: idx.stage >= 0 ? String(row[idx.stage] || '').trim() : '',
+        round_no: idx.round >= 0 ? String(row[idx.round] || '').replace(/[^0-9]/g, '') : '',
+        hole_scores: holes
+      });
+    }
+    return { rows: out, errors: errors };
+  }
+  function scBulkParseJson(text){
+    var data = null;
+    try { data = JSON.parse(text); } catch (e){ return null; }
+    var list = Array.isArray(data) ? data
+      : (data && Array.isArray(data.rows) ? data.rows
+      : (data && Array.isArray(data.players) ? data.players : null));
+    if (!list) return null;
+    var out = [];
+    list.forEach(function(o){
+      if (!o || typeof o !== 'object') return;
+      var holes = scBulkHoleMap(o.hole_scores || o.holes || o.scores || null);
+      if (!Object.keys(holes).length) return;
+      out.push({
+        member_name: String(o.member_name || o.name || '').trim(),
+        group_no: o.group_no === undefined || o.group_no === null ? '' : String(o.group_no),
+        slot: o.slot === undefined || o.slot === null ? '' : String(o.slot),
+        division: String(o.division || '').trim(),
+        course: String(o.course || '').trim(),
+        start_time: String(o.start_time || o.time || '').trim(),
+        day_label: String(o.day_label || o.day || '').trim(),
+        stage: String(o.stage || '').trim(),
+        round_no: o.round_no === undefined || o.round_no === null ? '' : String(o.round_no),
+        hole_scores: holes
+      });
+    });
+    return out;
+  }
+  function scBulkNormalize(o){
+    var sc = scBulkScopeNow();
+    var day = String(o.day_label || '').trim();
+    var st = String(o.stage || '').trim().toLowerCase();
+    var stage = (st === 'final' || st === '결선') ? 'final'
+      : ((st === 'prelim' || st === '예선') ? 'prelim'
+      : (day.indexOf('결선') === 0 ? 'final' : (day ? 'prelim' : sc.stage)));
+    if (!day) day = stage === 'final' ? ('결선 ' + (Number(o.round_no) || sc.round || 1) + '일차') : sc.day;
+    var round = 0;
+    if (stage === 'final'){
+      var dm = /결선\s*(\d)/.exec(day);
+      round = Math.max(1, Math.min(3, Number(o.round_no) || (dm ? Number(dm[1]) : 0) || sc.round || 1));
+    }
+    var course = String(o.course || '').toUpperCase().replace(/[^A-Z]/g, '');
+    if (course === 'CD' || course === 'DC') course = 'CD';
+    else if (course === 'AB' || course === 'BA') course = 'AB';
+    else course = '';
+    var num = function(v){ var s = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); return s ? Number(s) : 0; };
+    return {
+      stage: stage, round_no: round, day_label: day,
+      division: String(o.division || '').trim(), course: course,
+      start_time: String(o.start_time || '').trim(),
+      group_no: num(o.group_no), slot: num(o.slot),
+      member_name: String(o.member_name || '').trim(),
+      hole_scores: o.hole_scores || {}
+    };
+  }
+  function scBulkFind(n){
+    var bkey = function(v){ return norm(v).toLowerCase(); };
+    var pool = (grp.rows || []).filter(function(r){
+      return r.stage === n.stage && Number(r.round_no) === Number(n.round_no) && bkey(r.day_label) === bkey(n.day_label);
+    });
+    var strict = pool.filter(function(r){
+      if (n.division && norm(r.division).toLowerCase() !== bkey(n.division)) return false;
+      if (n.course && String(r.course).toUpperCase() !== n.course) return false;
+      if (n.start_time && String(r.start_time) !== n.start_time) return false;
+      if (n.group_no && Number(r.group_no) !== n.group_no) return false;
+      if (n.slot && Number(r.slot) !== n.slot) return false;
+      if (n.member_name && bkey(r.member_name) !== bkey(n.member_name)) return false;
+      return true;
+    });
+    if (strict.length === 1) return { row: strict[0] };
+    if (strict.length > 1) return { row: strict[0], multi: strict.length };
+    if (n.member_name){
+      var byName = pool.filter(function(r){ return bkey(r.member_name) === bkey(n.member_name); });
+      if (byName.length === 1) return { row: byName[0], byName: true };
+      if (byName.length > 1) return { row: null, ambiguous: byName.length };
+    }
+    return { row: null };
+  }
+  function scBulkMerge(target, hole_scores, mode){
+    var prev = (target && target.hole_scores && typeof target.hole_scores === 'object') ? target.hole_scores : {};
+    var holes = {}, i, v;
+    for (i = 1; i <= 18; i++){ v = scHoleVal(prev[i]); if (v !== null) holes[i] = v; }
+    var filled = 0, kept = 0;
+    for (i = 1; i <= 18; i++){
+      if (!Object.prototype.hasOwnProperty.call(hole_scores, String(i))) continue;
+      v = scHoleVal(hole_scores[i]);
+      var had = holes[i] !== undefined;
+      if (mode !== 'overwrite' && had){ kept++; continue; }
+      if (v === null){ if (had){ delete holes[i]; filled++; } }
+      else { holes[i] = v; filled++; }
+    }
+    var total = 0, bc = [];
+    for (i = 1; i <= 18; i++){ if (holes[i] !== undefined) total += holes[i]; }
+    for (i = 18; i >= 1; i--) bc.push(holes[i] || 0);
+    return { holes: holes, filled: filled, kept: kept, total: total, bc: bc, n: Object.keys(holes).length };
+  }
+  function scBulkParse(){
+    var text = String(($('#bulkText') || {}).value || '');
+    var sum = $('#bulkSum');
+    if (!text.trim()){
+      bulk.parsed = false; bulk.rows = []; bulk.payload = [];
+      $('#bulkApply').disabled = true;
+      $('#bulkPrev').innerHTML = '';
+      if (sum) sum.innerHTML = '<span class="bad">붙여 넣은 내용이 없습니다.</span> 파일을 고르거나 CSV/JSON을 붙여 넣어 주세요.';
+      return;
+    }
+    var t = text.trim();
+    var rows = [], errors = [];
+    if (t.charAt(0) === '[' || t.charAt(0) === '{'){
+      var j = scBulkParseJson(t);
+      if (j === null) errors.push('JSON 형식을 읽지 못했습니다 — [{…}, {…}] 배열인지 확인해 주세요.');
+      else { rows = j; if (!j.length) errors.push('JSON 안에 타수(hole_scores)가 있는 선수가 없습니다.'); }
+    } else {
+      var c = scBulkParseCsv(t);
+      rows = c.rows; errors = c.errors;
+    }
+    bulk.rows = rows;
+    bulk.errors = errors;
+    bulk.parsed = true;
+    scBulkPreview();
+  }
+  function scBulkPreview(){
+    var sum = $('#bulkSum'), prev = $('#bulkPrev');
+    if (!bulk.parsed) return;
+    var out = [], payload = [], matched = 0, mismatch = 0, errs = (bulk.errors || []).length;
+    var seen = {};
+    bulk.rows.forEach(function(o, i){
+      var n = scBulkNormalize(o);
+      var hit = scBulkFind(n);
+      var item = { idx: i + 1, norm: n, target: hit.row || null, multi: hit.multi || 0, ambiguous: hit.ambiguous || 0, byName: !!hit.byName, merged: null, status: '', note: '' };
+      if (!item.target){
+        mismatch++;
+        item.status = 'bad';
+        item.note = item.ambiguous ? ('동명이인 ' + item.ambiguous + '명 — 조·순번을 적어 주세요') : '조편성 명단에 없습니다';
+      } else {
+        var key = (grp.rows || []).indexOf(item.target);
+        if (seen[key]){
+          item.status = 'bad';
+          item.note = '같은 선수가 두 번 나옵니다';
+          mismatch++;
+        } else {
+          seen[key] = 1;
+          item.merged = scBulkMerge(item.target, n.hole_scores, bulk.mode);
+          matched++;
+          if (!item.merged.filled && item.merged.kept){ item.status = 'keep'; item.note = '이미 기록된 ' + item.merged.kept + '홀 유지 — 덮어쓰기는 [기존 점수도 덮어쓰기]'; }
+          else { item.status = 'ok'; item.note = item.merged.n + '홀 · ' + item.merged.total + '타' + (item.byName ? ' · 이름으로 찾음' : ''); }
+          payload.push({
+            stage: n.stage, round_no: n.round_no, day_label: n.day_label,
+            division: n.division, course: n.course, start_time: n.start_time,
+            group_no: n.group_no, slot: n.slot, member_name: item.target.member_name,
+            hole_scores: n.hole_scores
+          });
+        }
+      }
+      out.push(item);
+    });
+    bulk.previews = out;
+    bulk.payload = payload;
+    if (sum){
+      sum.innerHTML = '반영 대상 <b class="ok">' + matched + '명</b> · 미매칭 <b class="' + (mismatch ? 'bad' : '') + '">' + mismatch + '건</b>' +
+        (errs ? ' · 형식 오류 <b class="bad">' + errs + '건</b>' : '') +
+        ' · 방식 <b>' + (bulk.mode === 'overwrite' ? '기존 점수도 덮어쓰기' : '빈 홀만 채우기') + '</b>' +
+        (matched ? ' — [✅ 반영하기]를 누르면 조편성 명단·실시간 순위표에 바로 반영됩니다.' : ' — 반영할 수 있는 선수가 없습니다. 조·이름을 확인해 주세요.');
+      if (errs) sum.innerHTML += '<br /><span class="bad">' + aesc((bulk.errors || []).slice(0, 4).join(' / ')) + '</span>';
+    }
+    if (prev){
+      if (!out.length){ prev.innerHTML = ''; }
+      else {
+        var html = '<table><thead><tr><th>#</th><th>선수</th><th>위치</th><th>홀·타수</th><th>상태</th></tr></thead><tbody>';
+        out.slice(0, 200).forEach(function(it){
+          var where = it.target
+            ? (grpGroupLabelOfRow(it.target) || '') + ' · ' + it.target.group_no + '조 ' + it.target.slot + '번 · ' + grpCourseLabel(it.target.course) +
+              (it.norm.division ? ' · ' + it.norm.division : '')
+            : (it.norm.day_label + ' · ' + (it.norm.group_no || '-') + '조 ' + (it.norm.slot || '-') + '번');
+          html += '<tr class="' + (it.status === 'bad' ? 'bad' : (it.status === 'keep' ? 'keep' : '')) + '">' +
+            '<td class="n">' + it.idx + '</td>' +
+            '<td><b>' + aesc(it.norm.member_name || (it.target ? it.target.member_name : '—')) + '</b></td>' +
+            '<td>' + aesc(where) + '</td>' +
+            '<td class="n">' + (it.merged ? (it.merged.n + '홀 / ' + it.merged.total + '타') : '—') + '</td>' +
+            '<td class="st ' + (it.status === 'bad' ? 'bad' : (it.status === 'keep' ? 'keep' : 'ok')) + '">' + aesc(it.note) + '</td></tr>';
+        });
+        html += '</tbody></table>';
+        if (out.length > 200) html += '<p class="refm__note" style="margin:6px 8px">앞 200줄만 보여 줍니다 — ' + out.length + '줄을 모두 확인했습니다.</p>';
+        prev.innerHTML = html;
+      }
+    }
+    $('#bulkApply').disabled = !payload.length || bulk.busy;
+  }
+  function scBulkApplyLocal(){
+    var touched = {};
+    bulk.previews.forEach(function(it){
+      if (!it.target || !it.merged) return;
+      var r = it.target;
+      r.hole_scores = it.merged.n ? it.merged.holes : null;
+      r.score = it.merged.n ? it.merged.total : null;
+      r.bc = it.merged.n ? it.merged.bc : null;
+      r.score_src = 'admin';
+      touched[r.stage + '|' + Number(r.round_no) + '|' + r.day_label] = { stage: r.stage, round: Number(r.round_no), day: r.day_label };
+    });
+    return Promise.all(Object.keys(touched).map(function(k){
+      var t = touched[k];
+      return grpSaveScope(t.stage, t.round, t.day).catch(function(){ return { ok: false }; });
+    }));
+  }
+  function scBulkApply(){
+    if (bulk.busy) return;
+    if (!bulk.payload.length){ toast('반영할 선수가 없습니다', '미리보기에서 조·이름을 확인해 주세요'); return; }
+    var modeTxt = bulk.mode === 'overwrite' ? '기존 점수도 덮어쓰기' : '빈 홀만 채우기';
+    bulk.busy = true;
+    var ap = $('#bulkApply');
+    if (ap){ ap.disabled = true; ap.textContent = '반영 중…'; }
+    var sum = $('#bulkSum');
+    if (sum) sum.innerHTML = '반영 중… ' + bulk.payload.length + '명 · ' + modeTxt;
+    var done = { saved: 0, holes: 0, kept: 0, unmatched: 0, missing: false, fail: 0 };
+    var parts = [];
+    for (var i = 0; i < bulk.payload.length; i += 200) parts.push(bulk.payload.slice(i, i + 200));
+    var chain = Promise.resolve();
+    parts.forEach(function(part){
+      chain = chain.then(function(){
+        return rpc('kronos_admin_batch_score_submit', {
+          p_password: adminHash, p_tournament_name: grp.tour, p_rows: part, p_mode: bulk.mode
+        }).then(function(r){
+          var d = r.data || {};
+          if (r.ok && d.ok){
+            done.saved += Number(d.saved) || 0;
+            done.holes += Number(d.updated_holes) || 0;
+            done.kept += Number(d.kept) || 0;
+            done.unmatched += Number(d.unmatched) || 0;
+            return;
+          }
+          if (r.status === 404 || d.error === 'PGRST202' || r.offline){ done.missing = true; return; }
+          if (d.error === 'MATCH_NOT_FOUND' || d.error === 'NOTHING_SAVED'){ done.unmatched += Number(d.unmatched) || part.length; return; }
+          done.fail++;
+        });
+      });
+    });
+    chain.then(function(){
+      var finish = function(local){
+        bulk.busy = false;
+        if (ap){ ap.disabled = false; ap.textContent = '✅ 반영하기'; }
+        var msg = (done.saved || bulk.payload.length) + '명 · ' + done.holes + '홀 저장' +
+          (done.kept ? ' · 기존 값 유지 ' + done.kept + '홀' : '') +
+          (done.unmatched ? ' · 미매칭 ' + done.unmatched : '') +
+          (done.fail ? ' · 실패 ' + done.fail + '묶음' : '') +
+          (local ? ' (DB 연결 전 — 이 브라우저에 저장)' : '');
+        if (sum) sum.innerHTML = '<b class="ok">✅ 점수 일괄 반영 완료</b> — ' + msg + ' · 조편성 명단과 실시간 순위표에 반영했습니다.';
+        grp.tone = done.fail ? 'warn' : 'ok';
+        grp.msg = '점수 일괄 반영(' + modeTxt + ') — ' + msg;
+        toast('점수 일괄 반영 완료', msg);
+        return (local ? Promise.resolve() : grpLoad()).then(function(){ renderGrouping(); });
+      };
+      if (done.missing){
+        scBulkApplyLocal().then(function(){ finish(true); });
+        return;
+      }
+      finish(false);
+    }).catch(function(){
+      bulk.busy = false;
+      if (ap){ ap.disabled = false; ap.textContent = '✅ 반영하기'; }
+      if (sum) sum.innerHTML = '<span class="bad">반영하지 못했습니다.</span> 잠시 후 다시 시도해 주세요.';
+    });
   }
 
   /* ---------------- 순위표 인쇄 · 동시 공지 ---------------- */
@@ -18628,6 +19380,131 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       renderRules(); }
   });
   renderRules();
+})();
+
+/* ============================ 앱처럼 바탕화면에 추가 (PWA) ============================ */
+(function () {
+  var modal = document.getElementById('appm');
+  if (!modal) return;
+  var scrim = document.getElementById('appmScrim');
+  var closeBtn = document.getElementById('appmClose');
+  var primary = document.getElementById('appmInstall');
+  var note = document.getElementById('appmNote');
+  var tabs = [].slice.call(modal.querySelectorAll('[data-appm-tab]'));
+  var panes = [].slice.call(modal.querySelectorAll('[data-appm-pane]'));
+  var deferred = null;
+  var lastFocus = null;
+
+  function toast(msg, sub) {
+    var box = document.getElementById('toast'), main = document.getElementById('toastMsg'), s = document.getElementById('toastSub');
+    if (!box || !main) return;
+    main.childNodes[0].nodeValue = msg;
+    if (s) s.textContent = sub || '';
+    box.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { box.classList.remove('on'); }, 3600);
+  }
+
+  function selectTab(name) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.appmTab === name)); });
+    panes.forEach(function (p) { p.classList.toggle('on', p.dataset.appmPane === name); });
+  }
+
+  function guessDevice() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return 'ios';
+    if (/Macintosh/.test(ua) && 'ontouchend' in document) return 'ios';
+    return 'android';
+  }
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  }
+
+  function openModal() {
+    var nav = document.getElementById('mobileNav');
+    var menuBtn = document.getElementById('menuBtn');
+    if (nav && nav.classList.contains('on')) {
+      nav.classList.remove('on');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    lastFocus = document.activeElement;
+    selectTab(guessDevice());
+    scrim.classList.add('on');
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () {
+      (deferred ? primary : closeBtn).focus({ preventScroll: true });
+    }, 120);
+  }
+
+  function closeModal() {
+    scrim.classList.remove('on');
+    modal.classList.remove('on');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-app-install]');
+    if (!trigger) return;
+    e.preventDefault();
+    openModal();
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  scrim.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('on')) closeModal();
+    if (e.key === 'Tab' && modal.classList.contains('on')) {
+      var focusables = modal.querySelectorAll('button:not([hidden])');
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { selectTab(t.dataset.appmTab); }); });
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (primary) primary.hidden = false;
+    if (note) note.hidden = false;
+  });
+
+  if (primary) {
+    primary.addEventListener('click', function () {
+      if (!deferred) return;
+      var ev = deferred;
+      deferred = null;
+      primary.hidden = true;
+      if (note) note.hidden = true;
+      ev.prompt();
+      ev.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          closeModal();
+          toast('크로노스가 바탕화면에 추가되었습니다', '바탕화면의 크로노스 아이콘으로 바로 열 수 있습니다.');
+        }
+      }).catch(function () {});
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    if (primary) primary.hidden = true;
+    if (note) note.hidden = true;
+  });
+
+  if (isStandalone()) document.documentElement.classList.add('is-app');
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>

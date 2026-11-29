@@ -1,0 +1,25 @@
+{
+  "name": "크로노스 | K-파크골프의 새로운 기준",
+  "short_name": "크로노스",
+  "description": "K-파크골프의 새로운 기준. (사)대한프로파크골프연맹 공식 공인구 인증, 전국대회 접수·클럽 조편성·스마트 스코어링 플랫폼.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0D1B2A",
+  "theme_color": "#0D1B2A",
+  "categories": ["sports", "shopping", "productivity"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "전국대회 접수", "short_name": "대회 접수", "url": "/#tournaments" },
+    { "name": "스마트 스코어링", "short_name": "스코어링", "url": "/#scoring" },
+    { "name": "제품 스토어", "short_name": "스토어", "url": "/#store" }
+  ]
+}
