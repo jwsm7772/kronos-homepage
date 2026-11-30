@@ -4033,7 +4033,7 @@ body.lb-lock{overflow:hidden}
       <div class="sec-head">
         <span class="kicker">Value No.4 · Club Monthly</span>
         <h2>클럽 · 월례회 <em>스마트 조편성</em><br />&amp; 스코어카드</h2>
-        <p>모임 이름과 명단만 넣으면 <b>3~4명 조편성</b>부터 <b>18·27·36홀 스코어카드 인쇄</b>, 경기 후 <b>순위·백카운트</b>까지 이 화면 하나로 끝납니다. 조장은 카드의 QR만 찍으면 되고, 총무는 숫자만 적으면 됩니다.<br />
+        <p>모임 이름과 명단만 넣으면 <b>3~4명 조편성</b>부터 <b>18·27·36홀 스코어카드 인쇄</b>(인쇄가 불가하면 <b>카톡으로 조장 링크 보내기</b>), 경기 후 <b>순위·백카운트</b>까지 이 화면 하나로 끝납니다.<br />조장은 카드의 QR만 찍으면 되고, 총무는 숫자만 적으면 됩니다.<br />
         <b class="club-head__np">✨ 특별한 날, 특별하게 신페리오 방식의 순위도 집계가 됩니다.</b></p>
       </div>
       <div class="club-head__badges">
@@ -4101,9 +4101,12 @@ body.lb-lock{overflow:hidden}
           <b>✨ 특별한 날, 특별하게 — 신페리오 방식의 순위도 집계가 됩니다.</b>
           <p>④번 순위표 화면에서 <b>[🏆 일반 스트로크]</b> 옆의 <b>[✨ 신페리오 순위]</b>를 누르면, 숨겨진 히든홀(18홀은 12홀)을 자동으로 뽑아 <b>핸디캡·네트 순위</b>까지 한 번에 계산해 드립니다. <u>히든홀은 조편성을 마친 모임마다 딱 1회만 자동 확정</u>되고 <b>다시 뽑을 수 없습니다</b> — 총무도 바꿀 수 없어 시상 공정성 걱정이 없습니다. 어떤 홀이 히든홀로 뽑혔는지 순위표 위에 그대로 나오니 <b>시상식 때 발표</b>하시면 됩니다.</p>
         </div>
-        <div class="club-noprinter">
-          <b>🖨️ 집에 프린터가 없으신가요?</b>
-          <p>종이 스코어카드를 못 뽑으셔도 괜찮습니다! <b>[📱 카톡으로 조장 링크 보내기]</b> 버튼만 눌러 동호회 단톡방에 붙여넣으시면, 각 조 조장이 시중 종이 카드로 치고 폰으로 자기 조 4명 점수만 입력해 총무 화면으로 바로 모입니다.</p>
+        <div class="club-step">
+          <span class="club-step__no">④</span>
+          <div class="club-step__bd">
+            <b>🖨️ 집에 프린터가 없으신가요?</b>
+            <p>종이 스코어카드를 못 뽑으셔도 괜찮습니다! <b>[📱 카톡으로 조장 링크 보내기]</b> 버튼만 눌러 동호회 단톡방에 붙여넣으시면, 각 조 조장이 시중 종이 카드로 적고, 폰으로 자기 조 4명 점수만 입력해 주면 총무 화면으로 바로 집계가 모입니다.</p>
+          </div>
         </div>
       </div>
     </details>
@@ -4245,7 +4248,7 @@ body.lb-lock{overflow:hidden}
           <div class="club-groups" id="clubGroups"></div>
           <div class="club-noprinter" id="clubNoPrinter">
             <b>🖨️ 집에 프린터가 없으신가요?</b>
-            <p>종이 스코어카드를 못 뽑으셔도 괜찮습니다! <b>[📱 카톡으로 조장 링크 보내기]</b> 버튼만 눌러 동호회 단톡방에 붙여넣으시면, 각 조 조장이 시중 종이 카드로 치고 폰으로 자기 조 4명 점수만 입력해 총무 화면으로 바로 모입니다.</p>
+            <p>종이 스코어카드를 못 뽑으셔도 괜찮습니다! <b>[📱 카톡으로 조장 링크 보내기]</b> 버튼만 눌러 동호회 단톡방에 붙여넣으시면, 각 조 조장이 시중 종이 카드로 적고, 폰으로 자기 조 4명 점수만 입력해 주면 총무 화면으로 바로 집계가 모입니다.</p>
             <button type="button" class="club-btn club-btn--gold" id="clubCopyCodes2">📱 카톡으로 조장 링크 보내기</button>
           </div>
           <div class="club-printbar">
@@ -10643,12 +10646,20 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
 
   function scTableA(g, front, start){
-    var rowH = 12.8, headH = 7.0, parH = 5.2, barH = 4.4, sigH = 8.8;
-    var tblH = barH + headH + parH + rowH * 4 + sigH;
+    /* 혼성 베스트볼은 2팀뿐 — 빈 줄 없이 두 줄을 표 높이만큼 크게 나눠 씁니다.
+       표 제목은 'A/B(C/D)코스 1~9홀', 우측은 'A 소계 · B 소계' / '합계' 로 적고,
+       두 번째 표 홀 번호는 10~18 이 아니라 1~9 (출발 홀은 start-9 로 강조)입니다. */
+    var best = grpIsBestBall(g.division);
+    var nRows = best ? 2 : 4;
+    var rowH = best ? 25.6 : 12.8, headH = 7.0, parH = 5.2, barH = 4.4, sigH = 8.8;
+    var tblH = barH + headH + parH + rowH * nRows + sigH;
     var fw = (186 - 36 - 16) / 9, bw = (186 - 36 - 13 - 16) / 9;
     var CL = front ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
-    var label = front ? ('전반 9홀 &nbsp;·&nbsp; ' + CL + '코스 1~9홀') : ('후반 9홀 &nbsp;·&nbsp; ' + CL + '코스 10~18홀');
-    var holes = front ? [1,2,3,4,5,6,7,8,9] : [10,11,12,13,14,15,16,17,18];
+    var label = CL + '코스 1~9홀';
+    var holes = [1,2,3,4,5,6,7,8,9];
+    /* 두 번째 표는 홀 표기 1~9 · 실제 홀 10~18 → start(10~18)를 1~9로 되돌려 강조 */
+    var isStart = function(i){ return front ? (i === start) : (i + 9 === start); };
+    var subLbl = CL + ' 소계';
     var parAll = scParsOf(g.course);
     var par = front ? parAll.slice(0, 9) : parAll.slice(9, 18);
     var parOut = scParSum(g.course, 0, 9), parIn = scParSum(g.course, 9, 18), parTot = parOut + parIn;
@@ -10657,26 +10668,27 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       (front ? '<col style="width:16mm">' : '<col style="width:13mm"><col style="width:16mm">') + '</colgroup>';
     var h = '<table class="sc" style="height:' + scMm(tblH) + ';' + (front ? '' : 'margin-top:2.2mm') + '">' + colgroup;
     if (front){
-      h += '<tr class="bar" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" style="font-size:2.3mm">OUT 소계</th></tr>';
+      h += '<tr class="bar" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" style="font-size:2.3mm">' + subLbl + '</th></tr>';
     } else {
-      h += '<tr class="bar" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" colspan="2">IN 소계 · 합계</th></tr>';
+      h += '<tr class="bar" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" colspan="2">' + subLbl + ' · 합계</th></tr>';
     }
     h += '<tr class="holes" style="height:' + scMm(headH) + '"><th class="pl" style="font-size:2.5mm">선수 / 성명</th>' +
-      holes.map(function(i){ return scHoleTh(i, i === start, 3.9, 1.75); }).join('') +
-      (front ? '<th class="sub" style="font-size:3.9mm">OUT</th>' : '<th class="sub" style="font-size:3.9mm">IN</th><th class="sub" style="font-size:3.9mm">합계</th>') +
+      holes.map(function(i){ return scHoleTh(i, isStart(i), 3.9, 1.75); }).join('') +
+      (front ? '<th class="sub" style="font-size:' + (best ? 3.4 : 3.9) + 'mm">' + subLbl + '</th>'
+             : '<th class="sub" style="font-size:' + (best ? 3.4 : 3.9) + 'mm">' + subLbl + '</th><th class="sub" style="font-size:3.9mm">합계</th>') +
       '</tr>';
     h += '<tr class="par" style="height:' + scMm(parH) + '"><th class="pl" style="font-size:2.5mm">PAR</th>' +
-      holes.map(function(i, k){ return '<th class="' + (i === start ? 'hl' : '') + '" style="font-size:3.2mm">' + par[k] + '</th>'; }).join('') +
+      holes.map(function(i, k){ return '<th class="' + (isStart(i) ? 'hl' : '') + '" style="font-size:3.2mm">' + par[k] + '</th>'; }).join('') +
       (front ? '<th class="sub" style="font-size:3.2mm">' + parOut + '</th>' : '<th class="sub" style="font-size:3.2mm">' + parIn + '</th><th class="sub" style="font-size:3.2mm">' + parTot + '</th>') +
       '</tr>';
     var lines = scGroupLines(g);
-    for (var i = 0; i < 4; i++){
-      h += '<tr style="height:' + scMm(rowH) + '">' + scLineCell(lines[i], 4.1, 2.4, 2.9) +
-        holes.map(function(x){ return scHoleCell(x === start, 3.2); }).join('') +
+    for (var i = 0; i < nRows; i++){
+      h += '<tr class="tr-x" style="height:' + scMm(rowH) + '">' + scLineCell(lines[i], best ? 4.4 : 4.1, 2.4, 2.9) +
+        holes.map(function(x){ return scHoleCell(isStart(x), best ? 3.6 : 3.2); }).join('') +
         (front ? '<td class="sub"></td>' : '<td class="sub"></td><td class="sub2"></td>') + '</tr>';
     }
     h += '<tr class="srow" style="height:' + scMm(sigH) + '"><th class="pl"><span style="font-size:2.45mm">심판 서명</span><b style="font-size:1.55mm">REFEREE SIGN</b></th>' +
-      holes.map(function(x){ return scSigCell(x === start); }).join('') +
+      holes.map(function(x){ return scSigCell(isStart(x)); }).join('') +
       (front ? '<td class="sub"></td>' : '<td class="sub"></td><td class="sub"></td>') + '</tr>';
     h += '</table>';
     return h;
@@ -10775,16 +10787,19 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     h += '<div style="margin-top:1.4mm;position:relative">' + '<img class="scwm" src="' + aesc(scUrl(SC_IMG_WM)) + '" alt="" ' +
       'style="left:50%;top:50%;width:99.8mm;transform:translate(-50%,-50%)">' +
       '<table class="sc" style="height:' + scMm(tblH) + '">' + colgroup;
-    h += '<tr class="bar" style="height:4.4mm"><th class="l" colspan="10" style="font-size:2.15mm">전반 9홀 · ' + scCourseLetter(g.course) + '코스 1~9홀</th>' +
-      '<th class="m" colspan="9" style="font-size:2.15mm">후반 9홀 · ' + (g.course === 'CD' ? 'D' : 'B') + '코스 10~18홀</th>' +
+    var CLf = scCourseLetter(g.course), CLb = (g.course === 'CD' ? 'D' : 'B');
+    h += '<tr class="bar" style="height:4.4mm"><th class="l" colspan="10" style="font-size:2.15mm">' + CLf + '코스 1~9홀</th>' +
+      '<th class="m" colspan="9" style="font-size:2.15mm">' + CLb + '코스 1~9홀</th>' +
       '<th class="r" colspan="3" style="font-size:2.15mm">소계 · 합계</th></tr>';
     h += '<tr class="holes" style="height:' + scMm(headH) + '"><th class="pl" style="font-size:2.2mm">선수</th>';
-    for (var i2 = 1; i2 <= 18; i2++) h += scHoleTh(i2, i2 === start, 2.85, 1.3);
-    h += '<th class="sub" style="font-size:2.85mm">OUT</th><th class="sub" style="font-size:2.85mm">IN</th><th class="sub" style="font-size:2.85mm">합계</th></tr>';
+    /* 두 번째 9홀도 1~9 로 표기 — 출발 홀은 실제 10~18 을 1~9 로 되돌려 강조 */
+    for (var i2 = 1; i2 <= 9; i2++) h += scHoleTh(i2, i2 === start, 2.85, 1.3);
+    for (var i2b = 1; i2b <= 9; i2b++) h += scHoleTh(i2b, i2b + 9 === start, 2.85, 1.3);
+    h += '<th class="sub" style="font-size:2.85mm">' + CLf + ' 소계</th><th class="sub" style="font-size:2.85mm">' + CLb + ' 소계</th><th class="sub" style="font-size:2.85mm">합계</th></tr>';
     h += '<tr class="par" style="height:' + scMm(parH) + '"><th class="pl" style="font-size:2.1mm">PAR</th>';
     var parB = scParsOf(g.course);
     for (var i3 = 1; i3 <= 9; i3++) h += '<th class="' + (i3 === start ? 'hl' : '') + '" style="font-size:2.5mm">' + parB[i3 - 1] + '</th>';
-    for (var i4 = 10; i4 <= 18; i4++) h += '<th class="' + (i4 === start ? 'hl' : '') + '" style="font-size:2.5mm">' + parB[i4 - 1] + '</th>';
+    for (var i4 = 1; i4 <= 9; i4++) h += '<th class="' + (i4 + 9 === start ? 'hl' : '') + '" style="font-size:2.5mm">' + parB[i4 + 8] + '</th>';
     h += '<th class="sub" style="font-size:2.5mm">' + scParSum(g.course, 0, 9) + '</th><th class="sub" style="font-size:2.5mm">' + scParSum(g.course, 9, 18) + '</th><th class="sub" style="font-size:2.5mm">' + scParTotals(g.course).tot + '</th></tr>';
     for (var k = 0; k < 4; k++){
       var p = g.slots[k] || null;
@@ -10792,11 +10807,13 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         ? '<td class="pl" style="padding:.6mm 1.4mm"><div class="row" style="justify-content:center"><span style="min-width:0;text-align:center">' +
           '<span class="nm" style="font-size:3.5mm">' + aesc(p.member_name || '') + '</span></span></div></td>'
         : '<td class="pl is-empty" style="padding:.6mm 1.4mm"><div class="row" style="justify-content:center"><span class="nm" style="font-size:3.5mm">빈 자리</span></div></td>');
-      for (var i5 = 1; i5 <= 18; i5++) h += scHoleCell(i5 === start, 2.9);
+      for (var i5 = 1; i5 <= 9; i5++) h += scHoleCell(i5 === start, 2.9);
+      for (var i5b = 1; i5b <= 9; i5b++) h += scHoleCell(i5b + 9 === start, 2.9);
       h += '<td class="sub"></td><td class="sub"></td><td class="sub2"></td></tr>';
     }
     h += '<tr class="srow" style="height:' + scMm(sigH) + '"><th class="pl"><span style="font-size:1.95mm">심판 서명</span><b style="font-size:1.25mm">REFEREE</b></th>';
-    for (var i6 = 1; i6 <= 18; i6++) h += scSigCell(i6 === start);
+    for (var i6 = 1; i6 <= 9; i6++) h += scSigCell(i6 === start);
+    for (var i6b = 1; i6b <= 9; i6b++) h += scSigCell(i6b + 9 === start);
     h += '<td class="sub"></td><td class="sub"></td><td class="sub"></td></tr></table></div>';
     h += '<div class="sig2" style="height:9.4mm;margin-top:1.2mm">' +
       g.slots.map(function(pp, i){
