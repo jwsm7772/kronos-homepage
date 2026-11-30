@@ -4032,16 +4032,16 @@ body.lb-lock{overflow:hidden}
     <div class="club-head rv">
       <div class="sec-head">
         <span class="kicker">Value No.4 · Club Monthly</span>
-        <h2>클럽 · 월례회 <em>스마트 조편성</em><br />&amp; 스코어카드</h2>
+        <h2>클럽 · 월례회 <em>스마트 조편성</em><br />&amp; 스마트 스코어카드</h2>
         <p>모임 이름과 명단만 넣으면 <b>3~4명 조편성</b>부터 <b>18·27·36홀 스코어카드 인쇄</b>(인쇄가 불가하면 <b>카톡으로 조장 링크 보내기</b>), 경기 후 <b>순위·백카운트</b>까지 이 화면 하나로 끝납니다.<br />조장은 카드의 QR만 찍으면 되고, 총무는 숫자만 적으면 됩니다.<br />
         <b class="club-head__np">✨ 특별한 날, 특별하게 신페리오 방식의 순위도 집계가 됩니다.</b></p>
       </div>
       <div class="club-head__badges">
-        <span class="club-badge"><b>40</b>명까지 무료</span>
-        <span class="club-badge"><b>3~4</b>명 조만</span>
+        <span class="club-badge"><b>40</b>명까지 무료 이용 가능</span>
         <span class="club-badge"><b>QR</b> 조장 입력</span>
+        <span class="club-badge"><b>링크</b>로 점수 집계</span>
         <span class="club-badge club-badge--np"><b>✨</b> 신페리오 순위</span>
-        <span class="club-badge"><b>0</b>원 · 회원 전용</span>
+        <span class="club-badge"><b>로그인</b> 회원 전용</span>
       </div>
     </div>
 
@@ -10415,6 +10415,57 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     return out;
   }
 
+  /* ---------------- 코스 시그니처 컬러 (A·B·C·D) --------------
+     조의 코스 글자를 그대로 받아 헤더 띠·열 헤더에 자동으로 색을 입힙니다.
+       A 딥 네이비 #0F2138 / #16304D   B 딥 에메랄드 #0F4A3A / #16634E
+       C 딥 버건디 #5C1E2B / #782738   D 딥 브론즈  #6B4C1B / #856024
+     d = 헤더 띠(진한 톤) · m = 열 헤더(한 단계 밝은 톤) — 흰 글씨 대비 10:1 이상인 다크 톤만 씁니다. */
+  var SC_CC = {
+    A: { d: '#0F2138', m: '#16304D', name: '딥 네이비' },
+    B: { d: '#0F4A3A', m: '#16634E', name: '딥 에메랄드' },
+    C: { d: '#5C1E2B', m: '#782738', name: '딥 버건디' },
+    D: { d: '#6B4C1B', m: '#856024', name: '딥 브론즈' }
+  };
+  function scCc(letter){
+    var L = String(letter == null ? '' : letter).toUpperCase().charAt(0);
+    return SC_CC[L] || null;
+  }
+  function scCcOf(letter){ return scCc(letter) || SC_CC.A; }
+  /* 국가대회 카드(table.sc) — 1조는 표 단위(tr.bar.ccA), 2조는 칸 단위(th.ccA)로 같은 4색을 씁니다. */
+  function scCcCssSc(){
+    var GOLD = '#B4945C', out = '', L, c;
+    for (L in SC_CC){
+      if (!SC_CC.hasOwnProperty(L)) continue;
+      c = SC_CC[L];
+      out +=
+        'table.sc tr.bar.cc' + L + '{background:' + c.d + ';border-color:' + c.d + '}' +
+        'table.sc tr.bar.cc' + L + ' th{background:' + c.d + ';border-color:' + c.d + '}' +
+        'table.sc tr.bar.cc' + L + ' th.r{border-left:.45mm solid ' + GOLD + '}' +
+        'table.sc tr.bar th.cc' + L + '{background:' + c.d + ';border-color:' + c.d + '}' +
+        'table.sc tr.bar th.cc' + L + '.r{border-left:.45mm solid ' + GOLD + '}' +
+        'table.sc tr.holes th.cc' + L + ':not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}' +
+        'table.sc tr.holes.cc' + L + ' th:not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}' +
+        'table.sc tr.holes th.sub.cc' + L + '{background:' + c.m + ';border-color:' + c.m + ';color:#F5EAD4}';
+    }
+    /* 2조 오른쪽 끝 '소계·합계' 칸 — 두 코스 어느 쪽도 아닌 샴페인 골드 */
+    out += 'table.sc tr.bar th.ccG{background:' + GOLD + ';border-color:' + GOLD + ';color:#fff;' +
+      'border-left:.45mm solid #96773F}';
+    return out;
+  }
+  /* 동호회 카드(table.kt) — 면마다 그 코스 색 */
+  function scCcCssKt(){
+    var GOLD = '#B38F52', GOLD_L = '#DCC08C', out = '', L, c;
+    for (L in SC_CC){
+      if (!SC_CC.hasOwnProperty(L)) continue;
+      c = SC_CC[L];
+      out +=
+        '.kff table.kt tr.kbar.cc' + L + ' th{background:' + c.d + ';border-color:' + c.d + '}' +
+        '.kff table.kt tr.kbar.cc' + L + ' th.rt{border-left:.5mm solid ' + GOLD + ';color:' + GOLD_L + '}' +
+        '.kff table.kt tr.khd.cc' + L + ' th:not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}';
+    }
+    return out;
+  }
+
   /* ---------------- 스코어카드 문서 (A4) ---------------- */
   function scCss(){
     var NAVY = '#16243E', GOLD = '#B4945C', GOLD_L = '#D9C49A', CREAM = '#FBF7EE';
@@ -10542,7 +10593,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.sig2{display:flex}' +
       '.foot2{display:flex;align-items:center;border-top:.3mm solid ' + NAVY + '}' +
       '.foot2 .r{margin-left:auto;color:' + GRAY + ';display:flex;align-items:center}' +
-      '.foot2 .r img{margin-left:1.8mm}';
+      '.foot2 .r img{margin-left:1.8mm}' +
+      scCcCssSc();
   }
 
   function scBandHTML(o){
@@ -10577,9 +10629,10 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     return html;
   }
 
-  function scHoleTh(i, hl, fsNo, fsSt){
-    if (hl) return '<th class="hl"><span class="hn" style="font-size:' + scMm(fsNo) + '">' + i + '</span><span class="hs" style="font-size:' + scMm(fsSt) + '">★출발</span></th>';
-    return '<th>' + i + '</th>';
+  function scHoleTh(i, hl, fsNo, fsSt, cc){
+    var cl = (hl ? 'hl' : '') + (cc ? (hl ? ' ' : '') + 'cc' + cc : '');
+    if (hl) return '<th class="' + cl + '"><span class="hn" style="font-size:' + scMm(fsNo) + '">' + i + '</span><span class="hs" style="font-size:' + scMm(fsSt) + '">★출발</span></th>';
+    return '<th' + (cl ? ' class="' + cl + '"' : '') + '>' + i + '</th>';
   }
   function scHoleCell(hl, fsZw){
     return '<td class="hc' + (hl ? ' hl' : '') + '"><span class="tw" style="font-size:' + scMm(fsZw) + '">正</span><span class="nb"></span></td>';
@@ -10630,7 +10683,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '</div>';
     };
     return '<div style="display:flex;align-items:stretch;height:' + (part ? '11mm' : '17.4mm') + '">' +
-      '<div style="flex:0 0 ' + (part ? '22mm' : '28mm') + ';background:#16243E;border:.28mm solid #16243E;border-left:1.3mm solid #B4945C;' +
+      '<div style="flex:0 0 ' + (part ? '22mm' : '28mm') + ';background:' + scCcOf(CL).d + ';border:.28mm solid ' + scCcOf(CL).d + ';border-left:1.3mm solid #B4945C;' +
         'display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">' +
         '<span style="font-size:' + (part ? '4mm' : '5.4mm') + ';font-weight:700;line-height:1.06;white-space:nowrap">' +
           '<i style="font-style:normal;color:#D9C49A;font-size:' + (part ? '3.1mm' : '4.4mm') + '">★</i> ' + aesc(CL + start) + '</span>' +
@@ -10668,11 +10721,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       (front ? '<col style="width:16mm">' : '<col style="width:13mm"><col style="width:16mm">') + '</colgroup>';
     var h = '<table class="sc" style="height:' + scMm(tblH) + ';' + (front ? '' : 'margin-top:2.2mm') + '">' + colgroup;
     if (front){
-      h += '<tr class="bar" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" style="font-size:2.3mm">' + subLbl + '</th></tr>';
+      h += '<tr class="bar cc' + CL + '" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" style="font-size:2.3mm">' + subLbl + '</th></tr>';
     } else {
-      h += '<tr class="bar" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" colspan="2">' + subLbl + ' · 합계</th></tr>';
+      h += '<tr class="bar cc' + CL + '" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" colspan="2">' + subLbl + ' · 합계</th></tr>';
     }
-    h += '<tr class="holes" style="height:' + scMm(headH) + '"><th class="pl" style="font-size:2.5mm">선수 / 성명</th>' +
+    h += '<tr class="holes cc' + CL + '" style="height:' + scMm(headH) + '"><th class="pl" style="font-size:2.5mm">선수 / 성명</th>' +
       holes.map(function(i){ return scHoleTh(i, isStart(i), 3.9, 1.75); }).join('') +
       (front ? '<th class="sub" style="font-size:' + (best ? 3.4 : 3.9) + 'mm">' + subLbl + '</th>'
              : '<th class="sub" style="font-size:' + (best ? 3.4 : 3.9) + 'mm">' + subLbl + '</th><th class="sub" style="font-size:3.9mm">합계</th>') +
@@ -10760,6 +10813,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   function scHalfB(g, ctx){
     var start = scStartHoleOfGroup(g);
     var CL = start <= 9 ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
+    var CLf = scCourseLetter(g.course), CLb = (g.course === 'CD' ? 'D' : 'B');
     var code = scCodeOf(g, ctx.stage, ctx.round, ctx.day);
     var pin = scPinOf(code);
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
@@ -10787,15 +10841,15 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     h += '<div style="margin-top:1.4mm;position:relative">' + '<img class="scwm" src="' + aesc(scUrl(SC_IMG_WM)) + '" alt="" ' +
       'style="left:50%;top:50%;width:99.8mm;transform:translate(-50%,-50%)">' +
       '<table class="sc" style="height:' + scMm(tblH) + '">' + colgroup;
-    var CLf = scCourseLetter(g.course), CLb = (g.course === 'CD' ? 'D' : 'B');
-    h += '<tr class="bar" style="height:4.4mm"><th class="l" colspan="10" style="font-size:2.15mm">' + CLf + '코스 1~9홀</th>' +
-      '<th class="m" colspan="9" style="font-size:2.15mm">' + CLb + '코스 1~9홀</th>' +
-      '<th class="r" colspan="3" style="font-size:2.15mm">소계 · 합계</th></tr>';
-    h += '<tr class="holes" style="height:' + scMm(headH) + '"><th class="pl" style="font-size:2.2mm">선수</th>';
+    /* 헤더 띠 — 왼쪽 9홀 = 전반 코스 색, 오른쪽 9홀 = 후반 코스 색, 소계·합계 = 샴페인 골드 */
+    h += '<tr class="bar" style="height:4.4mm"><th class="l cc' + CLf + '" colspan="10" style="font-size:2.15mm">' + CLf + '코스 1~9홀</th>' +
+      '<th class="m cc' + CLb + '" colspan="9" style="font-size:2.15mm">' + CLb + '코스 1~9홀</th>' +
+      '<th class="r ccG" colspan="3" style="font-size:2.15mm">소계 · 합계</th></tr>';
+    h += '<tr class="holes" style="height:' + scMm(headH) + '"><th class="pl cc' + CLf + '" style="font-size:2.2mm">선수</th>';
     /* 두 번째 9홀도 1~9 로 표기 — 출발 홀은 실제 10~18 을 1~9 로 되돌려 강조 */
-    for (var i2 = 1; i2 <= 9; i2++) h += scHoleTh(i2, i2 === start, 2.85, 1.3);
-    for (var i2b = 1; i2b <= 9; i2b++) h += scHoleTh(i2b, i2b + 9 === start, 2.85, 1.3);
-    h += '<th class="sub" style="font-size:2.85mm">' + CLf + ' 소계</th><th class="sub" style="font-size:2.85mm">' + CLb + ' 소계</th><th class="sub" style="font-size:2.85mm">합계</th></tr>';
+    for (var i2 = 1; i2 <= 9; i2++) h += scHoleTh(i2, i2 === start, 2.85, 1.3, CLf);
+    for (var i2b = 1; i2b <= 9; i2b++) h += scHoleTh(i2b, i2b + 9 === start, 2.85, 1.3, CLb);
+    h += '<th class="sub cc' + CLf + '" style="font-size:2.85mm">' + CLf + ' 소계</th><th class="sub cc' + CLb + '" style="font-size:2.85mm">' + CLb + ' 소계</th><th class="sub" style="font-size:2.85mm">합계</th></tr>';
     h += '<tr class="par" style="height:' + scMm(parH) + '"><th class="pl" style="font-size:2.1mm">PAR</th>';
     var parB = scParsOf(g.course);
     for (var i3 = 1; i3 <= 9; i3++) h += '<th class="' + (i3 === start ? 'hl' : '') + '" style="font-size:2.5mm">' + parB[i3 - 1] + '</th>';
@@ -14320,7 +14374,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.kff .cred{display:flex;align-items:center;justify-content:flex-end;color:#5B6779;white-space:nowrap}' +
       '.kff .cred .k{color:' + GOLD + ';font-weight:700;margin-right:1.6mm}' +
       '.kff .cred .bar{width:.25mm;height:2.4mm;background:#D3DAE4;margin:0 2mm}' +
-      '.kff .cred .kw{color:' + NAVY + ';letter-spacing:.3mm;font-weight:700}';
+      '.kff .cred .kw{color:' + NAVY + ';letter-spacing:.3mm;font-weight:700}' +
+      scCcCssKt();
   }
 
   /* 9홀 표 1면 — 4면이 같은 규격, 코스가 없으면 공란 표 */
@@ -14330,7 +14385,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var cols = '<colgroup><col style="width:21mm">' +
       holes.map(function(){ return '<col style="width:5.889mm">'; }).join('') +
       '<col style="width:10mm"><col style="width:11mm"></colgroup>';
-    var bar = '<tr class="kbar" style="height:7mm">' +
+    var bar = '<tr class="kbar' + (o.used && scCc(o.letter) ? ' cc' + String(o.letter).toUpperCase() : '') + '" style="height:7mm">' +
       '<th class="pl" colspan="10" style="font-size:2.55mm">' +
       (o.used
         ? '<div style="display:flex;align-items:baseline;justify-content:space-between">' +
@@ -14339,7 +14394,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         : '') + '</th>' +
       '<th class="rt" colspan="2" style="font-size:2.2mm">' +
       (o.used ? aesc(o.letter) + ' 소계 · ' + tail2 : '') + '</th></tr>';
-    var hd = '<tr class="khd" style="height:9mm"><th class="pl" style="font-size:2.2mm">선수 / 성명</th>' +
+    var hd = '<tr class="khd' + (o.used && scCc(o.letter) ? ' cc' + String(o.letter).toUpperCase() : '') + '" style="height:9mm"><th class="pl" style="font-size:2.2mm">선수 / 성명</th>' +
       holes.map(function(h){
         return h === o.start
           ? '<th class="hl"><span class="hn" style="font-size:3.6mm">' + h + '</span><span class="hs" style="font-size:1.9mm;margin-top:.3mm">★</span></th>'
