@@ -2011,6 +2011,40 @@ body.adm-on .saga__bubble{display:none !important}
 .adm-grp__pin select{flex:none;height:28px;max-width:112px;border:1px solid rgba(13,27,42,.16);border-radius:6px;padding:0 4px;font-size:10.8px;font-family:var(--sans);background:#FCFAF4;color:var(--navy)}
 .adm-grp__pin select:focus{outline:none;border-color:var(--gold)}
 .adm-grp__mv{width:100%;height:22px;border:1px solid rgba(13,27,42,.12);border-radius:5px;padding:0 3px;font-size:10px;font-family:var(--sans);background:#FAF8F2;color:#5d5443}
+.adm-grp__btn--send{background:#16243E;color:#F3E7C8;border-color:#16243E}
+.adm-grp__btn--send:hover{background:#22334D}
+.adm-send{margin:12px 14px;border:1.5px solid #B4945C;border-radius:12px;background:#FFFDF6;box-shadow:0 6px 20px rgba(22,36,62,.08);overflow:hidden}
+.adm-send__hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#16243E;color:#FFF;position:relative}
+.adm-send__hd b{font-size:13.5px;letter-spacing:-.1px;color:#F6E7BF}
+.adm-send__hd span{font-size:11px;color:#D6DEEA;line-height:1.6;flex:1;min-width:220px}
+.adm-send__hd span b{font-size:11px;color:#F6E7BF;letter-spacing:0}
+.adm-send__x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:12px;cursor:pointer}
+.adm-send__chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 4px}
+.adm-send__chip{font-size:10.8px;color:#41506B;background:#EEF3FA;border:1px solid rgba(13,27,42,.08);border-radius:999px;padding:4px 10px}
+.adm-send__chip b{color:#16243E}
+.adm-send__chip.is-done{background:#EAF5EC;border-color:#BFDCC6;color:#1E5A3A;font-weight:700}
+.adm-send__chip.is-warn{background:#FFF3D8;border-color:#EBD3A2;color:#8A5A00;font-weight:700}
+.adm-send__tbl{padding:8px 14px;max-height:280px;overflow:auto}
+.adm-send__tbl table{width:100%;border-collapse:collapse;font-size:11px}
+.adm-send__tbl th{position:sticky;top:0;background:#F1ECE0;color:#5D4413;font-size:10px;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid #B4945C;text-align:left}
+.adm-send__tbl td{padding:5px 8px;border-bottom:1px solid #EDE8DC;color:#41506B}
+.adm-send__tbl td.no{text-align:right;color:#9b917c;width:38px}
+.adm-send__tbl td.nm{font-weight:700;color:#16243E}
+.adm-send__acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px 14px;border-top:1px dashed rgba(180,148,92,.4);background:#FFFCF3}
+.adm-send__note{font-size:10.4px;color:#7A6A45;line-height:1.5}
+.adm-send__note b{color:#8A5A00}
+.adm-send__empty{padding:14px;font-size:11.5px;color:#8A5A00}
+.adm-grp__plan{padding:8px 14px;background:#F4F7FB;border-bottom:1px solid rgba(13,27,42,.06);font-size:10.6px;line-height:1.7;color:#41506B;letter-spacing:-.1px}
+.adm-grp__plan b{color:#16243E}
+.adm-grp__plan em{font-style:normal;color:#8A6C22;font-weight:700}
+.adm-grp__fixday{font-size:10.8px;color:#41506B;background:#EEF3FA;border:1px solid rgba(13,27,42,.08);border-radius:999px;padding:5px 10px}
+.adm-grp__fixday b{color:#16243E}
+.adm-grp__wait{background:#FFF9EC;border-top:1px dashed rgba(180,148,92,.45);align-items:flex-start}
+.adm-grp__wait .ttl{color:#7A6A45}
+.adm-grp__waitnote{flex-basis:100%;font-size:10.4px;line-height:1.6;color:#7A6A45;letter-spacing:-.1px}
+.adm-grp__waitnote b{color:#8A5A00}
+.adm-grp__pinhole{width:88px;height:22px;border:1px solid rgba(13,27,42,.12);border-radius:5px;padding:0 3px;font-size:10px;font-family:var(--sans);background:#FAF8F2;color:#5d5443}
+.grp-wait{display:inline-block;font-size:9px;font-weight:800;color:#8A5A00;background:#FBEBC8;border-radius:999px;padding:1px 5px;margin-right:2px;vertical-align:1px;letter-spacing:0}
 .adm-grp__mv:focus{outline:none;border-color:var(--gold)}
 .adm-grp__sms{margin:0 12px 12px;padding:11px 13px;border-radius:11px;background:#F4F7FA;border:1px solid #D5E0EA}
 .adm-grp__smshd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
@@ -3188,9 +3222,26 @@ body.lb-lock{overflow:hidden}
   font-size:14px;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.22);transition:.2s;
 }
 .appm__x:hover{background:rgba(255,255,255,.1);color:#fff}
-.appm__bd{padding:18px 18px 20px;overflow-y:auto;scrollbar-width:thin}
-.appm__lead{margin:0 0 14px;font-size:13.4px;line-height:1.7;color:#4a5460}
+.appm__bd{padding:15px 16px 17px;overflow-y:auto;scrollbar-width:thin}
+.appm__lead{margin:0 0 11px;font-size:13.2px;line-height:1.68;color:#4a5460}
 .appm__lead b{color:var(--navy)}
+/* 카톡 안내 — 항상 보이는 강조 배너 */
+.appm__kakao{
+  margin:0 0 11px;padding:8px 11px 9px;border-radius:12px;
+  background:linear-gradient(135deg,#FFF8E3 0%,#FFF0CC 100%);
+  border:1px solid #EFC24E;border-left:4px solid #E39A0B;
+  box-shadow:0 8px 16px -12px rgba(176,116,0,.6);
+}
+.appm__kakao b.appm__kakao-t{display:block;font-size:13.2px;line-height:1.4;color:#8A5300;letter-spacing:-.01em}
+.appm__kakao p{margin:3px 0 0;font-size:12.1px;line-height:1.58;color:#6B4A12;word-break:keep-all}
+.appm__kakao p b{color:#8A5300;font-weight:800}
+/* ⋮ 글자가 기기 글꼴에 따라 ':' 처럼 작게 보여서, 점 세 개를 그림으로 그립니다. */
+.appm__dots{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:15px;height:15px;border-radius:4px;background:rgba(13,27,42,.07);border:1px solid rgba(13,27,42,.22);vertical-align:middle;margin:0 3px;flex:none}
+.appm__dots i{display:block;width:2.8px;height:2.8px;border-radius:50%;background:currentColor}
+.appm__kakao.is-kakao{
+  background:linear-gradient(135deg,#FFF1C4 0%,#FFE2A0 100%);
+  box-shadow:0 0 0 3px rgba(227,154,11,.2),0 12px 24px -14px rgba(176,116,0,.7);
+}
 .appm__primary{
   width:100%;display:flex;align-items:center;justify-content:center;gap:9px;height:54px;border-radius:14px;
   background:linear-gradient(135deg,#D8BE8C 0%,#C8AE7D 45%,#B99B66 100%);color:#231a05;
@@ -3202,13 +3253,13 @@ body.lb-lock{overflow:hidden}
 .appm__primary:active{transform:translateY(1px)}
 .appm__note{margin:9px 0 0;font-size:11.6px;color:#8b8271;text-align:center}
 .appm__note[hidden]{display:none}
-.appm__tabs{display:flex;gap:6px;margin:16px 0 14px;padding:4px;background:#F1ECE1;border-radius:12px}
+.appm__tabs{display:flex;gap:6px;margin:13px 0 12px;padding:4px;background:#F1ECE1;border-radius:12px}
 .appm__tab{flex:1;height:40px;border-radius:9px;font-size:12.6px;font-weight:700;color:#8b8271;transition:.2s}
 .appm__tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 4px 12px -6px rgba(13,27,42,.42)}
 .appm__pane{display:none}
 .appm__pane.on{display:block;animation:fade .3s ease}
-.appm__steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.appm__steps li{display:flex;gap:12px;padding:13px 14px 13px 13px;background:#fff;border:1px solid rgba(13,27,42,.09);border-radius:13px}
+.appm__steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.appm__steps li{display:flex;gap:11px;padding:12px 13px 12px 12px;background:#fff;border:1px solid rgba(13,27,42,.09);border-radius:13px}
 .appm__steps .n{
   flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#EADFC6;
   font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:1px;
@@ -3220,7 +3271,7 @@ body.lb-lock{overflow:hidden}
   border:1px solid rgba(200,174,125,.55);font-size:12.2px;font-weight:700;color:#5d5443;white-space:nowrap;
 }
 .appm__tip{
-  margin:12px 0 0;padding:11px 13px;border-radius:11px;background:rgba(200,174,125,.14);
+  margin:10px 0 0;padding:10px 12px;border-radius:11px;background:rgba(200,174,125,.14);
   border:1px solid rgba(200,174,125,.42);font-size:12.1px;line-height:1.65;color:#5d5443;
 }
 .appm__tip b{color:#4a3d1d}
@@ -4318,6 +4369,10 @@ body.lb-lock{overflow:hidden}
     <button type="button" class="appm__x" id="appmClose" aria-label="닫기">✕</button>
   </div>
   <div class="appm__bd">
+    <div class="appm__kakao" id="appmKakaoNote" role="note">
+      <b class="appm__kakao-t">⚠️ 카카오톡에서 여셨나요?</b>
+      <p>카카오톡 안에서는 바탕화면 아이콘 설치가 되지 않습니다. <b>오른쪽 아래(또는 위) <span class="appm__dots" aria-hidden="true"><i></i><i></i><i></i></span> → '다른 브라우저로 열기'</b>를 누르시거나, <b>삼성 인터넷·크롬</b>(아이폰은 <b>사파리</b>)에서 <b>kronosparkgolf.com</b>으로 접속해 설치해 주세요.</p>
+    </div>
     <p class="appm__lead">아이콘만 누르면 <b>크로노스</b>가 바로 열립니다. 주소창 없이 화면이 꽉 차서 보여 어르신도 쉽게 쓰실 수 있습니다.</p>
     <button type="button" class="appm__primary" id="appmInstall" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.6"/><path d="M12 6.3v6.2"/><path d="M9.4 10 12 12.6 14.6 10"/><path d="M10.4 18.7h3.2"/></svg> 지금 바로 설치하기</button>
     <p class="appm__note" id="appmNote" hidden>위 버튼이 안 보이면 아래 순서대로 해 주세요.</p>
@@ -4327,7 +4382,7 @@ body.lb-lock{overflow:hidden}
     </div>
     <div class="appm__pane on" data-appm-pane="android" role="tabpanel">
       <ol class="appm__steps">
-        <li><span class="n">1</span><p>화면 <b>아래쪽</b> 또는 <b>오른쪽 위</b>의 <b>메뉴(⋮)</b>를 누릅니다. <span class="k">삼성 인터넷</span>은 맨 아래, <span class="k">크롬</span>은 오른쪽 위입니다.</p></li>
+        <li><span class="n">1</span><p>화면 <b>아래쪽</b> 또는 <b>오른쪽 위</b>의 <b>메뉴(<span class="appm__dots" aria-hidden="true"><i></i><i></i><i></i></span>)</b>를 누릅니다. <span class="k">삼성 인터넷</span>은 맨 아래, <span class="k">크롬</span>은 오른쪽 위입니다.</p></li>
         <li><span class="n">2</span><p><b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다. (크롬은 <b>홈 화면에 추가</b>)</p></li>
         <li><span class="n">3</span><p>이름이 <b>크로노스</b>인지 보고 <b>추가</b>를 누르면 바탕화면에 아이콘이 생깁니다.</p></li>
       </ol>
@@ -7565,7 +7620,10 @@ body.lb-lock{overflow:hidden}
     tour: '', stage: 'prelim', day: '', round: 1, division: 'all', target: 'paid',
     settings: null, pins: [], rows: [], days: [], loaded: false, source: '', busy: false,
     msg: '', tone: '', pick: -1, ratio: 0.5, sms: '', mode: 'random',
-    man: { div: '', time: '', course: 'AB', group: '' }
+    waitHole: '',            /* 결선 대기조를 배정할 홀 — 예: 'D-3' → 초과 조는 'D-3-1' */
+    finalDays: 0,            /* 결선 일차 수 — 0 = 자동(용량 기준), 1·2·3 = 관리자 지정 */
+    man: { div: '', time: '', course: 'AB', group: '' },
+    sendOpen: false        /* 예선 통과 안내 발송 확인 패널 */
   };
   var grpBusy = false;
 
@@ -7615,25 +7673,55 @@ body.lb-lock{overflow:hidden}
     if (isFinite(n) && n > 0) return n < 1200 ? 0 : 2;
     return 0;
   }
-  function grpGroupNo(stage, dayLabel, roundNo, startTime, course){
-    var d = grpDayIdx(stage, dayLabel, roundNo);
-    if (!d || d < 1) return 0;
-    var t = grpTimeIdx(startTime);
-    return (d - 1) * 8 + t * 2 + (String(course || '').toUpperCase() === 'CD' ? 2 : 1);
+  /* ---------------- 📅 9일 대회 일정 — 부문별 ----------------
+     예선 6일: 1일차 남자 · 2일차 여자 · 3일차 혼성 · 4일차 남자 · 5일차 여자 · 6일차 혼성
+     결선 3일: 7일차(결선 1일) 남자 종일 · 8일차(결선 2일) 여자 종일 · 9일차(결선 3일) 혼성 + 시상식 */
+  var GRP_PRELIM_PLAN = { '1일차': '남자부', '2일차': '여자부', '3일차': '혼성부',
+                          '4일차': '남자부', '5일차': '여자부', '6일차': '혼성부' };
+  var GRP_FINAL_PLAN = { 1: '남자부', 2: '여자부', 3: '혼성부' };
+  var GRP_FINAL_EVENT_DAY = { 1: '7일차', 2: '8일차', 3: '9일차' };
+  var GRP_FINAL_NOTES = { 1: '남자부 종일', 2: '여자부 종일', 3: '혼성부 결선 + 시상식' };
+  function grpDivShort(div){
+    var d = String(div || '');
+    return d === '남자부' ? '남자' : (d === '여자부' ? '여자' : (d === '혼성부' ? '혼성' : ''));
   }
-  function grpGroupLabel(stage, dayLabel, roundNo, startTime, course){
-    var n = grpGroupNo(stage, dayLabel, roundNo, startTime, course);
-    return n ? (n + '그룹') : '';
+  function grpDivOfDay(day){ return GRP_PRELIM_PLAN[String(day || '').trim()] || ''; }
+  function grpRoundOfDiv(div){
+    for (var k in GRP_FINAL_PLAN) if (GRP_FINAL_PLAN[k] === String(div || '')) return Number(k);
+    return 0;
+  }
+  function grpPreDayOfDiv(div){
+    var out = [];
+    Object.keys(GRP_PRELIM_PLAN).forEach(function(d){ if (GRP_PRELIM_PLAN[d] === String(div || '')) out.push(d); });
+    return out;
+  }
+  /* 🔢 그룹 번호 — 부문별 1~16그룹 (예선) · 부문별 1~8그룹 (결선)
+        예선: 1·2·3일차 = 1~8그룹 / 4·5·6일차 = 9~16그룹  → 그룹 = (일차가 4일차 이상 ? 8 : 0) + 타임×2 + (C·D?2:1)
+        결선: 부문마다 자기 일차만 쓰므로 결선 1~8그룹          → 그룹 = 타임×2 + (C·D?2:1) */
+  function grpGroupNo(stage, dayLabel, roundNo, startTime, course, division){
+    var t = grpTimeIdx(startTime);
+    var c = (String(course || '').toUpperCase() === 'CD' ? 2 : 1);
+    if (String(stage) === 'final') return t * 2 + c;
+    var d = grpDayIdx('prelim', dayLabel, 0);
+    if (!d || d < 1) return 0;
+    return (d >= 4 ? 8 : 0) + t * 2 + c;
+  }
+  function grpGroupLabel(stage, dayLabel, roundNo, startTime, course, division){
+    var n = grpGroupNo(stage, dayLabel, roundNo, startTime, course, division);
+    if (!n) return '';
+    var pre = grpDivShort(division);
+    return (pre ? pre + ' ' : '') + (String(stage) === 'final' ? '결선 ' : '') + n + '그룹';
   }
   function grpGroupLabelOfRow(r){
     if (!r) return '';
-    if (r.group_label_no) return Number(r.group_label_no) + '그룹';
-    return grpGroupLabel(r.stage === 'final' ? 'final' : 'prelim', r.day_label, r.round_no, r.start_time, r.course);
+    if (r.group_label_no) return grpGroupLabel(r.stage === 'final' ? 'final' : 'prelim',
+      r.day_label, r.round_no, r.start_time, r.course, r.division);
+    return grpGroupLabel(r.stage === 'final' ? 'final' : 'prelim', r.day_label, r.round_no, r.start_time, r.course, r.division);
   }
-  function grpGroupChip(stage, dayLabel, roundNo, startTime, course){
-    var n = grpGroupNo(stage, dayLabel, roundNo, startTime, course);
+  function grpGroupChip(stage, dayLabel, roundNo, startTime, course, division){
+    var n = grpGroupNo(stage, dayLabel, roundNo, startTime, course, division);
     if (!n) return '';
-    return '<b class="grp-no">' + n + '그룹</b> · ' + grpCourseLabel(course) + ' 구장';
+    return '<b class="grp-no">' + aesc(grpGroupLabel(stage, dayLabel, roundNo, startTime, course, division)) + '</b> · ' + grpCourseLabel(course) + ' 구장';
   }  function grpFlipTee(t){ return t === 'am' ? 'pm' : 'am'; }
   function grpFlipCourse(c){ return c === 'AB' ? 'CD' : 'AB'; }
   function grpCourseLabel(c){ return c === 'CD' ? 'C·D' : 'A·B'; }
@@ -7653,6 +7741,106 @@ body.lb-lock{overflow:hidden}
     }
     return a;
   }
+
+  /* ---------------- 🅿 대기조(지정 홀 `-1`) · 3~4인 균등 분할 ----------------
+     · 결선 한 타임·코스는 18홀 × 4명 = 72명(1~18조)이 정원입니다.
+     · 커트라인 동타자로 73명 이상이 되면 1~18조는 그대로 두고, 초과한 조를
+       관리자가 지정한 홀에 `D-3-1`(지정 홀 D-3의 1번 대기조)로 배정합니다.
+       한 홀에 2개까지(`D-3-1`·`D-3-2`), 그보다 많으면 다음 타임으로 넘깁니다.
+     · 조는 최대 4명·최소 3명 — 2명·1명짜리 조가 생기지 않게 균등 분할합니다.
+       (예: 74명 → 4명×17조 + 3명×2조 = 19조, 마지막 18조와 대기조가 3명·3명) */
+  var GRP_FINAL_HOLES = 18;      /* 18홀 = 18조 정원 (72명) */
+  var GRP_WAIT_MAX = 2;          /* 한 지정 홀에 -1, -2 까지 */
+  /* 코스 글자 — A·C 는 전반 1~9홀, B·D 는 후반 10~18홀 (스코어카드 표기와 같습니다) */
+  var GRP_HOLE_LETTERS = ['A', 'B', 'C', 'D'];
+  function grpCourseLetters(course){ return String(course || '').toUpperCase() === 'CD' ? ['C', 'D'] : ['A', 'B']; }
+  function grpWaitHoleDefault(course){ return (String(course || '').toUpperCase() === 'CD' ? 'C-1' : 'A-1'); }
+  function grpWaitHole(){
+    var w = String(grp.waitHole || '').trim().toUpperCase();
+    return /^[A-D]-[1-9]$/.test(w) ? w : '';
+  }
+  /* 지정 홀은 그 구장(코스) 안의 홀이어야 합니다 — A·B 구장은 A-n·B-n, C·D 구장은 C-n·D-n */
+  function grpWaitHoleFor(course){
+    var w = grpWaitHole();
+    var letters = grpCourseLetters(course);
+    if (w && letters.indexOf(w.charAt(0)) > -1) return w;
+    return grpWaitHoleDefault(course);
+  }
+  function grpWaitHoleSave(v){
+    grp.waitHole = String(v || '').trim().toUpperCase();
+    try { localStorage.setItem('kronos_grouping_wait_hole', grp.waitHole); } catch (e){}
+  }
+  function grpWaitHoleLoad(){
+    try { grp.waitHole = String(localStorage.getItem('kronos_grouping_wait_hole') || '').toUpperCase(); } catch (e){ grp.waitHole = ''; }
+    var d = 0;
+    try { d = Number(localStorage.getItem('kronos_grouping_final_days') || 0) || 0; } catch (e){ d = 0; }
+    grp.finalDays = (d >= 1 && d <= 3) ? d : 0;
+  }
+  function grpFinalDaysSave(v){
+    var n = Number(v) || 0;
+    grp.finalDays = (n >= 1 && n <= 3) ? n : 0;
+    try { localStorage.setItem('kronos_grouping_final_days', String(grp.finalDays)); } catch (e){}
+  }
+  /* 'D-3-1' · 'D-3' → 출발 홀 12 (D코스 3번 = 후반 12번 홀). A·C 는 1~9, B·D 는 10~18 */
+  function grpHoleNoOfLabel(label){
+    var m = /^([A-D])-(\d{1,2})(?:-\d+)?$/.exec(String(label || '').trim().toUpperCase());
+    if (!m) return 0;
+    var n = Number(m[2]);
+    if (!(n >= 1 && n <= 9)) return 0;
+    return (m[1] === 'A' || m[1] === 'C') ? n : n + 9;
+  }
+  /* 조의 출발 홀 — 대기조(D-3-1)는 지정 홀, 일반 조는 조 번호 */
+  function grpStartHoleOfRow(r){
+    var h = grpHoleNoOfLabel(r && r.hole_label);
+    if (h) return h;
+    return ((Math.max(1, Number(r && r.group_no) || 1) - 1) % 18) + 1;
+  }
+  function grpIsWaitRow(r){ return !!String((r && r.hole_label) || '').trim(); }
+  function grpGroupTitleOf(g){
+    if (!g) return '—';
+    if (g.hole_label) return '<span class="grp-wait">대기조</span> ' + aesc(g.hole_label);
+    return (Number(g.group_no) || 1) + '조';
+  }
+  /* 총 인원 N → 조 크기 배열 (최대 4명·최소 3명, 4명 조를 앞에 3명 조를 뒤에)
+     예) 74 → [4,4,…,4,3,3] (17×4 + 2×3 = 19조) / 12 → [4,4,4] / 5 → [3,2] (불가피) */
+  function grpSplitSizes(n){
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    if (!n) return [];
+    var g = Math.ceil(n / 4);
+    var base = Math.floor(n / g), rem = n % g;
+    var out = [];
+    for (var i = 0; i < g; i++) out.push(base + (i < rem ? 1 : 0));
+    out.sort(function(a, b){ return b - a; });
+    return out;
+  }
+  /* 조 목록에서 1~2명짜리 조를 없앱니다 — 4명 조에서 한 명씩 옮겨 3명으로 맞춤.
+     고정(Pin)된 선수는 옮기지 않습니다. */
+  function grpFixSmallGroups(groups){
+    var passes = 0;
+    var movable = function(g){ return g.players.filter(function(p){ return !p.__pin; }); };
+    while (passes++ < 6){
+      var changed = false;
+      groups.forEach(function(small){
+        if (small.players.length >= 3) return;
+        while (small.players.length < 3){
+          var donor = null;
+          groups.forEach(function(g){
+            if (donor || g === small) return;
+            if (g.players.length <= 3) return;
+            if (!movable(g).length) return;
+            if (!donor || g.players.length > donor.players.length) donor = g;
+          });
+          if (!donor) break;
+          var pick = movable(donor)[0];
+          donor.players.splice(donor.players.indexOf(pick), 1);
+          small.players.push(pick);
+          changed = true;
+        }
+      });
+      if (!changed) break;
+    }
+    return groups;
+  }
   function grpRowOut(r){
     return {
       stage: r.stage === 'final' ? 'final' : 'prelim',
@@ -7663,6 +7851,7 @@ body.lb-lock{overflow:hidden}
       start_time: String(r.start_time || ''),
       course: r.course === 'CD' ? 'CD' : 'AB',
       group_no: Number(r.group_no) || 1,
+      hole_label: String(r.hole_label || ''),
       slot: Math.max(1, Math.min(4, Number(r.slot) || 1)),
       member_name: String(r.member_name || ''),
       member_phone: digits(r.member_phone || ''),
@@ -7783,7 +7972,31 @@ body.lb-lock{overflow:hidden}
     }
     return '';
   }
-  function grpPinSet(phone, name, start){
+  /* 시간 + (결선) 출발 홀까지 — 원하는 시간·홀에 먼저 고정할 때 */
+  function grpPinObj(phone){
+    var ph = digits(phone || '');
+    if (!ph) return null;
+    var list = grpPinList();
+    for (var i = 0; i < list.length; i++){
+      if (digits(list[i].member_phone) === ph){
+        var st = String(list[i].start_time || '');
+        if (!st) return null;
+        return { start_time: st, hole_no: Number(list[i].hole_no) || 0 };
+      }
+    }
+    return null;
+  }
+  /* 고정된 출발 홀만 읽기 (시간이 비어 있어도) */
+  function grpPinHoleOf(phone){
+    var ph = digits(phone || '');
+    if (!ph) return 0;
+    var list = grpPinList();
+    for (var i = 0; i < list.length; i++){
+      if (digits(list[i].member_phone) === ph) return Number(list[i].hole_no) || 0;
+    }
+    return 0;
+  }
+  function grpPinSet(phone, name, start, hole){
     var ph = digits(phone || '');
     if (!ph) return;
     var stage = grp.stage;
@@ -7791,7 +8004,9 @@ body.lb-lock{overflow:hidden}
     grp.pins = (grp.pins || []).filter(function(p){
       return !(p.stage === stage && norm(p.day_label) === norm(day) && digits(p.member_phone) === ph);
     });
-    if (start) grp.pins.push({ stage: stage, day_label: day, member_phone: ph, member_name: String(name || ''), start_time: start });
+    var h = Math.max(0, Math.min(18, Number(hole) || 0));
+    if (start) grp.pins.push({ stage: stage, day_label: day, member_phone: ph, member_name: String(name || ''), start_time: start, hole_no: h });
+    else if (h) grp.pins.push({ stage: stage, day_label: day, member_phone: ph, member_name: String(name || ''), start_time: '', hole_no: h });
   }
   function grpPinCandidates(){
     var out = [], seen = {};
@@ -7855,7 +8070,7 @@ body.lb-lock{overflow:hidden}
         grp.pins = Array.isArray(d.pins) ? d.pins.map(function(p){
           return { stage: p.stage === 'final' ? 'final' : 'prelim', day_label: String(p.day_label || ''),
                    member_phone: digits(p.member_phone), member_name: String(p.member_name || ''),
-                   start_time: String(p.start_time || '') };
+                   start_time: String(p.start_time || ''), hole_no: Number(p.hole_no) || 0 };
         }) : [];
         grp.source = 'db';
         grp.loaded = true;
@@ -7927,7 +8142,7 @@ body.lb-lock{overflow:hidden}
     var stage = grp.stage;
     var day = stage === 'final' ? '' : String(grp.day || '');
     var list = grpPinList().map(function(p){
-      return { member_phone: p.member_phone, member_name: p.member_name, start_time: p.start_time };
+      return { member_phone: p.member_phone, member_name: p.member_name, start_time: p.start_time, hole_no: Number(p.hole_no) || 0 };
     });
     if (!adminHash || !grp.tour) return Promise.resolve({ ok: false });
     return rpc('kronos_grouping_pins_save', {
@@ -7979,10 +8194,12 @@ body.lb-lock{overflow:hidden}
       return;
     }
     var times = grpTimes();
-    var byDiv = {}, skipped = [], seen = {};
+    var byDiv = {}, skipped = [], mismatch = [], seen = {};
+    var wantDiv = grpDivOfDay(grp.day);   /* 9일 일정 — 일차마다 부문이 정해져 있습니다 */
     cands.forEach(function(e){
       var d = grpDivOf(e);
       if (!d){ if (skipped.indexOf(String(e.member_name || '')) < 0) skipped.push(String(e.member_name || '')); return; }
+      if (wantDiv && d !== wantDiv){ if (mismatch.indexOf(String(e.member_name || '')) < 0) mismatch.push(String(e.member_name || '')); return; }
       var key = d + '|' + digits(e.member_phone);
       if (seen[key]) return;
       seen[key] = 1;
@@ -8021,19 +8238,33 @@ body.lb-lock{overflow:hidden}
         (tGroups[start] = tGroups[start] || []).push([e]);
       });
       times.forEach(function(t){
-        var cno = {};
+        /* 1) 타임 안에서 코스별로 묶고  2) 4명·3명으로 균등 재분할 — 2명·1명짜리 조를 없앱니다. */
+        var byCourse = { AB: [], CD: [] }, cno = {};
         (tGroups[t.start] || []).forEach(function(chunk){
-          var course = div === '남자부' ? 'AB' : (div === '여자부' ? 'CD' : (((cno[t.start + '|AB'] || 0) <= (cno[t.start + '|CD'] || 0)) ? 'AB' : 'CD'));
+          var course = div === '남자부' ? 'AB' : (div === '여자부' ? 'CD' : (((byCourse.AB.length <= byCourse.CD.length) ? 'AB' : 'CD')));
+          byCourse[course].push(chunk);
+        });
+        Object.keys(byCourse).forEach(function(course){
+          var chunks = byCourse[course];
+          if (!chunks.length) return;
+          var flat = [];
+          chunks.forEach(function(c){ c.forEach(function(e){ flat.push(e); }); });
+          if (flat.length >= 7){
+            var sizes = grpSplitSizes(flat.length), k = 0;
+            chunks = sizes.map(function(sz){ var c = flat.slice(k, k + sz); k += sz; return c; });
+          }
           var ck = t.start + '|' + course;
-          cno[ck] = (cno[ck] || 0) + 1;
-          chunk.forEach(function(e, si){
-            rows.push(grpRowOut({
-              stage: 'prelim', round_no: 0, day_label: grp.day, division: div,
-              tee: t.tee, start_time: t.start, course: course, group_no: cno[ck], slot: si + 1,
-              member_name: e.member_name, member_phone: e.member_phone, member_club: e.member_club,
-              member_gender: e.member_gender, category: e.category,
-              score: null, qualified: false, entry_id: e.id
-            }));
+          chunks.forEach(function(chunk){
+            cno[ck] = (cno[ck] || 0) + 1;
+            chunk.forEach(function(e, si){
+              rows.push(grpRowOut({
+                stage: 'prelim', round_no: 0, day_label: grp.day, division: div,
+                tee: t.tee, start_time: t.start, course: course, group_no: cno[ck], slot: si + 1,
+                member_name: e.member_name, member_phone: e.member_phone, member_club: e.member_club,
+                member_gender: e.member_gender, category: e.category,
+                score: null, qualified: false, entry_id: e.id
+              }));
+            });
           });
         });
       });
@@ -8051,6 +8282,8 @@ body.lb-lock{overflow:hidden}
     grp.tone = 'ok';
     grp.msg = '전체 랜덤 조편성 완료 — ' + rows.length + '명 · ' + grpGroupCount(rows) + '조' +
       (pinnedCount ? ' · 시간 고정 ' + pinnedCount + '명 우선 배치' : ' · 시간 고정 없이 전원 무작위') +
+      (wantDiv ? ' · ' + grp.day + ' 부문 ' + wantDiv : '') +
+      (mismatch.length ? ' · 다른 부문 ' + mismatch.length + '명 제외(' + mismatch.join(', ') + ')' : '') +
       (skipped.length ? ' · 성별 미확인 ' + skipped.length + '명 제외(' + skipped.join(', ') + ')' : '');
     grpSaveScope('prelim', 0, grp.day).then(function(){ renderGrouping(); });
   }
@@ -8060,7 +8293,10 @@ body.lb-lock{overflow:hidden}
     return Object.keys(set).length;
   }
 
-  /* ---------------- 상위 50% 자동 선발 ---------------- */
+  /* ---------------- 상위 50% 자동 선발 (커트라인 동타자 전원 진출) ----------------
+     · 예선 한 그룹(부문) 상위 50%(올림)를 결선 진출로 뽑되,
+       커트라인(예: 36번째) 선수의 **총타수와 같은 동타자는 백카운트 순위와 무관하게 전원** 진출합니다.
+     · 최종 순위표의 등수·시상(백카운트)은 기존 공식 규칙 그대로입니다. */
   function grpQualify(){
     var stage = 'prelim';
     var list = grpScopeRows(stage, 0, grp.day);
@@ -8071,26 +8307,246 @@ body.lb-lock{overflow:hidden}
       if (scState(r) === 2) scored++;
       else dnf++;
     });
-    var picked = 0, total = 0, parts = [];
+    var picked = 0, total = 0, parts = [], tieNote = [];
     Object.keys(byDiv).forEach(function(div){
       var arr = byDiv[div];
       arr.sort(scCompare);   /* 총타 → 후반 9홀 합산 → 18→1홀 역순 (제20조 백카운트) */
       var finishers = arr.filter(function(r){ return scState(r) === 2; });
       var n = Math.max(1, Math.ceil(arr.length * (grp.ratio || 0.5)));
       n = Math.min(n, finishers.length);
+      var cut = n > 0 ? scTotalOf(finishers[n - 1]) : null;
       arr.forEach(function(r){ r.qualified = false; });
-      finishers.forEach(function(r, i){ r.qualified = i < n; });
-      picked += n; total += arr.length;
-      parts.push(div + ' ' + n + '/' + arr.length + '명');
+      var cnt = 0;
+      finishers.forEach(function(r){
+        var t = scTotalOf(r);
+        /* 커트라인 총타와 같으면(동타) 백카운트 순위와 상관없이 전원 진출 */
+        var ok = (cut === null) || (t !== null && Number(t) <= Number(cut));
+        r.qualified = ok;
+        if (ok) cnt++;
+      });
+      if (cnt > n) tieNote.push(div + ' 커트라인 ' + cut + '타 동타 ' + (cnt - n) + '명 추가 진출');
+      picked += cnt; total += arr.length;
+      parts.push(div + ' ' + cnt + '/' + arr.length + '명' + (cnt > n ? ' (동타 +' + (cnt - n) + ')' : ''));
     });
     grp.tone = 'ok';
     grp.msg = '상위 50% 자동 선발 — ' + picked + '명 / 전체 ' + total + '명 (' + parts.join(' · ') + ')' +
-      (scored ? ' · 동타는 후반 9홀 합산 → 18→1홀 역순(백카운트)으로 순위를 정했습니다.' : ' · 타수가 입력된 선수가 없어 입력 순서로 선발했습니다(타수를 입력하고 다시 실행하면 정확해집니다).') +
+      (tieNote.length ? ' · 동타자 전원 진출: ' + tieNote.join(' · ') : '') +
+      (scored ? ' · 순위는 총타 → 후반 9홀 합산 → 18→1홀 역순(백카운트) 기준입니다.' : ' · 타수가 입력된 선수가 없어 입력 순서로 선발했습니다(타수를 입력하고 다시 실행하면 정확해집니다).') +
       (dnf ? ' · 불참·기권·미완주 ' + dnf + '명은 순위·선발에서 제외했습니다.' : '');
     grpSaveScope(stage, 0, grp.day).then(function(){ renderGrouping(); });
   }
 
-  /* ---------------- 결선 3일 교차 조편성 ---------------- */
+  /* ---------------- 결선 교차 조편성 (랜덤 · 3~4인 · 지정 홀 대기조) ----------------
+     · 결선 진출자(커트라인 동타자 포함)를 예선 순위와 무관하게 무작위(Fisher-Yates)로 섞습니다.
+     · 교차 배정: 예선 오전 → 결선 오후 / 예선 오후 → 결선 오전, A·B → C·D / C·D → A·B
+     · 시간 고정(Pin): 지정한 선수는 그 타임(원하면 그 출발 홀)에 먼저 배치하고, 나머지만 무작위로 채웁니다.
+     · 한 타임·코스 18조(72명)를 넘으면 관리자가 지정한 홀에 'D-3-1'(지정 홀 D-3의 1번 대기조)로 배정합니다.
+     · 조는 4명·3명만 — 2명·1명짜리 조가 생기지 않게 균등 분할합니다. */
+  /* ---------------- 📩 예선 통과 안내 발송 ----------------
+     진출자 확정(상위 50% + 커트라인 동타 전원) 후 **관리자가 명단을 최종 확인하고
+     [확인했습니다 · 발송 준비 완료]를 눌러야** 발송 단계로 넘어갑니다.
+     사업자(문자 API) 연동 전에는 이 화면에서 미리보기·일괄 복사만 하고,
+     연동 후에는 같은 화면의 [발송] 이 실제 문자 API 로 나가도록 연결합니다. */
+  var GRP_SEND_LS = 'kronos_grouping_sms_ready_v1';
+  function grpSendKey(){ return String(grp.tour || '') + '|' + String(grp.day || ''); }
+  function grpSendLog(){
+    try { var v = JSON.parse(localStorage.getItem(GRP_SEND_LS) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e){ return {}; }
+  }
+  function grpSendDone(){ return grpSendLog()[grpSendKey()] || null; }
+  function grpSendMark(count){
+    var log = grpSendLog();
+    var d = new Date();
+    var at = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) +
+             ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    log[grpSendKey()] = { at: at, count: count };
+    try { localStorage.setItem(GRP_SEND_LS, JSON.stringify(log)); } catch (e){}
+    return log[grpSendKey()];
+  }
+  function grpSendCandidates(){
+    return grpScopeRows('prelim', 0, grp.day).filter(function(r){ return r.qualified; });
+  }
+  function grpSendPanelHTML(){
+    var rows = grpSendCandidates();
+    var set = grpSetNow();
+    var done = grpSendDone();
+    var byDiv = {};
+    rows.forEach(function(r){ (byDiv[r.division] = byDiv[r.division] || []).push(r); });
+    var html = '<div class="adm-send" id="grpSendPanel">';
+    html += '<div class="adm-send__hd"><b>📩 예선 통과 안내 발송</b>' +
+      '<span>진출자 명단을 <b>최종 확인</b>한 뒤 [확인했습니다 · 발송 준비 완료]를 누르면 발송 단계로 넘어갑니다. 자동 발송은 되지 않습니다.</span>' +
+      '<button type="button" class="adm-send__x" id="grpSendClose" aria-label="닫기">✕</button></div>';
+    html += '<div class="adm-send__chips">' +
+      '<span class="adm-send__chip"><b>' + rows.length + '</b>명 진출</span>' +
+      '<span class="adm-send__chip">결선 회비 <b>' + (Number(set.final_fee) || 50000).toLocaleString('ko-KR') + '원</b></span>' +
+      '<span class="adm-send__chip">' + (set.account ? aesc(set.account) : '입금 계좌 미입력') + '</span>' +
+      '<span class="adm-send__chip">대상 일차 <b>' + aesc(grp.day || '—') + '</b> · ' + aesc(grpDivOfDay(grp.day) || '부문 자동') + '</span>' +
+      (done ? '<span class="adm-send__chip is-done">✅ 발송 준비 완료 ' + aesc(done.at) + ' · ' + done.count + '명</span>' : '<span class="adm-send__chip is-warn">아직 발송 준비 전</span>') +
+      '</div>';
+    if (!rows.length){
+      html += '<p class="adm-send__empty">결선 진출자가 없습니다 — 먼저 [✅ 상위 50% 자동 선발]을 실행해 주세요.</p></div>';
+      return html;
+    }
+    html += '<div class="adm-send__tbl"><table><thead><tr><th>번호</th><th>부문</th><th>이름</th><th>연락처</th><th>예선 타수</th><th>결선 조</th></tr></thead><tbody>';
+    var n = 0;
+    ['남자부', '여자부', '혼성부'].forEach(function(div){
+      (byDiv[div] || []).forEach(function(r){
+        n++;
+        html += '<tr><td class="no">' + n + '</td><td>' + aesc(div) + '</td><td class="nm">' + aesc(r.member_name || '') + '</td>' +
+          '<td>' + aesc(fmtTel(r.member_phone) || '—') + '</td>' +
+          '<td>' + (r.score === null || r.score === undefined ? '—' : r.score) + '</td>' +
+          '<td>' + aesc(grpGroupLabelOfRow(r) || '—') + '</td></tr>';
+      });
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="adm-send__acts">' +
+      '<button type="button" class="adm-grp__btn" id="grpSendCopy">📋 안내 문구 복사</button>' +
+      '<button type="button" class="adm-grp__btn" id="grpSendCsv">📇 명단 CSV</button>' +
+      '<button type="button" class="adm-grp__btn adm-grp__btn--gold" id="grpSendOk">✅ 확인했습니다 · 발송 준비 완료</button>' +
+      '<span class="adm-send__note">문자 API(사업자) 연동 전에는 <b>미리보기 · 일괄 복사</b>만 됩니다. 연동 후 이 버튼이 <b>실제 발송</b>으로 연결됩니다.</span>' +
+      '</div>';
+    html += '</div>';
+    return html;
+  }
+  /* 예선 조 편성에서 한 팀(2인 1팀)을 가리키는 키 — 같은 조 1·2번 / 3·4번이 한 팀입니다. */
+  function grpTeamKeyOf(p){
+    if (!p) return '';
+    var team = (Number(p.slot) || 1) <= 2 ? 1 : 2;
+    return [p.day_label, p.start_time, p.course, p.group_no, team].join('|');
+  }
+  function grpFinalDayCount(quals){
+    var chosen = Number(grp.finalDays) || 0;
+    if (chosen >= 1 && chosen <= 3) return chosen;
+    var per = {};
+    quals.forEach(function(p){
+      var k = p.division + '|' + grpFlipTee(p.tee) + '|' + grpFlipCourse(p.course);
+      per[k] = (per[k] || 0) + 1;
+    });
+    var maxGroups = 1;
+    Object.keys(per).forEach(function(k){ maxGroups = Math.max(maxGroups, Math.ceil(per[k] / 4)); });
+    var perDay = 2 * (GRP_FINAL_HOLES + GRP_WAIT_MAX);   /* 한 일차 = 2타임 × (18조 + 대기조 2조) = 40조 */
+    return Math.max(1, Math.min(3, Math.ceil(maxGroups / perDay)));
+  }
+  /* 결선 한 일차·한 타임·코스의 조 만들기 — 고정 선수를 먼저, 나머지는 무작위 순서로 */
+  function grpBuildFinalGroups(players, times, course, cap, withPins, onPin){
+    var glist = [];
+    var pinned = [], free = [];
+    players.forEach(function(p){
+      var pin = withPins ? grpPinObj(p.member_phone) : null;
+      if (pin && grpTimeIndex(pin.start_time) > -1){ p.__pin = pin; pinned.push(p); if (onPin) onPin(); }
+      else { if (p.__pin) delete p.__pin; free.push(p); }
+    });
+    /* 시간 고정이 다른 타임을 가리키면 그 타임도 이 일차의 타임으로 함께 씁니다.
+       (고정한 타임을 먼저 채워 그 조가 3~4명이 되게 합니다) */
+    var extra = [];
+    pinned.forEach(function(p){
+      var st = p.__pin.start_time;
+      if (times.indexOf(st) < 0 && extra.indexOf(st) < 0) extra.push(st);
+    });
+    var slots = extra.concat(times);
+    var timeOf = function(start){ return grpTimeIndex(start) >= 0 ? start : times[0]; };
+    var countAt = function(start){ return glist.filter(function(g){ return g.start === start; }).length; };
+    var ensure = function(start, hole){
+      for (var i = 0; i < glist.length; i++){
+        if (glist[i].start === start && (!hole || glist[i].hole === Number(hole))) return glist[i];
+      }
+      var g = { start: start, hole: Number(hole) || 0, players: [] };
+      glist.push(g);
+      return g;
+    };
+
+    if (!pinned.length){
+      /* 고정이 없으면 조 크기를 먼저 정해 4명·3명으로 균등 분할 — 2명·1명 조가 생기지 않습니다. */
+      var sizes = grpSplitSizes(free.length);
+      var perSlot = times.map(function(){ return []; });
+      var sIdx = 0;
+      sizes.forEach(function(){
+        while (sIdx < times.length - 1 && perSlot[sIdx].length >= cap) sIdx++;
+        var g = { start: times[sIdx], hole: 0, players: [] };
+        perSlot[sIdx].push(g);
+        glist.push(g);
+      });
+      var pool = free.slice();
+      glist.forEach(function(g, i){
+        var sz = sizes[i] || 0;
+        g.players = pool.slice(0, sz);
+        pool = pool.slice(sz);
+      });
+      return glist;
+    }
+
+    /* 1) 고정 선수 먼저 — 지정한 시간(·출발 홀)에 배치 */
+    pinned.forEach(function(p){
+      var pin = p.__pin;
+      var start = pin.start_time;
+      var g = null, i;
+      if (pin.hole_no){
+        g = ensure(start, pin.hole_no);
+        if (g.players.length >= 4) g = null;
+      }
+      if (!g){
+        for (i = 0; i < glist.length; i++){
+          if (glist[i].start === start && glist[i].players.length < 4){ g = glist[i]; break; }
+        }
+      }
+      if (!g) g = ensure(start, 0);
+      g.players.push(p);
+    });
+    /* 2) 고정 조의 빈 자리를 먼저 채우고, 남은 선수는 이 일차의 타임 순서대로 새 조를 만듭니다. */
+    var queue = free.slice();
+    glist.forEach(function(g){
+      while (g.players.length < 4 && queue.length) g.players.push(queue.shift());
+    });
+    var t2 = 0;
+    while (queue.length){
+      var arr2 = glist.filter(function(g){ return g.start === times[t2]; });
+      if (arr2.length >= cap && t2 < times.length - 1){ t2++; continue; }
+      glist.push({ start: times[t2], hole: 0, players: queue.splice(0, 4) });
+    }
+    /* 3) 1~2명짜리 조가 남으면 4명 조에서 옮겨 3명으로 맞춥니다(고정 선수는 그대로). */
+    slots.forEach(function(t){
+      grpFixSmallGroups(glist.filter(function(g){ return g.start === t; }));
+    });
+    return glist;
+  }
+  /* 조 번호 · 대기조 라벨 정리 — 1~18조는 출발 홀 번호가 곧 조 번호,
+     18조를 넘는 조는 관리자 지정 홀의 'D-3-1'(1번 대기조)·'D-3-2' 가 됩니다. */
+  function grpNumberFinalGroups(glist, times, course){
+    var waitHole = grpWaitHoleFor(course);
+    var starts = times.slice();
+    glist.forEach(function(g){ if (starts.indexOf(g.start) < 0) starts.push(g.start); });
+    var out = [];
+    starts.forEach(function(start){
+      var arr = glist.filter(function(g){ return g.start === start; });
+      if (!arr.length) return;
+      var used = {}, regular = 0;
+      arr.forEach(function(g){
+        if (g.hole >= 1 && g.hole <= GRP_FINAL_HOLES){ used[g.hole] = 1; regular++; }
+      });
+      var next = 1;
+      arr.forEach(function(g){
+        if (g.hole >= 1 && g.hole <= GRP_FINAL_HOLES) return;
+        if (regular >= GRP_FINAL_HOLES){ g.hole = 0; return; }
+        while (used[next]) next++;
+        g.hole = next; used[next] = 1; regular++;
+      });
+      arr.sort(function(a, b){ return (a.hole || 99) - (b.hole || 99); });
+      var waitK = 0;
+      arr.forEach(function(g){
+        if (g.hole >= 1 && g.hole <= GRP_FINAL_HOLES){
+          g.group_no = g.hole; g.wait = false; g.hole_label = '';
+        } else {
+          waitK++;
+          g.group_no = GRP_FINAL_HOLES + waitK;
+          g.wait = true;
+          g.hole_label = waitHole + '-' + waitK;
+          var hn = grpHoleNoOfLabel(g.hole_label);
+          if (hn) g.hole = hn;
+        }
+      });
+      out = out.concat(arr);
+    });
+    return out;
+  }
   function grpDrawFinal(usePins){
     var withPins = usePins !== false;
     var quals = grpQualifiedRows();
@@ -8100,86 +8556,80 @@ body.lb-lock{overflow:hidden}
       return;
     }
     var set = grpSetNow();
+    var cap = GRP_FINAL_HOLES + GRP_WAIT_MAX;
     var byDiv = {};
     quals.forEach(function(r){ (byDiv[r.division] = byDiv[r.division] || []).push(r); });
-    var rows = [], pinnedUsed = 0;
+    var rows = [], pinnedUsed = 0, waitCount = 0, waitLabels = [], dayParts = [], over = 0;
     GRP_DIVS.forEach(function(div){
       var list = (byDiv[div] || []).slice();
       if (!list.length) return;
+      /* 9일 일정 — 부문이 곧 결선 일차입니다 (남자=결선 1일차·7일차 / 여자=2일차·8일차 / 혼성=3일차·9일차) */
+      var round = grpRoundOfDiv(div) || 1;
+      var dayLabel = '결선 ' + round + '일차';
       var buckets = {};
       list.forEach(function(p){
-        var t = grpFlipTee(p.tee), c = grpFlipCourse(p.course);
-        (buckets[t + '|' + c] = buckets[t + '|' + c] || []).push(p);
+        var key = grpFlipTee(p.tee) + '|' + grpFlipCourse(p.course);
+        (buckets[key] = buckets[key] || []).push(p);
       });
+      var divGroups = 0;
       Object.keys(buckets).sort().forEach(function(key){
         var tee = key.split('|')[0], course = key.split('|')[1];
-        var ps = grpFisher(buckets[key].slice());
-        var rounds = [[], [], []];
-        ps.forEach(function(p, i){ rounds[i % 3].push(p); });
-        rounds.forEach(function(plist, bi){
-          var round = bi + 1;
-          var groups = [];
-          var groupOf = function(tee2, start, course2){
-            for (var i = 0; i < groups.length; i++){
-              if (groups[i].tee === tee2 && groups[i].start === start && groups[i].course === course2) return groups[i];
-            }
-            var g = { tee: tee2, start: start, course: course2, players: [] };
-            groups.push(g); return g;
-          };
-          /* 1) 시간 고정 선수 먼저 — 고정한 시간대로 배치 (필요하면 교차 규칙보다 고정을 우선)
-                [🎲 전체 랜덤]에서는 고정을 무시합니다. */
-          plist.forEach(function(p){
-            var pin = withPins ? grpPinOf(p.member_phone) : '';
-            if (!pin || grpTimeIndex(pin) < 0) return;
-            pinnedUsed++;
-            var tee2 = grpTeeOf(pin);
-            var g = null, i;
-            for (i = 0; i < groups.length; i++){
-              if (groups[i].tee === tee2 && groups[i].start === pin && groups[i].course === course && groups[i].players.length < 4){ g = groups[i]; break; }
-            }
-            if (!g) g = groupOf(tee2, pin, course);
-            g.players.push(p);
+        var ps = buckets[key].slice();
+        if (grpIsBestBall(div)){
+          /* 혼성부(베스트볼 2인 1팀) — 팀 단위로 섞어 팀원이 같은 조에 이어지게 합니다.
+             (예선 같은 조 1·2번 = 한 팀, 3·4번 = 다른 팀) */
+          var tmap = {}, tkeys = [];
+          ps.forEach(function(p){
+            var tk = grpTeamKeyOf(p);
+            if (!tmap[tk]){ tmap[tk] = []; tkeys.push(tk); }
+            tmap[tk].push(p);
           });
-          /* 2) 고정되지 않은 선수 — 교차 규칙(오전↔오후 · A·B↔C·D)대로 빈 자리에 채움 */
-          var fi = 0;
-          plist.forEach(function(p){
-            if (withPins && grpPinOf(p.member_phone)) return;
-            var two = tee === 'am' ? [set.am1, set.am2] : [set.pm1, set.pm2];
-            var g = null, i;
-            for (i = 0; i < groups.length; i++){
-              if (groups[i].tee === tee && groups[i].course === course && groups[i].players.length < 4){ g = groups[i]; break; }
-            }
-            if (!g) g = groupOf(tee, two[fi % 2], course);
-            fi++;
-            g.players.push(p);
-          });
-          var cno = {};
-          groups.forEach(function(g){
-            var ck = g.tee + '|' + g.start + '|' + g.course;
-            cno[ck] = (cno[ck] || 0) + 1;
-            g.players.forEach(function(p, si){
-              rows.push(grpRowOut({
-                stage: 'final', round_no: round, day_label: '결선 ' + round + '일차', division: div,
-                tee: g.tee, start_time: g.start, course: g.course, group_no: cno[ck], slot: si + 1,
-                member_name: p.member_name, member_phone: p.member_phone, member_club: p.member_club,
-                member_gender: p.member_gender, category: p.category,
-                src_tee: p.tee, src_course: p.course, score: null, qualified: false, entry_id: p.entry_id
-              }));
-            });
+          grpFisher(tkeys);
+          ps = [];
+          tkeys.forEach(function(tk){ tmap[tk].forEach(function(p){ ps.push(p); }); });
+        } else {
+          ps = grpFisher(ps);   /* 순위와 무관한 무작위 */
+        }
+        var times = tee === 'am' ? [set.am1, set.am2] : [set.pm1, set.pm2];
+        var glist = grpBuildFinalGroups(ps, times, course, cap, withPins, function(){ pinnedUsed++; });
+        glist = grpNumberFinalGroups(glist, times, course);
+        glist.forEach(function(g){
+          divGroups++;
+          if (g.wait){ waitCount++; if (waitLabels.indexOf(g.hole_label) < 0) waitLabels.push(g.hole_label); }
+          if (g.players.length > 4 || g.players.length < 3) over++;
+          g.players.forEach(function(p, si){
+            rows.push(grpRowOut({
+              stage: 'final', round_no: round, day_label: dayLabel, division: div,
+              tee: grpTeeOf(g.start) || tee, start_time: g.start, course: course,
+              group_no: g.group_no, hole_label: g.hole_label || '', slot: si + 1,
+              member_name: p.member_name, member_phone: p.member_phone, member_club: p.member_club,
+              member_gender: p.member_gender, category: p.category,
+              src_tee: p.tee, src_course: p.course, score: null, qualified: false, entry_id: p.entry_id
+            }));
           });
         });
       });
+      dayParts.push(grpDivShort(div) + ' 결선 ' + round + '일차(' + (GRP_FINAL_EVENT_DAY[round] || '') + ') ' + list.length + '명 · ' + divGroups + '조');
     });
+    if (!rows.length){
+      grp.tone = 'bad';
+      grp.msg = '결선 조편성을 만들지 못했습니다 — 결선 진출자와 부문을 확인해 주세요.';
+      return;
+    }
     var keep = (grp.rows || []).filter(function(r){ return r.stage !== 'final'; });
     grp.rows = keep.concat(rows);
     var issues = grpCrossIssues(rows);
     grp.pick = -1;
-    grp.tone = issues.length ? 'warn' : 'ok';
-    grp.msg = '결선 3일 교차 조편성 완료 — ' + rows.length + '명 · ' + grpGroupCount(rows) + '조' +
+    grp.tone = issues.length || over ? 'warn' : 'ok';
+    grp.msg = '결선 교차 조편성 완료 — ' + rows.length + '명 · ' + grpGroupCount(rows) + '조 · ' + dayParts.join(' / ') +
+      (waitCount ? ' · 대기조 ' + waitCount + '조(' + waitLabels.join(', ') + ')' : ' · 대기조 없음(72명 이내)') +
       (pinnedUsed ? ' · 시간 고정 ' + pinnedUsed + '명 우선 배치' : (withPins ? '' : ' · 시간 고정 없이 전원 무작위')) +
+      ' · 진출자는 순위와 무관하게 무작위 배정' +
+      (over ? ' · 3명 미만 조 ' + over + '개(부문 인원 부족 — 예선 진출자를 확인)' : '') +
       (issues.length ? ' · 교차 규칙 예외 ' + issues.length + '건(수동 고정/이동분 — 공지 전 확인)' : ' · 교차 규칙 위반 0건');
+    var firstRound = grpRoundOfDiv(GRP_DIVS.filter(function(d){ return (byDiv[d] || []).length; })[0]) || 1;
     grp.stage = 'final';
-    grp.round = 1;
+    grp.round = firstRound;
     Promise.all([1, 2, 3].map(function(rd){ return grpSaveScope('final', rd, '결선 ' + rd + '일차'); })).then(function(){ renderGrouping(); });
   }
 
@@ -8224,10 +8674,12 @@ body.lb-lock{overflow:hidden}
       var k = [r.division, r.tee, r.start_time, r.course, r.group_no].join('|');
       if (!map[k]){
         map[k] = { division: r.division, tee: r.tee, start_time: r.start_time, course: r.course, group_no: r.group_no,
-                   group_label: grpGroupLabel(r.stage === 'final' ? 'final' : 'prelim', r.day_label, r.round_no, r.start_time, r.course),
+                   hole_label: '',
+                   group_label: grpGroupLabel(r.stage === 'final' ? 'final' : 'prelim', r.day_label, r.round_no, r.start_time, r.course, r.division),
                    slots: [null, null, null, null] };
         out.push(map[k]);
       }
+      if (r.hole_label) map[k].hole_label = r.hole_label;
       map[k].slots[Math.max(0, Math.min(3, r.slot - 1))] = r;
     });
     out.sort(function(a, b){
@@ -8243,18 +8695,28 @@ body.lb-lock{overflow:hidden}
   function grpRenderPins(){
     var cands = grpPinCandidates();
     var times = grpTimes();
+    var isFinal = grp.stage === 'final';
     var rows = cands.map(function(c){
       var pin = grpPinOf(c.phone);
+      var obj = grpPinObj(c.phone);
+      var hole = obj ? Number(obj.hole_no) || 0 : 0;
       return '<div class="adm-grp__pin">' +
         '<span class="adm-grp__pinname"><b>' + aesc(c.name || '—') + '</b><small>' + aesc(c.division || '') + (c.club ? ' · ' + aesc(c.club) : '') + '</small></span>' +
         '<select data-grp-pin="' + aesc(c.phone) + '" data-grp-pin-name="' + aesc(c.name || '') + '" aria-label="' + aesc(c.name || '') + ' 시간 고정">' +
           '<option value="">자동(무작위)</option>' +
           times.map(function(t){ return '<option value="' + aesc(t.start) + '"' + (pin === t.start ? ' selected' : '') + '>' + aesc(t.start) + ' · ' + grpTeeLabel(t.tee) + '</option>'; }).join('') +
-        '</select></div>';
+        '</select>' +
+        (isFinal
+          ? '<select class="adm-grp__pinhole" data-grp-pinhole="' + aesc(c.phone) + '" data-grp-pin-name="' + aesc(c.name || '') + '" aria-label="' + aesc(c.name || '') + ' 출발 홀 고정">' +
+              '<option value="0">홀 자동</option>' +
+              (function(){ var o = ''; for (var h = 1; h <= 18; h++) o += '<option value="' + h + '"' + (hole === h ? ' selected' : '') + '>' + h + '번 홀</option>'; return o; })() +
+            '</select>'
+          : '') +
+        '</div>';
     }).join('');
     var pinned = grpPinList().length;
     return '<details class="adm-grp__pins' + (grp.mode === 'pin' ? ' is-focus' : '') + '" open ' + (cands.length ? '' : 'hidden') + '>' +
-      '<summary>⏱️ 특정 선수 시간 고정 <span id="grpPinCount">' + pinned + '명 고정</span><em>고정한 선수는 그 시간대에 먼저 배치되고, 나머지만 무작위로 채워집니다 ([📌 지정 + 랜덤 실행])</em></summary>' +
+      '<summary>⏱️ 특정 선수 시간' + (isFinal ? '·홀' : '') + ' 고정 <span id="grpPinCount">' + pinned + '명 고정</span><em>고정한 선수는 그 시간대(결선은 홀까지)에 먼저 배치되고, 나머지만 무작위로 채워집니다 ([📌 지정 + 랜덤 실행])</em></summary>' +
       '<div class="adm-grp__pinlist">' + rows + '</div></details>';
   }
 
@@ -8310,8 +8772,10 @@ body.lb-lock{overflow:hidden}
       map[k] = (map[k] || 0) + 1;
     });
     var out = [];
+    var labels = {};
+    rows.forEach(function(r){ if (r.hole_label) labels[Number(r.group_no)] = r.hole_label; });
     Object.keys(map).map(Number).sort(function(a, b){ return a - b; }).forEach(function(k){
-      out.push({ no: k, used: map[k] });
+      out.push({ no: k, used: map[k], hole_label: labels[k] || '' });
     });
     return { div: div, time: time, course: course, groups: out };
   }
@@ -8341,11 +8805,11 @@ body.lb-lock{overflow:hidden}
       '<label class="adm-grp__f"><span>조</span><select id="grpManGroup">' +
         '<option value="">자동 (빈 자리 → 새 조)</option>' +
         tg.groups.map(function(g){
-          return '<option value="' + g.no + '"' + (gno === g.no ? ' selected' : '') + '>' + g.no + '조 (' + g.used + '/4)</option>';
+          return '<option value="' + g.no + '"' + (gno === g.no ? ' selected' : '') + '>' + (g.hole_label || (g.no + '조')) + ' (' + g.used + '/4)</option>';
         }).join('') +
         '<option value="' + nextNo + '"' + (gno === nextNo ? ' selected' : '') + '>새 조 (' + nextNo + '조)</option>' +
       '</select></label>' +
-      '<span class="adm-grp__manchip">' + (grpGroupLabel(sc.stage, sc.day, sc.round, tg.time, tg.course) || '—') + ' · ' +
+      '<span class="adm-grp__manchip">' + (grpGroupLabel(sc.stage, sc.day, sc.round, tg.time, tg.course, tg.div) || '—') + ' · ' +
         grpCourseLabel(tg.course) + ' 구장 · ' + aesc(tg.div) + ' · ' + target + '조</span>' +
     '</div>';
     html += '<div class="adm-grp__manpool" id="grpManPool">' +
@@ -8388,16 +8852,18 @@ body.lb-lock{overflow:hidden}
     var slot = 0;
     same.filter(function(r){ return Number(r.group_no) === gno; }).forEach(function(r){ slot = Math.max(slot, Number(r.slot) || 0); });
     if (slot >= 4){ grp.tone = 'bad'; grp.msg = gno + '조는 이미 4명입니다 — 다른 조를 고르세요.'; renderGrouping(); return; }
+    var waitLabel = (sc.stage === 'final' && gno > GRP_FINAL_HOLES)
+      ? (grpWaitHoleFor(tg.course) + '-' + (gno - GRP_FINAL_HOLES)) : '';
     var row = {
       stage: sc.stage, round_no: sc.round, day_label: sc.day, division: tg.div,
       tee: grpTeeOf(tg.time) || 'am', start_time: tg.time, course: tg.course,
-      group_no: gno, slot: slot + 1, member_name: who.name, member_phone: who.phone,
+      group_no: gno, hole_label: waitLabel, slot: slot + 1, member_name: who.name, member_phone: who.phone,
       member_club: who.club, member_gender: '', category: '', score: null, qualified: false,
       src_tee: who.src ? who.src.tee : '', src_course: who.src ? who.src.course : ''
     };
     grp.rows = grp.rows.concat([grpRowOut(row)]);
     grp.tone = 'ok';
-    grp.msg = who.name + ' 님을 ' + tg.time + ' ' + grpCourseLabel(tg.course) + ' ' + gno + '조 ' + (slot + 1) + '번으로 배정했습니다 — [✅ 수동 조편성 확정]을 누르면 저장됩니다.';
+    grp.msg = who.name + ' 님을 ' + tg.time + ' ' + grpCourseLabel(tg.course) + ' ' + (waitLabel || (gno + '조')) + ' ' + (slot + 1) + '번으로 배정했습니다 — [✅ 수동 조편성 확정]을 누르면 저장됩니다.';
     renderGrouping();
   }
   function grpManualRemove(idx){
@@ -8479,7 +8945,7 @@ body.lb-lock{overflow:hidden}
           '<td class="tm">' + aesc(g.start_time) + '<br /><span class="cs">' + grpTeeLabel(g.tee) + '</span></td>' +
           '<td class="cs">' + grpCourseLabel(g.course) + '<br /><span class="cs">18홀</span></td>' +
           '<td class="gno"><b>' + (g.group_label || '—') + '</b><br /><span class="cs">' + grpCourseLabel(g.course) + ' 구장</span></td>' +
-          '<td class="no">' + g.group_no + '조</td>' +
+          '<td class="no">' + grpGroupTitleOf(g) + '</td>' +
           g.slots.map(function(r){
             if (!r) return '<td>' + grpCellHTML(null) + '</td>';
             return '<td>' + grpCellHTML(r, grp.rows.indexOf(r)) + '</td>';
@@ -8502,8 +8968,14 @@ body.lb-lock{overflow:hidden}
       chips.push('<span class="adm-grp__chip' + (scored ? '' : ' adm-grp__chip--warn') + '">타수 입력 <b>' + scored + '</b>명</span>');
     } else {
       chips.push('<span class="adm-grp__chip' + (issues.length ? ' adm-grp__chip--warn' : ' adm-grp__chip--ok') + '">교차 규칙 ' + (issues.length ? '예외 <b>' + issues.length + '</b>건' : '위반 <b>0</b>건') + '</span>');
+      var waits = groups.filter(function(g){ return g.hole_label; });
+      chips.push('<span class="adm-grp__chip' + (waits.length ? ' adm-grp__chip--warn' : '') + '">대기조 <b>' + waits.length + '</b>조' +
+        (waits.length ? ' (' + waits.map(function(g){ return aesc(g.hole_label); }).join(' · ') + ')' : '') + '</span>');
+      chips.push('<span class="adm-grp__chip">결선 일차 <b>' + (GRP_FINAL_PLAN[Number(grp.round)] || '') + '</b> (' + (GRP_FINAL_EVENT_DAY[Number(grp.round)] || '') + ')</span>');
     }
     if (grpPinList().length) chips.push('<span class="adm-grp__chip adm-grp__chip--warn">시간 고정 <b>' + grpPinList().length + '</b>명</span>');
+    var small = groups.filter(function(g){ var n = g.slots.filter(function(x){ return !!x; }).length; return n > 0 && n < 3; });
+    chips.push('<span class="adm-grp__chip' + (small.length ? ' adm-grp__chip--warn' : '') + '">2인 이하 조 <b>' + small.length + '</b>개</span>');
     chips.push('<span class="adm-grp__chip">PAR A·B <b>' + scParTotals('AB').tot + '</b> · C·D <b>' + scParTotals('CD').tot + '</b></span>');
     chips.push('<span class="adm-grp__chip">' + (grp.source === 'db' ? 'DB 저장' : '이 브라우저 저장') + '</span>');
     return chips.join('');
@@ -8519,18 +8991,27 @@ body.lb-lock{overflow:hidden}
     if (cnt) cnt.textContent = scoped.length + '명 · ' + grpGroupsOf(scoped).length + '조';
     var days = grp.stage === 'final' ? ['결선 1일차', '결선 2일차', '결선 3일차'] : grpDayOptions();
     var dayVal = grp.stage === 'final' ? ('결선 ' + grp.round + '일차') : (grp.day || '');
+    var dayLabelOf = function(d){
+      if (grp.stage === 'final'){
+        var n = Number((/\d+/.exec(d) || [0])[0]) || 1;
+        return d + ' · ' + (GRP_FINAL_PLAN[n] || '') + ' (' + (GRP_FINAL_EVENT_DAY[n] || '') + ')';
+      }
+      var dv = grpDivOfDay(d);
+      return d + (dv ? ' · ' + dv : '');
+    };
     var set = grpSetNow();
     var html = '<div class="adm-grp">';
     html += '<div class="adm-grp__hd">';
     html += '<label class="adm-grp__f"><span>대회</span><select id="grpTour">' + grpTourNames().map(function(n){ return '<option value="' + aesc(n) + '"' + (n === grp.tour ? ' selected' : '') + '>' + aesc(n) + '</option>'; }).join('') + '</select></label>';
-    html += '<label class="adm-grp__f"><span>단계</span><select id="grpStage"><option value="prelim"' + (grp.stage === 'prelim' ? ' selected' : '') + '>예선 (6일)</option><option value="final"' + (grp.stage === 'final' ? ' selected' : '') + '>결선 (3일)</option></select></label>';
-    html += '<label class="adm-grp__f"><span>' + (grp.stage === 'final' ? '결선 일차' : '예선 일차') + '</span><select id="grpDay">' + days.map(function(d){ return '<option value="' + aesc(d) + '"' + (d === dayVal ? ' selected' : '') + '>' + aesc(d || '일차 미지정') + '</option>'; }).join('') + '</select></label>';
+    html += '<label class="adm-grp__f"><span>단계</span><select id="grpStage"><option value="prelim"' + (grp.stage === 'prelim' ? ' selected' : '') + '>예선 (6일)</option><option value="final"' + (grp.stage === 'final' ? ' selected' : '') + '>결선 (1~3일)</option></select></label>';
+    html += '<label class="adm-grp__f"><span>' + (grp.stage === 'final' ? '결선 일차' : '예선 일차') + '</span><select id="grpDay">' + days.map(function(d){ return '<option value="' + aesc(d) + '"' + (d === dayVal ? ' selected' : '') + '>' + aesc(d ? dayLabelOf(d) : '일차 미지정') + '</option>'; }).join('') + '</select></label>';
     html += '<label class="adm-grp__f"><span>부문</span><select id="grpDivision">' +
       '<option value="all"' + (grp.division === 'all' ? ' selected' : '') + '>전체</option>' +
       GRP_DIVS.map(function(d){ return '<option value="' + aesc(d) + '"' + (grp.division === d ? ' selected' : '') + '>' + aesc(d) + '</option>'; }).join('') +
       '</select></label>';
     html += '<label class="adm-grp__f"><span>대상</span><select id="grpTarget"><option value="paid"' + (grp.target === 'paid' ? ' selected' : '') + '>입금완료</option><option value="all"' + (grp.target === 'all' ? ' selected' : '') + '>전체(입금대기 포함)</option></select></label>';
     html += '</div>';
+    html += '<div class="adm-grp__plan">📅 <b>9일 일정</b> — 예선 <b>1일차 남자</b> · <b>2일차 여자</b> · <b>3일차 혼성</b> · <b>4일차 남자</b> · <b>5일차 여자</b> · <b>6일차 혼성</b> &nbsp;|&nbsp; 결선 <b>1일차(7일차) 남자 종일</b> · <b>2일차(8일차) 여자 종일</b> · <b>3일차(9일차) 혼성 + 시상식</b> <em>· 부문별 예선 1~16그룹(앞 8·뒤 8) / 결선 1~8그룹</em></div>';
     html += '<div class="adm-grp__times">';
     html += '<span class="ttl">⏱️ 4타임 <em>· 관리자 화면에서 수정</em></span>';
     html += '<label class="adm-grp__f"><span>오전 1차</span><input class="t" id="grpAm1" value="' + aesc(set.am1) + '" maxlength="5" inputmode="numeric" /></label>';
@@ -8541,6 +9022,27 @@ body.lb-lock{overflow:hidden}
     html += '<label class="adm-grp__f"><span>입금 계좌 안내</span><input class="acct" id="grpAcct" value="' + aesc(set.account) + '" maxlength="200" placeholder="예: 국민 000-0000-0000 (예금주 크로노스)" /></label>';
     html += '<button type="button" class="adm-grp__save" id="grpSetSave">시간·회비 저장</button>';
     html += '</div>';
+    /* 🅿 결선 전용 — 대기조 홀 · 결선 일차 수 (18홀 = 72명 정원, 초과분은 지정 홀 -1 대기조) */
+    if (grp.stage === 'final'){
+      html += '<div class="adm-grp__times adm-grp__wait">';
+      html += '<span class="ttl">🅿 대기조 홀 <em>· 72명(18조) 초과 시 초과 조를 이 홀에 「지정홀-1」로 배정</em></span>';
+      html += '<label class="adm-grp__f"><span>대기조 홀</span><select id="grpWaitHole" aria-label="대기조를 배정할 홀">' +
+        '<option value=""' + (grpWaitHole() ? '' : ' selected') + '>자동 (A·B→A-1 · C·D→C-1)</option>' +
+        GRP_HOLE_LETTERS.map(function(c){
+          return '<optgroup label="' + c + '코스 (' + (c === 'A' || c === 'C' ? '1~9번 홀' : '10~18번 홀') + ')">' + (function(){
+            var o = '';
+            for (var h = 1; h <= 9; h++){
+              var v = c + '-' + h;
+              o += '<option value="' + v + '"' + (grpWaitHole() === v ? ' selected' : '') + '>' + v + ' ' +
+                '(' + (c === 'A' || c === 'C' ? h : (h + 9)) + '번 홀)</option>';
+            }
+            return o;
+          })() + '</optgroup>';
+        }).join('') + '</select></label>';
+      html += '<span class="adm-grp__fixday">결선 일차 <b>부문별 고정</b> — 남자 결선 1일차(7일차) · 여자 2일차(8일차) · 혼성 3일차(9일차)</span>';
+      html += '<span class="adm-grp__waitnote">지정 홀 예: <b>D-3</b>(D코스 3번 = 12번 홀) → 초과 조는 <b>D-3-1</b> 대기조(한 홀에 <b>-1·-2</b> 두 조까지). 74명이면 4명×17조 + 3명×2조(총 19조)로 나뉩니다. 지정 홀은 그 구장 코스의 홀을 고르세요(A·B 구장 → A·B / C·D 구장 → C·D).</span>';
+      html += '</div>';
+    }
     html += '<div class="adm-grp__modes" id="grpModes" role="group" aria-label="조편성 방식">' +
       '<button type="button" class="adm-mode' + (grp.mode === 'random' ? ' is-on' : '') + '" id="grpDraw" data-grp-mode="random">' +
         '<b>🎲 전체 랜덤</b>' +
@@ -8560,8 +9062,9 @@ body.lb-lock{overflow:hidden}
       '<button type="button" class="adm-grp__btn adm-grp__btn--gold" id="grpPinRun">📌 지정 + 랜덤 실행</button>' +
       '<button type="button" class="adm-grp__btn" id="grpDrawAgain">🔁 재추첨</button>' +
       '<button type="button" class="adm-grp__btn" id="grpQualify"' + (grp.stage === 'final' ? ' disabled' : '') + '>✅ 상위 50% 자동 선발</button>' +
-      '<button type="button" class="adm-grp__btn adm-grp__btn--gold" id="grpFinal">🎯 결선 3일 교차 조편성</button>' +
+      '<button type="button" class="adm-grp__btn adm-grp__btn--gold" id="grpFinal">🎯 결선 교차 조편성</button>' +
       '<button type="button" class="adm-grp__btn" id="grpSms">📋 통과자 문자 문구 복사</button>' +
+      '<button type="button" class="adm-grp__btn adm-grp__btn--send" id="grpSmsSend">📩 예선 통과 안내 보내기</button>' +
       '<button type="button" class="adm-grp__btn" id="grpQualCsv">📇 통과자 명단 CSV</button>' +
       '<button type="button" class="adm-grp__btn" id="grpCsv">⬇ 엑셀(CSV)</button>' +
       '<button type="button" class="adm-grp__btn" id="grpPrint">🖨 인쇄 미리보기</button>' +
@@ -8577,8 +9080,9 @@ body.lb-lock{overflow:hidden}
       '</div>';
     html += '<div class="adm-grp__stat">' + grpStatHTML() + '</div>';
     if (grp.msg) html += '<p class="adm-grp__msg' + (grp.tone === 'bad' ? ' is-bad' : (grp.tone === 'ok' ? ' is-ok' : '')) + '">' + aesc(grp.msg) + '</p>';
-    html += '<p class="adm-grp__hint"><b>시간 고정</b>은 [📌 지정 + 랜덤]에서 정합니다. <b>선수 이름을 누른 뒤 다른 선수를 누르면 자리를 맞바꿀 수 있게 됩니다.</b> [이동/교체 ▾]에서 시간대를 고르면 빈 자리 또는 새 조로 옮겨집니다(자동 저장). [🎲 전체 랜덤]은 고정을 무시하고 전원을 다시 섞습니다.</p>';
+    html += '<p class="adm-grp__hint"><b>시간 고정</b>은 [📌 지정 + 랜덤]에서 정합니다(결선은 <b>시간 + 출발 홀</b>까지 지정). <b>선수 이름을 누른 뒤 다른 선수를 누르면 자리를 맞바꿀 수 있게 됩니다.</b> [이동/교체 ▾]에서 시간대를 고르면 빈 자리 또는 새 조로 옮겨집니다(자동 저장). [🎲 전체 랜덤]은 고정을 무시하고 전원을 다시 섞습니다. 결선은 <b>순위와 무관하게 무작위</b>로 편성되고, <b>72명(18조)을 넘는 조는 지정 홀 「-1」 대기조</b>로 배정됩니다.</p>';
     html += grpRenderPins();
+    if (grp.sendOpen) html += grpSendPanelHTML();
     if (grp.mode === 'manual') html += grpRenderManual();
     html += '<div class="adm-grp__wrap">' + grpTableHTML(grpGroupsOf(scoped)) + '</div>';
     if (grp.sms) html += '<div class="adm-grp__sms"><div class="adm-grp__smshd"><b>📋 예선 통과자 문자 문구</b><span>복사해서 문자 발송에 붙여 넣으세요 (개별 이름은 명단 참고)</span></div><textarea id="grpSmsBox" rows="9" readonly>' + aesc(grp.sms) + '</textarea></div>';
@@ -8623,9 +9127,13 @@ body.lb-lock{overflow:hidden}
     while (used.indexOf(slot) > -1 && slot < 4) slot++;
     if (used.length >= 4){ grp.tone = 'bad'; grp.msg = '그 조는 이미 4명입니다 — 다른 시간대나 [새 조]로 옮겨 주세요.'; renderGrouping(); return; }
     r.tee = tee; r.start_time = start; r.group_no = newNo; r.slot = slot;
+    if (r.stage === 'final'){
+      r.hole_label = (Number(newNo) > GRP_FINAL_HOLES)
+        ? (grpWaitHoleFor(r.course) + '-' + (Number(newNo) - GRP_FINAL_HOLES)) : '';
+    }
     grp.pick = -1;
     grp.tone = 'warn';
-    grp.msg = r.member_name + ' 님을 ' + start + ' ' + newNo + '조 ' + slot + '번으로 옮겼습니다.';
+    grp.msg = r.member_name + ' 님을 ' + start + ' ' + (r.hole_label ? (r.hole_label + ' 대기조') : (newNo + '조')) + ' ' + slot + '번으로 옮겼습니다.';
     grpSaveScope(r.stage, r.round_no, r.day_label).then(function(){ renderGrouping(); });
   }
   function grpSwap(i, j){
@@ -8699,7 +9207,7 @@ body.lb-lock{overflow:hidden}
     groups.forEach(function(g){
       g.slots.forEach(function(r, i){
         out.push([
-          g.division, g.group_label || '', g.start_time, grpTeeLabel(g.tee), grpCourseLabel(g.course), g.group_no + '조', (i + 1) + '번',
+          g.division, g.group_label || '', g.start_time, grpTeeLabel(g.tee), grpCourseLabel(g.course), (g.hole_label || (g.group_no + '조')), (i + 1) + '번',
           r ? r.member_name : '', r ? fmtTel(r.member_phone) : '', r ? (r.member_club || '') : '',
           (r && r.score !== null && r.score !== undefined) ? r.score : '', (r && r.qualified) ? '진출' : '',
           (r && r.stage === 'final') ? (grpTeeLabel(r.src_tee) + ' ' + grpCourseLabel(r.src_course)) : ''
@@ -8740,7 +9248,7 @@ body.lb-lock{overflow:hidden}
     var lines = [];
     var label = stage === 'final' ? ('결선 ' + round + '일차') : ('예선 ' + day);
     lines.push('■ ' + grp.tour);
-    lines.push('· ' + label + ' 조편성표 — ' + rows.length + '명 · ' + groups.length + '조 (조당 4인)');
+    lines.push('· ' + label + ' 조편성표 — ' + rows.length + '명 · ' + groups.length + '조 (조당 3~4인' + (groups.some(function(g){ return g.hole_label; }) ? ' · 대기조 포함' : '') + ')');
     lines.push('· 그룹 번호: ' + (stage === 'final' ? '결선 1~24그룹' : '예선 1~48그룹') +
                ' (A·B 구장이 앞 번호, C·D 구장이 뒤 번호 — 예: ' +
                (groups[0] && groups[0].group_label ? groups[0].group_label : '1그룹') + ' · ' +
@@ -8760,12 +9268,12 @@ body.lb-lock{overflow:hidden}
         if (timesSeen.indexOf(key) < 0){ timesSeen.push(key); t2.push({ tee: g.tee, start: g.start_time, course: g.course }); }
       });
       t2.forEach(function(t){
-        var gl = grpGroupLabel(stage, day, round, t.start, t.course);
+        var gl = grpGroupLabel(stage, day, round, t.start, t.course, div);
         lines.push('▸ ' + (gl ? gl + ' · ' : '') + t.start + ' ' + grpTeeLabel(t.tee) + ' · ' + grpCourseLabel(t.course) + ' 구장');
         groups.forEach(function(g){
           if (g.division !== div || g.tee !== t.tee || g.start_time !== t.start || g.course !== t.course) return;
           var names = g.slots.map(function(r){ return r ? r.member_name : ''; }).filter(function(n){ return n; });
-          lines.push('  ' + g.group_no + '조  ' + names.join(' · '));
+          lines.push('  ' + (g.hole_label ? (g.hole_label + ' 대기조') : (g.group_no + '조')) + '  ' + names.join(' · '));
         });
       });
       lines.push('');
@@ -8795,7 +9303,7 @@ body.lb-lock{overflow:hidden}
       tournament: grp.tour, stage: stage, round_no: round, day_label: day,
       rows: rows.map(function(r){
         return { division: r.division, tee: r.tee, start_time: r.start_time, course: r.course,
-                 group_no: r.group_no, slot: r.slot, member_name: r.member_name,
+                 group_no: r.group_no, hole_label: r.hole_label || '', slot: r.slot, member_name: r.member_name,
                  member_club: r.member_club, score: r.score, qualified: !!r.qualified };
       })
     };
@@ -8947,7 +9455,7 @@ body.lb-lock{overflow:hidden}
         html += '<div class="grpview__time"><h4>' + aesc(div) + ' · ' + aesc(start) + ' <span>' + grpTeeLabel(tee) + '</span></h4>';
         html += '<table class="grpview__tbl"><thead><tr><th style="width:64px">조</th><th style="width:78px">코스</th><th>1번</th><th>2번</th><th>3번</th><th>4번</th></tr></thead><tbody>';
         sub.forEach(function(g){
-          html += '<tr><td class="no">' + g.group_no + '조</td><td class="cs">' + grpCourseLabel(g.course) + '</td>' +
+          html += '<tr><td class="no">' + (g.hole_label ? aesc(g.hole_label) : (g.group_no + '조')) + '</td><td class="cs">' + grpCourseLabel(g.course) + '</td>' +
             g.slots.map(function(p){
               return '<td class="p">' + (p ? '<b>' + aesc(p.member_name || '') + '</b>' + (p.member_club ? '<small>' + aesc(p.member_club) + '</small>' : '') : '—') + '</td>';
             }).join('') + '</tr>';
@@ -8967,7 +9475,8 @@ body.lb-lock{overflow:hidden}
     var map = {}, out = [];
     rows.forEach(function(r){
       var k = [r.division, r.tee, r.start_time, r.course, r.group_no].join('|');
-      if (!map[k]){ map[k] = { division: r.division, tee: r.tee, start_time: r.start_time, course: r.course, group_no: r.group_no, slots: [null, null, null, null] }; out.push(map[k]); }
+      if (!map[k]){ map[k] = { division: r.division, tee: r.tee, start_time: r.start_time, course: r.course, group_no: r.group_no, hole_label: '', slots: [null, null, null, null] }; out.push(map[k]); }
+      if (r.hole_label) map[k].hole_label = r.hole_label;
       map[k].slots[Math.max(0, Math.min(3, (Number(r.slot) || 1) - 1))] = r;
     });
     out.sort(function(a, b){
@@ -8996,7 +9505,7 @@ body.lb-lock{overflow:hidden}
         var first = i === 0 || arr[i - 1].division !== g.division || arr[i - 1].start_time !== g.start_time;
         if (first) html += '<h2>' + aesc(g.division) + ' · ' + aesc(g.start_time) + ' (' + grpTeeLabel(g.tee) + ')</h2>';
         if (first) html += '<table><thead><tr><th style="width:44px">조</th><th style="width:56px">코스</th><th>1번</th><th>2번</th><th>3번</th><th>4번</th></tr></thead><tbody>';
-        html += '<tr><td class="no">' + g.group_no + '</td><td>' + grpCourseLabel(g.course) + '</td>' + g.slots.map(function(p){ return '<td>' + (p ? aesc(p.member_name || '') + (p.member_club ? '<small>' + aesc(p.member_club) + '</small>' : '') : '—') + '</td>'; }).join('') + '</tr>';
+        html += '<tr><td class="no">' + (g.hole_label ? aesc(g.hole_label) : g.group_no) + '</td><td>' + grpCourseLabel(g.course) + '</td>' + g.slots.map(function(p){ return '<td>' + (p ? aesc(p.member_name || '') + (p.member_club ? '<small>' + aesc(p.member_club) + '</small>' : '') : '—') + '</td>'; }).join('') + '</tr>';
         var last = i === arr.length - 1 || arr[i + 1].division !== g.division || arr[i + 1].start_time !== g.start_time;
         if (last) html += '</tbody></table>';
       });
@@ -9023,7 +9532,7 @@ body.lb-lock{overflow:hidden}
     var out = [];
     grpPubGroups(rows).forEach(function(g){
       g.slots.forEach(function(p, i){
-        out.push([g.division, g.start_time, grpTeeLabel(g.tee), grpCourseLabel(g.course), g.group_no + '조', (i + 1) + '번',
+        out.push([g.division, g.start_time, grpTeeLabel(g.tee), grpCourseLabel(g.course), (g.hole_label || (g.group_no + '조')), (i + 1) + '번',
                   p ? p.member_name || '' : '', p ? p.member_club || '' : '',
                   (p && p.score !== null && p.score !== undefined) ? p.score : '', '' ]);
       });
@@ -9051,9 +9560,27 @@ body.lb-lock{overflow:hidden}
       }
       if (t.id === 'grpDivision'){ grp.division = t.value || 'all'; renderGrouping(); return; }
       if (t.id === 'grpTarget'){ grp.target = t.value === 'all' ? 'all' : 'paid'; grp.msg = ''; renderGrouping(); return; }
+      if (t.id === 'grpWaitHole'){
+        grpWaitHoleSave(t.value);
+        grp.tone = 'warn';
+        grp.msg = '대기조 홀 — ' + (grpWaitHole() || '자동(A·B→A-1 · C·D→C-1)') + ' · [🎯 결선 교차 조편성]을 다시 실행하면 초과 조에 「지정홀-1」이 붙습니다.';
+        renderGrouping(); return;
+      }
+      if (t.id === 'grpFinalDays'){
+        grpFinalDaysSave(t.value);
+        grp.tone = 'warn';
+        grp.msg = '결선 일차 수 — ' + (grp.finalDays ? grp.finalDays + '일차(관리자 지정)' : '자동(인원·용량 기준)') + ' · [🎯 결선 교차 조편성]부터 적용됩니다.';
+        renderGrouping(); return;
+      }
+      var pinHole = t.getAttribute('data-grp-pinhole');
+      if (pinHole){
+        grpPinSet(pinHole, t.getAttribute('data-grp-pin-name'), grpPinOf(pinHole), t.value);
+        grpSavePins().then(function(){ var msgEl = body.querySelector('.adm-grp__msg'); if (msgEl) { msgEl.textContent = grp.msg; } });
+        return;
+      }
       var pinPhone = t.getAttribute('data-grp-pin');
       if (pinPhone){
-        grpPinSet(pinPhone, t.getAttribute('data-grp-pin-name'), t.value);
+        grpPinSet(pinPhone, t.getAttribute('data-grp-pin-name'), t.value, grpPinHoleOf(pinPhone));
         var c = $('#grpPinCount');
         if (c) c.textContent = grpPinList().length + '명 고정';
         grpSavePins().then(function(){ var msgEl = body.querySelector('.adm-grp__msg'); if (msgEl) { msgEl.textContent = grp.msg; } });
@@ -9132,6 +9659,22 @@ body.lb-lock{overflow:hidden}
       if (t.id === 'grpPublish'){ grpPublish(); return; }
       if (t.id === 'grpSetSave'){ grpSaveSetFromForm(); return; }
       if (t.id === 'grpSms'){ grp.sms = grpSmsText(); renderGrouping(); grpCopyText(grp.sms); toast('문자 문구를 만들었습니다', '아래 칸에서 복사하거나 자동 복사된 내용을 붙여 넣으세요'); return; }
+      if (t.id === 'grpSmsSend'){ grp.sendOpen = true; grp.tone = 'warn'; grp.msg = '예선 통과 안내 — 진출자 명단을 확인하고 [확인했습니다 · 발송 준비 완료]를 눌러 주세요.'; renderGrouping();
+        var sp = $('#grpSendPanel'); if (sp && sp.scrollIntoView) sp.scrollIntoView({ block: 'center' }); return; }
+      if (t.id === 'grpSendClose'){ grp.sendOpen = false; renderGrouping(); return; }
+      if (t.id === 'grpSendCopy'){ var txt = grpSmsText(); grpCopyText(txt);
+        toast('통과 안내 문구를 복사했습니다', '문자 발송 앱에 붙여 넣으세요 (' + grpSendCandidates().length + '명)'); return; }
+      if (t.id === 'grpSendCsv'){ grpDownloadQualCsv(); return; }
+      if (t.id === 'grpSendOk'){
+        var cands = grpSendCandidates();
+        if (!cands.length){ grp.tone = 'bad'; grp.msg = '결선 진출자가 없습니다 — 먼저 [✅ 상위 50% 자동 선발]을 실행해 주세요.'; renderGrouping(); return; }
+        if (!window.confirm('결선 진출 ' + cands.length + '명에게 예선 통과 안내(결선 회비 포함)를 보낼 준비를 마칩니다.\n명단과 문구를 확인하셨습니까?')) return;
+        var rec = grpSendMark(cands.length);
+        grp.tone = 'ok';
+        grp.msg = '예선 통과 안내 발송 준비 완료 — ' + cands.length + '명 · ' + rec.at + ' (자동 발송 아님 · 사업자 연동 후 실제 발송으로 연결됩니다)';
+        toast('발송 준비 완료', '진출 ' + cands.length + '명 · ' + rec.at);
+        renderGrouping(); return;
+      }
       if (t.id === 'grpQualCsv'){ grpDownloadQualCsv(); return; }
       var v = btn('[data-grp-view]');
       if (v){ grpOpenNotice(v.getAttribute('data-grp-view')); return; }
@@ -9192,7 +9735,7 @@ body.lb-lock{overflow:hidden}
       created: '', body: grpNoticeBody(grp.stage, grp.stage === 'final' ? grp.round : 0, day, rows),
       rows: rows.map(function(r){
         return { division: r.division, tee: r.tee, start_time: r.start_time, course: r.course,
-                 group_no: r.group_no, slot: r.slot, member_name: r.member_name,
+                 group_no: r.group_no, hole_label: r.hole_label || '', slot: r.slot, member_name: r.member_name,
                  member_club: r.member_club, score: r.score, qualified: r.qualified };
       })
     };
@@ -9683,6 +10226,13 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   function scCourseLetter(course){ return course === 'CD' ? 'C' : 'A'; }
   function scCourseLabelOf(course){ return course === 'CD' ? 'C·D' : 'A·B'; }
   function scStartHole(no){ return ((Math.max(1, Number(no) || 1) - 1) % 18) + 1; }
+  /* 스코어카드 출발 홀 — 대기조(D-3-1)는 지정 홀(3번), 일반 조는 조 번호 */
+  function scStartHoleOfGroup(g){
+    var h = grpHoleNoOfLabel(g && g.hole_label);
+    return h || scStartHole(g && g.group_no);
+  }
+  /* 스코어카드·QR·순위표에 쓰는 조 표기 — 대기조는 'D-3-1', 일반 조는 '제 5 조' */
+  function scGroupTitle(g){ return (g && g.hole_label) ? (g.hole_label + ' 대기조') : ('제 ' + ((g && Number(g.group_no)) || 1) + ' 조'); }
   function scCodeOf(g, stage, round, day){
     var tag = stage === 'final' ? ('F' + (Number(round) || 1)) : ('D' + (parseInt(day, 10) || 1));
     var time = String(g.start_time || '08:00').replace(/[^0-9]/g, '').slice(0, 4);
@@ -9976,6 +10526,59 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     return '<td class="hc' + (hl ? ' hl' : '') + '"><span class="tw" style="font-size:' + scMm(fsZw) + '">正</span><span class="nb"></span></td>';
   }
   function scSigCell(hl){ return '<td class="sg' + (hl ? ' hl' : '') + '"><span class="ln"></span></td>'; }
+  /* 혼성부 = 베스트볼(2인 1팀) — 한 조 2팀, 스코어카드는 2줄(2팀)로 기록합니다. */
+  function grpIsBestBall(div){ return String(div || '') === '혼성부'; }
+  function scGroupLines(g){
+    if (grpIsBestBall(g.division)){
+      var a = [g.slots[0], g.slots[1]].filter(Boolean);
+      var b = [g.slots[2], g.slots[3]].filter(Boolean);
+      var mk = function(arr){
+        return { names: arr.map(function(x){ return x.member_name; }).join(' · '),
+                 club: arr[0] ? String(arr[0].member_club || '') : '', empty: !arr.length, no: '', team: true };
+      };
+      return [mk(a), mk(b),
+              { names: '', club: '', empty: true, blank: true, no: '' },
+              { names: '', club: '', empty: true, blank: true, no: '' }];
+    }
+    return g.slots.map(function(p, i){
+      return { names: p ? String(p.member_name || '') : '', club: p ? String(p.member_club || '') : '',
+               empty: !p, no: String(i + 1) };
+    });
+  }
+  function scLineCell(line, nameSize, teamSize, noSize){
+    if (line.empty){
+      return line.blank
+        ? '<td class="pl is-empty"><div class="row">&nbsp;</div></td>'
+        : '<td class="pl is-empty"><div class="row"><span class="nn" style="font-size:' + scMm(noSize) + '"></span>' +
+          '<span style="min-width:0"><span class="nm" style="font-size:' + scMm(nameSize) + '">빈 자리</span></span></div></td>';
+    }
+    return '<td class="pl"><div class="row" style="justify-content:center">' +
+      (line.no ? '<span class="nn" style="font-size:' + scMm(noSize) + '">' + line.no + '</span>' : '') +
+      '<span style="min-width:0;text-align:center">' +
+        '<span class="nm" style="font-size:' + scMm(nameSize) + '">' + aesc(line.names) + '</span>' +
+        (line.club ? '<span class="tm" style="font-size:' + scMm(teamSize) + '">' + aesc(line.club) + '</span>' : '') +
+      '</span></div></td>';
+  }
+  /* 혼성 베스트볼 카드 — v4 시안(downloads/scorecard_mixed_a4.png) 그대로:
+     [★ C3 / 출 발] 네이비 카드 + [팀1 이름·베스트볼·소속] + [팀2 …] 3단 가로·세로 정중앙 */
+  function scBestBallBand(g, start, CL, part){
+    var lines = scGroupLines(g);
+    var card = function(l){
+      return '<div style="flex:1 1 0;min-width:0;border:.28mm solid #CBD2DE;border-left:1.3mm solid #B4945C;' +
+        'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm 2mm;background:#fff">' +
+        '<b style="font-size:' + (part ? '3.4mm' : '4.9mm') + ';font-weight:700;line-height:1.12;letter-spacing:.1mm;white-space:nowrap">' +
+          (l.empty ? '—' : aesc(l.names)) + '</b>' +
+        '<small style="font-size:' + (part ? '1.9mm' : '2.5mm') + ';color:#5B6779;margin-top:.9mm">남·여 2인 1팀 베스트볼</small>' +
+        '</div>';
+    };
+    return '<div style="display:flex;align-items:stretch;height:' + (part ? '11mm' : '17.4mm') + '">' +
+      '<div style="flex:0 0 ' + (part ? '22mm' : '28mm') + ';background:#16243E;border:.28mm solid #16243E;border-left:1.3mm solid #B4945C;' +
+        'display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">' +
+        '<span style="font-size:' + (part ? '4mm' : '5.4mm') + ';font-weight:700;line-height:1.06;white-space:nowrap">' +
+          '<i style="font-style:normal;color:#D9C49A;font-size:' + (part ? '3.1mm' : '4.4mm') + '">★</i> ' + aesc(CL + start) + '</span>' +
+        '<span style="color:#D9C49A;font-size:' + (part ? '2.1mm' : '2.8mm') + ';font-weight:700;letter-spacing:1.4mm;text-indent:1.4mm;margin-top:.7mm">출 발</span>' +
+      '</div>' + card(lines[0]) + card(lines[1]) + '</div>';
+  }
   function scPlayerCell(p, nameSize, teamSize, noSize){
     if (!p) return '<td class="pl is-empty"><div class="row"><span class="nn" style="font-size:' + scMm(noSize) + '"></span>' +
       '<span style="min-width:0"><span class="nm" style="font-size:' + scMm(nameSize) + '">빈 자리</span></span></div></td>';
@@ -10011,8 +10614,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       holes.map(function(i, k){ return '<th class="' + (i === start ? 'hl' : '') + '" style="font-size:3.2mm">' + par[k] + '</th>'; }).join('') +
       (front ? '<th class="sub" style="font-size:3.2mm">' + parOut + '</th>' : '<th class="sub" style="font-size:3.2mm">' + parIn + '</th><th class="sub" style="font-size:3.2mm">' + parTot + '</th>') +
       '</tr>';
+    var lines = scGroupLines(g);
     for (var i = 0; i < 4; i++){
-      h += '<tr style="height:' + scMm(rowH) + '">' + scPlayerCell(g.slots[i], 4.1, 2.4, 2.9) +
+      h += '<tr style="height:' + scMm(rowH) + '">' + scLineCell(lines[i], 4.1, 2.4, 2.9) +
         holes.map(function(x){ return scHoleCell(x === start, 3.2); }).join('') +
         (front ? '<td class="sub"></td>' : '<td class="sub"></td><td class="sub2"></td>') + '</tr>';
     }
@@ -10024,33 +10628,47 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
 
   function scSheetA(g, ctx){
-    var start = scStartHole(g.group_no);
+    var start = scStartHoleOfGroup(g);
     var CL = start <= 9 ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
     var code = scCodeOf(g, ctx.stage, ctx.round, ctx.day);
     var pin = scPinOf(code);
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
-      ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · 제 ' + g.group_no + ' 조';
+      ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · ' + scGroupTitle(g);
     var h = '<div class="sheet" style="padding:10mm 12mm 8mm">';
     h += scBandHTML({ code: code, pin: pin, tour: ctx.tour, meta: meta, bandH: 32, sealMm: 19.5,
       titleSize: 4.55, subSize: 2.95, cardW: 29, cardH: 29, qrPx: 16.2,
       codeSize: 1.6, pinSize: 2.2, descSize: 1.2 });
     h += '<div class="strip" style="height:10mm">' +
       (g.group_label ? '<span class="chip" style="font-size:3.7mm;margin-right:1.4mm">' + aesc(g.group_label) + '</span>' : '') +
-      '<span class="chip" style="font-size:4.2mm">제 <b>' + g.group_no + '</b> 조</span>' +
-      '<span class="sbadge" style="font-size:3.4mm;padding:.75mm 2.8mm"><u style="font-size:2.6mm">★</u><em>' + CL + start + '</em>번 홀 출발</span>' +
-      '<span class="meta" style="font-size:2.75mm;margin-left:1.2mm">' + scCourseLabelOf(g.course) + ' 구장 · 18홀 · PAR <b>' + scParTotals(g.course).tot + '</b> (' + scParTotals(g.course).front + ' + ' + scParTotals(g.course).back + ') · 4명 편성</span>' +
+      '<span class="chip" style="font-size:4.2mm">' + (g.hole_label ? ('<b>' + aesc(g.hole_label) + '</b> 대기조') : ('제 <b>' + g.group_no + '</b> 조')) + '</span>' +
+      (grpIsBestBall(g.division) ? '' : '<span class="sbadge" style="font-size:3.4mm;padding:.75mm 2.8mm"><u style="font-size:2.6mm">★</u><em>' + CL + start + '</em>번 홀 출발</span>') +
+      '<span class="meta" style="font-size:2.75mm;margin-left:1.2mm">' + scCourseLabelOf(g.course) + ' 구장 · 18홀 · PAR <b>' + scParTotals(g.course).tot + '</b> (' + scParTotals(g.course).front + ' + ' + scParTotals(g.course).back + ') · ' +
+        (grpIsBestBall(g.division) ? '베스트볼 2인 1팀 · 2팀 편성' : '4명 편성') + '</span>' +
       '<span class="r" style="font-size:2.05mm">출발 홀 · 심판 서명란 자동 강조</span>' +
       '</div>';
-    h += '<div class="roster" style="height:18mm;margin-top:1.5mm">' + scRosterCards(g.slots, 4.1, 2.4, 2.9) + '</div>';
-    h += '<div class="instr" style="height:6.6mm;margin-top:1.6mm"><span class="zbadge" style="font-size:3.3mm">★</span>' +
-      '<span class="t" style="font-size:2.95mm">출발 홀은 <u>' + CL + start + '번 홀</u>입니다. 각 홀마다 타수 숫자를 <em>아래 칸에 크게</em> 기입하고, 위 칸(<em>正</em>)은 보조 체크용으로 활용해 주세요.</span></div>';
+    if (grpIsBestBall(g.division)){
+      h += '<div style="flex:0 0 17.4mm;height:17.4mm;margin-top:1.5mm;overflow:hidden">' + scBestBallBand(g, start, CL, false) + '</div>';
+    } else {
+      h += '<div class="roster" style="height:18mm;margin-top:1.5mm">' + scRosterCards(g.slots, 4.1, 2.4, 2.9) + '</div>';
+    }
+    h += grpIsBestBall(g.division)
+      ? '<div style="flex:0 0 7mm;height:7mm;margin-top:1.5mm;display:flex;align-items:center;gap:2mm;padding:0 2.2mm;' +
+        'border:.3mm dashed #B4945C;background:#fff">' +
+        '<span style="flex:0 0 auto;background:#16243E;color:#D9C49A;font-weight:700;font-size:3.2mm;padding:.6mm 1.6mm;border-radius:.8mm">★</span>' +
+        '<span style="font-size:2.7mm;line-height:1.45;color:#16243E">출발 홀은 <b style="color:#6B4E1E">' + CL + start + '번 홀</b>입니다. ' +
+        '<em style="font-style:normal;font-weight:700;color:#B4945C">2인 1팀 베스트볼</em> — 팀당 한 줄로 기록합니다.</span></div>'
+      : '<div class="instr" style="height:6.6mm;margin-top:1.6mm"><span class="zbadge" style="font-size:3.3mm">★</span>' +
+        '<span class="t" style="font-size:2.95mm">출발 홀은 <u>' + CL + start + '번 홀</u>입니다. 각 홀마다 타수 숫자를 <em>아래 칸에 크게</em> 기입하고, 위 칸(<em>正</em>)은 보조 체크용으로 활용해 주세요.</span></div>';
     h += '<div style="margin-top:2mm">' + scTableA(g, true, start) + '</div>';
     h += scTableA(g, false, start);
+    var sigSlots = g.slots.map(function(p, i){
+      return { names: p ? String(p.member_name || '') : '', empty: !p, no: String(i + 1) };
+    });
     h += '<div class="sig" style="height:18.6mm;margin-top:2.2mm">' +
       '<div class="lbl" style="font-size:2.5mm;height:4mm">선수 본인 서명 <span style="font-weight:400;font-size:2.2mm;color:#5B6779">&nbsp;PLAYER SIGNATURE</span><span class="rule"></span></div>' +
       '<div class="sigrow" style="flex:1">' +
-        g.slots.map(function(p, i){
-          return '<div class="sigbox"><div class="cap" style="font-size:2.1mm">선수 ' + (i + 1) + ' · <b>' + (p ? aesc(p.member_name || '') : '—') + '</b> 본인 서명</div><div class="ln"></div></div>';
+        sigSlots.map(function(p){
+          return '<div class="sigbox"><div class="cap" style="font-size:2.1mm;text-align:center">' + (p.empty ? '—' : '<b>' + aesc(p.names || '') + '</b>') + ' 본인 서명</div><div class="ln"></div></div>';
         }).join('') +
       '</div></div>';
     h += '<div style="display:flex;height:19.4mm;margin-top:1.6mm">' +
@@ -10070,12 +10688,12 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
 
   function scHalfB(g, ctx){
-    var start = scStartHole(g.group_no);
+    var start = scStartHoleOfGroup(g);
     var CL = start <= 9 ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
     var code = scCodeOf(g, ctx.stage, ctx.round, ctx.day);
     var pin = scPinOf(code);
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
-      ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · 제 ' + g.group_no + ' 조';
+      ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · ' + scGroupTitle(g);
     var rowH = 12.2, headH = 6.0, parH = 4.6, sigH = 7.6;
     var tblH = 4.4 + headH + parH + rowH * 4 + sigH;
     var holeW = (190 - 27 - 10.5 - 10.5 - 12.5) / 18;
@@ -10088,7 +10706,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         aesc(p.member_name || '') + ' <i style="font-size:2.3mm">' + aesc(p.member_club || '') + '</i></span>' : '';
     }).join('');
     h += '<div class="roster1" style="height:8mm">' + roster +
-      '<span class="rlab" style="font-size:2.2mm"><b class="chip" style="font-size:2.7mm;padding:.5mm 2.2mm .6mm">제 ' + g.group_no + ' 조</b>' +
+      '<span class="rlab" style="font-size:2.2mm"><b class="chip" style="font-size:2.7mm;padding:.5mm 2.2mm .6mm">' + (g.hole_label ? ('<b>' + aesc(g.hole_label) + '</b> 대기조') : ('제 ' + g.group_no + ' 조')) + '</b>' +
       '<span style="font-size:2.2mm">' + scCourseLabelOf(g.course) + ' 구장 · 18홀</span>' +
       '<span class="sbadge" style="font-size:2.3mm;padding:.4mm 2mm"><u style="font-size:1.9mm">★</u><em>' + CL + start + '</em> 출발</span></span></div>';
     h += '<div class="instr" style="height:6mm;margin-top:1.2mm"><span class="zbadge" style="width:5mm;height:5mm;font-size:2.6mm">★</span>' +
@@ -10747,10 +11365,10 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       (Number(m[3]) < 1200 ? '오전' : '오후') + ' · ' + scDivOfLetter(m[6]) + '</b>' +
       '<span class="sc-ent__tag">' + m[4] + '·' + m[5] + ' 구장</span>' +
       '<span class="sc-ent__tag" id="scEntPar">' + scParLine(m[4] + m[5]) + '</span>' +
-      '<span class="sc-ent__tag">' + aesc(grpGroupLabel(m[1] === 'F' ? 'final' : 'prelim', (m[1] === 'F' ? '결선 ' : '') + m[2] + '일차', Number(m[2]) || 0, m[3].slice(0, 2) + ':' + m[3].slice(2), m[4] + m[5]) || ('제 ' + Number(m[7]) + ' 조')) + '</span>' +
+      '<span class="sc-ent__tag">' + aesc(grpGroupLabel(m[1] === 'F' ? 'final' : 'prelim', (m[1] === 'F' ? '결선 ' : '') + m[2] + '일차', Number(m[2]) || 0, m[3].slice(0, 2) + ':' + m[3].slice(2), m[4] + m[5], scDivOfLetter(m[6])) || ('제 ' + Number(m[7]) + ' 조')) + '</span>' +
       '<span class="sc-ent__tag">제 ' + Number(m[7]) + ' 조</span>';
     $('#scEntCode').textContent = code;
-    var sHole = ((Math.max(1, Number(m[7]) || 1) - 1) % 18) + 1;
+    var sHole = scStartHole(Number(m[7]) || 1);
     var CL = sHole <= 9 ? m[4] : m[5];
     $('#scEntStart').innerHTML = '<u>★</u><b>' + CL + sHole + '</b>번 홀 출발';
     $('#scEntTitle').textContent = '조별 18홀 공식 점수 입력';
@@ -10830,21 +11448,33 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
   function scEntryRender(){
     var d = scEnt.data || {}, players = Array.isArray(d.players) ? d.players : [];
-    var start = scStartHole(d.group_no);
+    var start = scStartHoleOfGroup(d);
     var CL = start <= 9 ? scCourseLetter(d.course) : (d.course === 'CD' ? 'D' : 'B');
+    var hd = $('#scEntHead');
+    if (hd && d.hole_label && !hd.querySelector('.sc-ent__wait')){
+      var sp = document.createElement('span');
+      sp.className = 'sc-ent__tag sc-ent__wait';
+      sp.textContent = d.hole_label + ' 대기조';
+      hd.appendChild(sp);
+    }
     $('#scEntTitle').textContent = d.tournament_name || '조별 공식 스코어 입력';
     $('#scEntSub').textContent = '홀마다 타수를 입력하고 [본부로 점수 전송]을 눌러 주세요.';
     $('#scEntStart').innerHTML = '<u>★</u><b>' + CL + start + '</b>번 홀 출발';
     var html = '';
-    for (var slot = 1; slot <= 4; slot++){
-      var p = null;
+    var bestBall = String(d.division || '') === '혼성부';
+    var showSlots = bestBall ? [1, 3] : [1, 2, 3, 4];
+    showSlots.forEach(function(slot){
+      var p = null, mate = null;
       players.forEach(function(x){ if (Number(x.slot) === slot) p = x; });
-      if (!p) continue;
-      var hs = p.hole_scores || {};
+      if (bestBall) players.forEach(function(x){ if (Number(x.slot) === slot + 1) mate = x; });
+      if (!p && !mate) return;
+      var lead = p || mate;
+      var nm = [p, mate].filter(Boolean).map(function(x){ return x.member_name || ''; }).filter(Boolean).join(' · ');
+      var hs = lead.hole_scores || {};
       html += '<div class="sc-pl" data-slot="' + slot + '">' +
-        '<div class="sc-pl__hd"><span class="sc-pl__no">' + slot + '</span>' +
-          '<b>' + aesc(p.member_name || ('선수 ' + slot)) + '</b>' +
-          '<small>' + aesc(p.member_club || '') + '</small>' +
+        '<div class="sc-pl__hd"><span class="sc-pl__no">' + (bestBall ? '★' : slot) + '</span>' +
+          '<b>' + aesc(nm || ('선수 ' + slot)) + '</b>' +
+          '<small>' + aesc(lead.member_club || '') + (bestBall ? ' · 베스트볼' : '') + '</small>' +
           '<span class="sc-pl__tot" id="scTot' + slot + '"></span></div>' +
         '<div class="sc-pl__grid">';
       for (var h = 1; h <= 18; h++){
@@ -10858,7 +11488,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
           '<span class="sc-hole__par">' + scEntParOf(h, d.course) + '</span></label>';
       }
       html += '</div></div>';
-    }
+    });
     if (!html) html = '<p class="sc-ent__empty">이 조에 배정된 선수가 없습니다.</p>';
     $('#scEntList').innerHTML = html;
     scEntLockPaint();
@@ -10929,6 +11559,19 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       if (n + lockedN < 18) missing.push((p.member_name || ('선수' + p.slot)) + ' ' + (n + lockedN) + '/18홀');
       rows.push({ slot: Number(p.slot), hole_scores: holes });
     });
+    if (String((scEnt.data && scEnt.data.division) || '') === '혼성부' && rows.length){
+      /* 베스트볼 — 한 팀 점수를 팀의 두 선수 줄에 똑같이 기록합니다. */
+      var bySlot = {};
+      rows.forEach(function(r){ bySlot[r.slot] = r; });
+      var pair = [];
+      [1, 3].forEach(function(sl){
+        var r = bySlot[sl] || bySlot[sl + 1];
+        if (!r) return;
+        pair.push({ slot: sl, hole_scores: r.hole_scores });
+        pair.push({ slot: sl + 1, hole_scores: r.hole_scores });
+      });
+      rows = pair;
+    }
     if (!rows.length){
       if (lockedTotal){
         scEntryMsg('🔒 이 조의 홀은 이미 모두 본부로 전송되어 잠겨 있습니다 — 수정은 대회 본부(마스터/직원)만 할 수 있습니다.', 'bad');
@@ -11197,9 +11840,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       var filled = Number(g.filled) || 0, cnt = Number(g.count) || 0;
       var cls = g.done ? ' is-done is-locked' : (filled ? ' is-part' : '');
       var bd = g.done ? '🔒 전송완료' : (filled ? filled + '/' + cnt + ' 입력' : '미입력');
-      var gl = g.group_label || grpGroupLabel('', ref.day, 0, g.start_time, ref.course);
+      var gl = g.group_label || grpGroupLabel('', ref.day, 0, g.start_time, ref.course, g.division);
       html += '<button type="button" class="ref-grp' + cls + '" data-ref-grp="' + i + '" data-ref-time="' + aesc(String(g.start_time || '')) + '" data-ref-no="' + (Number(g.group_no) || (i + 1)) + '">' +
-        '<span class="ref-grp__no">' + (Number(g.group_no) || (i + 1)) + '조</span>' +
+        '<span class="ref-grp__no">' + (g.hole_label ? aesc(g.hole_label) : ((Number(g.group_no) || (i + 1)) + '조')) + '</span>' +
         '<span class="ref-grp__main"><b>' + aesc(String(g.start_time || '—')) + '</b>' +
         '<small>' + (gl ? '<em class="ref-grp__gl">' + aesc(gl) + '</em> · ' : '') + aesc(String(g.division || '')) + ' · ' + cnt + '명</small></span>' +
         '<span class="ref-grp__bd">' + bd + '</span></button>';
@@ -11212,19 +11855,34 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     ref.cur = i;
     var players = Array.isArray(g.players) ? g.players : [];
     var tEl = $('#refEditTitle'), sEl = $('#refEditSub');
-    var gl2 = g.group_label || grpGroupLabel('', ref.day, 0, g.start_time, ref.course);
-    if (tEl) tEl.textContent = String(g.start_time || '') + ' · ' + (Number(g.group_no) || 1) + '조' + (gl2 ? ' · ' + gl2 : '');
+    var gl2 = g.group_label || grpGroupLabel('', ref.day, 0, g.start_time, ref.course, g.division);
+    if (tEl) tEl.textContent = String(g.start_time || '') + ' · ' + (g.hole_label ? (g.hole_label + ' 대기조') : ((Number(g.group_no) || 1) + '조')) + (gl2 ? ' · ' + gl2 : '');
     if (sEl) sEl.textContent = String(g.division || '') + ' · ' + players.length + '명 · ' + ref.hole + '번 홀 · ' + refCourseLabel() + ' 구장';
     var html = '', lockedN = 0;
-    players.forEach(function(p, k){
-      var slot = Math.max(1, Number(p.slot) || (k + 1));
+    var bestBall = String(g.division || '') === '혼성부';
+    var showPls = [];
+    if (bestBall){
+      [1, 3].forEach(function(sl){
+        var a = players.filter(function(x){ return Number(x.slot) === sl; })[0] || null;
+        var b = players.filter(function(x){ return Number(x.slot) === sl + 1; })[0] || null;
+        if (a || b) showPls.push({ slot: sl, a: a, b: b, pair: true });
+      });
+    } else {
+      players.forEach(function(p, k){ showPls.push({ slot: Math.max(1, Number(p.slot) || (k + 1)), a: p, b: null, pair: false }); });
+    }
+    showPls.forEach(function(pp, k){
+      var p = pp.a || pp.b || {};
+      var slot = pp.slot;
       var v = (p.hole === null || p.hole === undefined || p.hole === '') ? '' : String(p.hole);
       var locked = v !== '';
       if (locked) lockedN++;
+      var pname = pp.pair
+        ? [pp.a, pp.b].filter(Boolean).map(function(x){ return String(x.member_name || ''); }).filter(Boolean).join(' · ')
+        : String(p.member_name || ('선수 ' + slot));
       html += '<div class="ref-pl' + (locked ? ' is-locked' : '') + '" data-ref-pl="' + slot + '">' +
-        '<div class="ref-pl__hd"><span class="ref-pl__no">' + slot + '</span>' +
-          '<b>' + aesc(String(p.member_name || ('선수 ' + slot))) + '</b>' +
-          '<small>' + aesc(String(p.member_club || '')) + (locked ? ' · 🔒 전송됨' : '') + '</small></div>' +
+        '<div class="ref-pl__hd"><span class="ref-pl__no">' + (pp.pair ? '★' : slot) + '</span>' +
+          '<b>' + aesc(pname) + '</b>' +
+          '<small>' + aesc(String(p.member_club || '')) + (pp.pair ? ' · 베스트볼' : '') + (locked ? ' · 🔒 전송됨' : '') + '</small></div>' +
         '<div class="ref-pl__row">' +
           '<button type="button" class="ref-step" data-ref-step="-1" data-slot="' + slot + '"' + (locked ? ' disabled' : '') + ' aria-label="' + slot + '번 선수 ' + ref.hole + '번 홀 타수 줄이기">−</button>' +
           '<input type="text" class="ref-val' + (v ? ' is-filled' : '') + '" inputmode="numeric" maxlength="2" autocomplete="off" data-ref-val="' + slot + '"' + (locked ? ' data-locked="1" disabled' : '') + ' value="' + aesc(v) + '" placeholder="–" aria-label="' + slot + '번 선수 ' + ref.hole + '번 홀 타수">' +
@@ -11287,6 +11945,19 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       rows.push({ division: g.division, start_time: g.start_time, group_no: Number(g.group_no) || 1,
                   slot: slot, value: num });
     });
+    if (String(g.division || '') === '혼성부' && rows.length){
+      /* 베스트볼 — 한 팀 점수를 팀의 두 선수 줄에 똑같이 기록합니다. */
+      var byS = {};
+      rows.forEach(function(r){ byS[r.slot] = r; });
+      var pair2 = [];
+      [1, 3].forEach(function(sl){
+        var r = byS[sl] || byS[sl + 1];
+        if (!r) return;
+        pair2.push({ division: g.division, start_time: g.start_time, group_no: Number(g.group_no) || 1, slot: sl, value: r.value });
+        pair2.push({ division: g.division, start_time: g.start_time, group_no: Number(g.group_no) || 1, slot: sl + 1, value: r.value });
+      });
+      rows = pair2;
+    }
     if (!rows.length){
       refMsg('🔒 본부 전송 완료 · 수정은 대회 본부(마스터/직원)에게 요청하세요', 'ok');
       return;
@@ -12078,7 +12749,27 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   /* 그룹 번호 계산기 — 검증 스크립트와 다른 화면이 같은 식을 쓰도록 공개합니다. */
   window.KronosGroup = {
     noOf: grpGroupNo, labelOf: grpGroupLabel, labelRow: grpGroupLabelOfRow,
-    times: function(){ return grpTimes().map(function(t){ return t.start; }); }
+    times: function(){ return grpTimes().map(function(t){ return t.start; }); },
+    /* 결선 3~4인 균등 분할 · 지정 홀 대기조 — 검증 스크립트가 같은 식을 확인합니다. */
+    splitSizes: grpSplitSizes,
+    candidates: function(){ return (grpCandidates() || []).map(function(e){ return String(e.member_name) + '|' + String(e.play_date); }); },
+    state: function(){ return { tour: grp.tour, stage: grp.stage, day: grp.day, mode: grp.mode, rows: (grp.rows || []).length, dayInList: grpDayOptions().indexOf(grp.day) }; },
+    drawPrelim: function(){ grpDrawPrelim(false); },
+    drawFinal: function(){ grpDrawFinal(true); },
+    qualify: function(){ grpQualify(); },
+    setDay: function(d){ grp.day = String(d || ''); renderGrouping(); },
+    startHoleOf: grpStartHoleOfRow,
+    holeNoOf: grpHoleNoOfLabel,
+    waitHoleDefault: grpWaitHoleDefault,
+    isWait: grpIsWaitRow,
+    buildFinal: function(players, times, course, cap, withPins){
+      var list = grpBuildFinalGroups((players || []).slice(), times || [], course || 'AB',
+                                     cap || (GRP_FINAL_HOLES + GRP_WAIT_MAX), withPins !== false, function(){});
+      return grpNumberFinalGroups(list, times || [], course || 'AB').map(function(g){
+        return { start: g.start, group_no: g.group_no, hole: g.hole, hole_label: g.hole_label || '',
+                 wait: !!g.wait, players: g.players.map(function(p){ return p.member_name; }) };
+      });
+    }
   };
   /* 공식 백카운트 정렬기 — 검증 스크립트가 같은 식을 확인할 수 있게 공개합니다.
      18홀: 총타 → 후반 9홀 합산 → 18→1홀 역순
@@ -12146,26 +12837,23 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     });
     return out;
   }
+  /* 그룹 필터 — 부문별 1~16그룹(예선) · 1~8그룹(결선). 일차를 고르면 그 일차의 8그룹만 보입니다. */
   function lbGroupOptions(){
     var stage = lb.stage, out = [];
-    var push = function(st, from, to, day){
-      for (var i = from; i <= to; i++) out.push({ value: lbGroupVal(st, i), label: (st === 'final' ? '결선 ' : '') + i + '그룹' });
+    var push = function(st, from, to){
+      for (var i = from; i <= to; i++){
+        out.push({ value: lbGroupVal(st, i),
+                   label: (st === 'final' ? '결선 ' : '') + i + '그룹' + (st === 'final' ? '' : (i >= 9 ? ' (둘째 주)' : ' (첫 주)')) });
+      }
     };
     if (stage === 'all' || stage === 'prelim'){
       if (lb.day !== 'all'){
         var d = parseInt(lb.day, 10) || 0;
-        if (d) push('prelim', (d - 1) * 8 + 1, (d - 1) * 8 + 8);
-        else push('prelim', 1, 48);
-      } else push('prelim', 1, 48);
+        if (d) push('prelim', d >= 4 ? 9 : 1, d >= 4 ? 16 : 8);
+        else push('prelim', 1, 16);
+      } else push('prelim', 1, 16);
     }
-    if (stage === 'all' || stage === 'final'){
-      if (lb.day !== 'all'){
-        var m = /(\d+)/.exec(lb.day);
-        var df = m ? Number(m[1]) : 0;
-        if (df) push('final', (df - 1) * 8 + 1, (df - 1) * 8 + 8);
-        else push('final', 1, 24);
-      } else push('final', 1, 24);
-    }
+    if (stage === 'all' || stage === 'final') push('final', 1, 8);
     return out;
   }
   function lbSyncFilters(){
@@ -12277,7 +12965,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '<b>' + aesc(d.member_name || '') + '</b>' +
       (grpGroupLabelOfRow(d) ? '<span class="tag">' + aesc(grpGroupLabelOfRow(d)) + '</span>' : '') +
       '<span>' + aesc(d.course_label || (d.course === 'CD' ? 'C·D' : 'A·B')) + ' 구장 · ' +
-        aesc(String(d.start_time || '')) + ' · 제 ' + (Number(d.group_no) || 1) + ' 조 · ' + aesc(d.division || '') + '</span>' +
+        aesc(String(d.start_time || '')) + ' · ' + (d.hole_label ? aesc(d.hole_label) + ' 대기조' : ('제 ' + (Number(d.group_no) || 1) + ' 조')) + ' · ' + aesc(d.division || '') + '</span>' +
       '<span>' + aesc(d.stage_label || (d.stage === 'final' ? '결선' : '예선')) + ' ' + aesc(d.day_label || '') + '</span>' +
       '<span class="src">입력 출처 ' + aesc(LB_SRC[d.score_src] || d.score_src || '—') + '</span>' +
       (d.qualified ? '<span class="src">결선 진출</span>' : '') +
@@ -12316,6 +13004,23 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       : '<div class="lb-det__msg">1~18홀 타수를 불러오는 중… <span>(잠시 후 다시 눌러 주세요)</span></div>';
     return '<tr class="lb-det"><td colspan="9">' + inner + '</td></tr>';
   }
+  /* 혼성부(베스트볼 2인 1팀) — 한 팀 = 한 줄. 두 선수 이름을 합쳐 보여 줍니다. */
+  function lbCollateTeams(rows){
+    var out = [], map = {};
+    rows.forEach(function(r){
+      if (!grpIsBestBall(r.division)){ out.push(r); return; }
+      var team = Number(r.slot) <= 2 ? 1 : 2;
+      var k = [r.stage, r.round_no, r.day_label, r.division, r.course, r.start_time, r.group_no, team].join('|');
+      if (!map[k]){
+        map[k] = Object.assign({}, r, { team_no: team, team_names: String(r.member_name || '') });
+        out.push(map[k]);
+      } else if (String(r.member_name || '') && map[k].team_names.indexOf(String(r.member_name)) < 0){
+        map[k].team_names += (map[k].team_names ? ' · ' : '') + String(r.member_name);
+      }
+    });
+    out.forEach(function(r){ if (r.team_names) r.member_name = r.team_names; });
+    return out;
+  }
   function lbRender(){
     var box = $('#lbBoard');
     if (!box) return;
@@ -12334,7 +13039,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
           : '전체 ' + lb.rows.length + '명') + '</span>' +
         '<span>갱신 ' + aesc(lb.at || '—') + '</span>';
     }
-    var list = lb.rows.slice();
+    var list = lbCollateTeams(lb.rows.slice());
     list.sort(scCompare);
     var tbl = $('#lbTable');
     if (!tbl) return;
@@ -12354,7 +13059,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '<td class="rk">' + (st === 2 ? rank : '—') + '</td>' +
         '<td class="nm"><button type="button" class="lb-name" data-lb-key="' + aesc(k) + '">' + aesc(r.member_name || '') + '</button></td>' +
         '<td class="cl">' + aesc(r.member_club || '') + '</td>' +
-        '<td class="gr">' + (gLabel ? aesc(gLabel) : '—') + '<small>' + aesc(String(r.course_label || (r.course === 'CD' ? 'C·D' : 'A·B'))) + ' 구장 · 제 ' + (Number(r.group_no) || 1) + '조</small></td>' +
+        '<td class="gr">' + (gLabel ? aesc(gLabel) : '—') + '<small>' + aesc(String(r.course_label || (r.course === 'CD' ? 'C·D' : 'A·B'))) + ' 구장 · ' + (r.hole_label ? aesc(r.hole_label) + ' 대기조' : ('제 ' + (Number(r.group_no) || 1) + '조')) + '</small></td>' +
         '<td class="tm">' + aesc(String(r.start_time || '')) + '<small> · ' + aesc(r.division || '') + '</small></td>' +
         '<td class="pg">' + prog + '</td>' +
         '<td class="sc">' + (total === null ? '—' : total) + '</td>' +
@@ -19394,6 +20099,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   var panes = [].slice.call(modal.querySelectorAll('[data-appm-pane]'));
   var deferred = null;
   var lastFocus = null;
+  // 카톡 인앱 브라우저에서는 이 배너를 한 단계 더 강조합니다(문구는 항상 동일하게 노출).
+  var kakaoNote = document.getElementById('appmKakaoNote');
+  if (kakaoNote && /KAKAOTALK/i.test(navigator.userAgent || '')) kakaoNote.classList.add('is-kakao');
 
   function toast(msg, sub) {
     var box = document.getElementById('toast'), main = document.getElementById('toastMsg'), s = document.getElementById('toastSub');
