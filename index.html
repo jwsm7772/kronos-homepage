@@ -2796,6 +2796,7 @@ body.lb-lock{overflow:hidden}
 .club-head .sec-head{max-width:760px}
 .club-head .sec-head h2 em{font-style:normal;color:var(--gold-deep)}
 .club-head__badges{display:flex;gap:8px;flex-wrap:wrap}
+.club-head__np{display:inline-block;margin-top:10px;background:#FFF6E2;border:1px solid #E0C48A;border-radius:10px;padding:7px 12px;font-size:14.4px;color:#6B4E1E;letter-spacing:-.01em}
 .club-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line-gold);border-radius:999px;padding:7px 13px;font-size:12.4px;color:#5d5443;font-weight:600;box-shadow:var(--shadow-1)}
 .club-badge b{color:var(--navy);font-size:14px;font-variant-numeric:tabular-nums}
 
@@ -3056,6 +3057,36 @@ body.lb-lock{overflow:hidden}
 .club-rank .tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.4px;font-weight:700}
 .club-rank .tag.win{background:#16243E;color:#EADFC6}
 .club-rank .tag.dnf{background:#F1ECE0;color:#7A7361}
+/* --- ✨ 신페리오 순위 · 프린터 없이 카톡 안내 --- */
+.club-badge--np{background:linear-gradient(135deg,#FFF8E8,#F7E7C6);border-color:#DCBE83;color:#6B4E1E}
+.club-badge--np b{color:#8C6F33}
+.club-npbox{margin:2px 0 0;display:grid;gap:6px;background:linear-gradient(135deg,#FFFBF0,#FFF3D9);border:1.5px solid #E0C48A;border-radius:14px;padding:15px 16px}
+.club-npbox>b{font-size:15.6px;color:#6B4E1E;letter-spacing:-.01em;line-height:1.45}
+.club-npbox p{margin:0;font-size:14.2px;line-height:1.82;color:#4A463C}
+.club-npbox u{text-decoration:none;background:#FFF3D4;padding:1px 4px;border-radius:4px;color:#6B4E1E;font-weight:700}
+.club-npbox em{font-style:normal;font-weight:700;color:#8C2F2F}
+.club-noprinter{margin:0 0 12px;border:1.5px dashed #C8AE7D;border-radius:14px;background:#FFFCF3;padding:14px 16px;display:grid;gap:9px;justify-items:stretch}
+.club-noprinter>b{display:block;font-size:15.6px;color:#6B4E1E;line-height:1.4}
+.club-noprinter p{margin:0;font-size:14px;line-height:1.85;color:#4A463C}
+.club-noprinter p b{color:#8C2F2F}
+.club-noprinter .club-btn{justify-content:center;width:100%}
+.club-rank__tabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:10px 13px;background:#FFFDF7;border-bottom:1px solid rgba(200,174,125,.5)}
+.club-nptab{height:42px;padding:0 16px;border-radius:11px;border:1px solid rgba(13,27,42,.16);background:#fff;color:#3B4A5A;font-family:var(--sans);font-size:13.6px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .15s ease,box-shadow .15s ease}
+.club-nptab:hover{transform:translateY(-1px);box-shadow:var(--shadow-1)}
+.club-nptab.is-on{background:linear-gradient(135deg,#16243E,#28425F);border-color:#16243E;color:#F6EEDC}
+.club-nptab--gold.is-on{background:linear-gradient(135deg,#B4945C,#8C6F33);border-color:#8C6F33;color:#fff}
+.club-nptab[hidden]{display:none!important}
+.club-np-holes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 13px;background:#FFF9EC;border-bottom:1px solid rgba(200,174,125,.5);font-size:12.2px;color:#5d5443;line-height:1.6}
+.club-np-holes[hidden]{display:none!important}
+.club-np-holes b{font-size:12.6px;color:#6B4E1E}
+.club-np-hole{display:inline-flex;align-items:center;gap:3px;background:#16243E;color:#F3E4C4;border-radius:999px;padding:3px 9px;font-size:11.6px;font-weight:700;font-variant-numeric:tabular-nums}
+.club-np-hole i{font-style:normal;color:#C8AE7D;font-size:10px}
+.club-np-holes .np-hint{margin-left:auto;font-size:11.4px;color:#8B8271}
+.club-np-holes .np-lock{flex:1 1 100%;margin-top:2px;font-size:11.6px;color:#8C2F2F;font-weight:700;line-height:1.6}
+.club-rank .np-hcap{color:#8C6F33;font-weight:700}
+.club-rank .np-net{font-weight:700;color:#16243E}
+.club-rank .tag.need{background:#FFF1D6;color:#8A5A16}
+.club-rank .np-note{margin:0;padding:9px 13px 11px;font-size:11.4px;line-height:1.72;color:#8B8271;background:#FCFAF4}
 .club-score__note{margin:11px 0 0;font-size:11.8px;color:#8B8271;line-height:1.7}
 .club-score__msg{margin:9px 0 0;font-size:12.6px;font-weight:700;color:#1E5A3A}
 .club-score__msg.bad{color:#8C2F2F}
@@ -4002,12 +4033,14 @@ body.lb-lock{overflow:hidden}
       <div class="sec-head">
         <span class="kicker">Value No.4 · Club Monthly</span>
         <h2>클럽 · 월례회 <em>스마트 조편성</em><br />&amp; 스코어카드</h2>
-        <p>모임 이름과 명단만 넣으면 <b>3~4명 조편성</b>부터 <b>18·27·36홀 스코어카드 인쇄</b>, 경기 후 <b>순위·백카운트</b>까지 이 화면 하나로 끝납니다. 조장은 카드의 QR만 찍으면 되고, 총무는 숫자만 적으면 됩니다.</p>
+        <p>모임 이름과 명단만 넣으면 <b>3~4명 조편성</b>부터 <b>18·27·36홀 스코어카드 인쇄</b>, 경기 후 <b>순위·백카운트</b>까지 이 화면 하나로 끝납니다. 조장은 카드의 QR만 찍으면 되고, 총무는 숫자만 적으면 됩니다.<br />
+        <b class="club-head__np">✨ 특별한 날, 특별하게 신페리오 방식의 순위도 집계가 됩니다.</b></p>
       </div>
       <div class="club-head__badges">
         <span class="club-badge"><b>40</b>명까지 무료</span>
         <span class="club-badge"><b>3~4</b>명 조만</span>
         <span class="club-badge"><b>QR</b> 조장 입력</span>
+        <span class="club-badge club-badge--np"><b>✨</b> 신페리오 순위</span>
         <span class="club-badge"><b>0</b>원 · 회원 전용</span>
       </div>
     </div>
@@ -4063,6 +4096,14 @@ body.lb-lock{overflow:hidden}
             <b>당일 인원 추가</b> — 인쇄할 때 <b>[여분(빈 칸) 예비 스코어카드]</b>를 같이 뽑아 두고,
             당일 추가된 분은 예비 카드에 적어 친 뒤 <b>[+ 당일 추가 선수/조 등록]</b>으로 합산하세요.</p>
           </div>
+        </div>
+        <div class="club-npbox">
+          <b>✨ 특별한 날, 특별하게 — 신페리오 방식의 순위도 집계가 됩니다.</b>
+          <p>④번 순위표 화면에서 <b>[🏆 일반 스트로크]</b> 옆의 <b>[✨ 신페리오 순위]</b>를 누르면, 숨겨진 히든홀(18홀은 12홀)을 자동으로 뽑아 <b>핸디캡·네트 순위</b>까지 한 번에 계산해 드립니다. <u>히든홀은 조편성을 마친 모임마다 딱 1회만 자동 확정</u>되고 <b>다시 뽑을 수 없습니다</b> — 총무도 바꿀 수 없어 시상 공정성 걱정이 없습니다. 어떤 홀이 히든홀로 뽑혔는지 순위표 위에 그대로 나오니 <b>시상식 때 발표</b>하시면 됩니다.</p>
+        </div>
+        <div class="club-noprinter">
+          <b>🖨️ 집에 프린터가 없으신가요?</b>
+          <p>종이 스코어카드를 못 뽑으셔도 괜찮습니다! <b>[📱 카톡으로 조장 링크 보내기]</b> 버튼만 눌러 동호회 단톡방에 붙여넣으시면, 각 조 조장이 시중 종이 카드로 치고 폰으로 자기 조 4명 점수만 입력해 총무 화면으로 바로 모입니다.</p>
         </div>
       </div>
     </details>
@@ -4202,6 +4243,11 @@ body.lb-lock{overflow:hidden}
             <span class="chip" id="clubResultCode">—</span>
           </div>
           <div class="club-groups" id="clubGroups"></div>
+          <div class="club-noprinter" id="clubNoPrinter">
+            <b>🖨️ 집에 프린터가 없으신가요?</b>
+            <p>종이 스코어카드를 못 뽑으셔도 괜찮습니다! <b>[📱 카톡으로 조장 링크 보내기]</b> 버튼만 눌러 동호회 단톡방에 붙여넣으시면, 각 조 조장이 시중 종이 카드로 치고 폰으로 자기 조 4명 점수만 입력해 총무 화면으로 바로 모입니다.</p>
+            <button type="button" class="club-btn club-btn--gold" id="clubCopyCodes2">📱 카톡으로 조장 링크 보내기</button>
+          </div>
           <div class="club-printbar">
             <div class="club-printbar__row">
               <span class="club-printbar__lab">인쇄 방식</span>
@@ -4215,7 +4261,7 @@ body.lb-lock{overflow:hidden}
                 <option value="2">여분 2조 (빈 카드)</option>
               </select>
               <button type="button" class="club-btn club-btn--main" id="clubPrint">🖨 스코어카드 인쇄</button>
-              <button type="button" class="club-btn" id="clubCopyCodes">🔗 조별 QR·PIN 복사</button>
+              <button type="button" class="club-btn" id="clubCopyCodes">📱 프린터 없이 카톡으로 조장 링크 보내기 (QR·PIN 복사)</button>
             </div>
             <p class="club-printbar__hint" id="clubLayoutHint">A4 세로 한 장을 십자로 반 접어 쓰는 카드입니다 — 18홀은 1·2면, 27홀은 1·2·3면, 36홀은 4면을 모두 씁니다.</p>
           </div>
@@ -4228,7 +4274,8 @@ body.lb-lock{overflow:hidden}
       <div class="club-score__hd">
         <div>
           <h3>④ 경기 후 집계 — 순위 · 백카운트 · 시상</h3>
-          <p>조장이 QR로 넣은 점수는 자동으로 들어옵니다. 총무는 총합 숫자만 적어도 됩니다.</p>
+          <p>조장이 QR로 넣은 점수는 자동으로 들어옵니다. 총무는 총합 숫자만 적어도 됩니다.<br />
+          아래 <b>[✨ 신페리오 순위]</b>를 누르면 숨겨진 히든홀 기준 <b>핸디캡·네트 순위</b>로 바뀌고, 카톡 복사·A4 인쇄도 그 순위로 나옵니다.</p>
         </div>
         <div class="club-score__acts">
           <label class="club-mode"><input type="checkbox" id="clubHoleMode" /> 홀별 입력 (동타 백카운트용)</label>
@@ -4251,7 +4298,12 @@ body.lb-lock{overflow:hidden}
       <div class="club-score__bd" id="clubScoreBody"></div>
       <p class="club-score__msg" id="clubScoreMsg"></p>
       <div class="club-rank" id="clubRankBox" hidden>
-        <div class="club-rank__hd"><b>🏆 순위 미리보기</b><span>총타 오름차순 · 동타는 마지막 코스 합산 → 앞 코스 합산 → 마지막 홀 역순</span></div>
+        <div class="club-rank__hd"><b id="clubRankTitle">🏆 순위 미리보기</b><span id="clubRankNote">총타 오름차순 · 동타는 마지막 코스 합산 → 앞 코스 합산 → 마지막 홀 역순</span></div>
+        <div class="club-rank__tabs" id="clubRankTabs" role="tablist" aria-label="순위 방식">
+          <button type="button" class="club-nptab is-on" id="clubTabStroke" data-club-rank-tab="stroke" role="tab" aria-selected="true">🏆 일반 스트로크</button>
+          <button type="button" class="club-nptab club-nptab--gold" id="clubTabPeoria" data-club-rank-tab="peoria" role="tab" aria-selected="false">✨ 신페리오 순위</button>
+        </div>
+        <div class="club-np-holes" id="clubNpHidden" hidden></div>
         <div id="clubRankBody"></div>
       </div>
       <p class="club-score__note">타수를 비워 두거나 0타면 <b>불참 · 순위 외</b>로 맨 아래에 내려갑니다. 전날 인쇄한 이름이 바뀌었으면 이름 칸에서 그대로 고치세요(대타).</p>
@@ -10121,6 +10173,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   var SC_PAR_F = [3, 4, 3, 4, 5, 3, 4, 3, 4];
   var SC_PAR_B = [4, 3, 4, 3, 5, 4, 3, 4, 3];
   var SC_IMG_WING = "assets/img/winged_k_white_gold.png";
+  /* 인쇄 전용 워터마크 — 좌우 날개 균일화 + 12% 샴페인 골드 잉크 알파 PNG(multiply 전용) */
+  var SC_IMG_WM = "assets/img/winged_k_watermark.png";
   var SC_IMG_SEAL = "assets/img/kppgf_seal.png";
   var SC_IMG_WORD = "assets/brand/wordmark_navy.png";
   var SC_BASE_URL = 'https://kronosparkgolf.com/?score=1&c=';
@@ -10370,7 +10424,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:3mm}' +
       '*{box-sizing:border-box;margin:0;padding:0}' +
       'img{display:block}' +
-      '.sheet{position:relative;width:210mm;height:297mm;background:#fff;display:flex;flex-direction:column;overflow:hidden;page-break-after:always;break-after:page}' +
+      '.sheet{position:relative;isolation:isolate;width:210mm;height:297mm;background:#fff;display:flex;flex-direction:column;overflow:hidden;page-break-after:always;break-after:page}' +
+      /* 워터마크 — 표·글씨 위에 multiply 로 얹어 흰 면만 은은한 샴페인 골드로 물들고 검정 글씨·표 선·QR 은 그대로 */
+      '.scwm{position:absolute;pointer-events:none;mix-blend-mode:multiply;z-index:3}' +
       '.sheet:last-child{page-break-after:auto;break-after:auto}' +
       /* 밴드 */
       '.band{background:' + NAVY + ';color:#fff;display:flex;align-items:center;padding:1.2mm 4mm;position:relative;overflow:hidden}' +
@@ -10475,6 +10531,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.cut .lb{font-size:2.1mm;color:' + GRAY + ';letter-spacing:.35mm;padding:0 2.2mm}' +
       '.half{height:133.5mm;display:flex;flex-direction:column}' +
       '.roster1{display:flex;align-items:center;border:.28mm solid ' + LINE + ';border-left:1.1mm solid ' + GOLD + ';padding:0 2mm}' +
+      '.half{position:relative}' +
       '.roster1 .rc{color:' + NAVY + ';letter-spacing:.02mm;margin-right:4.2mm;white-space:nowrap}' +
       '.roster1 .rn{font-weight:700;color:' + GOLD + '}' +
       '.roster1 .rc i{font-style:normal;color:' + GRAY + '}' +
@@ -10505,14 +10562,13 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
 
   function scRosterCards(slots, nameSize, teamSize, noSize, block){
+    /* 번호·지역/클럽명 없이 이름만 — 카드 안쪽 흰 면 정중앙 */
     var html = '';
     for (var i = 0; i < 4; i++){
       var p = slots[i] || null;
       html += '<div class="pcard' + (p ? '' : ' is-empty') + '">' +
-        '<span class="no" style="font-size:' + scMm(noSize) + '">' + (i + 1) + '</span>' +
-        '<span style="min-width:0">' +
+        '<span style="min-width:0;width:100%;text-align:center">' +
           '<span class="pname" style="font-size:' + scMm(nameSize) + '">' + (p ? aesc(p.member_name || '') : (block ? '—' : '빈 자리')) + '</span>' +
-          '<span class="pteam" style="font-size:' + scMm(teamSize) + '">' + (p ? aesc(p.member_club || '') : '') + '</span>' +
         '</span></div>';
     }
     return html;
@@ -10546,21 +10602,20 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     });
   }
   function scLineCell(line, nameSize, teamSize, noSize){
+    /* 번호뱃지·지역/클럽명 없이 이름만 — 이름 열 정중앙 */
     if (line.empty){
       return line.blank
         ? '<td class="pl is-empty"><div class="row">&nbsp;</div></td>'
-        : '<td class="pl is-empty"><div class="row"><span class="nn" style="font-size:' + scMm(noSize) + '"></span>' +
-          '<span style="min-width:0"><span class="nm" style="font-size:' + scMm(nameSize) + '">빈 자리</span></span></div></td>';
+        : '<td class="pl is-empty"><div class="row" style="justify-content:center"><span style="min-width:0;text-align:center">' +
+          '<span class="nm" style="font-size:' + scMm(nameSize) + '">빈 자리</span></span></div></td>';
     }
     return '<td class="pl"><div class="row" style="justify-content:center">' +
-      (line.no ? '<span class="nn" style="font-size:' + scMm(noSize) + '">' + line.no + '</span>' : '') +
       '<span style="min-width:0;text-align:center">' +
         '<span class="nm" style="font-size:' + scMm(nameSize) + '">' + aesc(line.names) + '</span>' +
-        (line.club ? '<span class="tm" style="font-size:' + scMm(teamSize) + '">' + aesc(line.club) + '</span>' : '') +
       '</span></div></td>';
   }
-  /* 혼성 베스트볼 카드 — v4 시안(downloads/scorecard_mixed_a4.png) 그대로:
-     [★ C3 / 출 발] 네이비 카드 + [팀1 이름·베스트볼·소속] + [팀2 …] 3단 가로·세로 정중앙 */
+  /* 혼성 베스트볼 카드 — v4 시안(downloads/sc_final_mixed.png) 그대로:
+     [★ C3 / 출 발] 네이비 카드 + [팀1 이름·베스트볼] + [팀2 …] 3단 가로·세로 정중앙 (지역/클럽명 없음) */
   function scBestBallBand(g, start, CL, part){
     var lines = scGroupLines(g);
     var card = function(l){
@@ -10580,11 +10635,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '</div>' + card(lines[0]) + card(lines[1]) + '</div>';
   }
   function scPlayerCell(p, nameSize, teamSize, noSize){
-    if (!p) return '<td class="pl is-empty"><div class="row"><span class="nn" style="font-size:' + scMm(noSize) + '"></span>' +
-      '<span style="min-width:0"><span class="nm" style="font-size:' + scMm(nameSize) + '">빈 자리</span></span></div></td>';
-    return '<td class="pl"><div class="row"><span class="nn" style="font-size:' + scMm(noSize) + '">' + (p.slot || '') + '</span>' +
-      '<span style="min-width:0"><span class="nm" style="font-size:' + scMm(nameSize) + '">' + aesc(p.member_name || '') + '</span>' +
-      '<span class="tm" style="font-size:' + scMm(teamSize) + '">' + aesc(p.member_club || '') + '</span></span></div></td>';
+    /* 번호·지역/클럽명 없이 이름만 (현재 다른 화면에서 쓰지 않지만 규칙을 맞춰 둡니다) */
+    if (!p) return '<td class="pl is-empty"><div class="row" style="justify-content:center">' +
+      '<span style="min-width:0;text-align:center"><span class="nm" style="font-size:' + scMm(nameSize) + '">빈 자리</span></span></div></td>';
+    return '<td class="pl"><div class="row" style="justify-content:center"><span style="min-width:0;text-align:center">' +
+      '<span class="nm" style="font-size:' + scMm(nameSize) + '">' + aesc(p.member_name || '') + '</span></span></div></td>';
   }
 
   function scTableA(g, front, start){
@@ -10635,6 +10690,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
       ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · ' + scGroupTitle(g);
     var h = '<div class="sheet" style="padding:10mm 12mm 8mm">';
+    /* 12% 샴페인 골드 날개 K 워터마크 — A4 정중앙 1개(폭 165mm = 본문 78%) */
+    h += '<img class="scwm" src="' + aesc(scUrl(SC_IMG_WM)) + '" alt="" ' +
+      'style="left:105mm;top:148.5mm;width:165mm;transform:translate(-50%,-50%)">';
     h += scBandHTML({ code: code, pin: pin, tour: ctx.tour, meta: meta, bandH: 32, sealMm: 19.5,
       titleSize: 4.55, subSize: 2.95, cardW: 29, cardH: 29, qrPx: 16.2,
       codeSize: 1.6, pinSize: 2.2, descSize: 1.2 });
@@ -10702,8 +10760,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       titleSize: 3.5, subSize: 2.4, cardW: 24, cardH: 24.4, qrPx: 13.2,
       eyebrowSize: 2.0, codeSize: 1.35, pinSize: 2.1, descSize: 1.2, noDesc: true });
     var roster = g.slots.map(function(p){
-      return p ? '<span class="rc" style="font-size:2.9mm"><span class="rn">' + (p.slot || '') + '</span> ' +
-        aesc(p.member_name || '') + ' <i style="font-size:2.3mm">' + aesc(p.member_club || '') + '</i></span>' : '';
+      return p ? '<span class="rc" style="font-size:2.9mm">' + aesc(p.member_name || '') + '</span>' : '';
     }).join('');
     h += '<div class="roster1" style="height:8mm">' + roster +
       '<span class="rlab" style="font-size:2.2mm"><b class="chip" style="font-size:2.7mm;padding:.5mm 2.2mm .6mm">' + (g.hole_label ? ('<b>' + aesc(g.hole_label) + '</b> 대기조') : ('제 ' + g.group_no + ' 조')) + '</b>' +
@@ -10715,7 +10772,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var colgroup = '<colgroup><col style="width:27mm">' +
       (function(){ var s = ''; for (var i = 0; i < 18; i++) s += '<col style="width:' + holeW.toFixed(3) + 'mm">'; return s; })() +
       '<col style="width:10.5mm"><col style="width:10.5mm"><col style="width:12.5mm"></colgroup>';
-    h += '<div style="margin-top:1.4mm"><table class="sc" style="height:' + scMm(tblH) + '">' + colgroup;
+    h += '<div style="margin-top:1.4mm;position:relative">' + '<img class="scwm" src="' + aesc(scUrl(SC_IMG_WM)) + '" alt="" ' +
+      'style="left:50%;top:50%;width:99.8mm;transform:translate(-50%,-50%)">' +
+      '<table class="sc" style="height:' + scMm(tblH) + '">' + colgroup;
     h += '<tr class="bar" style="height:4.4mm"><th class="l" colspan="10" style="font-size:2.15mm">전반 9홀 · ' + scCourseLetter(g.course) + '코스 1~9홀</th>' +
       '<th class="m" colspan="9" style="font-size:2.15mm">후반 9홀 · ' + (g.course === 'CD' ? 'D' : 'B') + '코스 10~18홀</th>' +
       '<th class="r" colspan="3" style="font-size:2.15mm">소계 · 합계</th></tr>';
@@ -10730,10 +10789,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     for (var k = 0; k < 4; k++){
       var p = g.slots[k] || null;
       h += '<tr style="height:' + scMm(rowH) + '">' + (p
-        ? '<td class="pl" style="padding:.6mm 1.4mm"><div class="row"><span class="nn" style="width:4.6mm;height:4.6mm;font-size:2.5mm">' + (p.slot || '') + '</span>' +
-          '<span style="min-width:0"><span class="nm" style="font-size:3.5mm">' + aesc(p.member_name || '') + '</span>' +
-          '<span class="tm" style="font-size:2.05mm">' + aesc(p.member_club || '') + '</span></span></div></td>'
-        : '<td class="pl is-empty" style="padding:.6mm 1.4mm"><div class="row"><span class="nn" style="width:4.6mm;height:4.6mm"></span><span class="nm" style="font-size:3.5mm">빈 자리</span></div></td>');
+        ? '<td class="pl" style="padding:.6mm 1.4mm"><div class="row" style="justify-content:center"><span style="min-width:0;text-align:center">' +
+          '<span class="nm" style="font-size:3.5mm">' + aesc(p.member_name || '') + '</span></span></div></td>'
+        : '<td class="pl is-empty" style="padding:.6mm 1.4mm"><div class="row" style="justify-content:center"><span class="nm" style="font-size:3.5mm">빈 자리</span></div></td>');
       for (var i5 = 1; i5 <= 18; i5++) h += scHoleCell(i5 === start, 2.9);
       h += '<td class="sub"></td><td class="sub"></td><td class="sub2"></td></tr>';
     }
@@ -10742,7 +10800,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     h += '<td class="sub"></td><td class="sub"></td><td class="sub"></td></tr></table></div>';
     h += '<div class="sig2" style="height:9.4mm;margin-top:1.2mm">' +
       g.slots.map(function(pp, i){
-        return '<div class="sigbox"><div class="cap" style="font-size:1.85mm">선수' + (i + 1) + ' <b>' + (pp ? aesc(pp.member_name || '') : '—') + '</b> 본인 서명</div><div class="ln" style="bottom:2.2mm"></div></div>';
+        return '<div class="sigbox"><div class="cap" style="font-size:1.85mm"><b>' + (pp ? aesc(pp.member_name || '') : '—') + '</b> 본인 서명</div><div class="ln" style="bottom:2.2mm"></div></div>';
       }).join('') + '</div>';
     h += '<div class="foot2" style="height:6.4mm;margin-top:.8mm;font-size:2.1mm">' +
       '<span><b>※</b> 경기 종료 후 타수 확인 및 서명하여 대회 본부에 제출해 주세요.</span>' +
@@ -13350,7 +13408,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     roster: [], groups: [], approval: '', approvalOK: false, holeMode: false, busy: false,
     source: '', msg: '', tone: '', addOpen: false, ent: null,
     panel: '', pinAssign: {}, manAssign: {}, manG: 0, manActive: 1,
-    dirty: false, lastSync: 0
+    dirty: false, lastSync: 0, rankTab: 'stroke'
   };
 
   function clubMe(){
@@ -14155,8 +14213,10 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '*{box-sizing:border-box;margin:0;padding:0}img{display:block}' +
       '.sheet{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;page-break-after:always;break-after:page}' +
       '.sheet:last-child{page-break-after:auto;break-after:auto}' +
-      '.kff{position:relative;width:210mm;height:297mm;overflow:hidden}' +
+      '.kff{position:relative;isolation:isolate;width:210mm;height:297mm;overflow:hidden}' +
       '.kff .ab{position:absolute}' +
+      /* 12% 샴페인 골드 날개 K 워터마크 — 표·글씨 위에 multiply (검정 글씨·표 선·QR 은 그대로) */
+      '.kff .scwm{position:absolute;pointer-events:none;mix-blend-mode:multiply;z-index:3}' +
       /* 접기 점선 — 1·2·3·4면 표 영역 안에서만 (세로 38~259mm · 가로 7~203mm) */
       '.kff .fold{position:absolute;z-index:5}' +
       '.kff .fold.v{left:104.8mm;top:38mm;width:.4mm;height:221mm;' +
@@ -14322,6 +14382,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var startLabel = (courses[0] || 'A') + clubStartOf(gno, ctx.offset);
     var courseTxt = courses.join(' · ');
     var pos = [[7, 38], [108, 38], [7, 153], [108, 153]];
+    /* 12% 샴페인 골드 날개 K 워터마크 — 면(A·B·C·D)마다 표 정중앙에 1개씩 총 4개(폭 72mm) */
+    var wms = pos.map(function(q){
+      return '<img class="scwm" src="' + aesc(scUrl(SC_IMG_WM)) + '" alt="" ' +
+        'style="left:' + (q[0] + 47.5) + 'mm;top:' + (q[1] + 65) + 'mm;width:72mm;transform:translate(-50%,-50%)">';
+    }).join('');
     var seen = {}, faces = '', f, c;
     for (f = 0; f < 4; f++){
       c = courses[f] || '';
@@ -14380,6 +14445,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '<span>타수는 <b>아래 큰 칸</b>에 · 위 <u>正</u> 칸은 보조 체크 · <b>PAR</b>은 구장 홀별로 미리 기입</span>' +
       '</div>' +
       faces +
+      wms +
       clubFFSig(g, ctx) +
       '<div class="cred ab" style="left:108mm;width:95mm;top:288.9mm;font-size:1.9mm">' +
         '<span class="k">공식 협력</span> (사)대한프로파크골프연맹' +
@@ -14437,13 +14503,18 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     clubUsageLog('print');
   }
   function clubCopyCodes(){
-    var lines = [club.meetName + ' — 조별 QR · PIN', '모임코드 ' + club.meetCode, ''];
+    var lines = ['[KRONOS] ' + club.meetName + ' — 프린터 없이 카톡으로 조장 링크 보내기',
+      '모임코드 ' + club.meetCode, ''];
     club.groups.forEach(function(g){
-      lines.push('제 ' + g.group_no + ' 조  ' + clubStartLabel(g.group_no) + '번 홀 출발 · PIN ' + (g.pin || clubPinOf(club.meetCode, g.group_no)) +
-        ' · ' + clubScoreUrl(clubCodeOf(club.meetCode, g.group_no)));
+      lines.push('제 ' + g.group_no + ' 조 (' + clubStartLabel(g.group_no) + '번 홀 출발)');
+      lines.push('· 링크: ' + clubScoreUrl(clubCodeOf(club.meetCode, g.group_no)));
+      lines.push('· PIN: ' + (g.pin || clubPinOf(club.meetCode, g.group_no)));
+      lines.push('');
     });
+    lines.push('※ 조장님은 로그인 없이 링크를 누르고 PIN 4자리만 넣으면 됩니다.');
+    lines.push('※ 우리 조 점수만 넣으면 총무 화면 ④번 순위표로 바로 모입니다.');
     var txt = lines.join('\n');
-    var done = function(){ toast('조별 QR · PIN 을 복사했습니다', '단체 카톡방에 붙여 넣어 조장에게 보내세요'); };
+    var done = function(){ toast('카톡으로 보낼 조장 링크를 복사했습니다', '동호회 단톡방에 그대로 붙여넣으세요'); };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done).catch(function(){ clubCopyFallback(txt, done); });
     } else clubCopyFallback(txt, done);
@@ -14546,6 +14617,154 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     });
     return rows;
   }
+
+  /* ---------------- ✨ 신페리오(New Peoria) 순위 ----------------
+     18홀 = 12홀 · 27홀 = 18홀 · 36홀 = 24홀(9홀 코스마다 6홀)을 히든홀로 뽑습니다.
+     핸디캡 = round((히든홀 타수 합계 × 1.5 − 기준 PAR) × 0.8, 1)
+     네트   = 총타 − 핸디캡 → 네트 낮은 순, 동타면 총타 → KPPGF 제20조 백카운트
+     🔒 공정성을 위해 히든홀은 모임코드 하나에 붙여 딱 1회만 확정되며
+        다시 뽑기·초기화 버튼을 두지 않습니다(총무도 바꿀 수 없음). */
+  function clubNpHash(str){
+    var s = String(str == null ? '' : str), h = 2166136261, i;
+    for (i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function clubNpRng(seed){
+    var a = seed >>> 0;
+    return function(){
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* 9홀 코스마다 6/9 를 균등하게 뽑아 2/3 히든홀 — 모임코드로 한 번 확정되면 영구 고정 */
+  function clubNpHidden(){
+    var defs = clubHoleDefs(club.courses);
+    var key = ['NP', String(club.meetCode || ''), club.holes, (club.courses || []).join('')].join('|');
+    var rnd = clubNpRng(clubNpHash(key));
+    var blocks = {}, out = [];
+    defs.forEach(function(d){ (blocks[d.block] = blocks[d.block] || []).push(d); });
+    Object.keys(blocks).map(Number).sort(function(a, b){ return a - b; }).forEach(function(b){
+      var list = blocks[b].slice(), i, j, t;
+      for (i = list.length - 1; i > 0; i--){
+        j = Math.floor(rnd() * (i + 1));
+        t = list[i]; list[i] = list[j]; list[j] = t;
+      }
+      list.slice(0, Math.max(1, Math.round(list.length * 2 / 3))).forEach(function(d){ out.push(d); });
+    });
+    out.sort(function(a, b){ return a.block - b.block || a.hole - b.hole; });
+    return out;
+  }
+  /* 기준 PAR — 관리자가 저장한 구장별 PAR(기본 66타)을 9홀 코스 단위로 나눕니다 */
+  function clubNpParOf(course, hole){
+    var c = String(course || 'A').toUpperCase();
+    var arr = (c === 'C' || c === 'D') ? scParsOf('CD') : scParsOf('AB');
+    var back = (c === 'B' || c === 'D');
+    var h = Math.max(1, Math.min(9, Number(hole) || 1));
+    return arr[(back ? 9 : 0) + h - 1];
+  }
+  function clubNpParTotal(){
+    var t = 0;
+    clubHoleDefs(club.courses).forEach(function(d){ t += clubNpParOf(d.course, d.hole); });
+    return t;
+  }
+  /* 홀별 타수가 코스 전체에 채워졌을 때만 신페리오 계산 — 총타만 있으면 계산 불가 */
+  function clubNpHolesFull(p){
+    var defs = clubHoleDefs(club.courses), n = 0;
+    defs.forEach(function(d){ if (p.holes && Number(p.holes[d.key]) > 0) n++; });
+    return n === defs.length;
+  }
+  function clubNpRows(){
+    var defs = clubHoleDefs(club.courses);
+    var hidden = clubNpHidden();
+    var par = clubNpParTotal();
+    var rows = [];
+    club.groups.forEach(function(g){
+      (g.players || []).forEach(function(p){
+        var total = clubTotalOf(p, defs);
+        var r = {
+          group_no: g.group_no, slot: p.slot, name: p.name || '', club: p.club || '',
+          total: total, bc: clubBCOf(p, defs), csum: clubCourseSums(p, defs),
+          day_added: !!p.day_added, p: p, hcap: null, net: null, hiddenSum: null, rank: null
+        };
+        if (p.absent || total === null || total <= 0) r.state = 0;
+        else if (!clubNpHolesFull(p)) r.state = 1;
+        else {
+          r.state = 2;
+          var hs = 0;
+          hidden.forEach(function(d){ hs += Number(p.holes[d.key]) || 0; });
+          r.hiddenSum = hs;
+          r.hcap = Math.round((hs * 1.5 - par) * 0.8 * 10) / 10;
+          r.net = Math.round((total - r.hcap) * 10) / 10;
+        }
+        rows.push(r);
+      });
+    });
+    rows.sort(function(a, b){
+      if (a.state !== b.state) return b.state - a.state;
+      if (a.state !== 2) return String(a.name).localeCompare(String(b.name));
+      if (a.net !== b.net) return a.net - b.net;
+      if (a.total !== b.total) return (a.total || 0) - (b.total || 0);
+      var ca = a.csum || [], cb = b.csum || [], k;
+      for (k = ca.length - 1; k >= 0; k--) if ((ca[k] || 0) !== (cb[k] || 0)) return (ca[k] || 0) - (cb[k] || 0);
+      for (k = 0; k < 9; k++) if ((a.bc[k] || 0) !== (b.bc[k] || 0)) return (a.bc[k] || 0) - (b.bc[k] || 0);
+      return String(a.name).localeCompare(String(b.name));
+    });
+    var rank = 0, pos = 0, prev = '';
+    rows.forEach(function(r){
+      if (r.state !== 2) return;
+      pos++;
+      var key = r.net + '|' + r.total;
+      if (key !== prev){ rank = pos; prev = key; }
+      r.rank = rank;
+    });
+    var ties = {};
+    rows.forEach(function(r){ if (r.state === 2) ties[r.rank] = (ties[r.rank] || 0) + 1; });
+    rows.forEach(function(r){ if (r.state === 2) r.tie = ties[r.rank] > 1; });
+    return rows;
+  }
+  function clubNpHiddenHTML(){
+    var hidden = clubNpHidden(), all = clubHoleDefs(club.courses);
+    var chips = hidden.map(function(d){
+      return '<span class="club-np-hole"><i>' + aesc(d.course) + '</i>' + d.hole + '</span>';
+    }).join('');
+    return '<b>✨ 히든홀 ' + hidden.length + '/' + all.length + '</b>' + chips +
+      '<span class="np-hint">시상식 발표용</span>' +
+      '<span class="np-lock">🔒 공정한 시상을 위해 신페리오 히든홀은 모임당 1회만 자동 확정되며 재추첨할 수 없습니다.</span>';
+  }
+  function clubNpTableHTML(rows){
+    var html = '<table><thead><tr><th style="width:44px">순위</th><th>성명</th><th>소속</th><th style="width:48px">조</th>' +
+      '<th style="width:60px">총타<br />(Gross)</th><th style="width:64px">핸디캡</th><th style="width:64px">네트<br />(Net)</th>' +
+      '<th style="width:132px">상태</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var cls = r.state === 2 && r.rank <= 3 ? ' class="top"' : (r.state === 2 ? '' : ' class="out"');
+      var tag;
+      if (r.state === 2) tag = (r.rank <= 3 || r.tie)
+        ? '<span class="tag win">' + (r.tie ? '공동 ' : '') + (r.rank === 1 ? '우승' : r.rank + '위') + '</span>'
+        : '계산 완료';
+      else if (r.state === 1) tag = '<span class="tag need">홀별 타수 필요(총타만 입력)</span>';
+      else tag = '<span class="tag dnf">불참 · 순위 외</span>';
+      html += '<tr' + cls + '><td><b>' + (r.state === 2 ? r.rank : '—') + '</b></td>' +
+        '<td class="nm">' + aesc(r.name) + (r.day_added ? ' <small style="color:#8C6F33">추가</small>' : '') + '</td>' +
+        '<td class="cl">' + aesc(r.club || '—') + '</td><td>' + r.group_no + '</td>' +
+        '<td><b>' + (r.total === null ? '—' : r.total) + '</b></td>' +
+        '<td class="np-hcap">' + (r.hcap === null ? '—' : r.hcap.toFixed(1)) + '</td>' +
+        '<td class="np-net">' + (r.net === null ? '—' : r.net.toFixed(1)) + '</td>' +
+        '<td>' + tag + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    html += '<p class="np-note">핸디캡 = (히든홀 타수 합계 × 1.5 − 기준 PAR ' + clubNpParTotal() + ') × 0.8 (소수 첫째 자리) · 네트 = 총타 − 핸디캡 · 동타면 총타가 낮은 순 → 백카운트 순입니다.<br />' +
+      '총타만 입력한 선수는 신페리오 계산이 안 됩니다 — <b>홀별 타수</b>를 넣거나 조장 QR로 받아 주세요.</p>';
+    return html;
+  }
+  function clubPaintRankTabs(){
+    $$('#clubRankTabs .club-nptab[data-club-rank-tab]').forEach(function(b){
+      var on = b.getAttribute('data-club-rank-tab') === club.rankTab;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
   function clubHoleInputsHTML(p, defs){
     var perCourse = {};
     defs.forEach(function(d){ (perCourse[d.block] = perCourse[d.block] || []).push(d); });
@@ -14624,6 +14843,24 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   function clubRenderRank(){
     var box = $('#clubRankBox'), body = $('#clubRankBody');
     if (!box || !body) return;
+    clubPaintRankTabs();
+    if (!club.groups.length){ box.hidden = true; body.innerHTML = ''; return; }
+    if (club.rankTab === 'peoria'){
+      var nrows = clubNpRows();
+      box.hidden = false;
+      var hid = $('#clubNpHidden');
+      if (hid){ hid.hidden = false; hid.innerHTML = clubNpHiddenHTML(); }
+      var t1 = $('#clubRankTitle'), b1 = $('#clubRankNote');
+      if (t1) t1.textContent = '✨ 신페리오 네트 순위';
+      if (b1) b1.textContent = '네트 오름차순 · 동타는 총타 낮은 순 → 백카운트 순';
+      body.innerHTML = clubNpTableHTML(nrows);
+      return;
+    }
+    var hid0 = $('#clubNpHidden');
+    if (hid0){ hid0.hidden = true; hid0.innerHTML = ''; }
+    var t0 = $('#clubRankTitle'), b0 = $('#clubRankNote');
+    if (t0) t0.textContent = '🏆 순위 미리보기';
+    if (b0) b0.textContent = '총타 오름차순 · 동타는 마지막 코스 합산 → 앞 코스 합산 → 마지막 홀 역순';
     var rows = clubRank();
     var done = rows.filter(function(r){ return r.state === 2; }).length;
     if (!done && !rows.some(function(r){ return r.state === 0; })){ box.hidden = true; body.innerHTML = ''; return; }
@@ -14788,9 +15025,16 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.foot{margin-top:auto;border-top:.3mm solid #16243E;padding-top:2mm;display:flex;align-items:flex-start;gap:4mm;font-size:2.1mm;color:#5B6779}' +
       '.foot .note{flex:1 1 auto;min-width:0;line-height:1.55}' +
       '.foot .brand{flex:0 0 auto;margin-left:auto;display:flex;align-items:center;white-space:nowrap}' +
-      '.foot .brand b{color:#B4945C;margin-left:1.2mm}';
+      '.foot .brand b{color:#B4945C;margin-left:1.2mm}' +
+      /* ✨ 신페리오 순위표 */
+      '.npchips{display:flex;flex-wrap:wrap;gap:1.2mm;align-items:center;margin:3mm 0 0;font-size:2.2mm;color:#5D4413}' +
+      '.npchips b{background:#16243E;color:#EADFC6;border-radius:1mm;padding:.8mm 2mm;font-size:2.1mm;letter-spacing:.1mm}' +
+      '.npchips span{border:.25mm solid #C8AE7D;border-radius:999px;padding:.5mm 1.8mm;background:#FBF3DF;font-weight:700;font-variant-numeric:tabular-nums}' +
+      '.npformula{margin:2.2mm 0 0;font-size:2.15mm;color:#5B6779;line-height:1.5}' +
+      '.pod__c .s small{font-weight:400;color:#7A7361}';
   }
   function clubRankDoc(){
+    if (club.rankTab === 'peoria') return clubNpRankDoc();
     var rows = clubRank();
     var done = rows.filter(function(r){ return r.state === 2; });
     var out = rows.filter(function(r){ return r.state !== 2; });
@@ -14853,14 +15097,120 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       pages: pages, done: done.length
     };
   }
+  /* ✨ 신페리오 순위표 · 시상표 (A4) — 총타·핸디캡·네트·히든홀 정보 포함 */
+  function clubNpRankDoc(){
+    var rows = clubNpRows();
+    var done = rows.filter(function(r){ return r.state === 2; });
+    var need = rows.filter(function(r){ return r.state === 1; });
+    var out = rows.filter(function(r){ return r.state === 0; });
+    var hidden = clubNpHidden();
+    var par = clubNpParTotal();
+    var allHoles = clubHoleDefs(club.courses).length;
+    var today = ymdNow();
+    var perPage = 30;
+    var pagesData = [];
+    for (var i = 0; i < Math.max(1, Math.ceil(rows.length / perPage)); i++){
+      pagesData.push(rows.slice(i * perPage, (i + 1) * perPage));
+    }
+    var pages = pagesData.length;
+    var chips = hidden.map(function(d){ return '<span>' + aesc(d.course) + d.hole + '</span>'; }).join('');
+    var html = '';
+    pagesData.forEach(function(list, idx){
+      var pod = '';
+      if (idx === 0 && done.length){
+        var medals = ['🥇 우승', '🥈 준우승', '🥉 3위'];
+        for (var k = 0; k < 3; k++){
+          var r = done[k];
+          if (!r) break;
+          pod += '<div class="pod__c' + (k === 0 ? ' g1' : '') + '"><div class="r">' + medals[k] + '</div>' +
+            '<div class="n">' + aesc(r.name) + '</div><div class="c">' + aesc(r.club || ('제 ' + r.group_no + ' 조')) + '</div>' +
+            '<div class="s">네트 ' + r.net.toFixed(1) + '타 <small>(총타 ' + r.total + ')</small></div></div>';
+        }
+        if (pod) pod = '<div class="pod">' + pod + '</div>';
+      }
+      html += '<div class="sheet">' +
+        '<div class="hd"><div class="t"><h1>' + aesc(club.meetName || '클럽 월례회') + '</h1>' +
+        '<div class="sub">NEW PEORIA RESULT · ' + aesc(club.courses.join(' · ') + ' 코스 · ' + club.holes + '홀 · ' + club.groups.length + '조') + '</div></div>' +
+        '<div class="badge">신페리오 순위표 · 시상표' + (pages > 1 ? ' ' + (idx + 1) + '/' + pages : '') + '</div></div>' +
+        '<div class="meta"><span>' + aesc(club.meetName || '') + '</span><span>네트 오름차순</span>' +
+        '<span>동타는 총타 낮은 순 → 백카운트 순</span><span>기준 PAR ' + par + '</span>' +
+        '<span>완주 ' + done.length + (need.length ? ' · 홀별 타수 필요 ' + need.length : '') + (out.length ? ' · 불참 ' + out.length : '') + '</span>' +
+        '<span>집계 ' + today.slice(0, 4) + '-' + today.slice(4, 6) + '-' + today.slice(6) + '</span>' +
+        (club.meetCode ? '<span>모임코드 ' + aesc(club.meetCode) + '</span>' : '') + '</div>' +
+        '<div class="npchips"><b>✨ 히든홀 ' + hidden.length + '/' + allHoles + '</b>' + chips + '</div>' +
+        '<p class="npformula">핸디캡 = (히든홀 타수 합계 × 1.5 − 기준 PAR ' + par + ') × 0.8 (소수 첫째 자리) · 네트 = 총타 − 핸디캡<br />' +
+        '<b style="color:#8C2F2F">🔒 공정한 시상을 위해 신페리오 히든홀은 모임당 1회만 자동 확정되며 재추첨할 수 없습니다.</b></p>' +
+        pod +
+        '<h2 class="sec"><i>NET RANKING</i><span>' + rows.length + '명 · 네트 → 총타 → 백카운트 순' +
+        (pages > 1 ? ' · ' + (idx + 1) + '/' + pages + '장' : '') + '</span></h2>' +
+        '<table class="rk"><colgroup><col style="width:12mm"><col style="width:31mm"><col style="width:27mm">' +
+        '<col style="width:10mm"><col style="width:15mm"><col style="width:15mm"><col style="width:15mm"><col></colgroup>' +
+        '<thead><tr><th>순위</th><th>성명</th><th>소속</th><th>조</th><th>총타(Gross)</th><th>핸디캡</th><th>네트(Net)</th><th>비고</th></tr></thead><tbody>';
+      if (!list.length){
+        html += '<tr><td colspan="8" style="padding:20mm;color:#8B8577">아직 입력된 타수가 없습니다 — 홀별 타수를 입력하거나 조장 QR로 받은 뒤 다시 인쇄해 주세요.</td></tr>';
+      }
+      list.forEach(function(r){
+        var cls = r.state === 2 && r.rank <= 3 ? ' class="top"' : (r.state === 2 ? '' : ' class="out"');
+        var tag;
+        if (r.state === 2) tag = (r.rank <= 3 || r.tie)
+          ? '<span class="tag win">' + (r.tie ? '공동 ' : '') + (r.rank === 1 ? '우승' : r.rank + '위') + '</span>' : '';
+        else if (r.state === 1) tag = '<span class="tag dnf">홀별 타수 필요(총타만 입력)</span>';
+        else tag = '<span class="tag dnf">불참 · 순위 외</span>';
+        html += '<tr' + cls + '><td><b>' + (r.state === 2 ? r.rank : '—') + '</b></td>' +
+          '<td class="nm">' + aesc(r.name) + '</td><td class="cl">' + aesc(r.club || '—') + '</td>' +
+          '<td>' + r.group_no + '</td><td><b>' + (r.total === null ? '—' : r.total) + '</b></td>' +
+          '<td>' + (r.hcap === null ? '—' : r.hcap.toFixed(1)) + '</td>' +
+          '<td><b>' + (r.net === null ? '—' : r.net.toFixed(1)) + '</b></td>' +
+          '<td class="bc">' + tag + (r.day_added ? ' <span class="tag dnf">당일 추가</span>' : '') + '</td></tr>';
+      });
+      html += '</tbody></table>' +
+        '<div class="foot"><span class="note">※ 신페리오 방식 — 9홀 코스마다 6홀씩(18홀 12 · 27홀 18 · 36홀 24)을 <b>히든홀</b>로 뽑아 <b>핸디캡 = (히든홀 타수 합계 × 1.5 − 기준 PAR) × 0.8</b>을 계산하고, <b>네트 = 총타 − 핸디캡</b>으로 순위를 정합니다. 동타는 총타가 낮은 순 → KPPGF 제20조 백카운트 순. 홀별 타수가 없어 총타만 입력한 선수는 순위 외로 표시합니다.</span>' +
+        '<span class="brand">공식 협력 (사)대한프로파크골프연맹<b>KRONOS</b>' +
+        '<img src="' + aesc(scUrl(CLUB_IMG_EMBLEM)) + '" style="height:5mm;margin-left:2mm" alt=""></span></div></div>';
+    });
+    return {
+      html: '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' +
+        aesc('KRONOS 신페리오 순위표 · ' + (club.meetName || '')) + '</title><style>' + clubRankCss() +
+        '</style></head><body>' + html + '</body></html>',
+      pages: pages, done: done.length
+    };
+  }
   function clubRankPrint(){
-    var rows = clubRank();
+    var rows = club.rankTab === 'peoria' ? clubNpRows() : clubRank();
     if (!rows.length){ toast('인쇄할 순위가 없습니다', '먼저 조편성을 해 주세요'); return; }
     var doc = clubRankDoc();
+    if (club.rankTab === 'peoria'){
+      clubShowDoc(doc.html, doc.pages, '✨ 신페리오 순위표 · 시상표',
+        [club.meetName, club.courses.join('·') + ' 코스', club.holes + '홀', doc.done + '명 완주', '히든홀 ' + clubNpHidden().length + '개'].join(' · '));
+      return;
+    }
     clubShowDoc(doc.html, doc.pages, '🏆 월례회 순위표 · 시상표',
       [club.meetName, club.courses.join('·') + ' 코스', club.holes + '홀', doc.done + '명 완주'].join(' · '));
   }
+  function clubNpRankText(){
+    var rows = clubNpRows();
+    var hidden = clubNpHidden();
+    var par = clubNpParTotal();
+    var lines = ['✨ ' + (club.meetName || '클럽 월례회') + ' — 신페리오 순위 (' + club.courses.join('·') + ' 코스 · ' + club.holes + '홀)'];
+    lines.push('히든홀 ' + hidden.length + '개: ' + hidden.map(function(d){ return d.course + d.hole; }).join(', '));
+    lines.push('기준 PAR ' + par + ' · 핸디캡 = (히든홀 합계 × 1.5 − PAR) × 0.8 · 네트 = 총타 − 핸디캡');
+    lines.push('');
+    var done = rows.filter(function(r){ return r.state === 2; });
+    var need = rows.filter(function(r){ return r.state === 1; });
+    var out = rows.filter(function(r){ return r.state === 0; });
+    if (!done.length) lines.push('아직 신페리오로 계산할 수 있는 선수가 없습니다 — 홀별 타수를 입력해 주세요.');
+    done.forEach(function(r){
+      lines.push(r.rank + '위 ' + r.name + (r.club ? ' (' + r.club + ')' : '') +
+        ' — 총타 ' + r.total + ' · 핸디캡 ' + r.hcap.toFixed(1) + ' · 네트 ' + r.net.toFixed(1));
+    });
+    if (need.length) lines.push('— 홀별 타수 필요(총타만 입력): ' + need.map(function(r){ return r.name; }).join(', '));
+    if (out.length) lines.push('— 불참 · 순위 외: ' + out.map(function(r){ return r.name; }).join(', '));
+    lines.push('');
+    lines.push('KRONOS 클럽 월례회 스마트 스코어카드 · kronosparkgolf.com');
+    return lines.join('\n');
+  }
   function clubRankText(){
+    if (club.rankTab === 'peoria') return clubNpRankText();
     var rows = clubRank();
     var lines = ['🏆 ' + (club.meetName || '클럽 월례회') + ' (' + club.courses.join('·') + ' 코스 · ' + club.holes + '홀)'];
     var done = rows.filter(function(r){ return r.state === 2; });
@@ -14878,26 +15228,33 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
   function clubRankCopy(){
     var txt = clubRankText();
-    var done = function(){ toast('순위를 복사했습니다', '카톡 대화방에 붙여 넣으세요'); };
+    var peoria = club.rankTab === 'peoria';
+    var done = function(){ toast(peoria ? '신페리오 순위(히든홀·핸디·네트)를 복사했습니다' : '순위를 복사했습니다', '카톡 대화방에 붙여 넣으세요'); };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done).catch(function(){ clubCopyFallback(txt, done); });
     } else clubCopyFallback(txt, done);
   }
   function clubCsvDownload(){
-    var rows = clubRank();
+    var peoria = club.rankTab === 'peoria';
+    var rows = peoria ? clubNpRows() : clubRank();
     if (!rows.length){ toast('내려받을 순위가 없습니다', '먼저 조편성을 해 주세요'); return; }
     var defs = clubHoleDefs(club.courses);
-    var header = ['순위', '성명', '소속', '조', '총타', '상태', '당일추가'].concat(defs.map(function(d){ return d.course + d.hole; }));
+    var header = ['순위', '성명', '소속', '조', '총타', '상태', '당일추가']
+      .concat(peoria ? ['핸디캡', '네트'] : [])
+      .concat(defs.map(function(d){ return d.course + d.hole; }));
     var out = rows.map(function(r){
-      var state = r.state === 2 ? '완주' : (r.state === 1 ? '미완주' : '불참 · 순위 외');
+      var state = r.state === 2 ? (peoria ? '신페리오 완주' : '완주')
+        : (r.state === 1 ? (peoria ? '홀별 타수 필요(총타만 입력)' : '미완주') : '불참 · 순위 외');
       var holeVals = defs.map(function(d){
         var v = r.p && r.p.holes ? r.p.holes[d.key] : '';
         return (v === null || v === undefined || v === '' || Number(v) <= 0) ? '' : Number(v);
       });
       return [r.state === 2 ? r.rank : '', r.name, r.club, r.group_no + '조',
-        r.total === null ? '' : r.total, state, r.day_added ? 'Y' : ''].concat(holeVals);
+        r.total === null ? '' : r.total, state, r.day_added ? 'Y' : '']
+        .concat(peoria ? [r.hcap === null ? '' : r.hcap, r.net === null ? '' : r.net] : [])
+        .concat(holeVals);
     });
-    downloadCSV('크로노스_클럽월례회_' + (club.meetName || '순위').replace(/[\\/:*?"<>|\s]/g, '_') + '_' + ymdNow() + '.csv', header, out);
+    downloadCSV('크로노스_클럽월례회_' + (club.meetName || '순위').replace(/[\\/:*?"<>|\s]/g, '_') + (peoria ? '_신페리오' : '') + '_' + ymdNow() + '.csv', header, out);
     toast('순위 ' + out.length + '명을 엑셀(CSV)로 내려받았습니다', 'UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다');
   }
 
@@ -15379,6 +15736,18 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (print) print.addEventListener('click', clubPrint);
     var codes = $('#clubCopyCodes');
     if (codes) codes.addEventListener('click', clubCopyCodes);
+    var codes2 = $('#clubCopyCodes2');
+    if (codes2) codes2.addEventListener('click', clubCopyCodes);
+    var rankTabs = $('#clubRankTabs');
+    if (rankTabs) rankTabs.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-club-rank-tab]') : null;
+      if (!b) return;
+      club.rankTab = b.getAttribute('data-club-rank-tab') === 'peoria' ? 'peoria' : 'stroke';
+      clubRenderRank();
+      if (club.rankTab === 'peoria'){
+        toast('신페리오 순위로 바꿨습니다', '히든홀·핸디캡·네트 순위 — 카톡 복사와 A4 인쇄도 이 순위로 나옵니다');
+      }
+    });
     var spare = $('#clubSpare');
     if (spare) spare.addEventListener('change', function(){
       var n = Number(spare.value) || 0;
