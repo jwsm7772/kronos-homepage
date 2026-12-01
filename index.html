@@ -3547,15 +3547,23 @@ html.xmas .hero .xmas-snow{
   display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;
 }
 html.xmas .xmas-snow i{
-  position:absolute;top:-8%;display:block;border-radius:50%;background:#fff;
-  pointer-events:none;animation-name:xmasFall;animation-timing-function:linear;animation-iteration-count:infinite;
-  will-change:top,opacity;
+  position:absolute;top:-10%;display:block;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#FFFFFF 0%,#F5FAFF 46%,#D7EAFF 100%);
+  box-shadow:0 0 5px rgba(232,244,255,.9),0 0 12px rgba(176,212,255,.5);
+  pointer-events:none;
+  animation-name:xmasFall,xmasDrift;animation-timing-function:linear,ease-in-out;
+  animation-iteration-count:infinite,infinite;animation-direction:normal,alternate;
+  will-change:top,opacity,transform;
 }
 @keyframes xmasFall{
-  0%{top:-8%;opacity:0}
-  12%{opacity:.62}
-  85%{opacity:.4}
+  0%{top:-10%;opacity:0}
+  8%{opacity:.95}
+  80%{opacity:.88}
   100%{top:104%;opacity:0}
+}
+@keyframes xmasDrift{
+  from{transform:translateX(-7px)}
+  to{transform:translateX(7px)}
 }
 /* 🎄 히어로 배경 — 샴페인 골드 라인아트 크리스마스 트리 워터마크
    시즌 OFF(html.xmas 없음)면 display:none 으로 흔적조차 남기지 않습니다.
@@ -3564,7 +3572,8 @@ html.xmas .xmas-snow i{
 html.xmas .hero .xmas-tree{
   display:block;position:absolute;pointer-events:none;z-index:0;
   left:0;top:50%;transform:translateY(-50%);
-  height:min(790px,96%);aspect-ratio:420/560;opacity:.11;
+  height:min(790px,96%);aspect-ratio:420/560;opacity:.6;
+  filter:drop-shadow(0 0 10px rgba(240,214,160,.35));
 }
 html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
 @media (max-width:1180px){
@@ -3573,8 +3582,8 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
 @media (max-width:900px){
   /* 모바일: 한 줄 배치라 트리를 위쪽 복사 영역 뒤에 가운데로 — 옆으로 잘리지 않게 */
   html.xmas .hero .xmas-tree{
-    left:50%;top:7.5%;transform:translateX(-50%);
-    height:auto;width:min(84vw,430px);opacity:.1;
+    left:50%;top:9%;transform:translateX(-50%);
+    height:auto;width:min(96vw,470px);opacity:.5;
   }
 }
 @media (max-width:760px){
@@ -3776,12 +3785,21 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
     <svg viewBox="0 0 420 560" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="xmasTreeGold" x1="210" y1="20" x2="210" y2="520" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#F4E5C2"/>
-          <stop offset=".52" stop-color="#DDC18E"/>
-          <stop offset="1" stop-color="#C8AE7D"/>
+          <stop offset="0" stop-color="#FFF3D8"/>
+          <stop offset=".52" stop-color="#EFD5A6"/>
+          <stop offset="1" stop-color="#DCC08C"/>
+        </linearGradient>
+        <!-- 나뭇잎 실루엣용 — 선만으로는 멀리서 트리로 읽히지 않아 은은한 골드 채움을 더합니다.
+             세 층을 한 path에 모아 겹침 구간의 알파가 두 번 곱해지지 않게 했습니다. -->
+        <linearGradient id="xmasTreeFill" x1="210" y1="70" x2="210" y2="500" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFE2A8" stop-opacity=".2"/>
+          <stop offset=".55" stop-color="#E7C690" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#D2AE74" stop-opacity=".07"/>
         </linearGradient>
       </defs>
-      <g stroke="url(#xmasTreeGold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="url(#xmasTreeFill)" stroke="none"
+            d="M210 92 L268 236 Q210 214 152 236 Z M210 158 L302 330 Q210 302 118 330 Z M210 232 L336 444 Q210 410 84 444 Z"/>
+      <g stroke="url(#xmasTreeGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M210 92 L268 236 Q210 214 152 236 Z"/>
         <path d="M210 158 L302 330 Q210 302 118 330 Z"/>
         <path d="M210 232 L336 444 Q210 410 84 444 Z"/>
@@ -3792,7 +3810,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
         <path d="M68 344 L60.2 346.2 L58 354 L55.8 346.2 L48 344 L55.8 341.8 L58 334 L60.2 341.8 Z"/>
         <path d="M307 84 L301.6 85.6 L300 91 L298.4 85.6 L293 84 L298.4 82.4 L300 77 L301.6 82.4 Z"/>
       </g>
-      <path d="M210 26 L216.1 43.6 L234.7 44 L219.9 55.2 L225.3 73 L210 62.4 L194.7 73 L200.1 55.2 L185.3 44 L203.9 43.6 Z" fill="none" stroke="url(#xmasTreeGold)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M210 26 L216.1 43.6 L234.7 44 L219.9 55.2 L225.3 73 L210 62.4 L194.7 73 L200.1 55.2 L185.3 44 L203.9 43.6 Z" fill="none" stroke="url(#xmasTreeGold)" stroke-width="2.4" stroke-linejoin="round"/>
       <g fill="url(#xmasTreeGold)">
         <circle cx="188" cy="196" r="3.2"/>
         <circle cx="234" cy="190" r="2.8"/>
@@ -6447,15 +6465,22 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
   function paintSnow(){
     var box = $('#xmasSnow');
     if (!box || box.childNodes.length) return;
-    var n = window.innerWidth < 760 ? 14 : 22;
+    /* 눈송이 — 지난 버전(2.6~6.8px·최대 불투명도 .62)보다 확실히 크고 밝게.
+       가까운 눈(9px↑)은 또렷하게, 먼 눈은 살짝 부드럽게 해서 깊이를 줍니다. */
+    var mobile = window.innerWidth < 760;
+    var n = mobile ? 22 : 34;
     for (var i = 0; i < n; i++){
       var f = document.createElement('i');
-      var size = 2.6 + Math.random() * 4.2;
-      f.style.left = (Math.random() * 99.5).toFixed(2) + '%';
+      var r = Math.random();
+      var size = mobile ? (4.4 + r * 6.4) : (4.8 + r * 8.6);
+      f.style.left = (Math.random() * 98).toFixed(2) + '%';
       f.style.width = f.style.height = size.toFixed(1) + 'px';
-      if (size > 5) f.style.filter = 'blur(.6px)';
-      f.style.animationDuration = (13 + Math.random() * 13).toFixed(1) + 's';
-      f.style.animationDelay = '-' + (Math.random() * 24).toFixed(1) + 's';
+      if (size < 6.4) f.style.filter = 'blur(.3px)';
+      else if (size >= 10) f.style.zIndex = '2';
+      f.style.animationDuration = (11 + Math.random() * 11).toFixed(1) + 's,'
+                               + (4.5 + Math.random() * 3.5).toFixed(1) + 's';
+      f.style.animationDelay = '-' + (Math.random() * 22).toFixed(1) + 's,-'
+                             + (Math.random() * 6).toFixed(1) + 's';
       box.appendChild(f);
     }
   }
