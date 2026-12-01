@@ -3386,6 +3386,77 @@ body.lb-lock{overflow:hidden}
   .app-invite__txt b{font-size:15.6px}
   .app-invite__btn{width:100%}
 }
+
+/* ============================ 📲 접속 즉시 앱 설치 안내 (하단 플로팅 카드) ============================
+   어르신 친화 — 순백 카드 + 딥네이비 버튼 · 큰 글씨 · 큰 터치 영역.
+   카드가 떠 있는 동안에만 BGM 버튼·토스트를 위로 비켜 겹치지 않게 합니다(body.appx-on). */
+.appx{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:98;
+  width:min(560px,calc(100vw - 24px));opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,20px);
+  transition:opacity .32s ease,transform .42s cubic-bezier(.2,.9,.3,1),visibility .32s;
+}
+.appx.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.appx[hidden]{display:none !important}
+.appx__card{
+  position:relative;display:flex;align-items:flex-start;gap:13px;
+  padding:13px 13px 13px 13px;border-radius:18px;background:#FFFFFF;
+  border:1px solid rgba(13,27,42,.14);
+  box-shadow:0 28px 56px -26px rgba(13,27,42,.52),0 2px 6px rgba(13,27,42,.07);
+}
+.appx__ico{
+  width:54px;height:54px;flex:none;border-radius:14px;overflow:hidden;background:#0D1B2A;
+  border:1px solid rgba(200,174,125,.55);box-shadow:0 8px 18px -12px rgba(13,27,42,.7);
+}
+.appx__ico img{width:100%;height:100%;object-fit:cover;display:block}
+.appx__body{flex:1;min-width:0;padding-right:18px}
+.appx__title{
+  display:block;font-family:var(--sans);font-size:16px;font-weight:800;line-height:1.34;
+  letter-spacing:-.025em;color:var(--navy);word-break:keep-all;
+}
+.appx__desc{margin:4px 0 0;font-size:12.8px;line-height:1.5;color:#44505F;letter-spacing:-.01em;word-break:keep-all}
+.appx__desc.is-warn{color:#8A5300;font-weight:700}
+.appx__acts{display:flex;align-items:center;gap:9px;margin-top:11px;flex-wrap:wrap}
+.appx__go{
+  flex:1 1 168px;min-height:48px;padding:0 16px;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:14.6px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;
+  background:linear-gradient(135deg,#16293D,#0A1622);
+  border:1px solid rgba(200,174,125,.45);
+  box-shadow:0 12px 24px -16px rgba(13,27,42,.85);
+  transition:transform .18s ease,filter .18s ease;
+}
+.appx__go:hover{filter:brightness(1.12)}
+.appx__go:active{transform:translateY(1px)}
+.appx__later{
+  flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:10px;
+  font-size:12.4px;font-weight:700;color:#55606F;background:#F1F5F9;border:1px solid rgba(13,27,42,.1);
+  transition:background .18s ease,color .18s ease;
+}
+.appx__later:hover{background:#E6ECF3;color:var(--navy)}
+.appx__x{
+  position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;line-height:1;color:#6B7686;
+  background:rgba(13,27,42,.05);border:1px solid rgba(13,27,42,.08);
+  transition:background .18s ease,color .18s ease;
+}
+.appx__x:hover{background:rgba(13,27,42,.12);color:var(--navy)}
+/* 카드가 떠 있는 동안 겹치지 않게 */
+.saga{transition:bottom .32s ease}
+body.appx-on .toast{bottom:154px}
+@media (max-width:1000px){ body.appx-on .saga{bottom:164px} }
+@media (max-width:620px){
+  .appx{width:calc(100vw - 20px);bottom:calc(10px + env(safe-area-inset-bottom))}
+  .appx__card{padding:12px 12px 12px 12px;gap:11px;border-radius:16px}
+  .appx__ico{width:46px;height:46px;border-radius:12px}
+  .appx__title{font-size:15px}
+  .appx__desc{font-size:12.2px}
+  .appx__go{min-height:46px;font-size:13.8px;flex:1 1 auto;padding:0 12px}
+  .appx__acts{gap:7px;margin-top:9px}
+  .appx__later{min-height:46px;padding:0 10px;font-size:11.8px;white-space:nowrap}
+  body.appx-on .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
+  body.appx-on .saga{bottom:calc(142px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -4496,6 +4567,22 @@ body.lb-lock{overflow:hidden}
     </div>
   </div>
 </footer>
+
+<!-- ============================ 📲 접속 즉시 앱 설치 안내 (하단 플로팅 카드) ============================ -->
+<div class="appx" id="appx" role="region" aria-label="바탕화면 앱 설치 안내" aria-hidden="true" hidden>
+  <div class="appx__card">
+    <span class="appx__ico"><img src="assets/img/icon-192.png" alt="크로노스 날개 K" width="54" height="54" /></span>
+    <div class="appx__body">
+      <b class="appx__title">📲 바탕화면에 크로노스 앱 깔기</b>
+      <p class="appx__desc" id="appxDesc">매번 주소 찾을 필요 없이 터치 한 번으로 바로 열려요</p>
+      <div class="appx__acts">
+        <button type="button" class="appx__go" id="appxGo">📲 바로 설치하기</button>
+        <button type="button" class="appx__later" id="appxLater">오늘 그만 보기</button>
+      </div>
+    </div>
+    <button type="button" class="appx__x" id="appxClose" aria-label="설치 안내 닫기">✕</button>
+  </div>
+</div>
 
 <!-- ============================ 앱 추가 안내 모달 ============================ -->
 <div class="appm-scrim" id="appmScrim"></div>
@@ -20628,8 +20715,27 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   var note = document.getElementById('appmNote');
   var tabs = [].slice.call(modal.querySelectorAll('[data-appm-tab]'));
   var panes = [].slice.call(modal.querySelectorAll('[data-appm-pane]'));
-  var deferred = null;
   var lastFocus = null;
+  /* 설치 창(beforeinstallprompt)은 브라우저가 한 번만 prompt() 를 허용합니다.
+     하단 자동 안내 카드(.appx)와 이 모달이 같은 이벤트를 나눠 쓰도록 창에 얇은 다리를 놓습니다. */
+  var KR = window.KRONOS_INSTALL = window.KRONOS_INSTALL || { deferred: null, listeners: [], installed: false };
+  function notifyInstall(reason) {
+    (KR.listeners || []).forEach(function (fn) { try { fn(reason); } catch (e) {} });
+  }
+  function setPrimary(on) {
+    if (primary) primary.hidden = !on;
+    if (note) note.hidden = !on;
+  }
+  KR.promptInstall = function () {
+    var ev = KR.deferred;
+    if (!ev) return null;
+    KR.deferred = null;
+    setPrimary(false);
+    notifyInstall('used');
+    try { ev.prompt(); } catch (e) { return null; }
+    return ev.userChoice || null;
+  };
+  KR.openGuide = function () { openModal(); };
   // 카톡 인앱 브라우저에서는 이 배너를 한 단계 더 강조합니다(문구는 항상 동일하게 노출).
   var kakaoNote = document.getElementById('appmKakaoNote');
   if (kakaoNote && /KAKAOTALK/i.test(navigator.userAgent || '')) kakaoNote.classList.add('is-kakao');
@@ -20674,7 +20780,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setTimeout(function () {
-      (deferred ? primary : closeBtn).focus({ preventScroll: true });
+      (KR.deferred ? primary : closeBtn).focus({ preventScroll: true });
     }, 120);
   }
 
@@ -20709,21 +20815,18 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
-    deferred = e;
+    KR.deferred = e;
     if (primary) primary.hidden = false;
     if (note) note.hidden = false;
+    notifyInstall('available');
   });
 
   if (primary) {
     primary.addEventListener('click', function () {
-      if (!deferred) return;
-      var ev = deferred;
-      deferred = null;
-      primary.hidden = true;
-      if (note) note.hidden = true;
-      ev.prompt();
-      ev.userChoice.then(function (choice) {
-        if (choice && choice.outcome === 'accepted') {
+      var choice = KR.promptInstall();
+      if (!choice) return;
+      choice.then(function (c) {
+        if (c && c.outcome === 'accepted') {
           closeModal();
           toast('크로노스가 바탕화면에 추가되었습니다', '바탕화면의 크로노스 아이콘으로 바로 열 수 있습니다.');
         }
@@ -20732,9 +20835,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
 
   window.addEventListener('appinstalled', function () {
-    deferred = null;
+    KR.deferred = null;
+    KR.installed = true;
     if (primary) primary.hidden = true;
     if (note) note.hidden = true;
+    notifyInstall('installed');
   });
 
   if (isStandalone()) document.documentElement.classList.add('is-app');
@@ -20744,6 +20849,160 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });
   }
+})();
+</script>
+<script>
+/* ============================ 📲 접속 즉시 앱 설치 안내 (하단 플로팅 카드) ============================
+   · 이미 앱(PWA)으로 열려 있으면(display-mode: standalone / navigator.standalone) 절대 띄우지 않습니다.
+   · 첫 화면에서 1.2초 뒤 아래에서 부드럽게 올라오고, 스크롤을 시작하면 조용히 사라집니다.
+   · ✕ = 3일간 안 봄 · [오늘 그만 보기] = 오늘 하루 안 봄 (localStorage · 기기별)
+   · 안드로이드(설치 창 지원) → [📲 바로 설치하기] = 브라우저 공식 설치 창(beforeinstallprompt)
+   · 카카오톡 안 → [설치 방법 보기] · 아이폰 사파리 등 → [📲 추가 방법 보기] = 기존 설치 안내 모달
+   =============================================================================== */
+(function () {
+  'use strict';
+
+  var box   = document.getElementById('appx');
+  var desc  = document.getElementById('appxDesc');
+  var go    = document.getElementById('appxGo');
+  var later = document.getElementById('appxLater');
+  var xBtn  = document.getElementById('appxClose');
+  if (!box || !desc || !go) return;
+
+  var KR = window.KRONOS_INSTALL = window.KRONOS_INSTALL || { deferred: null, listeners: [], installed: false };
+  var KEY = 'kronos_install_card_until';
+  var DAY = 86400000;
+  var DESC = '매번 주소 찾을 필요 없이 터치 한 번으로 바로 열려요';
+  var WARN = '⚠️ 카톡에선 설치가 안 돼요 · 아래 버튼 눌러 확인';
+
+  var shown = false, dismissed = false, watch = null, attempt = 0;
+
+  function isKakao() { return /KAKAOTALK/i.test(navigator.userAgent || ''); }
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return navigator.standalone === true || KR.installed === true;
+  }
+
+  /* 당일: 오늘 자정까지 · ✕: 3일 · 설치 완료: 1년 */
+  function snoozedUntil() { try { return parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+  function snooze(ms) { try { localStorage.setItem(KEY, String(Date.now() + ms)); } catch (e) {} }
+  function endOfToday() { var d = new Date(); d.setHours(24, 0, 0, 0); return Math.max(d.getTime() - Date.now(), 0); }
+
+  /* 다른 창·메뉴·관리자 표시줄이 떠 있으면 카드는 양보합니다(겸침·잘림 방지). */
+  function overlayOpen() {
+    return !!document.querySelector(
+      '.auth-modal.on, .cart.on, .cert-modal.on, .appm.on, .lb-modal.on, .scpv-modal.on,' +
+      '.adm-modal.on, .adm-bar.on, .grpview-modal.on, #mobileNav.on, .scrim.on'
+    );
+  }
+
+  function toast(msg, sub) {
+    var b = document.getElementById('toast'), m = document.getElementById('toastMsg'), s = document.getElementById('toastSub');
+    if (!b || !m || !m.firstChild) return;
+    m.firstChild.nodeValue = msg;
+    if (s) s.textContent = sub || '';
+    b.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { b.classList.remove('on'); }, 3600);
+  }
+
+  /* 상황별 문구·버튼 — 카톡 / 바로 설치(설치 창) / 안내 모달 */
+  function apply() {
+    var m = isKakao() ? 'kakao' : (KR.deferred ? 'prompt' : 'manual');
+    box.setAttribute('data-mode', m);
+    desc.textContent = (m === 'kakao') ? WARN : DESC;
+    desc.classList.toggle('is-warn', m === 'kakao');
+    go.textContent = (m === 'kakao') ? '설치 방법 보기' : (m === 'prompt' ? '📲 바로 설치하기' : '📲 추가 방법 보기');
+  }
+
+  function startWatch() {
+    if (watch) return;
+    watch = setInterval(function () { if (shown && overlayOpen()) hide(false); }, 800);
+  }
+
+  function reveal() {
+    if (shown || dismissed) return;
+    if (isStandalone()) { hide(true); return; }
+    if (overlayOpen()) {
+      if (++attempt > 24) return;
+      setTimeout(reveal, 700);
+      return;
+    }
+    apply();
+    shown = true;
+    box.hidden = false;
+    box.removeAttribute('aria-hidden');
+    document.body.classList.add('appx-on');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { if (shown) box.classList.add('on'); });
+    });
+    startWatch();
+  }
+
+  function hide(permanent) {
+    if (permanent) dismissed = true;
+    if (watch) { clearInterval(watch); watch = null; }
+    if (!shown) { box.hidden = true; return; }
+    shown = false;
+    box.classList.remove('on');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('appx-on');
+    setTimeout(function () { if (!shown) box.hidden = true; }, 380);
+  }
+
+  go.addEventListener('click', function () {
+    apply();
+    if (KR.deferred && typeof KR.promptInstall === 'function') {
+      var choice = KR.promptInstall();
+      if (choice) {
+        choice.then(function (c) {
+          if (c && c.outcome === 'accepted') {
+            snooze(365 * DAY);
+            hide(true);
+            toast('크로노스가 바탕화면에 추가되었습니다', '바탕화면의 크로노스 아이콘으로 바로 열 수 있습니다.');
+          }
+        }).catch(function () {});
+        return;
+      }
+    }
+    /* 카톡·아이폰·설치 창 미지원 → 기존 설치 안내 모달 */
+    if (typeof KR.openGuide === 'function') KR.openGuide();
+    else {
+      var t = document.querySelector('[data-app-install]');
+      if (t) t.click();
+    }
+    hide(false);
+  });
+
+  if (later) later.addEventListener('click', function () { snooze(endOfToday()); hide(true); });
+  if (xBtn) xBtn.addEventListener('click', function () { snooze(3 * DAY); hide(true); });
+
+  /* 모바일 메뉴를 열면 바로 비켜 줍니다(메뉴가 카드 위에 오도록). */
+  var menuBtn = document.getElementById('menuBtn');
+  if (menuBtn) menuBtn.addEventListener('click', function () { if (shown) hide(false); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && shown) { snooze(endOfToday()); hide(true); }
+  });
+
+  /* 스크롤을 시작하면(첫 화면을 떠나면) 소리 없이 걷어냅니다 — 본문을 가리지 않도록. */
+  var startY = window.pageYOffset || 0;
+  window.addEventListener('scroll', function () {
+    if (!shown) return;
+    if (Math.abs((window.pageYOffset || 0) - startY) > 120) hide(false);
+  }, { passive: true });
+
+  /* 설치 창이 늦게 도착하면 버튼을 [📲 바로 설치하기] 로 바꿔 줍니다. */
+  (KR.listeners || (KR.listeners = [])).push(function (reason) {
+    if (reason === 'installed') { snooze(365 * DAY); hide(true); return; }
+    if (shown) apply();
+  });
+
+  if (isStandalone() || snoozedUntil() > Date.now()) { box.hidden = true; return; }
+  setTimeout(reveal, 1200);
 })();
 </script>
 <script>
