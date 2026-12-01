@@ -3557,6 +3557,26 @@ html.xmas .xmas-snow i{
   85%{opacity:.4}
   100%{top:104%;opacity:0}
 }
+/* 🎄 히어로 배경 — 샴페인 골드 라인아트 크리스마스 트리 워터마크
+   시즌 OFF(html.xmas 없음)면 display:none 으로 흔적조차 남기지 않습니다.
+   z-index 0 = 눈(xmas-snow z1)·본문(z2) 아래 — 글자·날개 K 엠블럼 가독성 위에 올라오지 않습니다. */
+.xmas-tree{display:none}
+html.xmas .hero .xmas-tree{
+  display:block;position:absolute;pointer-events:none;z-index:0;
+  left:0;top:50%;transform:translateY(-50%);
+  height:min(790px,96%);aspect-ratio:420/560;opacity:.11;
+}
+html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
+@media (max-width:1180px){
+  html.xmas .hero .xmas-tree{height:min(700px,94%);left:-1vw}
+}
+@media (max-width:900px){
+  /* 모바일: 한 줄 배치라 트리를 위쪽 복사 영역 뒤에 가운데로 — 옆으로 잘리지 않게 */
+  html.xmas .hero .xmas-tree{
+    left:50%;top:7.5%;transform:translateX(-50%);
+    height:auto;width:min(84vw,430px);opacity:.1;
+  }
+}
 @media (max-width:760px){
   html.xmas .xmas-badge{font-size:9.4px;letter-spacing:.1em;gap:7px;padding:6px 12px 6px 10px;margin-bottom:12px}
   .xmas-badge__t{font-size:12px}
@@ -3751,6 +3771,42 @@ html.xmas .xmas-snow i{
 <!-- ============================ HERO ============================ -->
 <section class="hero" id="top">
   <span class="xmas-glow" aria-hidden="true"></span>
+  <!-- 🎄 시즌 한정 히어로 배경 — 샴페인 골드 라인아트 트리 워터마크 (html.xmas 일 때만 표시) -->
+  <div class="xmas-tree" aria-hidden="true">
+    <svg viewBox="0 0 420 560" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="xmasTreeGold" x1="210" y1="20" x2="210" y2="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#F4E5C2"/>
+          <stop offset=".52" stop-color="#DDC18E"/>
+          <stop offset="1" stop-color="#C8AE7D"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#xmasTreeGold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M210 92 L268 236 Q210 214 152 236 Z"/>
+        <path d="M210 158 L302 330 Q210 302 118 330 Z"/>
+        <path d="M210 232 L336 444 Q210 410 84 444 Z"/>
+        <path d="M196 430 L196 500 M224 430 L224 500 M182 500 L238 500"/>
+        <path d="M345 150 L336.4 152.4 L334 161 L331.6 152.4 L323 150 L331.6 147.6 L334 139 L336.4 147.6 Z"/>
+        <path d="M93 196 L86 198 L84 205 L82 198 L75 196 L82 194 L84 187 L86 194 Z"/>
+        <path d="M360 306 L353.8 307.8 L352 314 L350.2 307.8 L344 306 L350.2 304.2 L352 298 L353.8 304.2 Z"/>
+        <path d="M68 344 L60.2 346.2 L58 354 L55.8 346.2 L48 344 L55.8 341.8 L58 334 L60.2 341.8 Z"/>
+        <path d="M307 84 L301.6 85.6 L300 91 L298.4 85.6 L293 84 L298.4 82.4 L300 77 L301.6 82.4 Z"/>
+      </g>
+      <path d="M210 26 L216.1 43.6 L234.7 44 L219.9 55.2 L225.3 73 L210 62.4 L194.7 73 L200.1 55.2 L185.3 44 L203.9 43.6 Z" fill="none" stroke="url(#xmasTreeGold)" stroke-width="1.4" stroke-linejoin="round"/>
+      <g fill="url(#xmasTreeGold)">
+        <circle cx="188" cy="196" r="3.2"/>
+        <circle cx="234" cy="190" r="2.8"/>
+        <circle cx="166" cy="280" r="3.2"/>
+        <circle cx="256" cy="286" r="3.6"/>
+        <circle cx="210" cy="312" r="2.6"/>
+        <circle cx="206" cy="362" r="2.8"/>
+        <circle cx="128" cy="388" r="3.4"/>
+        <circle cx="286" cy="384" r="3.2"/>
+        <circle cx="166" cy="424" r="2.8"/>
+        <circle cx="252" cy="428" r="3.4"/>
+      </g>
+    </svg>
+  </div>
   <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero__grid">
