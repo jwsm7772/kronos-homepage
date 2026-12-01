@@ -2796,6 +2796,83 @@ body.lb-lock{overflow:hidden}
 .club-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #CBD5E1;border-radius:999px;padding:7px 13px;font-size:12.4px;color:#334155;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.05)}
 .club-badge b{color:var(--navy);font-size:14px;font-variant-numeric:tabular-nums}
 
+/* --- 🖨️ 스코어카드 미리보기 버튼 (날개 K 엠블럼 + 사선 컬러풀 '클릭!' 리본) --- */
+.club-head__side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;max-width:100%}
+.scpv-btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;width:min(372px,100%);padding:13px 15px;text-align:left;background:linear-gradient(135deg,#FFFFFF 0%,#FFFDF7 56%,#F6EFE0 100%);border:1px solid rgba(200,174,125,.72);border-radius:16px;box-shadow:0 12px 26px -20px rgba(13,27,42,.6);cursor:pointer;font-family:var(--sans);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.scpv-btn:hover{transform:translateY(-2px);border-color:var(--gold-deep);box-shadow:0 20px 34px -22px rgba(13,27,42,.65)}
+.scpv-btn:focus-visible{outline:3px solid rgba(200,174,125,.8);outline-offset:3px}
+.scpv-btn__emblem{flex:none;width:60px;height:60px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(200,174,125,.55);box-shadow:0 2px 8px -4px rgba(13,27,42,.45),0 0 0 3px rgba(200,174,125,.12);display:grid;place-items:center}
+.scpv-btn__emblem img{width:46px;height:auto;display:block}
+.scpv-btn__txt{min-width:0;max-width:208px;display:flex;flex-direction:column;gap:3px}
+.scpv-btn__txt b{font-family:var(--serif);font-size:16.6px;line-height:1.25;color:var(--navy);letter-spacing:-.02em;font-weight:700}
+.scpv-btn__txt small{font-size:11.6px;line-height:1.45;color:#7A5A20;font-weight:600;letter-spacing:-.01em}
+.scpv-btn__ribbon{position:absolute;top:31px;right:-30px;width:150px;height:28px;display:grid;place-items:center;transform:rotate(45deg);background:linear-gradient(100deg,#0F2138 0%,#0F4A3A 34%,#5C1E2B 67%,#8A6A2F 100%);color:#FFFFFF;font-size:13px;font-weight:800;letter-spacing:.06em;box-shadow:0 10px 18px -10px rgba(13,27,42,.85),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.28);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.scpv-btn__ribbon em{font-style:normal;transform:translateY(-1px)}
+
+/* --- 🖨️ 스코어카드 미리보기 모달 (A4 4면 반접기 · 라이트박스) --- */
+.scpv-scrim{position:fixed;inset:0;z-index:170;background:rgba(4,10,17,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.scpv-scrim.on{opacity:1;pointer-events:auto}
+.scpv-modal{position:fixed;z-index:180;left:50%;top:50%;width:min(1120px,calc(100vw - 24px));max-height:94vh;display:flex;flex-direction:column;background:#FFFFFF;border-radius:18px;border:1px solid rgba(200,174,125,.55);box-shadow:0 60px 120px -50px rgba(0,0,0,.92);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-46%) scale(.985);transition:opacity .26s,transform .32s cubic-bezier(.2,.9,.3,1),visibility .26s}
+.scpv-modal.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.scpv-hd{display:flex;align-items:center;gap:13px;padding:13px 16px;background:linear-gradient(135deg,#0D1B2A 0%,#16304A 100%);color:#F1F5F9;flex:none}
+.scpv-hd__seal{flex:none;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFFFFF,#FBF6EA);border:1px solid rgba(200,174,125,.65);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(200,174,125,.14)}
+.scpv-hd__seal img{width:31px;height:auto;display:block}
+.scpv-hd__t{min-width:0}
+.scpv-hd__t b{display:block;font-family:var(--serif);font-size:16.5px;letter-spacing:-.01em;line-height:1.3}
+.scpv-hd__t span{display:block;font-size:11.6px;color:#C9D5E3;margin-top:3px;letter-spacing:-.01em}
+.scpv-x{margin-left:auto;flex:none;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(200,174,125,.35);color:#E2E8F0;font-size:15px;display:grid;place-items:center;transition:.2s}
+.scpv-x:hover{background:rgba(200,174,125,.24);color:#fff;border-color:rgba(200,174,125,.8)}
+.scpv-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;flex:none}
+.scpv-tools__hint{font-size:12.2px;color:#55606F;letter-spacing:-.01em}
+.scpv-tools__hint b{color:#6B4E1E}
+.scpv-tool{margin-left:auto;height:36px;padding:0 13px;border-radius:10px;border:1px solid rgba(13,27,42,.16);background:#FFFFFF;color:var(--navy);font-size:12.6px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.scpv-tool:hover{border-color:var(--gold-deep);box-shadow:0 6px 14px -10px rgba(13,27,42,.6)}
+.scpv-tool--on{background:linear-gradient(135deg,#16243E,#28425F);border-color:#16243E;color:#FFFFFF}
+.scpv-bd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;background:#EEF2F7}
+.scpv-stage{width:100%}
+.scpv-img{display:block;width:100%;height:auto;margin:0 auto;border-radius:8px;background:#FFFFFF;border:1px solid rgba(13,27,42,.12);box-shadow:0 20px 44px -28px rgba(13,27,42,.75)}
+.scpv-modal.is-zoom .scpv-bd{cursor:grab}
+.scpv-bd.is-drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.scpv-bd.is-drag .scpv-img{pointer-events:none}
+.scpv-modal.is-zoom .scpv-stage{width:max-content}
+.scpv-modal.is-zoom .scpv-img{width:1588px;max-width:none;margin:0}
+.scpv-ft{display:flex;align-items:center;gap:9px;justify-content:flex-end;padding:11px 14px;background:#FFFFFF;border-top:1px solid #E2E8F0;flex:none}
+.scpv-ft small{margin-right:auto;font-size:11.6px;color:#5F6B7C;letter-spacing:-.01em}
+.scpv-close{height:44px;padding:0 20px;border-radius:11px;background:linear-gradient(135deg,#16243E,#28425F);color:#FFFFFF;font-size:13.6px;font-weight:700;transition:.15s}
+.scpv-close:hover{filter:brightness(1.12)}
+.scpv-open{height:44px;padding:0 16px;border-radius:11px;border:1px solid rgba(13,27,42,.18);background:#FFFFFF;color:var(--navy);font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.scpv-open:hover{border-color:var(--gold-deep);color:#6B4E1E}
+@media (max-width:1100px){
+  .club-head__side{width:100%;align-items:flex-start}
+  .scpv-btn{max-width:430px}
+}
+@media (max-width:760px){
+  .club-head__side{width:100%;align-items:stretch;gap:10px}
+  .scpv-btn{width:100%;max-width:none;padding:12px 13px;gap:11px}
+  .scpv-btn__txt{max-width:none;padding-right:58px}
+  .scpv-btn__emblem{width:56px;height:56px}
+  .scpv-btn__emblem img{width:42px}
+  .scpv-btn__txt b{font-size:15.6px}
+  .scpv-btn__txt small{font-size:11px}
+  .scpv-btn__ribbon{top:29px;right:-32px;width:146px;height:27px;font-size:12.4px}
+  .scpv-modal{width:calc(100vw - 10px);max-height:96vh;border-radius:14px}
+  .scpv-hd{padding:10px 11px;gap:9px}
+  .scpv-hd__seal{width:36px;height:36px}
+  .scpv-hd__seal img{width:26px}
+  .scpv-hd__t b{font-size:14.6px}
+  .scpv-hd__t span{font-size:10.8px;margin-top:2px}
+  .scpv-x{width:34px;height:34px;border-radius:9px;font-size:14px}
+  .scpv-tools{padding:8px 10px;gap:6px}
+  .scpv-tools__hint{font-size:11.4px}
+  .scpv-tool{margin-left:0;height:34px;padding:0 11px;font-size:12px}
+  .scpv-bd{padding:9px}
+  .scpv-img{border-radius:6px}
+  .scpv-modal.is-zoom .scpv-img{width:1000px}
+  .scpv-ft{flex-wrap:wrap;padding:9px 10px;gap:7px}
+  .scpv-ft small{display:none}
+  .scpv-close,.scpv-open{flex:1 1 auto;justify-content:center;height:46px;padding:0 12px}
+}
+
 /* --- 사용법 --- */
 .club-guide{background:#fff;border:1px solid #E2E8F0;border-radius:20px;box-shadow:0 10px 30px -22px rgba(15,23,42,.45);overflow:hidden;margin-bottom:20px}
 .club-guide>summary{display:flex;align-items:center;gap:12px;padding:18px 22px;cursor:pointer;list-style:none;background:linear-gradient(135deg,#16243E,#1E3350);color:#fff}
@@ -4015,10 +4092,20 @@ body.lb-lock{overflow:hidden}
         <p>모임 이름과 명단만 넣으면 <b>조편성</b>부터 <b>18·27·36홀 스코어카드 인쇄</b>, <b>순위·백카운트</b>까지 한 화면에서 끝납니다.<br />
         <b class="club-head__np">✨ 특별한 날, 특별하게 신페리오 방식의 순위도 집계가 됩니다.</b></p>
       </div>
-      <div class="club-head__badges">
-        <span class="club-badge"><b>40</b>명까지 무료</span>
-        <span class="club-badge"><b>QR</b> 조장 입력</span>
-        <span class="club-badge club-badge--np"><b>✨</b> 신페리오 순위</span>
+      <div class="club-head__side">
+        <div class="club-head__badges">
+          <span class="club-badge"><b>40</b>명까지 무료</span>
+          <span class="club-badge"><b>QR</b> 조장 입력</span>
+          <span class="club-badge club-badge--np"><b>✨</b> 신페리오 순위</span>
+        </div>
+        <button type="button" class="scpv-btn" id="scpvOpen" aria-haspopup="dialog" aria-controls="scpvModal">
+          <span class="scpv-btn__emblem"><img src="assets/brand/emblem_wingedk.png" alt="크로노스 날개 K 엠블럼" /></span>
+          <span class="scpv-btn__txt">
+            <b>스코어카드 미리보기</b>
+            <small>A·B·C·D 코스 컬러 · 1장 = 1조</small>
+          </span>
+          <span class="scpv-btn__ribbon" aria-hidden="true"><em>클릭!</em></span>
+        </button>
       </div>
     </div>
 
@@ -4284,6 +4371,33 @@ body.lb-lock{overflow:hidden}
     </div>
   </div>
 </section>
+
+<!-- ============================ 🖨️ 스코어카드 미리보기 (A4 4면 반접기) ============================ -->
+<div class="scpv-scrim" id="scpvScrim"></div>
+<div class="scpv-modal" id="scpvModal" role="dialog" aria-modal="true" aria-labelledby="scpvTitle" aria-hidden="true">
+  <div class="scpv-hd">
+    <span class="scpv-hd__seal"><img src="assets/brand/emblem_wingedk.png" alt="" /></span>
+    <div class="scpv-hd__t">
+      <b id="scpvTitle">🖨️ A4 4면 반접기 스코어카드 미리보기</b>
+      <span>A·B·C·D 코스 시그니처 컬러 · 1장 = 1조</span>
+    </div>
+    <button type="button" class="scpv-x" id="scpvX" aria-label="미리보기 닫기">✕</button>
+  </div>
+  <div class="scpv-tools">
+    <span class="scpv-tools__hint">반으로 한 번 접으면 <b>1장이 1조</b> — 조장이 들고 다니며 적습니다.</span>
+    <button type="button" class="scpv-tool" id="scpvZoom" aria-pressed="false">🔍 확대해서 보기</button>
+  </div>
+  <div class="scpv-bd" id="scpvBody">
+    <div class="scpv-stage">
+      <img class="scpv-img" id="scpvImg" src="assets/img/club_scorecard_preview.png" width="1588" height="2246" alt="A4 4면 반접기 스코어카드 실제 출력 예시 — A코스 딥네이비 · B코스 에메랄드 · C코스 버건디 · D코스 골드, 9홀씩 4면과 하단 본인 서명칸" loading="lazy" decoding="async" />
+    </div>
+  </div>
+  <div class="scpv-ft">
+    <small>실제 인쇄본과 같은 색과 배치입니다.</small>
+    <a class="scpv-open" id="scpvOpenFull" href="assets/img/club_scorecard_preview.png" target="_blank" rel="noopener">원본 크게 보기</a>
+    <button type="button" class="scpv-close" id="scpvClose">닫기</button>
+  </div>
+</div>
 
 <!-- ============================ SUPPORT ============================ -->
 <section class="sec sec--ivory" id="support">
@@ -20628,6 +20742,139 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+<script>
+/* ============================ 🖨️ 스코어카드 미리보기 모달 ============================
+   #club 상단 [스코어카드 미리보기] → A4 4면 반접기 실제 출력본을 띄우는 라이트박스.
+   · 열기: 카드 버튼 / 닫기: ✕ · 하단 닫기 · 바깥 배경 · ESC
+   · [🔍 확대해서 보기] 토글 → 원본 폭(1200px)으로 키우고 좌우·상하 스크롤(마우스 드래그 가능)
+   · 열려 있는 동안에는 모달 안에서만 Tab 포커스가 돌고, 닫으면 누른 버튼으로 포커스가 돌아옵니다.
+   ============================================================================================ */
+(function () {
+  'use strict';
+
+  var btn = document.getElementById('scpvOpen');
+  var modal = document.getElementById('scpvModal');
+  if (!btn || !modal) return;
+
+  var scrim = document.getElementById('scpvScrim');
+  var bd = document.getElementById('scpvBody');
+  var img = document.getElementById('scpvImg');
+  var zoomBtn = document.getElementById('scpvZoom');
+  var closeBtn = document.getElementById('scpvClose');
+  var xBtn = document.getElementById('scpvX');
+  var lastFocus = null;
+
+  function isOpen() { return modal.classList.contains('on'); }
+
+  /* 다른 팝업(로그인·장바구니·수료증·앱설치·작업물 라이트박스)이 함께 열려 있으면
+     본문 스크롤 잠금은 그쪽이 풀도록 남겨 둡니다. */
+  function otherOverlayOpen() {
+    return !!document.querySelector('.auth-modal.on, .cart.on, .cert-modal.on, .appm.on, .lb-modal.on');
+  }
+
+  function open() {
+    if (isOpen()) return;
+    lastFocus = document.activeElement;
+    if (img && img.loading !== 'eager') img.loading = 'eager';
+    if (scrim) scrim.classList.add('on');
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (bd) { bd.scrollTop = 0; bd.scrollLeft = 0; }
+    /* visibility 히든 → 표시 전환(0.26s)이 끝난 뒤에 초점을 옮깁니다. */
+    setTimeout(function () {
+      if (!isOpen()) return;
+      var a = document.activeElement;
+      if (a && a !== btn && a !== document.body) return;
+      try { (xBtn || closeBtn || btn).focus({ preventScroll: true }); } catch (e) {}
+    }, 300);
+  }
+
+  function close() {
+    if (!isOpen()) return;
+    if (scrim) scrim.classList.remove('on');
+    modal.classList.remove('on');
+    modal.setAttribute('aria-hidden', 'true');
+    setZoom(false);
+    if (!otherOverlayOpen()) document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function setZoom(on) {
+    var z = !!on;
+    modal.classList.toggle('is-zoom', z);
+    if (zoomBtn) {
+      zoomBtn.classList.toggle('scpv-tool--on', z);
+      zoomBtn.setAttribute('aria-pressed', z ? 'true' : 'false');
+      zoomBtn.textContent = z ? '↔ 전체로 보기' : '🔍 확대해서 보기';
+    }
+    if (bd) { bd.scrollLeft = 0; bd.scrollTop = 0; }
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    open();
+  });
+  if (scrim) scrim.addEventListener('click', close);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (xBtn) xBtn.addEventListener('click', close);
+  if (zoomBtn) zoomBtn.addEventListener('click', function () {
+    setZoom(!modal.classList.contains('is-zoom'));
+  });
+  if (img) img.addEventListener('dblclick', function () {
+    setZoom(!modal.classList.contains('is-zoom'));
+  });
+
+  /* ESC 닫기 + 모달 안 포커스 순환 */
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      var f = modal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* 확대 상태에서 마우스로 잡고 끌어서 보기 */
+  if (bd) {
+    var drag = null;
+    bd.addEventListener('mousedown', function (e) {
+      if (!modal.classList.contains('is-zoom') || e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, l: bd.scrollLeft, t: bd.scrollTop };
+      bd.classList.add('is-drag');
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!drag) return;
+      bd.scrollLeft = drag.l - (e.clientX - drag.x);
+      bd.scrollTop = drag.t - (e.clientY - drag.y);
+    });
+    window.addEventListener('mouseup', function () {
+      if (!drag) return;
+      drag = null;
+      bd.classList.remove('is-drag');
+    });
+    window.addEventListener('resize', function () {
+      if (isOpen() && !modal.classList.contains('is-zoom')) bd.scrollLeft = 0;
     });
   }
 })();
