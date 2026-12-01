@@ -258,13 +258,12 @@ h4,h5,h6{font-family:var(--sans);letter-spacing:-.018em}
   box-shadow:0 12px 24px -12px rgba(0,0,0,.7);white-space:nowrap;
 }
 
-/* 브랜드 스토리 브론즈 엠블럼 */
+/* 브랜드 스토리 브론즈 엠블럼 — 투명 PNG: 원형 크롭·골드 판 없이 순백 바탕 위에 엠블럼만 */
 .storyseal{
-  position:relative;width:min(340px,72%);margin:0 auto 30px;border-radius:50%;overflow:hidden;
-  box-shadow:0 34px 60px -30px rgba(13,27,42,.55),0 0 0 1px rgba(200,174,125,.5),0 0 0 9px rgba(200,174,125,.09);
-  background:#d9c8ac;
+  position:relative;width:min(340px,76%);margin:0 auto 26px;
+  filter:drop-shadow(0 16px 24px rgba(13,27,42,.18)) drop-shadow(0 2px 7px rgba(13,27,42,.10));
 }
-.storyseal img{width:100%;height:100%;object-fit:cover;display:block}
+.storyseal img{width:100%;height:auto;object-fit:contain;display:block}
 .storyseal-cap{
   text-align:center;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#5F6B7C;margin:0 0 26px;
 }
@@ -1307,7 +1306,7 @@ body.adm-on .saga__bubble{display:none !important}
   .adm-bar .adm-bar__btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
   .adm-bar .adm-bar__btns > button{width:100%;justify-content:center;padding:0 8px;font-size:11.4px}
   #admEditToggle{grid-column:1/-1}
-  body.adm-on{padding-bottom:230px}
+  body.adm-on{padding-bottom:320px}
   body.adm-on .toast{bottom:300px}
 }
 
@@ -3457,7 +3456,249 @@ body.appx-on .toast{bottom:154px}
   body.appx-on .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
   body.appx-on .saga{bottom:calc(142px + env(safe-area-inset-bottom))}
 }
+
+/* ============================================================
+   QUICK LINK · 동그란 바로가기 아이콘 (네이버 스타일 · 어르신 친화)
+   히어로 바로 아래 — 뉴스·광고 없이 원형 뱃지와 짧은 이름만 단정하게.
+   ============================================================ */
+.finder{
+  position:relative;background:#FFFFFF;
+  padding:32px 0 30px;border-bottom:1px solid #E6EDF5;
+}
+.finder__in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.finder__head{flex:0 0 auto;min-width:0}
+.finder__kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:10px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);
+}
+.finder__kicker::before{content:"";width:18px;height:1px;background:var(--gold)}
+.finder__head h2{margin:9px 0 0;font-size:1.2rem;letter-spacing:-.03em;color:var(--navy);line-height:1.3}
+/* 동그란 바로가기 */
+.quick{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;
+  flex:0 1 auto;width:min(760px,100%);margin:0;padding:0;list-style:none;
+}
+.quick__item{
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:8px 4px 6px;border-radius:18px;
+  transition:background .22s,transform .22s;
+}
+.quick__item:hover,.quick__item:focus-visible{background:#F6F9FD;transform:translateY(-3px)}
+.quick__ico{
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;
+  background:radial-gradient(120% 120% at 30% 22%,#FFFFFF 0%,#F1F5F9 62%,#E7EEF6 100%);
+  border:1px solid #DCE5EF;
+  box-shadow:0 8px 18px -14px rgba(13,27,42,.5),inset 0 1px 0 #fff;
+  transition:border-color .22s,box-shadow .22s,transform .22s;
+}
+.quick__item:hover .quick__ico{
+  border-color:rgba(200,174,125,.85);transform:scale(1.03);
+  box-shadow:0 12px 22px -14px rgba(140,111,51,.65),inset 0 1px 0 #fff;
+}
+.quick__item b{font-size:12.4px;font-weight:700;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+@media (max-width:1080px){
+  .finder__in{display:block}
+  .quick{width:100%;margin-top:16px;gap:2px}
+}
+@media (max-width:760px){
+  .finder{padding:26px 0 24px}
+  .finder__head h2{font-size:1.1rem;margin-top:7px}
+  .quick{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:2px}
+  .quick__item{gap:7px;padding:7px 2px 5px}
+  .quick__ico{width:58px;height:58px;font-size:23px}
+  .quick__item b{font-size:12px}
+}
+@media (max-width:400px){
+  .quick__ico{width:54px;height:54px;font-size:22px}
+  .quick__item b{font-size:11.4px}
+}
+
+/* ============================================================
+   🎄 시즌 스페셜 테마 — 관리자 ON/OFF (kronos.season.theme)
+   html.xmas 가 붙을 때만 적용되고, 끄면 곧바로 원래 화면(딥네이비·골드)으로 돌아갑니다.
+   ============================================================ */
+.xmas-badge,.brand__xmas,.xmas-snow,.xmas-glow{display:none}
+html.xmas .site-header::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,#8F2B23 0%,#B4453A 20%,#C8AE7D 52%,#2F6B4F 84%,#1E4A38 100%);
+  opacity:.92;
+}
+html.xmas .brand__mark{position:relative;display:block;flex:none}
+html.xmas .brand__xmas{
+  display:block;position:absolute;right:-17px;top:-20px;z-index:2;pointer-events:none;
+  transform:rotate(-12deg);filter:drop-shadow(0 2px 2px rgba(13,27,42,.22));
+}
+html.xmas .xmas-badge{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  width:max-content;max-width:100%;margin:0 0 14px;padding:7px 15px 7px 12px;border-radius:999px;
+  border:1px solid rgba(212,175,55,.55);background:rgba(200,174,125,.14);
+  font-size:10.4px;letter-spacing:.16em;color:#F3DFB4;font-weight:700;text-transform:uppercase;
+  animation:xmasFade .5s ease both;
+}
+.xmas-badge__t{font-size:13px;letter-spacing:0;line-height:1;text-transform:none}
+.xmas-badge i{width:4px;height:4px;border-radius:50%;background:rgba(243,223,180,.6);flex:none}
+@keyframes xmasFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html.xmas .hero .xmas-glow{
+  display:block;position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(58% 52% at 78% 10%,rgba(212,175,55,.14),transparent 72%),
+    radial-gradient(48% 44% at 8% 94%,rgba(180,58,46,.11),transparent 74%);
+}
+html.xmas .hero .xmas-snow{
+  display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;
+}
+html.xmas .xmas-snow i{
+  position:absolute;top:-8%;display:block;border-radius:50%;background:#fff;
+  pointer-events:none;animation-name:xmasFall;animation-timing-function:linear;animation-iteration-count:infinite;
+  will-change:top,opacity;
+}
+@keyframes xmasFall{
+  0%{top:-8%;opacity:0}
+  12%{opacity:.62}
+  85%{opacity:.4}
+  100%{top:104%;opacity:0}
+}
+@media (max-width:760px){
+  html.xmas .xmas-badge{font-size:9.4px;letter-spacing:.1em;gap:7px;padding:6px 12px 6px 10px;margin-bottom:12px}
+  .xmas-badge__t{font-size:12px}
+  html.xmas .brand__xmas{right:-11px;top:-17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html.xmas .hero .xmas-snow{display:none}
+  html.xmas .xmas-badge{animation:none}
+  html.xmas .brand__xmas{transform:none}
+}
+#admSeason[aria-pressed="true"]{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05;border-color:#DFC79A}
+#admSeason[aria-pressed="true"] .adm-switch{background:rgba(0,0,0,.2);color:#231a05}
 </style>
+<!-- ============================ 구조화 데이터 (GEO · Schema.org JSON-LD) ============================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kronosparkgolf.com/#organization",
+      "name": "KRONOS",
+      "alternateName": [
+        "크로노스",
+        "KRONOS 크로노스",
+        "크로노스 파크골프"
+      ],
+      "url": "https://kronosparkgolf.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kronosparkgolf.com/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://kronosparkgolf.com/assets/img/og_kronos.png",
+      "slogan": "K-파크골프의 새로운 기준",
+      "description": "크로노스(KRONOS)는 (사)대한프로파크골프연맹(KPPGF) 공식 공인구 인증 업체이자 전국대회·경기 운영 공식 파트너입니다. KPPGF 공식 공인구 '크로노스 볼', 18홀 스마트 스코어링과 실시간 리더보드, 클럽·월례회 스마트 조편성과 A4 스코어카드 인쇄, 3초 구장 룰·벌타 사전을 제공합니다.",
+      "telephone": "+82-10-3803-1110",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-10-3803-1110",
+          "contactType": "sales",
+          "areaServed": "KR",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
+      "knowsAbout": [
+        "파크골프",
+        "KPPGF 공식 공인구",
+        "파크골프 전국대회 운영 대행",
+        "스마트 스코어링과 실시간 리더보드",
+        "클럽·월례회 조편성",
+        "A4 스코어카드 인쇄",
+        "신페리오 방식 순위",
+        "파크골프 구장 룰·벌타"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kronosparkgolf.com/#website",
+      "url": "https://kronosparkgolf.com/",
+      "name": "KRONOS | K-파크골프의 새로운 기준",
+      "alternateName": "크로노스",
+      "inLanguage": "ko-KR",
+      "description": "크로노스(KRONOS) — K-파크골프의 새로운 기준. KPPGF 공식 공인구 인증, 전국대회 접수·클럽 조편성·스마트 스코어링을 한 곳에서.",
+      "publisher": {
+        "@id": "https://kronosparkgolf.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kronosparkgolf.com/#faq",
+      "url": "https://kronosparkgolf.com/#support",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://kronosparkgolf.com/#website"
+      },
+      "about": {
+        "@id": "https://kronosparkgolf.com/#organization"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "KPPGF 공인구 인증은 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공인구 라인업은 (사)대한프로파크골프연맹 공식 공인구이며, 홈페이지 제품 카드에 'KPPGF 공인구' 인증 표기가 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파크골프 전국대회 운영 대행은 무엇을 해 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "접수부터 조편성·현장 운영·전자 스코어 집계까지 원스톱으로 대행합니다. 18홀 홀별 타수 입력, KPPGF 규정집 제20조 백카운트 자동 순위, 로그인 없이 볼 수 있는 실시간 리더보드, 홀 전담 심판 입력과 잠금, 구장별 PAR 설정을 포함합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클럽·월례회 조편성과 스코어카드는 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "참가 40명까지 무료입니다. 40명을 넘는 모임·대회는 관리자 승인 코드가 필요합니다. 조편성부터 A4 4면 반접기 스코어카드 인쇄, 조장 QR+PIN 4자리 입력, 순위·백카운트·시상표, 신페리오 순위까지 한 화면에서 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정식 판매는 언제인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개인사업자 등록과 통신판매업 신고 후 결제를 오픈합니다. 그 전까지 장바구니는 체험용입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- ============================ /구조화 데이터 ============================ -->
+<script>
+/* 🎄 시즌 스페셜 테마 — 화면이 그려지기 전에 먼저 칠합니다(깜박임 방지).
+   실제 값은 아래 KronosDB 가 DB(kronos_site_content · kronos.season.theme)에서 이어받습니다.
+   값이 없으면 '크리스마스 테마 ON'이 기본(시험 운영)입니다. */
+(function(){
+  try {
+    var m = JSON.parse(localStorage.getItem('kronos_site_content_v1') || '{}');
+    var v = (m && m['kronos.season.theme'] != null) ? String(m['kronos.season.theme']).toLowerCase() : '';
+    if (v !== 'normal') document.documentElement.classList.add('xmas');
+  } catch (e){ document.documentElement.classList.add('xmas'); }
+})();
+</script>
 </head>
 <body>
 
@@ -3465,7 +3706,10 @@ body.appx-on .toast{bottom:154px}
 <header class="site-header" id="header">
   <div class="wrap hd">
     <a class="brand" href="#top" aria-label="KRONOS 홈">
-      <img class="brand__wm" src="assets/brand/wordmark_navy.png" alt="KRONOS 크로노스" />
+      <span class="brand__mark">
+        <img class="brand__wm" src="assets/brand/wordmark_navy.png" alt="KRONOS 크로노스" />
+        <span class="brand__xmas" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M3.6 16.6C5.6 9.8 8.6 4.4 13.4 2.3c1.9-.8 3.9-.2 4.8 1.4.8 1.4.5 3-.6 4.4l-1.4 1.8c3 .1 4.6 2.6 4.2 4.6-.2 1-1 1.8-2.1 1.9L3.6 16.6z" fill="#B4453A" stroke="#8E2F26" stroke-width="0.7" stroke-linejoin="round"/><path d="M4 16.6h16.4" stroke="#DCD2C2" stroke-width="4.1" stroke-linecap="round"/><path d="M4 16.6h16.4" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round"/><circle cx="16.9" cy="3.4" r="2.8" fill="#FFFFFF" stroke="#DCD2C2" stroke-width="0.8"/></svg></span>
+      </span>
       <span class="brand__kr">크로노스</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -3506,9 +3750,12 @@ body.appx-on .toast{bottom:154px}
 
 <!-- ============================ HERO ============================ -->
 <section class="hero" id="top">
+  <span class="xmas-glow" aria-hidden="true"></span>
+  <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero__grid">
       <div class="hero__copy">
+        <span class="xmas-badge"><span class="xmas-badge__t" aria-hidden="true">🎄</span><span>MERRY CHRISTMAS</span><i aria-hidden="true"></i><span>K-파크골프와 따뜻한 연말</span></span>
         <span class="hero__eyebrow"><i class="dot"></i><span data-edit-key="hero.eyebrow">KPPGF × KRONOS · OFFICIAL PARTNER</span></span>
         <h1><span data-edit-key="hero.h1.lead">K-파크골프의</span><br /><span data-edit-key="hero.h1.rest">새로운</span> <span class="gold" data-edit-key="hero.h1.gold">기준</span>
           <span class="wordmark">KRONOS</span>
@@ -3535,6 +3782,24 @@ body.appx-on .toast{bottom:154px}
         <span class="heroemblem__tag">Official Emblem</span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============================ QUICK LINK · 동그란 바로가기 (네이버 스타일) ============================ -->
+<section class="finder" id="find" aria-labelledby="findTitle">
+  <div class="wrap finder__in">
+    <div class="finder__head">
+      <span class="finder__kicker">Quick Link</span>
+      <h2 id="findTitle">자주 찾는 메뉴</h2>
+    </div>
+    <nav class="quick" aria-label="자주 찾는 메뉴">
+      <a class="quick__item" href="#tournaments" data-quick="tournaments"><span class="quick__ico" aria-hidden="true">🏆</span><b>전국대회</b></a>
+      <a class="quick__item" href="#value-tools" data-quick="rules"><span class="quick__ico" aria-hidden="true">📋</span><b>룰·벌타</b></a>
+      <a class="quick__item" href="#club" data-quick="club"><span class="quick__ico" aria-hidden="true">⛳</span><b>월례회 무료</b></a>
+      <a class="quick__item" href="#value-tools" data-quick="fit"><span class="quick__ico" aria-hidden="true">🎯</span><b>맞춤진단</b></a>
+      <a class="quick__item" href="#records" data-quick="records"><span class="quick__ico" aria-hidden="true">🏅</span><b>명예의 전당</b></a>
+      <a class="quick__item" href="#store" data-quick="store"><span class="quick__ico" aria-hidden="true">🛒</span><b>공인구·용품</b></a>
+    </nav>
   </div>
 </section>
 
@@ -4006,7 +4271,7 @@ body.appx-on .toast{bottom:154px}
   <div class="wrap">
     <div class="story-grid">
       <div class="rv">
-        <div class="storyseal"><img src="assets/brand/emblem_bronze.jpg" alt="크로노스 공식 브론즈 엠블럼 — 모래시계와 날개, KRONOS 배지" /></div>
+        <div class="storyseal"><img src="assets/brand/emblem_bronze.png" alt="크로노스 공식 브론즈 엠블럼 — 모래시계와 날개, KRONOS 배지" /></div>
         <p class="storyseal-cap">Official Heritage Emblem</p>
         <div class="quote">
           <p data-edit-key="story.quote">크로노스의 K는 코리아의 장인정신!
@@ -4042,7 +4307,7 @@ body.appx-on .toast{bottom:154px}
 
     <div class="partner rv">
       <span class="partner__seals">
-        <span class="partner__seal"><img src="assets/brand/emblem_bronze.jpg" alt="크로노스 공식 브론즈 엠블럼" /></span>
+        <span class="partner__seal"><img src="assets/brand/emblem_bronze.png" alt="크로노스 공식 브론즈 엠블럼" /></span>
         <span class="partner__x" aria-hidden="true">×</span>
         <span class="partner__seal partner__seal--kppgf"><img src="assets/img/kppgf_medal.png" alt="사단법인 대한프로파크골프연맹 엠블럼" /></span>
       </span>
@@ -4650,7 +4915,7 @@ body.appx-on .toast{bottom:154px}
 <div class="auth-modal" id="authModal" data-view="login" role="dialog" aria-modal="true" aria-labelledby="authHdTitle" aria-hidden="true">
   <div class="auth-hd">
     <div class="auth-hd__brand">
-      <span class="auth-hd__seal"><img src="assets/brand/emblem_bronze.jpg" alt="" /></span>
+      <span class="auth-hd__seal"><img src="assets/brand/emblem_bronze.png" alt="" /></span>
       <span class="auth-hd__txt">
         <b id="authHdTitle">크로노스 멤버스</b>
         <span>KRONOS × KPPGF MEMBERS</span>
@@ -4968,7 +5233,7 @@ body.appx-on .toast{bottom:154px}
 <div class="entry-modal" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryTitle" aria-hidden="true">
   <div class="auth-hd">
     <div class="auth-hd__brand">
-      <span class="auth-hd__seal"><img src="assets/brand/emblem_bronze.jpg" alt="" /></span>
+      <span class="auth-hd__seal"><img src="assets/brand/emblem_bronze.png" alt="" /></span>
       <span class="auth-hd__txt">
         <b id="entryTitle">전국대회 참가 접수</b>
         <span>KPPGF × KRONOS CHAMPIONSHIP</span>
@@ -5086,7 +5351,7 @@ body.appx-on .toast{bottom:154px}
       <p class="cert-club" id="certClub">대구 연합 · KPPGF 회원</p>
       <div class="cert-details" id="certDetails"></div>
       <div class="cert-foot">
-        <span class="cert-seal"><img src="assets/brand/emblem_bronze.jpg" alt="크로노스 공식 브론즈 엠블럼" /></span>
+        <span class="cert-seal"><img src="assets/brand/emblem_bronze.png" alt="크로노스 공식 브론즈 엠블럼" /></span>
         <span class="cert-sign"><b>이승민</b><span>KRONOS 대표</span></span>
         <span class="cert-serial"><small>CERT NO.</small><b id="certNo">KR-HIO-20261018-0001</b><em id="certIssued">2026.11.27 발급</em></span>
       </div>
@@ -5128,6 +5393,7 @@ body.appx-on .toast{bottom:154px}
   </div>
   <div class="adm-bar__btns">
     <button type="button" class="adm-tool" id="admEditToggle" aria-pressed="false" title="문구 편집 모드를 켜고 끕니다 — 켜야만 홈페이지 문구가 수정됩니다"><span class="adm-ico" aria-hidden="true">✏️</span>문구 편집<span class="adm-switch" aria-hidden="true">OFF</span></button>
+    <button type="button" class="adm-tool" id="admSeason" aria-pressed="false" title="크리스마스 시즌 테마를 켜고 끕니다 — 모든 방문자 화면에 바로 적용됩니다"><span class="adm-ico" aria-hidden="true">🎄</span>시즌 테마<span class="adm-switch" aria-hidden="true">OFF</span></button>
     <button type="button" class="adm-tool" id="admMembers" title="가입 회원 전체 명단 · 엑셀(CSV) 다운로드"><span class="adm-ico" aria-hidden="true">👥</span>회원 명단 · 엑셀</button>
     <button type="button" class="adm-tool" id="admEntries" title="전국대회 접수자 전체 명단 · 엑셀(CSV) 다운로드"><span class="adm-ico" aria-hidden="true">🏆</span>대회 접수 명단</button>
     <button type="button" class="adm-tool" id="admGrouping" title="전국대회 무작위 조편성 · 시간 고정 · 상위 50% 선발 · 결선 교차 편성 · 크로노스+연맹 동시 공지"><span class="adm-ico" aria-hidden="true">🎲</span>조편성 관리</button>
@@ -6107,6 +6373,79 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
                   : '<b>편집 잠김</b> · 홈페이지 내용은 안전합니다'));
     if (undo) undo.hidden = !(master && editOn);
     if (save){ save.hidden = !(master && editOn); save.disabled = !(master && editOn); }
+    var seasonBtn = $('#admSeason');
+    if (seasonBtn){
+      seasonBtn.hidden = !master; /* 시즌 테마는 대표자 마스터 전용 */
+      seasonBtn.setAttribute('aria-pressed', seasonOn ? 'true' : 'false');
+      var ssw = seasonBtn.querySelector('.adm-switch');
+      if (ssw) ssw.textContent = seasonOn ? 'ON' : 'OFF';
+    }
+  }
+
+  /* ---------------- 🎄 시즌 스페셜 테마 (관리자 ON/OFF) ----------------
+     값은 kronos_site_content 의 'kronos.season.theme' — 'xmas'(기본·시험 운영) / 'normal'.
+     html.xmas 를 떼면 원래 딥네이비·골드 화면으로 100% 돌아갑니다. */
+  var THEME_KEY = 'kronos.season.theme';
+  var seasonOn = true;
+  function themeIsXmas(v){ return String(v == null ? '' : v).toLowerCase() !== 'normal'; }
+  function paintSnow(){
+    var box = $('#xmasSnow');
+    if (!box || box.childNodes.length) return;
+    var n = window.innerWidth < 760 ? 14 : 22;
+    for (var i = 0; i < n; i++){
+      var f = document.createElement('i');
+      var size = 2.6 + Math.random() * 4.2;
+      f.style.left = (Math.random() * 99.5).toFixed(2) + '%';
+      f.style.width = f.style.height = size.toFixed(1) + 'px';
+      if (size > 5) f.style.filter = 'blur(.6px)';
+      f.style.animationDuration = (13 + Math.random() * 13).toFixed(1) + 's';
+      f.style.animationDelay = '-' + (Math.random() * 24).toFixed(1) + 's';
+      box.appendChild(f);
+    }
+  }
+  function seasonApply(on){
+    seasonOn = !!on;
+    document.documentElement.classList.toggle('xmas', seasonOn);
+    if (seasonOn) paintSnow();
+    var btn = $('#admSeason'), sw = btn ? btn.querySelector('.adm-switch') : null;
+    if (btn){
+      btn.setAttribute('aria-pressed', seasonOn ? 'true' : 'false');
+      btn.setAttribute('title', seasonOn
+        ? '크리스마스 테마 ON — 누르면 일반 테마로 돌아갑니다 (모든 방문자에게 적용)'
+        : '일반 테마 — 누르면 크리스마스 테마를 켭니다 (모든 방문자에게 적용)');
+    }
+    if (sw) sw.textContent = seasonOn ? 'ON' : 'OFF';
+  }
+  function seasonFromMap(map){
+    if (!map || map[THEME_KEY] == null || map[THEME_KEY] === '') return; /* 값이 없으면 기본 ON 유지 */
+    seasonApply(themeIsXmas(map[THEME_KEY]));
+  }
+  function seasonToggle(){
+    if (!adminOn || !isMasterRole()){
+      toast('시즌 테마는 대표자 마스터만 바꿀 수 있습니다', '대표자 마스터로 로그인해 주세요');
+      return;
+    }
+    var next = !seasonOn, value = next ? 'xmas' : 'normal';
+    seasonApply(next);
+    storeSettingLocal(THEME_KEY, value);  /* 이 브라우저에도 남겨 새로고침 깜박임 방지 */
+    applyAdminChrome();
+    var btn = $('#admSeason');
+    if (!window.KronosDB || !adminHash){
+      toast(next ? '크리스마스 테마를 켰습니다' : '일반 테마로 되돌렸습니다', '이 브라우저에만 적용됩니다');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    window.KronosDB.saveContent(adminHash, [{ key: THEME_KEY, value: value }]).then(function(r){
+      if (btn) btn.disabled = false;
+      if (r && r.ok){
+        toast(next ? '크리스마스 테마를 켰습니다' : '일반 테마로 되돌렸습니다', '모든 방문자 화면에 바로 적용됩니다');
+      } else {
+        toast(next ? '이 브라우저에만 켰습니다' : '이 브라우저에만 껐습니다', 'DB 저장에 실패했습니다 — 잠시 후 다시 눌러 주세요');
+      }
+    }).catch(function(){
+      if (btn) btn.disabled = false;
+      toast(next ? '이 브라우저에만 켰습니다' : '이 브라우저에만 껐습니다', '연결이 끊겨 DB에 저장하지 못했습니다');
+    });
   }
   /* 저장하지 않은 변경을 기준값(baseline)으로 되돌립니다. 되돌린 개수를 돌려줍니다. */
   function revertAllEdits(){
@@ -6285,6 +6624,8 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     if (save) save.addEventListener('click', doSave);
     var editToggle = $('#admEditToggle');
     if (editToggle) editToggle.addEventListener('click', function(){ setEditMode(!editOn); });
+    var season = $('#admSeason');
+    if (season) season.addEventListener('click', seasonToggle);
     var undo = $('#admUndo');
     if (undo) undo.addEventListener('click', function(){
       if (!editOn) return;
@@ -16398,6 +16739,12 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   function init(){
     wireAdmin();
     loadContent();
+    try { seasonApply(document.documentElement.classList.contains('xmas')); } catch (e){}
+    try {
+      if (window.KronosDB && window.KronosDB.addContentHandler){
+        window.KronosDB.addContentHandler(function(map){ try { seasonFromMap(map); } catch (e){} });
+      }
+    } catch (e){}
     initGroupingPublic();
     try { wireScorecard(); } catch (e){}
     try { wirePar(); } catch (e){}
@@ -18046,7 +18393,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   var SANS = '"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif';
   /* build_deploy.py 가 단일 파일 미리보기에서 base64 로 바꿔 넣는 경로 (큰따옴표 유지) */
   var IMG_EMBLEM = "assets/brand/emblem_wingedk.png";
-  var IMG_SEAL = "assets/brand/emblem_bronze.jpg";
+  var IMG_SEAL = "assets/brand/emblem_bronze.png";
   var IMG_KPPGF = "assets/img/kppgf_seal.png";
 
   var COURSES = [
@@ -21136,6 +21483,40 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       if (isOpen() && !modal.classList.contains('is-zoom')) bd.scrollLeft = 0;
     });
   }
+})();
+</script>
+
+<script>
+/* ============================ QUICK LINK · 동그란 바로가기 ============================
+   히어로 바로 아래 원형 아이콘 — 누르면 고정 헤더에 가리지 않게 부드럽게 이동합니다.
+   · 룰·벌타 / 맞춤진단은 같은 #value-tools 안의 탭까지 함께 열어 줍니다.
+   ==================================================================================== */
+(function(){
+  'use strict';
+  var HEADER = 78;
+
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - (HEADER + 10);
+    y = Math.max(0, y);
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e){ window.scrollTo(0, y); }
+    return true;
+  }
+  function switchVtTab(which){
+    var tab = document.getElementById(which === 'rules' ? 'vtTabRules' : 'vtTabFit');
+    if (tab) tab.click();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-quick]'), function(a){
+    a.addEventListener('click', function(e){
+      var k = a.getAttribute('data-quick');
+      if (k === 'rules'){ e.preventDefault(); switchVtTab('rules'); scrollToId('value-tools'); return; }
+      if (k === 'fit'){ e.preventDefault(); switchVtTab('fit'); scrollToId('value-tools'); return; }
+      var id = (a.getAttribute('href') || '').replace(/^#/, '');
+      if (id && document.getElementById(id)){ e.preventDefault(); scrollToId(id); }
+    });
+  });
 })();
 </script>
 </body>
