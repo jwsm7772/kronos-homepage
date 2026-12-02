@@ -3470,17 +3470,12 @@ body.appx-on .toast{bottom:154px}
    ============================================================ */
 .finder{
   position:relative;background:#FFFFFF;
-  /* 최상단 배치(2026-12-02) — 고정 헤더(78px) 바로 아래에서 가리지 않도록 상단 여백 확보 */
-  padding:calc(78px + 30px) 0 30px;border-bottom:1px solid #E6EDF5;
+  /* 최상단 배치(2026-12-02) — 고정 헤더(78px) 바로 아래에 바짝 붙이고, 아래 히어로가 첫 화면에 더 보이도록 여백 축소 */
+  padding:calc(78px + 14px) 0 26px;border-bottom:1px solid #E6EDF5;
 }
 .finder__in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .finder__head{flex:0 0 auto;min-width:0}
-.finder__kicker{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:10px;font-size:calc(10px * var(--fs-scale, 1));letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);
-}
-.finder__kicker::before{content:"";width:18px;height:1px;background:var(--gold)}
-.finder__head h2{margin:9px 0 0;font-size:1.2rem;letter-spacing:-.03em;color:var(--navy);line-height:1.3}
+.finder__head h2{margin:0;font-size:1.2rem;letter-spacing:-.03em;color:var(--navy);line-height:1.3}
 /* 동그란 바로가기 */
 .quick{
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;
@@ -3508,8 +3503,8 @@ body.appx-on .toast{bottom:154px}
   .quick{width:100%;margin-top:16px;gap:2px}
 }
 @media (max-width:760px){
-  .finder{padding:calc(78px + 22px) 0 24px}
-  .finder__head h2{font-size:1.1rem;margin-top:7px}
+  .finder{padding:calc(78px + 10px) 0 22px}
+  .finder__head h2{font-size:1.1rem}
   .quick{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:2px}
   .quick__item{gap:7px;padding:7px 2px 5px}
   .quick__ico{width:58px;height:58px;font-size:23px;font-size:calc(23px * var(--fs-scale, 1))}
@@ -3982,7 +3977,6 @@ html.bigtext .bigtext-btn .bt-a{color:#231a05}
 <section class="finder" id="find" aria-labelledby="findTitle">
   <div class="wrap finder__in">
     <div class="finder__head">
-      <span class="finder__kicker">바로가기</span>
       <h2 id="findTitle">자주 찾는 메뉴</h2>
     </div>
     <nav class="quick" aria-label="자주 찾는 메뉴">
