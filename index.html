@@ -3570,16 +3570,16 @@ html.xmas .xmas-snow i{
    z-index 0 = 눈(xmas-snow z1)·본문(z2) 아래 — 글자·날개 K 엠블럼 가독성 위에 올라오지 않습니다.
    PC: 이미지 전체를 좌측으로 밀어 날개 K 엠블럼의 '왼쪽 공간'에 배치
        → 산타·썰매·선물 상자·루돌프 4마리가 엠블럼에 가리지 않고 모두 보입니다.
-         썰매 뒷부분과 엠블럼 왼쪽 날개 사이 약 48px 여백. 표준 투명도 .30
+         썰매 뒷부분과 엠블럼 왼쪽 날개 사이 약 48px 여백. 표준 투명도 .55
    태블릿·모바일(1단 레이아웃): 썰매 오른쪽 끝이 '스마트 스코어링 체험' 버튼의 오른쪽 위 테두리에
-       걸치도록 배치(히어로 상단 기준 top 고정, 폭 구간별로 값 보정). 투명도 .25 */
+       걸치도록 배치(히어로 상단 기준 top 고정, 폭 구간별로 값 보정). 투명도 .48 */
 .xmas-tree{display:none}
 html.xmas .hero .xmas-tree{
   display:block;position:absolute;pointer-events:none;z-index:0;
   left:max(12px,calc(50% - 700px));top:186px;right:auto;bottom:auto;transform:none;
   width:min(770px,53.5vw);height:auto;aspect-ratio:1396/697;
-  opacity:.30;
-  filter:drop-shadow(0 0 12px rgba(240,214,160,.20));
+  opacity:.55;
+  filter:drop-shadow(0 0 12px rgba(245,222,168,.38));
 }
 html.xmas .hero .xmas-tree img{display:block;width:100%;height:100%;object-fit:contain}
 @media (max-width:1180px){
@@ -3588,8 +3588,8 @@ html.xmas .hero .xmas-tree img{display:block;width:100%;height:100%;object-fit:c
 @media (max-width:1080px){
   html.xmas .hero .xmas-tree{
     left:0;top:200px;bottom:auto;right:auto;transform:none;
-    width:min(100vw,560px);height:auto;aspect-ratio:1396/697;opacity:.25;
-    filter:drop-shadow(0 0 10px rgba(240,214,160,.16));
+    width:min(100vw,560px);height:auto;aspect-ratio:1396/697;opacity:.48;
+    filter:drop-shadow(0 0 10px rgba(245,222,168,.34));
   }
 }
 /* 📱 휴대폰·좁은 1단(≤760px) — 산타 썰매 오른쪽 끝(러너 끝)이 '스마트 스코어링 체험' 버튼의
