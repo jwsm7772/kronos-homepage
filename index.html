@@ -3454,6 +3454,9 @@ body.lb-lock{overflow:hidden}
 /* 카드가 떠 있는 동안 겹치지 않게 */
 .saga{transition:bottom .32s ease}
 body.appx-on .toast{bottom:154px}
+/* 설치 카드가 떠 있는 동안 BGM 유도 말풍선은 숨깁니다 — 카드가 올라오면 말풍선이
+   '스마트 스코어링 체험' 버튼 위를 덮어 첫 화면 CTA를 가렸기 때문입니다(2026-12-02). */
+body.appx-on .saga__bubble{display:none !important}
 @media (max-width:1000px){ body.appx-on .saga{bottom:164px} }
 @media (max-width:620px){
   .appx{width:calc(100vw - 20px);bottom:calc(10px + env(safe-area-inset-bottom))}
