@@ -17703,7 +17703,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       p_title: title, p_content: body,
       p_member_phone: s ? digits(s.phone || s.id || '') : null,
       p_pw_hash: s ? String(s.hash || '') : null,
-      p_privacy_agreed: true
+      p_privacy_agreed: !!(pv && pv.checked)
     }).then(function(r){
       var d = (r && r.data) || {};
       if (r && r.ok && d.ok){
@@ -18265,7 +18265,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       gender: gender, birth: birth, email: email,
       club: club, region: region, tier: level,
       agree_marketing: marketing,
-      privacy_agreed: true, terms_agreed: true,
+      privacy_agreed: !!($('#suAgreePrivacy') && $('#suAgreePrivacy').checked),
+      terms_agreed: !!($('#suAgreeTos') && $('#suAgreeTos').checked),
       privacy_version: '2026-12-02'
     };
     window.KronosDB.signup(payload).then(function(res){
@@ -18638,6 +18639,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     timer = setTimeout(function(){ finish(false); }, 7000);
     var s = document.createElement('script');
     s.src = src; s.async = true; s.charset = 'utf-8';
+    s.referrerPolicy = 'no-referrer';   /* 외부 CDN 에 접속 경로를 넘기지 않습니다 */
     s.onload = function(){ finish(true); };
     s.onerror = function(){ finish(false); };
     document.head.appendChild(s);
@@ -20311,7 +20313,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       p_division: division, p_category: category, p_memo: memo,
       p_depositor_name: depositor, p_entry_fee: fee,
       p_tournament_date: tourDateIso(tour), p_refund_agreed: true,
-      p_play_date: day.play_date, p_privacy_agreed: true, p_roster_agreed: true
+      p_play_date: day.play_date,
+      p_privacy_agreed: !!(pvEl && pvEl.checked), p_roster_agreed: !!(rsEl && rsEl.checked)
     };
     /* 일차 SQL(add_tournament_capacity.sql) 설치 전 DB — 참가 일차만 빼고 한 번 더 */
     var bodyNoDay = {
@@ -20319,7 +20322,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       p_division: division, p_category: category, p_memo: memo,
       p_depositor_name: depositor, p_entry_fee: fee,
       p_tournament_date: tourDateIso(tour), p_refund_agreed: true,
-      p_privacy_agreed: true, p_roster_agreed: true
+      p_privacy_agreed: !!(pvEl && pvEl.checked), p_roster_agreed: !!(rsEl && rsEl.checked)
     };
     /* 입금 SQL(add_tournament_payment.sql) 설치 전 DB — 입금 정보 없이 한 번 더 */
     var bodyLegacy = {
