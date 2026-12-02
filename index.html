@@ -1182,8 +1182,12 @@ section{position:relative}
 @media (max-width:760px){
   .wrap{padding:0 20px}
   .sec{padding:86px 0}
-  .hero{padding:76px 0 64px}
-  .hero h1{font-size:clamp(2rem,8.4vw,2.6rem)}
+  .hero{padding:28px 0 56px}
+  .hero__eyebrow{padding:6px 14px}
+  .hero h1{font-size:clamp(2rem,8.4vw,2.6rem);margin-top:18px}
+  .hero h1 .wordmark{margin-top:10px}
+  .hero__lede{margin-top:16px}
+  .hero__cta{margin-top:22px}
   .hero__cta .btn{flex:1;min-width:0;padding:0 18px;font-size:13.5px;font-size:calc(13.5px * var(--fs-scale, 1))}
   .hero__meta{gap:12px;margin-top:34px;padding-top:22px}
   .heroemblem{max-width:330px}
@@ -3503,15 +3507,15 @@ body.appx-on .toast{bottom:154px}
   .quick{width:100%;margin-top:16px;gap:2px}
 }
 @media (max-width:760px){
-  .finder{padding:calc(78px + 10px) 0 22px}
+  .finder{padding:calc(78px + 8px) 0 14px}
   .finder__head h2{font-size:1.1rem}
-  .quick{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:2px}
-  .quick__item{gap:7px;padding:7px 2px 5px}
-  .quick__ico{width:58px;height:58px;font-size:23px;font-size:calc(23px * var(--fs-scale, 1))}
+  .quick{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;gap:2px}
+  .quick__item{gap:5px;padding:4px 2px 3px}
+  .quick__ico{width:54px;height:54px;font-size:21px;font-size:calc(21px * var(--fs-scale, 1))}
   .quick__item b{font-size:12px;font-size:calc(12px * var(--fs-scale, 1))}
 }
 @media (max-width:400px){
-  .quick__ico{width:54px;height:54px;font-size:22px;font-size:calc(22px * var(--fs-scale, 1))}
+  .quick__ico{width:48px;height:48px;font-size:20px;font-size:calc(20px * var(--fs-scale, 1))}
   .quick__item b{font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1))}
 }
 
@@ -3600,16 +3604,18 @@ html.xmas .hero .xmas-tree img{display:block;width:100%;height:100%;object-fit:c
 /* 📱 휴대폰·좁은 1단(≤760px) — 산타 썰매 오른쪽 끝(러너 끝)이 '스마트 스코어링 체험' 버튼의
    오른쪽 위 모서리 테두리 위에 살짝 걸치도록 히어로 상단 기준 top 으로 올립니다.
    390×844 실측: 버튼 윗변 433.9 → 썰매 끝 435.0 (테두리에 걸침).
+   2026-12-02 2차: 첫 화면에 버튼 2개까지 올리려고 히어로 상단 76→28px·배지/제목/부제/버튼 여백을
+   함께 당겼습니다. 버튼(히어로 기준)이 88px 올라온 만큼 워터마크 top 도 똑같이 88px 당겼습니다.
    이미지 폭이 100vw(≤560) / 560px 상한(561~760)으로 달라져
    썰매 끝의 세로 오프셋이 변하므로 폭 구간마다 top 을 보정합니다. */
 @media (max-width:760px){
-  html.xmas .hero .xmas-tree{top:145px}
+  html.xmas .hero .xmas-tree{top:57px}
 }
 @media (max-width:560px){
-  html.xmas .hero .xmas-tree{top:161px}
+  html.xmas .hero .xmas-tree{top:73px}
 }
 @media (max-width:480px){
-  html.xmas .hero .xmas-tree{top:201px}
+  html.xmas .hero .xmas-tree{top:113px}
 }
 @media (max-width:760px){
   html.xmas .xmas-badge{font-size:9.4px;font-size:calc(9.4px * var(--fs-scale, 1));letter-spacing:.1em;gap:7px;padding:6px 12px 6px 10px;margin-bottom:12px}
