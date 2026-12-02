@@ -3598,6 +3598,48 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
 }
 #admSeason[aria-pressed="true"]{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05;border-color:#DFC79A}
 #admSeason[aria-pressed="true"] .adm-switch{background:rgba(0,0,0,.2);color:#231a05}
+
+/* ============================ 개인정보 · 계정 관리 (2026-12-02 보안 패치) ============================ */
+.pmodal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,32,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pmodal.on{display:flex}
+.pmodal__panel{width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;background:#fff;color:#1B2739;border-radius:18px;box-shadow:0 30px 80px rgba(6,14,28,.42);overflow:hidden}
+.pmodal__panel--sm{max-width:460px}
+.pmodal__hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #E6EAF1;background:var(--navy-deep,#0E1B2E);color:#fff}
+.pmodal__hd b{font-size:15.5px;letter-spacing:.01em}
+.pmodal__x{border:0;background:rgba(255,255,255,.12);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.pmodal__bd{padding:22px;overflow:auto;font-size:13.5px;line-height:1.85;color:#33405A}
+.pmodal__bd h4{margin:22px 0 8px;font-size:13.5px;color:#0E1B2E;letter-spacing:.02em}
+.pmodal__bd h4:first-child{margin-top:0}
+.pmodal__bd p{margin:0 0 10px}
+.pmodal__bd ul{margin:0 0 12px;padding-left:19px}
+.pmodal__bd li{margin:0 0 5px}
+.pmodal__bd table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.7px}
+.pmodal__bd th,.pmodal__bd td{border:1px solid #E1E6EF;padding:8px 10px;text-align:left;vertical-align:top}
+.pmodal__bd th{background:#F4F6FA;color:#0E1B2E;font-weight:700;white-space:nowrap}
+.pmodal__bd .pm-note{margin-top:16px;padding:12px 14px;border-radius:10px;background:#F6F8FC;color:#4A5A75;font-size:12.4px}
+.pmodal__ft{padding:14px 22px;border-top:1px solid #E6EAF1;display:flex;justify-content:flex-end;gap:10px;background:#FBFCFE}
+.pmodal__ok{border:0;border-radius:10px;padding:11px 22px;background:var(--navy-deep,#0E1B2E);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.pmodal__ok:disabled{opacity:.6;cursor:default}
+.pmodal label.mp-field{display:block;margin:0 0 12px}
+.pmodal label.mp-field span{display:block;font-size:12px;font-weight:700;color:#4A5A75;margin-bottom:6px}
+.pmodal label.mp-field input{width:100%;border:1px solid #D7DEE9;border-radius:10px;padding:11px 12px;font-size:14px}
+
+.mpacct{display:flex;gap:10px;flex-wrap:wrap;padding:14px 4px 4px}
+.mpacct__btn{border:1px solid #D7DEE9;background:#fff;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;color:#1B2739;cursor:pointer}
+.mpacct__btn:hover{border-color:#0E1B2E}
+.mpacct__btn--danger{color:#B3261E;border-color:#F0D2D0}
+.mpacct__form,.mpacct__danger{margin-top:12px;padding:16px;border:1px solid #E6EAF1;border-radius:12px;background:#FBFCFE}
+.mpacct__danger p{margin:0 0 12px;font-size:12.6px;line-height:1.8;color:#4A5A75}
+.mpacct label.ck{display:flex;align-items:flex-start;gap:8px;margin:4px 0 12px;font-size:12.6px;line-height:1.7;color:#33405A}
+.mp-save--danger{background:#B3261E !important;border-color:#B3261E !important;color:#fff !important}
+
+.entry-privacy{margin:12px 0 0;padding:12px 14px;border:1px solid #E6EAF1;border-radius:11px;background:#FBFCFE}
+.entry-privacy .entry-agree{display:flex;align-items:flex-start;gap:9px;margin:6px 0;font-size:12.4px;line-height:1.75;color:#33405A}
+.entry-privacy .terms__view{margin-left:4px}
+.ck--privacy{display:flex;align-items:flex-start;gap:8px;margin:10px 0 4px;font-size:12.4px;line-height:1.7;color:#33405A}
+.footer__policy{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.footer__policy:hover{color:var(--gold,#C9A227)}
+
 </style>
 <!-- ============================ 구조화 데이터 (GEO · Schema.org JSON-LD) ============================ -->
 <script type="application/ld+json">
@@ -4844,6 +4886,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
           <div class="field"><label for="cTitle">제목 <em class="opt">선택</em></label><input id="cTitle" type="text" maxlength="200" placeholder="한 줄로 요약해 주세요" /></div>
           <div class="field"><label for="cBody">문의 내용</label><textarea id="cBody" maxlength="4000" placeholder="문의 내용을 적어 주세요" required></textarea></div>
           <p class="contact-mem" id="cMemberNote">로그인 회원으로 접수됩니다 — 답변은 <b>마이페이지 · 내 문의 내역</b>에서 바로 확인하실 수 있습니다.</p>
+          <label class="ck ck--privacy"><input type="checkbox" id="cPrivacy" /><span class="ck__box"></span><span>[필수] 문의 응대를 위한 개인정보(이름·연락처·이메일) 수집·이용에 동의합니다 <button type="button" class="terms__view" data-privacy-open>전문 보기</button></span></label>
           <p class="c-err" id="cErr" role="alert"></p>
           <button class="btn btn--dark" type="submit" id="cSubmit">문의 접수하기</button>
         </form>
@@ -4863,6 +4906,131 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
     <button type="button" class="btn btn--gold app-invite__btn" data-app-install><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.2" width="11" height="19.6" rx="2.6"/><path d="M12 6.3v6.2"/><path d="M9.4 10 12 12.6 14.6 10"/><path d="M10.4 18.7h3.2"/></svg> 앱처럼 바탕화면에 추가</button>
   </div>
 </section>
+
+<!-- ============================ 개인정보처리방침 (전문 모달) ============================ -->
+<div class="pmodal" id="privacyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacyModalTitle">
+  <div class="pmodal__panel">
+    <div class="pmodal__hd">
+      <b id="privacyModalTitle">크로노스 개인정보처리방침</b>
+      <button type="button" class="pmodal__x" data-privacy-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pmodal__bd">
+      <p><b>크로노스(KRONOS)</b>(이하 "회사")는 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
+      <p class="pm-note">시행일 2026년 12월 2일 · 버전 v1.0</p>
+
+      <h4>1. 수집하는 개인정보 항목 및 수집 방법</h4>
+      <table>
+        <tr><th>구분</th><th>필수 항목</th><th>선택 항목</th></tr>
+        <tr><td>회원가입</td><td>이름, 휴대폰 번호, 비밀번호, 주소(기본·상세), 성별, 생년월일</td><td>이메일, 소속 클럽·협회, 거주 지역, 보유 등급, 프로필 사진, 소식 알림 수신 여부</td></tr>
+        <tr><td>전국대회 접수</td><td>이름, 휴대폰 번호, 참가 부문·종목, 입금자명</td><td>메모(요청 사항)</td></tr>
+        <tr><td>고객 문의</td><td>이름, 연락처, 문의 내용</td><td>이메일, 제목</td></tr>
+        <tr><td>대회 운영(현장)</td><td>조 편성 결과(이름·소속), 홀별 타수·순위</td><td>—</td></tr>
+      </table>
+      <p>수집 방법: 홈페이지 회원가입·대회 접수·문의하기 화면, 현장 스코어카드 입력, 전화·문자 상담.</p>
+
+      <h4>2. 개인정보의 처리 목적</h4>
+      <ul>
+        <li>회원 식별·본인 확인 및 로그인 유지</li>
+        <li>전국대회 접수·조 편성·스코어 입력·순위 산출 및 시상</li>
+        <li>상품 주문·배송, 대회·제품 관련 안내 및 고객 문의 응대</li>
+        <li>명예의 전당·기록관 서비스 제공(공개에 동의한 기록만 게시)</li>
+        <li>부정 이용 방지, 서비스 개선을 위한 통계(개인을 식별하지 않는 형태)</li>
+      </ul>
+
+      <h4>3. 개인정보의 보유 및 이용 기간</h4>
+      <p>회원 정보는 <b>회원 탈퇴 시까지</b> 보유·이용합니다. 탈퇴하면 지체 없이 파기하며, 대회 접수·기록은 순위 확인을 위해 <b>점수만</b> 남기고 이름·소속·연락처는 삭제하거나 비식별화합니다.</p>
+      <p>다만 다음 정보는 관련 법령에 따라 아래 기간 동안 보관합니다.</p>
+      <ul>
+        <li>계약 또는 청약철회 등에 관한 기록: 5년 (전자상거래법)</li>
+        <li>대금 결제 및 재화 등의 공급에 관한 기록: 5년 (전자상거래법)</li>
+        <li>소비자의 불만 또는 분쟁처리에 관한 기록: 3년 (전자상거래법)</li>
+        <li>웹사이트 방문 기록(접속 기록): 3개월 (통신비밀보호법)</li>
+      </ul>
+
+      <h4>4. 개인정보의 파기 절차 및 방법</h4>
+      <ul>
+        <li>파기 사유가 발생하면(탈퇴·보유기간 경과) 지체 없이 파기합니다.</li>
+        <li>전자적 파일: 복구할 수 없는 방법으로 삭제하고, 회원 계정은 이름·연락처·주소·생년월일 등을 비식별화합니다.</li>
+        <li>종이 문서: 분쇄하거나 소각합니다.</li>
+      </ul>
+      <p>회원은 마이페이지의 <b>[회원 탈퇴]</b>에서 직접 탈퇴(파기)할 수 있습니다.</p>
+
+      <h4>5. 개인정보 처리의 위탁 및 국외 이전</h4>
+      <p>회사는 원활한 서비스 제공을 위해 아래와 같이 개인정보 처리를 위탁하고 있으며, 위탁 계약 시 개인정보 보호 관련 법규 준수를 명시하고 관리·감독합니다.</p>
+      <table>
+        <tr><th>수탁자</th><th>위탁 업무</th><th>이전되는 정보</th><th>이전 국가·시기·방법</th></tr>
+        <tr>
+          <td>Supabase, Inc.<br />(데이터베이스·인증)</td>
+          <td>회원 정보·대회 접수·문의·기록의 저장 및 처리</td>
+          <td>이름, 휴대폰 번호, 주소, 생년월일, 이메일, 대회 접수 정보, 문의 내용</td>
+          <td>미국 등 클라우드 데이터센터 · 서비스 이용 시점에 암호화된 HTTPS 통신으로 전송·보관</td>
+        </tr>
+        <tr>
+          <td>GitHub, Inc.<br />(홈페이지 호스팅)</td>
+          <td>홈페이지 정적 파일 제공</td>
+          <td>방문 기록(IP·접속 시각 등 서버 로그)</td>
+          <td>미국 · 페이지 접속 시점</td>
+        </tr>
+      </table>
+      <p>국외 이전을 원하지 않는 경우 회원가입·서비스 이용을 중단할 수 있으며, 이 경우 회원 서비스(로그인·대회 접수)는 이용할 수 없습니다.</p>
+
+      <h4>6. 정보주체의 권리·의무 및 행사 방법</h4>
+      <ul>
+        <li>회원은 언제든지 자신의 개인정보를 조회·수정할 수 있습니다(마이페이지 → 회원정보 수정).</li>
+        <li>개인정보의 처리 정지·삭제(탈퇴)를 요구할 수 있습니다(마이페이지 → 회원 탈퇴, 또는 아래 보호책임자에게 요청).</li>
+        <li>비밀번호를 잊은 경우 로그인 화면의 <b>[비밀번호 찾기]</b>로 초기화를 요청할 수 있습니다.</li>
+        <li>권리 행사는 서면·전자우편·전화로 할 수 있으며, 회사는 지체 없이 조치합니다.</li>
+      </ul>
+
+      <h4>7. 개인정보의 안전성 확보 조치</h4>
+      <ul>
+        <li>비밀번호는 복원할 수 없는 <b>단방향 암호화(bcrypt)</b>로 저장하며, 원문을 보관하지 않습니다.</li>
+        <li>로그인 세션은 서버가 발급하는 만료 토큰(14일)으로 관리하고, 로그아웃 시 즉시 폐기합니다.</li>
+        <li>로그인 5회 연속 실패 시 15분간 잠금, 관리자 개인정보 조회·다운로드 기록 보관.</li>
+        <li>개인정보가 담긴 데이터베이스는 외부에서 직접 접근할 수 없고, 권한을 확인하는 서버 함수로만 처리합니다.</li>
+      </ul>
+
+      <h4>8. 개인정보 보호책임자 및 고충처리</h4>
+      <p>
+        개인정보 보호책임자: <b>이승민</b> (크로노스 대표)<br />
+        연락처: 010-3803-1110 · 이메일: 위 홈페이지 [고객지원 · 문의]를 이용해 주세요.<br />
+        정보주체는 개인정보 보호 관련 문의·불만·피해 구제를 위 연락처로 요청할 수 있으며, 회사는 신속히 답변합니다.
+      </p>
+      <p>개인정보 침해에 대한 신고·상담이 필요하시면 개인정보침해신고센터(국번없이 118, privacy.kisa.or.kr), 개인정보 분쟁조정위원회(1833-6972, www.kopico.go.kr)에 문의하실 수 있습니다.</p>
+
+      <h4>9. 고지의 의무</h4>
+      <p>이 방침의 내용이 추가·삭제·수정될 경우 시행 7일 전부터 홈페이지를 통해 고지합니다. 다만 회원의 권리에 중요한 변경이 있으면 최소 30일 전에 고지합니다.</p>
+      <p class="pm-note">공고일 2026년 12월 2일 · 시행일 2026년 12월 2일</p>
+    </div>
+    <div class="pmodal__ft">
+      <button type="button" class="pmodal__ok" data-privacy-close>확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 비밀번호 찾기 (관리자 초기화 요청) ============================ -->
+<div class="pmodal" id="findPwModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="findPwTitle">
+  <div class="pmodal__panel pmodal__panel--sm">
+    <div class="pmodal__hd">
+      <b id="findPwTitle">비밀번호 찾기</b>
+      <button type="button" class="pmodal__x" data-findpw-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pmodal__bd">
+      <p>가입하신 <b>휴대폰 번호 또는 이메일</b>을 넣어 주세요. 본인 확인 후 운영팀이 <b>임시 비밀번호</b>를 등록된 연락처로 안내드립니다.</p>
+      <label class="mp-field"><span>휴대폰 번호 또는 이메일</span>
+        <input id="fpId" type="text" autocomplete="username" placeholder="010-0000-0000 또는 kronos@example.com" />
+      </label>
+      <label class="mp-field"><span>이름 (확인용 · 선택)</span>
+        <input id="fpName" type="text" autocomplete="name" placeholder="홍길동" />
+      </label>
+      <p class="err" id="fpErr"></p>
+      <p class="pm-note">보안을 위해 가입 여부와 관계없이 같은 안내가 표시됩니다.</p>
+    </div>
+    <div class="pmodal__ft">
+      <button type="button" class="pmodal__ok" id="fpSend">초기화 요청</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============================ FOOTER ============================ -->
 <footer class="footer">
@@ -4900,6 +5068,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
     <div class="footer__bottom">
       <span>© 2026 KRONOS. All rights reserved.</span>
       <span style="display:inline-flex;align-items:center;gap:14px">
+        <button type="button" class="footer__policy" data-privacy-open>개인정보처리방침</button>
         <span class="draft">Homepage Draft v1 · 1차 시안</span>
         <button type="button" class="adm-link" id="adminOpen">관리자</button>
       </span>
@@ -5154,7 +5323,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
               <p><b>제1조 (목적)</b> 본 약관은 크로노스(KRONOS)가 운영하는 공식 홈페이지와 회원 서비스의 이용 조건·절차를 정합니다.</p>
               <p><b>제2조 (회원의 의무)</b> 회원은 본인의 정확한 정보를 입력하고, 계정 정보를 제3자에게 제공해서는 안 됩니다.</p>
               <p><b>제3조 (서비스의 제공)</b> 제품 구매, 대회 접수, 회원 소식 등 서비스는 정식 오픈 시 안내되는 범위에서 제공됩니다.</p>
-              <p><b>제4조 (준수)</b> 본 시안은 홈페이지 제작 단계의 예시 약관이며, 정식 오픈 전 법률 검토를 거쳐 확정됩니다.</p>
+              <p><b>제4조 (준수)</b> 회원은 관계 법령과 본 약관을 준수하며, 회사는 개인정보를 「개인정보처리방침」에 따라 보호합니다.</p>
             </div>
             <div class="terms__row">
               <label class="ck"><input type="checkbox" class="suAgree" id="suAgreePrivacy" /><span class="ck__box"></span><span>[필수] 개인정보 수집·이용 동의</span></label>
@@ -5165,6 +5334,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
               <p><b>이용 목적</b> 회원 식별 및 로그인, 상품 배송, 주문·대회 접수 안내, 고객 문의 응대</p>
               <p><b>보유 기간</b> 회원 탈퇴 시까지 (관련 법령에 따라 일정 기간 보관)</p>
               <p><b>동의 거부 권리</b> 필수 항목 동의를 거부할 수 있으나, 이 경우 회원가입이 제한됩니다.</p>
+              <p><b>처리 위탁·국외 이전</b> 서비스 운영을 위해 Supabase, Inc.(미국)에 저장·처리를 위탁합니다. <button type="button" class="terms__view" data-privacy-open>개인정보처리방침 전문 보기</button></p>
             </div>
             <div class="terms__row">
               <label class="ck"><input type="checkbox" class="suAgree" id="suAgreeNews" /><span class="ck__box"></span><span>[선택] 크로노스 신제품·대회 소식 알림 수신</span></label>
@@ -5282,6 +5452,38 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
         <div class="mp-entries__hd"><b>내 문의 내역</b><span id="mpInqCount">0 건</span></div>
         <div id="mpInqList"></div>
       </div>
+      <div class="mp-entries" id="mpAccount">
+        <div class="mp-entries__hd"><b>계정 관리</b><span>비밀번호 · 탈퇴</span></div>
+        <div class="mpacct">
+          <button type="button" class="mpacct__btn" id="mpPwBtn">비밀번호 변경</button>
+          <button type="button" class="mpacct__btn mpacct__btn--danger" id="mpWithdrawBtn">회원 탈퇴</button>
+          <button type="button" class="mpacct__btn" data-privacy-open>개인정보처리방침</button>
+        </div>
+        <form class="mpacct__form" id="mpPwForm" hidden novalidate>
+          <div class="mp-field"><label for="mpPwCur">현재 비밀번호</label>
+            <input id="mpPwCur" type="password" autocomplete="current-password" placeholder="현재 비밀번호" /></div>
+          <div class="mp-field"><label for="mpPwNew">새 비밀번호 (8자 이상)</label>
+            <input id="mpPwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호" /></div>
+          <div class="mp-field"><label for="mpPwNew2">새 비밀번호 확인</label>
+            <input id="mpPwNew2" type="password" autocomplete="new-password" placeholder="새 비밀번호 한 번 더" /></div>
+          <p class="err" id="mpPwErr"></p>
+          <div class="mp-edit__acts">
+            <button type="button" class="mp-save" id="mpPwSave">비밀번호 저장</button>
+            <button type="button" class="mp-cancel" id="mpPwCancel">취소</button>
+          </div>
+        </form>
+        <div class="mpacct__danger" id="mpWdBox" hidden>
+          <p><b>회원 탈퇴</b> — 탈퇴하면 이름·연락처·주소·생년월일 등 개인정보가 모두 파기됩니다. 대회 접수·기록은 순위 확인을 위해 점수만 남기고 이름·소속은 지웁니다. <b>되돌릴 수 없습니다.</b></p>
+          <div class="mp-field"><label for="mpWdPw">비밀번호 확인</label>
+            <input id="mpWdPw" type="password" autocomplete="current-password" placeholder="현재 비밀번호" /></div>
+          <label class="ck"><input type="checkbox" id="mpWdAgree" /><span class="ck__box"></span><span>위 내용을 확인했으며 탈퇴에 동의합니다</span></label>
+          <p class="err" id="mpWdErr"></p>
+          <div class="mp-edit__acts">
+            <button type="button" class="mp-save mp-save--danger" id="mpWdGo">탈퇴 처리</button>
+            <button type="button" class="mp-cancel" id="mpWdCancel">취소</button>
+          </div>
+        </div>
+      </div>
       <p class="auth-note"><b>회원 정보 저장</b>회원 정보는 크로노스 회원 서버(Supabase)에 안전하게 저장됩니다.</p>
       <div style="margin-top:14px"><button class="auth-submit" type="button" data-authclose="1">쇼핑 계속하기</button></div>
       <button class="auth-logout" type="button" data-mem="logout">로그아웃</button>
@@ -5380,6 +5582,16 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
         <span><b>[필수]</b> 위 대회 참가비 환불 규정을 확인하였으며 이에 동의합니다.</span>
       </label>
     </div>
+    <div class="entry-privacy" id="entryPrivacy">
+      <label class="entry-agree" for="entryPrivacyAgree">
+        <input type="checkbox" id="entryPrivacyAgree" />
+        <span><b>[필수]</b> 대회 접수를 위한 개인정보(이름·휴대폰 번호·소속·참가 정보) 수집·이용에 동의합니다. <button type="button" class="terms__view" data-privacy-open>전문 보기</button></span>
+      </label>
+      <label class="entry-agree" for="entryRosterAgree">
+        <input type="checkbox" id="entryRosterAgree" />
+        <span><b>[필수]</b> 대회 조편성표·실시간 순위표에 제 <b>이름과 소속</b>이 공개되는 것에 동의합니다.</span>
+      </label>
+    </div>
     <div class="entry-acts">
       <button class="auth-submit" type="button" id="entrySubmit">접수 완료하기</button>
       <button class="entry-cancel" type="button" id="entryCancel">닫기</button>
@@ -5473,6 +5685,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
     <button type="button" class="adm-tool" id="admGrouping" title="전국대회 무작위 조편성 · 시간 고정 · 상위 50% 선발 · 결선 교차 편성 · 크로노스+연맹 동시 공지"><span class="adm-ico" aria-hidden="true">🎲</span>조편성 관리</button>
     <button type="button" class="adm-tool" id="admInquiries" title="고객 문의 확인 · 답변 등록"><span class="adm-ico" aria-hidden="true">💬</span>문의 관리</button>
     <button type="button" class="adm-tool" id="admClub" title="클럽·월례회 스마트 조편성 이용기록 · 40명 초과 승인 코드 발급"><span class="adm-ico" aria-hidden="true">⛳</span>클럽 월례회 이용기록</button>
+    <button type="button" class="adm-tool" id="admResetPw" title="회원 비밀번호 초기화 · 초기화 요청 확인"><span class="adm-ico" aria-hidden="true">🛠</span>회원 비밀번호 초기화</button>
     <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경"><span class="adm-ico" aria-hidden="true">🔑</span>비밀번호 변경</button>
     <button type="button" class="adm-undo" id="admUndo" hidden>원래대로</button>
     <button type="button" class="adm-save" id="admSave" hidden disabled>모두 저장</button>
@@ -5959,8 +6172,8 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
   var BASE = String(CFG.url || '').replace(/\/+$/, '');
   var KEY = String(CFG.key || '');
   var CONTENT_LS = 'kronos_site_content_v1';
-  var ADMIN_HASH = 'c346abf19084434f630daae00f264ac11ad2062ec86b6d112b4994e5e4dc1484'; /* 마스터 비밀번호 해시(평문 미기재) — 대표자 마스터 */
-  var STAFF_HASH = '7448477c642e607e214fc8f12e1e68389c59f142459fea8c074b324acb553100'; /* 직원 비밀번호 해시(평문 미기재) — 직원용 실무(DB 미설치 시 대조용) */
+  /* 관리자 비밀번호 해시 상수는 소스에서 완전히 제거했습니다(2026-12-02 보안 패치).
+     관리자 판정은 DB(kronos_admin_check)에서만 하며, 오프라인 폴백은 없습니다. */
   var TIMEOUT = 9000;
 
   var state = { online: null, contentSource: 'default', lastError: '' };
@@ -6186,23 +6399,14 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
       return { ok: false, error: 'SERVER', status: r.status };
     });
   }
-  function login(id, hash){
-    return rpc('kronos_member_login', { p_id: String(id || ''), p_hash: String(hash || '') }).then(function(r){
-      if (r.ok && r.data && r.data.ok) return { ok: true, member: mapMember(r.data.member), source: 'db' };
-      if (r.ok && r.data && r.data.ok === false) return { ok: false, error: r.data.error || 'NOT_FOUND' };
-      if (r.status === 404 || r.status === 400){
-        var key = String(id || '').trim();
-        var qs = key.indexOf('@') > -1
-          ? 'email=ilike.' + encodeURIComponent(key)
-          : 'phone=eq.' + encodeURIComponent(digits(key));
-        return request('/rest/v1/kronos_members?select=*&' + qs + '&password_hash=eq.' + encodeURIComponent(hash) + '&limit=1').then(function(r2){
-          if (r2.ok && Array.isArray(r2.data) && r2.data.length) return { ok: true, member: mapMember(r2.data[0]), source: 'db' };
-          if (r2.ok) return { ok: false, error: 'NOT_FOUND' };
-          if (r2.status === 0) return { ok: false, offline: true };
-          return { ok: false, error: 'SERVER', status: r2.status };
-        });
-      }
-      if (r.offline) return { ok: false, offline: true };
+  function login(id, secret){
+    /* secret = 평문 비밀번호 (HTTPS). 해시는 서버(DB, bcrypt)에서만 만듭니다.
+       성공하면 서버 세션 토큰(kms_…)을 함께 받습니다 — 이 토큰만 브라우저에 둡니다. */
+    return rpc('kronos_member_login', { p_id: String(id || ''), p_hash: String(secret || '') }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok) return { ok: true, member: mapMember(d.member), token: String(d.token || ''), expiresAt: d.expires_at || '', source: 'db' };
+      if (r.ok && d.ok === false) return { ok: false, error: d.error || 'NOT_FOUND', retryAfter: d.retry_after || 0, remaining: d.remaining };
+      if (r.offline) return { ok: false, offline: true, error: 'OFFLINE' };
       return { ok: false, error: 'SERVER', status: r.status };
     });
   }
@@ -6306,16 +6510,18 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
   /* ---------------- 관리자 ---------------- */
   /* 관리자 확인 — DB 가 역할(add_admin_roles.sql)을 돌려주면 그대로 쓰고,
      아직 설치 전이거나 오프라인이면 기본 해시와 대조해 역할을 정합니다. */
-  function adminCheck(hash){
-    var h = String(hash || '');
+  function adminCheck(secret){
+    var h = String(secret || '');
     return rpc('kronos_admin_check', { p_hash: h }).then(function(r){
-      if (r.ok && r.data && typeof r.data.ok === 'boolean') {
-        var role = (r.data.role === 'staff' || r.data.role === 'master') ? r.data.role
-                 : (r.data.ok ? 'master' : '');
-        return { ok: !!r.data.ok, role: r.data.ok ? role : '', source: 'db' };
+      var d = r.data || {};
+      if (r.ok && typeof d.ok === 'boolean') {
+        var role = (d.role === 'staff' || d.role === 'master') ? d.role
+                 : (d.ok ? 'master' : '');
+        return { ok: !!d.ok, role: d.ok ? role : '', source: 'db',
+                 error: d.error || '', retryAfter: d.retry_after || 0, remaining: d.remaining };
       }
-      var localRole = h === ADMIN_HASH ? 'master' : (h === STAFF_HASH ? 'staff' : '');
-      return { ok: !!localRole, role: localRole, source: 'local' };
+      /* 서버 판정만 사용합니다 — 오프라인 폴백(기본 해시 대조)은 제거했습니다. */
+      return { ok: false, role: '', source: 'db', offline: !!r.offline, error: r.offline ? 'OFFLINE' : 'SERVER' };
     });
   }
   function saveContent(hash, items){
@@ -6674,21 +6880,30 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     var pw = pwEl ? pwEl.value : '';
     if (!pw){ adminErr('대표자 마스터 또는 직원용 비밀번호를 입력해 주세요'); return; }
     if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
-    hashPassword(pw).then(function(h){
-      return adminCheck(h).then(function(r){ return { h: h, r: r }; });
-    }).then(function(x){
+    /* 비밀번호는 브라우저에서 해시하지 않고 HTTPS 로 그대로 보냅니다.
+       해시는 서버(DB, bcrypt)에서만 만들어 저장합니다. */
+    adminCheck(pw).then(function(r){
       if (btn){ btn.disabled = false; btn.textContent = '관리자 모드 시작'; }
-      if (!x.r.ok){
-        adminErr(x.h === STAFF_HASH
-          ? '직원용 비밀번호가 아닙니다. DB에 권한 분리(add_admin_roles.sql)를 아직 실행하지 않았다면 먼저 실행해 주세요'
-          : '비밀번호가 올바르지 않습니다 — 대표자 마스터 또는 직원용 비밀번호를 입력해 주세요');
+      if (!r.ok){
+        if (r.error === 'LOCKED'){
+          adminErr('로그인 시도가 여러 번 실패해 잠겼습니다 — ' + Math.ceil((r.retryAfter || 900) / 60) + '분 뒤 다시 시도해 주세요');
+        } else if (r.offline){
+          adminErr('지금은 서버에 연결할 수 없습니다 — 관리자 모드는 서버 확인이 필요합니다');
+        } else if (typeof r.remaining === 'number' && r.remaining <= 3){
+          adminErr('비밀번호가 올바르지 않습니다 — ' + r.remaining + '회 더 틀리면 15분 동안 잠깁니다');
+        } else {
+          adminErr('비밀번호가 올바르지 않습니다 — 대표자 마스터 또는 직원용 비밀번호를 입력해 주세요');
+        }
         return;
       }
-      adminHash = x.h;
-      adminSource = x.r.source;
-      adminRole = x.r.role === 'staff' ? 'staff' : 'master';
+      adminHash = pw;
+      adminSource = r.source;
+      adminRole = r.role === 'staff' ? 'staff' : 'master';
       if (pwEl) pwEl.value = '';
       enterAdmin();
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = '관리자 모드 시작'; }
+      adminErr('관리자 모드를 열지 못했습니다 — 잠시 후 다시 시도해 주세요');
     });
   }
 
@@ -8093,7 +8308,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     var n2 = n2El ? n2El.value : '';
     admPwErr('');
     if (target === 'master' && !cur){ admPwErr('현재 마스터 비밀번호를 입력해 주세요'); if (curEl) curEl.focus(); return; }
-    if (n1.length < 6){ admPwErr('새 비밀번호를 6자 이상으로 입력해 주세요'); if (n1El) n1El.focus(); return; }
+    if (n1.length < 8){ admPwErr('새 비밀번호를 8자 이상으로 입력해 주세요'); if (n1El) n1El.focus(); return; }
     if (n1 !== n2){ admPwErr('새 비밀번호가 일치하지 않습니다'); if (n2El) n2El.focus(); return; }
     if (target === 'master' && n1 === cur){ admPwErr('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); if (n1El) n1El.focus(); return; }
 
@@ -8102,18 +8317,17 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     if (btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
     var done = function(){ if (btn){ btn.disabled = false; btn.textContent = btnText; } };
 
-    Promise.all([hashPassword(target === 'master' ? cur : ''), hashPassword(n1)]).then(function(hs){
-      return rpc('kronos_admin_change_password', {
-        p_actor_hash: adminHash,
-        p_target: target,
-        p_old_hash: target === 'master' ? hs[0] : '',
-        p_new_hash: hs[1]
-      }).then(function(r){ return { r: r, h: hs[1] }; });
-    }).then(function(x){
+    /* 비밀번호는 해시하지 않고 그대로 보냅니다(서버 bcrypt). */
+    rpc('kronos_admin_change_password', {
+      p_actor_hash: adminHash,
+      p_target: target,
+      p_old_hash: target === 'master' ? cur : '',
+      p_new_hash: n1
+    }).then(function(r){
       done();
-      var d = x.r.data || {};
-      if (x.r.ok && d.ok){
-        if (target === 'master'){ adminHash = x.h; ADMIN_HASH = x.h; }
+      var d = r.data || {};
+      if (r.ok && d.ok){
+        if (target === 'master'){ adminHash = n1; }
         closePwModal();
         toast(target === 'master' ? '대표자 마스터 비밀번호를 변경했습니다' : '직원용 실무 비밀번호를 바꿨습니다',
               target === 'master' ? '다음부터 새 비밀번호로 관리자 모드에 들어오세요'
@@ -8122,15 +8336,18 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
       }
       if (d.error === 'FORBIDDEN'){ admPwErr('대표자 마스터만 비밀번호를 바꿀 수 있습니다'); return; }
       if (d.error === 'BAD_PASSWORD'){ admPwErr('현재 마스터 비밀번호가 올바르지 않습니다'); return; }
+      if (d.error === 'TOO_SHORT'){ admPwErr('새 비밀번호를 8자 이상으로 입력해 주세요'); return; }
+      if (d.error === 'PHONE'){ admPwErr('휴대폰 번호만으로 된 비밀번호는 쓸 수 없습니다'); return; }
+      if (d.error === 'RESERVED'){ admPwErr('사용할 수 없는 비밀번호 형식입니다'); return; }
       if (d.error === 'INVALID_HASH'){ admPwErr('새 비밀번호 형식이 올바르지 않습니다'); return; }
       if (d.error === 'SAME_AS_MASTER'){ admPwErr('대표자 마스터 비밀번호와 같은 값은 쓸 수 없습니다'); return; }
       if (d.error === 'SAME_AS_STAFF'){ admPwErr('직원용 비밀번호와 같은 값은 쓸 수 없습니다'); return; }
       if (d.error === 'UNCHANGED'){ admPwErr('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); return; }
-      if (x.r.status === 404 || x.r.status === 400){
+      if (r.status === 404 || r.status === 400){
         admPwErr('DB에 권한 분리 함수가 아직 없습니다 — Supabase에서 supabase/add_admin_roles.sql을 실행해 주세요');
         return;
       }
-      if (x.r.offline){ admPwErr('지금은 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요'); return; }
+      if (r.offline){ admPwErr('지금은 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요'); return; }
       admPwErr('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요');
     }).catch(function(){ done(); admPwErr('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요'); });
   }
@@ -8729,6 +8946,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
         grp.source = 'db';
         grp.loaded = true;
         if (!grp.msg) grp.msg = '';
+        scPinsSync();
         return;
       }
       grp.rows = (grpLocalRows()[tour] || []).map(grpRowIn);
@@ -8773,6 +8991,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
       if (r.ok && d.ok){
         grp.source = 'db';
         grpLocalPutRows(grp.tour, grp.rows);
+        scPinsSync();
         if (okMsg) { grp.tone = 'ok'; grp.msg = okMsg + ' · DB 저장 완료'; }
         return { ok: true, saved: d.saved };
       }
@@ -10895,13 +11114,29 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (time.length === 3) time = '0' + time;
     return tag + '-' + time + '-' + (g.course === 'CD' ? 'CD' : 'AB') + '-' + scDivLetter(g.division) + '-' + scPad2(g.group_no);
   }
-  /* 4자리 확인 코드(PIN) — SQL public.kronos_group_code_pin 과 같은 식 */
+  /* 4자리 확인 코드(PIN) — 2026-12-02 보안 패치로 **서버가 난수 발급한 PIN**만 씁니다.
+     (예전에는 조 코드에서 계산했기 때문에 코드를 아는 사람은 PIN 도 알 수 있었습니다.)
+     관리자 화면이 조편성을 열거나 저장할 때 kronos_group_pins_issue 로 받아 둡니다. */
+  var SC_PINS = {};
   function scPinOf(code){
     var c = String(code || '').toUpperCase().replace(/^\s+|\s+$/g, '');
-    if (!c) return '0000';
-    var sum = 7;
-    for (var i = 0; i < c.length; i++) sum = (sum * 131 + c.charCodeAt(i) * (i + 8)) % 1000000007;
-    return ('000' + ((sum * 37 + 1237) % 10000)).slice(-4);
+    return c ? (SC_PINS[c] || '') : '';
+  }
+  function scPinsSync(){
+    if (!adminHash || !grp.tour) return Promise.resolve();
+    var codes = [], seen = {};
+    (grp.rows || []).forEach(function(r){
+      var c = '';
+      try { c = scCodeOf(r, r.stage, r.round_no, r.day_label); } catch (e){ c = ''; }
+      if (c && !seen[c]){ seen[c] = 1; codes.push(c); }
+    });
+    if (!codes.length) return Promise.resolve();
+    return rpc('kronos_group_pins_issue', { p_password: adminHash, p_codes: codes }).then(function(r){
+      var d = r.data || {};
+      if (r.ok && d.ok && d.pins){
+        Object.keys(d.pins).forEach(function(k){ SC_PINS[String(k).toUpperCase()] = String(d.pins[k] || ''); });
+      }
+    }).catch(function(){});
   }
   function scScoreUrl(code){ return SC_BASE_URL + encodeURIComponent(code); }
   function scQr(text, px, color){ try { return window.KronosQR.svg(text, px, color || '#16243E'); } catch (e){ return ''; } }
@@ -11350,7 +11585,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var start = scStartHoleOfGroup(g);
     var CL = start <= 9 ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
     var code = scCodeOf(g, ctx.stage, ctx.round, ctx.day);
-    var pin = scPinOf(code);
+    var pin = scPinOf(code) || '····';
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
       ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · ' + scGroupTitle(g);
     var h = '<div class="sheet" style="padding:10mm 12mm 8mm">';
@@ -11414,7 +11649,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var CL = start <= 9 ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
     var CLf = scCourseLetter(g.course), CLb = (g.course === 'CD' ? 'D' : 'B');
     var code = scCodeOf(g, ctx.stage, ctx.round, ctx.day);
-    var pin = scPinOf(code);
+    var pin = scPinOf(code) || '····';
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
       ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · ' + scGroupTitle(g);
     var rowH = 12.2, headH = 6.0, parH = 4.6, sigH = 7.6;
@@ -11863,16 +12098,33 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     for (i = 0; i < 2; i++){ out += REF_ALPHA.charAt(n % 36); n = Math.floor(n / 36); }
     return out;
   }
-  /* 4자리 심판 PIN — SQL public.kronos_referee_pin 과 같은 식 (131 · 37 · 1237) */
+  /* 4자리 심판 PIN — 2026-12-02 보안 패치로 **서버가 난수 발급한 PIN**만 씁니다.
+     (예전에는 대회명에서 계산됐기 때문에 대회 이름만 알면 PIN 을 만들 수 있었습니다.)
+     [심판 링크/PIN] 화면을 열 때 kronos_referee_pins_issue 로 18홀 PIN 을 받아 둡니다. */
+  var REF_PINS = {};
+  function refPinKey(comp, day, course, hole){
+    return String(comp == null ? '' : comp).toUpperCase().replace(/^\s+|\s+$/g, '') + '|' +
+           String(day == null ? '' : day).replace(/^\s+|\s+$/g, '') + '|' +
+           String(course == null ? 'AB' : course).toUpperCase().replace(/^\s+|\s+$/g, '') + '|' +
+           Math.max(1, Math.min(18, Number(hole) || 1));
+  }
   function refPinOf(comp, day, course, hole){
-    var h = Math.max(1, Math.min(18, Number(hole) || 1));
-    var key = 'REF|' + String(comp == null ? '' : comp).toUpperCase().replace(/^\s+|\s+$/g, '') +
-              '|' + String(day == null ? '' : day).replace(/^\s+|\s+$/g, '') +
-              '|' + String(course == null ? 'AB' : course).toUpperCase().replace(/^\s+|\s+$/g, '') +
-              '|' + h;
-    var sum = 7;
-    for (var i = 0; i < key.length; i++) sum = (sum * 131 + key.charCodeAt(i) * (i + 8)) % 1000000007;
-    return ('000' + ((sum * 37 + 1237) % 10000)).slice(-4);
+    return REF_PINS[refPinKey(comp, day, course, hole)] || '';
+  }
+  function refPinSync(comp, day){
+    if (!adminHash || !comp || !day) return Promise.resolve();
+    return Promise.all(['AB', 'CD'].map(function(course){
+      return rpc('kronos_referee_pins_issue', {
+        p_password: adminHash, p_comp: comp, p_day: day, p_course: course
+      }).then(function(r){
+        var d = r.data || {};
+        if (r.ok && d.ok && d.pins){
+          Object.keys(d.pins).forEach(function(h){
+            REF_PINS[refPinKey(comp, day, course, h)] = String(d.pins[h] || '');
+          });
+        }
+      }).catch(function(){});
+    }));
   }
   function refUrlOf(comp, day, course, hole){
     return REF_BASE_URL + '&comp=' + encodeURIComponent(String(comp || '')) +
@@ -11936,6 +12188,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var m = $('#refModal');
     if (m){ m.hidden = false; m.classList.add('on'); }
     document.body.classList.add('sc-lock');
+    /* 서버에서 이 일차·구장 18홀 PIN 을 받아 다시 그립니다(계산식 없음). */
+    refPinSync(refm.key, refm.day).then(function(){ refmRender(); });
   }
   function refSheetClose(){
     var m = $('#refModal');
@@ -11953,7 +12207,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '<div class="refm-card__qr">' + scQr(one.url, 104) + '</div>' +
         '<div class="refm-card__bd">' +
           '<div class="refm-card__hole">' + courseLabel + ' 구장 · ' + one.hole + '번 홀 심판 전용</div>' +
-          '<div class="refm-card__pin">PIN <b>' + one.pin + '</b></div>' +
+          '<div class="refm-card__pin">PIN <b>' + (one.pin || '····') + '</b></div>' +
           '<p class="refm-card__url">' + aesc(one.url) + '</p>' +
           '<div class="refm-card__keys">' + aesc(refm.day) + ' · 대회키 ' + aesc(refm.key) + '</div>' +
         '</div></div>' +
@@ -11966,7 +12220,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         return '<tr><td class="h">' + x.hole + '번</td>' +
           '<td class="q">' + scQr(x.url, 40) + '</td>' +
           '<td class="u">' + aesc(x.url) + '</td>' +
-          '<td class="p">' + x.pin + '</td></tr>';
+          '<td class="p">' + (x.pin || '····') + '</td></tr>';
       }).join('') + '</tbody></table>' +
       '<p class="refm__note" style="margin-top:10px">' + aesc(courseLabel) + ' 구장 · ' + aesc(refm.day) + ' · 18홀 중 <b>1~9번 홀은 ' + (refm.course === 'CD' ? 'C' : 'A') + '코스</b>, <b>10~18번 홀은 ' + (refm.course === 'CD' ? 'D' : 'B') + '코스</b>입니다. 각 홀 심판에게 자기 홀 한 줄(PIN 포함)을 오려서 드리면 됩니다.</p>';
   }
@@ -12387,11 +12641,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (admGo) admGo.addEventListener('click', function(){
       var pw = String(($('#scEntAdmPw') || {}).value || '');
       if (!pw){ scEntryMsg('관리자 비밀번호를 입력해 주세요.', 'bad'); return; }
-      hashPassword(pw).then(function(h){
-        scEnt.passwordHash = h;
-        scEnt.pin = '';
-        scEntryLoad('', h);
-      });
+      scEnt.passwordHash = pw;
+      scEnt.pin = '';
+      scEntryLoad('', pw);
     });
     var btn = $('#scEntBtn'); if (btn) btn.addEventListener('click', function(){ scEntrySubmit('final'); });
     var sv = $('#scEntSave'); if (sv) sv.addEventListener('click', function(){ scEntrySubmit('save'); });
@@ -12769,7 +13021,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (admGo) admGo.addEventListener('click', function(){
       var pw = String(($('#refAdmPw') || {}).value || '');
       if (!pw){ refMsg('관리자 비밀번호를 입력해 주세요.', 'bad'); return; }
-      hashPassword(pw).then(function(h){ ref.passwordHash = h; ref.pin = ''; refLoad('', h); });
+      ref.passwordHash = pw; ref.pin = ''; refLoad('', pw);
     });
     var list = $('#refList');
     if (list) list.addEventListener('click', function(e){
@@ -13961,8 +14213,6 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   window.KronosDB = {
     config: { url: BASE, key: KEY },
     state: state,
-    adminHashDefault: ADMIN_HASH,
-    staffHashDefault: STAFF_HASH,
     rpc: rpc,
     hashPassword: hashPassword,
     signup: signup,
@@ -13986,6 +14236,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       contentHandlers.push(fn);
       if (contentLoaded){ try { fn(contentMap, state.contentSource); } catch (e){} }
     },
+    adminSecret: function(){ return adminHash; },
     isAdmin: function(){ return adminOn; },
     isEditing: function(){ return adminOn && editOn; },
     adminRole: function(){ return adminRole; },
@@ -14092,13 +14343,26 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (phone.length < 10 || hash.length < 8) return null;
     return { phone: phone, hash: hash, name: name };
   }
-  /* 모임코드 + 조 → 4자리 PIN (SQL public.kronos_club_group_pin 과 같은 식) */
+  /* 모임코드 + 조 → 4자리 PIN — 2026-12-02 보안 패치로 **서버가 난수 발급한 값**만 씁니다.
+     (예전에는 모임코드에서 계산돼 코드만 알면 PIN 을 만들 수 있었습니다.)
+     서버가 모임 저장·불러오기 응답에 실어 보내 주면 여기에 담아 두고 인쇄에 씁니다. */
+  var CLUB_PINS = {};
+  function clubPinCacheKey(meetCode, group){
+    return String(meetCode == null ? '' : meetCode).toUpperCase().replace(/^\s+|\s+$/g, '') +
+           '|' + Math.max(1, Number(group) || 1);
+  }
   function clubPinOf(meetCode, group){
-    var key = 'CLUB|' + String(meetCode == null ? '' : meetCode).toUpperCase().replace(/^\s+|\s+$/g, '') +
-              '|' + Math.max(1, Number(group) || 1);
-    var sum = 7;
-    for (var i = 0; i < key.length; i++) sum = (sum * 131 + key.charCodeAt(i) * (i + 8)) % 1000000007;
-    return ('000' + ((sum * 37 + 1237) % 10000)).slice(-4);
+    if (!meetCode) return '';
+    return CLUB_PINS[clubPinCacheKey(meetCode, group)] || '';
+  }
+  function clubPinRemember(meetCode, group, pin){
+    if (!meetCode || !pin) return;
+    CLUB_PINS[clubPinCacheKey(meetCode, group)] = String(pin);
+  }
+  function clubPinRand(){
+    var a = '23456789', s = '';
+    for (var i = 0; i < 4; i++) s += a.charAt(Math.floor(Math.random() * a.length));
+    return s;
   }
   function clubCodeOf(meetCode, group){
     return String(meetCode || '') + '-' + ('0' + (Number(group) || 1)).slice(-2);
@@ -14326,11 +14590,14 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var finishLocal = function(){
       if (!club.meetCode) club.meetCode = 'KR' + clubRand4();
       club.source = 'local';
-      club.groups.forEach(function(g){ g.pin = clubPinOf(club.meetCode, g.group_no); });
+      club.groups.forEach(function(g){
+        if (!g.pin) g.pin = clubPinRand();
+        clubPinRemember(club.meetCode, g.group_no, g.pin);
+      });
       clubLocalPut({
         meetCode: club.meetCode, meetName: club.meetName, holes: club.holes, courses: club.courses,
         offset: club.offset, groups: club.groups.map(function(g){
-          return { group_no: g.group_no, players: g.players.map(function(p){
+          return { group_no: g.group_no, pin: g.pin || '', players: g.players.map(function(p){
             return { slot: p.slot, name: p.name, club: p.club, total: p.total, holes: p.holes,
                      absent: !!(p.absent), day_added: !!(p.day_added) };
           }) };
@@ -14346,7 +14613,10 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       if (r.ok && d.ok){
         club.meetCode = String(d.meet_code || '');
         club.source = 'db';
-        club.groups.forEach(function(g){ g.pin = clubPinOf(club.meetCode, g.group_no); });
+        (d.groups || []).forEach(function(x){
+          clubPinRemember(club.meetCode, Number(x.group_no) || 0, x.pin);
+        });
+        club.groups.forEach(function(g){ g.pin = clubPinOf(club.meetCode, g.group_no) || g.pin || ''; });
         clubRemember();
         return { ok: true };
       }
@@ -16610,7 +16880,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         club.groups = [];
         var map = {};
         (d.players || []).forEach(function(p){
-          if (!map[p.group_no]){ map[p.group_no] = { group_no: p.group_no, players: [], pin: p.pin }; club.groups.push(map[p.group_no]); }
+          if (!map[p.group_no]){
+            map[p.group_no] = { group_no: p.group_no, players: [], pin: p.pin };
+            clubPinRemember(d.meet.meet_code, p.group_no, p.pin);
+            club.groups.push(map[p.group_no]);
+          }
           map[p.group_no].players.push({
             slot: p.slot, name: p.name, club: p.club, total: p.total, holes: p.holes || {},
             absent: !!p.absent, day_added: !!p.day_added
@@ -16643,7 +16917,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         club.courses = local.courses.slice();
         club.offset = local.offset || 0;
         club.groups = local.groups.map(function(g){
-          return { group_no: g.group_no, pin: clubPinOf(local.meetCode, g.group_no), players: g.players.map(function(p){
+          return { group_no: g.group_no, pin: (g.pin || clubPinOf(local.meetCode, g.group_no) || clubPinRand()), players: g.players.map(function(p){
             return { slot: p.slot, name: p.name, club: p.club, total: p.total, holes: p.holes || {}, absent: !!p.absent, day_added: !!p.day_added };
           }) };
         });
@@ -17395,6 +17669,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (phone.length < 9 || phone.length > 11){ contactErr('연락처를 정확히 입력해 주세요 (010-0000-0000)'); $('#cPhone').focus(); return; }
     if (email && !isEmail(email)){ contactErr('이메일 형식을 확인해 주세요'); $('#cEmail').focus(); return; }
     if (body.length < 5){ contactErr('문의 내용을 5자 이상 적어 주세요'); $('#cBody').focus(); return; }
+    var pv = $('#cPrivacy');
+    if (!pv || !pv.checked){ contactErr('[필수] 개인정보 수집·이용에 동의해 주세요'); if (pv) pv.focus(); return; }
 
     var btn = $('#cSubmit'), label = btn ? btn.textContent : '';
     if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
@@ -17426,7 +17702,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       p_name: name, p_phone: phone, p_email: email, p_category: cat,
       p_title: title, p_content: body,
       p_member_phone: s ? digits(s.phone || s.id || '') : null,
-      p_pw_hash: s ? String(s.hash || '') : null
+      p_pw_hash: s ? String(s.hash || '') : null,
+      p_privacy_agreed: true
     }).then(function(r){
       var d = (r && r.data) || {};
       if (r && r.ok && d.ok){
@@ -17723,9 +18000,18 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (action === 'mypage'){ openAuth('mypage'); }
   }
   function logout(){
+    var who = session;
     session = null;
     writeJSON(localStorage, SESSION_KEY, null);
     writeJSON(sessionStorage, SESSION_KEY, null);
+    /* 서버 세션도 즉시 폐기합니다(토큰이 남아 있어도 다시 쓸 수 없게). */
+    try {
+      if (who && who.hash && window.KronosDB && window.KronosDB.rpc){
+        window.KronosDB.rpc('kronos_member_logout', {
+          p_phone: digits(who.phone || who.id || ''), p_hash: String(who.hash || '')
+        }).catch(function(){});
+      }
+    } catch (e){}
     renderAuthSlots();
     closeAuth();
     showToast('로그아웃되었습니다', '언제든 다시 로그인할 수 있습니다');
@@ -17882,28 +18168,30 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (btn){ btn.dataset.label = btn.textContent; btn.disabled = true; btn.textContent = '로그인 중…'; }
     var done = function(){ if (btn){ btn.disabled = false; btn.textContent = btn.dataset.label || '로그인'; } };
 
-    window.KronosDB.hashPassword(pw).then(function(hash){
-      return window.KronosDB.login(id, hash).then(function(res){ return { res: res, hash: hash }; });
-    }).then(function(x){
-      if (x.res.ok){
-        member = x.res.member;
-        writeJSON(localStorage, MEMBER_KEY, member);
-        beginSession(member, id, x.hash, remember);
+    /* 비밀번호는 해시 없이 그대로 보내고, 돌려받은 세션 토큰만 저장합니다. */
+    window.KronosDB.login(id, pw).then(function(res){
+      if (res.ok){
+        member = res.member || member;
+        if (member) writeJSON(localStorage, MEMBER_KEY, member);
+        beginSession(member, id, res.token, remember);
         finishLogin(false);
         return;
       }
-      if (x.res.offline){
-        var local = memberMatches(member, id) ? member : null;
-        if (local && local.passwordHash && local.passwordHash === x.hash){
-          beginSession(local, id, x.hash, remember);
-          finishLogin(true);
-          return;
-        }
+      if (res.offline){
         done();
         fieldError('liPw', '지금은 회원 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요');
         return;
       }
+      if (res.error === 'LOCKED'){
+        done();
+        fieldError('liPw', '비밀번호를 ' + Math.ceil((res.retryAfter || 900) / 60) + '분 뒤에 다시 시도해 주세요 (연속 실패로 잠깐 잠겼습니다)');
+        return;
+      }
       done();
+      if (typeof res.remaining === 'number' && res.remaining <= 3){
+        fieldError('liPw', (id.indexOf('@') > -1 ? '이메일 또는 비밀번호가 일치하지 않습니다' : '휴대폰 번호 또는 비밀번호가 일치하지 않습니다') + ' — ' + res.remaining + '회 더 틀리면 15분 잠깁니다');
+        return;
+      }
       fieldError('liPw', id.indexOf('@') > -1 ? '이메일 또는 비밀번호가 일치하지 않습니다' : '휴대폰 번호 또는 비밀번호가 일치하지 않습니다');
     }).catch(function(){
       done();
@@ -17971,15 +18259,21 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (signupBtn){ signupBtn.dataset.label = signupBtn.textContent; signupBtn.disabled = true; signupBtn.textContent = '가입 처리 중…'; }
     var restore = function(){ if (signupBtn){ signupBtn.disabled = false; signupBtn.textContent = signupBtn.dataset.label || '가입하고 시작하기'; } };
 
-    window.KronosDB.hashPassword(pw).then(function(hash){
-      var payload = {
-        name: name, phone: phone, password_hash: hash,
-        address: address, address_detail: addressDetail,
-        gender: gender, birth: birth, email: email,
-        club: club, region: region, tier: level,
-        agree_marketing: marketing
-      };
-      return window.KronosDB.signup(payload).then(function(res){ return { res: res, hash: hash }; });
+    var payload = {
+      name: name, phone: phone, password: pw,
+      address: address, address_detail: addressDetail,
+      gender: gender, birth: birth, email: email,
+      club: club, region: region, tier: level,
+      agree_marketing: marketing,
+      privacy_agreed: true, terms_agreed: true,
+      privacy_version: '2026-12-02'
+    };
+    window.KronosDB.signup(payload).then(function(res){
+      if (!res.ok) return { res: res, token: '' };
+      /* 가입 직후 같은 비밀번호로 로그인해 세션 토큰을 받습니다(비밀번호는 저장하지 않음). */
+      return window.KronosDB.login(digits(phone), pw).then(function(l){
+        return { res: res, token: (l && l.ok) ? l.token : '' };
+      });
     }).then(function(x){
       var res = x.res;
       if (!res.ok && (res.error === 'DUPLICATE_PHONE' || res.error === 'DUPLICATE_EMAIL')){
@@ -18007,12 +18301,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         address: address, addressDetail: addressDetail,
         birth: birth, gender: gender, email: email,
         region: region, level: level, club: club,
-        marketing: marketing, passwordHash: x.hash,
+        marketing: marketing,
         joined: now.getFullYear() + '-' + ('0'+(now.getMonth()+1)).slice(-2) + '-' + ('0'+now.getDate()).slice(-2)
       };
-      if (offline) member.passwordHash = x.hash; /* 오프라인 폴백 로그인용 해시 */
       writeJSON(localStorage, MEMBER_KEY, member);
-      beginSession(member, phone, x.hash, true);
+      beginSession(member, phone, x.token, true);
       session.remember = true;
       writeJSON(localStorage, SESSION_KEY, session);
       restore();
@@ -18436,15 +18729,34 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     if (pcCloseBtn) pcCloseBtn.addEventListener('click', closePostcode);
   }
 
-  /* --- 간편 로그인 · 비밀번호 찾기 (시안 안내) --- */
+  /* --- 간편 로그인 안내 --- */
   $$('.social', authModal).forEach(function(b){
     b.addEventListener('click', function(){
-      showToast(b.dataset.social + ' 간편 로그인은 준비 중입니다', '시안 단계에서는 휴대폰 번호 또는 이메일로 로그인해 주세요');
+      showToast(b.dataset.social + ' 간편 로그인은 준비 중입니다', '휴대폰 번호 또는 이메일로 로그인해 주세요');
     });
   });
+
+  /* --- 비밀번호 찾기 (관리자 초기화 요청) --- */
   $('#findPw').addEventListener('click', function(){
-    showToast('비밀번호 찾기는 준비 중입니다', '정식 오픈 시 가입한 휴대폰 번호로 재설정 안내를 드립니다');
+    openFindPw();
   });
+
+  /* 예전 저장 방식(SHA-256 해시)으로 남은 로그인 세션을 서버 세션 토큰으로 조용히 교체합니다. */
+  (function migrateLegacySession(){
+    if (!session || !session.hash) return;
+    if (!/^[0-9a-f]{64}$/i.test(String(session.hash))) return;
+    var key = session.phone || session.email || session.id || '';
+    if (!key) return;
+    try {
+      window.KronosDB.login(key, session.hash).then(function(res){
+        if (!res || !res.ok || !res.token) return;
+        session.hash = res.token;
+        var inLocal = !!readJSON(localStorage, SESSION_KEY);
+        writeJSON(inLocal ? localStorage : sessionStorage, SESSION_KEY, session);
+        renderAuthSlots();
+      }).catch(function(){});
+    } catch (e){}
+  })();
 
   renderAuthSlots();
 })();
@@ -19977,6 +20289,14 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     }
     if (agWrap) agWrap.classList.remove('is-miss');
 
+    /* 개인정보 수집·이용 + 이름·소속 공개 동의 (필수) */
+    var pvEl = $('#entryPrivacyAgree'), rsEl = $('#entryRosterAgree');
+    if (!pvEl || !pvEl.checked || !rsEl || !rsEl.checked){
+      entryErr('[필수] 개인정보 수집·이용 동의와 조편성표·순위표 이름·소속 공개 동의에 모두 체크해 주세요.');
+      try { ((pvEl && !pvEl.checked) ? pvEl : rsEl).focus(); } catch (e) {}
+      return;
+    }
+
     var depositor = $('#entryDepositor') ? norm($('#entryDepositor').value) : '';
     if (!depositor) depositor = depositorDefault();
     var fee = entryFeeOf(currentTour, category);
@@ -19991,14 +20311,15 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       p_division: division, p_category: category, p_memo: memo,
       p_depositor_name: depositor, p_entry_fee: fee,
       p_tournament_date: tourDateIso(tour), p_refund_agreed: true,
-      p_play_date: day.play_date
+      p_play_date: day.play_date, p_privacy_agreed: true, p_roster_agreed: true
     };
     /* 일차 SQL(add_tournament_capacity.sql) 설치 전 DB — 참가 일차만 빼고 한 번 더 */
     var bodyNoDay = {
       p_phone: phone, p_pw_hash: hash, p_tournament: tour.name,
       p_division: division, p_category: category, p_memo: memo,
       p_depositor_name: depositor, p_entry_fee: fee,
-      p_tournament_date: tourDateIso(tour), p_refund_agreed: true
+      p_tournament_date: tourDateIso(tour), p_refund_agreed: true,
+      p_privacy_agreed: true, p_roster_agreed: true
     };
     /* 입금 SQL(add_tournament_payment.sql) 설치 전 DB — 입금 정보 없이 한 번 더 */
     var bodyLegacy = {
@@ -21600,5 +21921,330 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   });
 })();
 </script>
+<script>
+/* ============================ 보안·개인정보 보호 UI (2026-12-02 1단계 패치) ============================
+   - 개인정보처리방침 전문 모달 · 비밀번호 찾기(관리자 초기화 요청)
+   - 마이페이지: 비밀번호 변경 · 회원 탈퇴(개인정보 파기)
+   - 관리자: 회원 비밀번호 초기화(임시 비밀번호 발급) · 초기화 요청 확인
+   ========================================================================================= */
+(function(){
+  'use strict';
+  var LS = 'kronos_session_v1';
+  function q(s, c){ return (c || document).querySelector(s); }
+  function val(sel){ var el = q(sel); return el ? String(el.value || '') : ''; }
+  function readS(){
+    try {
+      var v = localStorage.getItem(LS) || sessionStorage.getItem(LS);
+      return v ? JSON.parse(v) : null;
+    } catch (e){ return null; }
+  }
+  function writeS(s){
+    try {
+      var store = localStorage.getItem(LS) ? localStorage : sessionStorage;
+      store.setItem(LS, JSON.stringify(s));
+    } catch (e){}
+  }
+  function rpc(name, body){
+    if (!window.KronosDB || !window.KronosDB.rpc) return Promise.resolve({ ok: false, offline: true });
+    return window.KronosDB.rpc(name, body);
+  }
+  function say(msg, sub){
+    var box = document.getElementById('toast');
+    var main = document.getElementById('toastMsg');
+    var s = document.getElementById('toastSub');
+    if (!box || !main) return;
+    if (main.childNodes.length) main.childNodes[0].nodeValue = msg; else main.textContent = msg;
+    if (s) s.textContent = sub || '';
+    box.classList.add('on');
+    clearTimeout(say._t);
+    say._t = setTimeout(function(){ box.classList.remove('on'); }, 3800);
+  }
+  function openModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('.pmodal.on')) document.body.style.overflow = '';
+  }
+
+  /* ---------- 개인정보처리방침 ---------- */
+  window.openPrivacy = function(){ openModal('privacyModal'); };
+  document.addEventListener('click', function(e){
+    var open = e.target.closest && e.target.closest('[data-privacy-open]');
+    if (open){ e.preventDefault(); openModal('privacyModal'); return; }
+    var close = e.target.closest && e.target.closest('[data-privacy-close]');
+    if (close){ e.preventDefault(); closeModal('privacyModal'); return; }
+    var fclose = e.target.closest && e.target.closest('[data-findpw-close]');
+    if (fclose){ e.preventDefault(); closeModal('findPwModal'); return; }
+    var modal = e.target.classList && e.target.classList.contains('pmodal') ? e.target : null;
+    if (modal){ closeModal(modal.id); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    ['privacyModal', 'findPwModal', 'admResetModal'].forEach(function(id){
+      var m = document.getElementById(id);
+      if (m && m.classList.contains('on')) closeModal(id);
+    });
+  });
+
+  /* ---------- 비밀번호 찾기 (관리자 초기화 요청) ---------- */
+  window.openFindPw = function(){
+    var err = q('#fpErr'); if (err) err.textContent = '';
+    openModal('findPwModal');
+    setTimeout(function(){ var el = q('#fpId'); if (el) el.focus(); }, 150);
+  };
+  var fpSend = q('#fpSend');
+  if (fpSend) fpSend.addEventListener('click', function(){
+    var id = val('#fpId').trim();
+    var err = q('#fpErr');
+    if (!id){ if (err) err.textContent = '휴대폰 번호 또는 이메일을 입력해 주세요'; return; }
+    fpSend.disabled = true;
+    fpSend.textContent = '접수 중…';
+    rpc('kronos_member_reset_request', { p_id: id, p_name: val('#fpName').trim() }).then(function(r){
+      fpSend.disabled = false;
+      fpSend.textContent = '초기화 요청';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        closeModal('findPwModal');
+        q('#fpId').value = '';
+        q('#fpName').value = '';
+        say('초기화 요청이 접수되었습니다', '운영팀이 본인 확인 후 임시 비밀번호를 안내드립니다');
+        return;
+      }
+      if (r && r.offline){ if (err) err.textContent = '지금은 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'; return; }
+      if (err) err.textContent = '요청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    }).catch(function(){
+      fpSend.disabled = false;
+      fpSend.textContent = '초기화 요청';
+      if (err) err.textContent = '요청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    });
+  });
+
+  /* ---------- 마이페이지: 비밀번호 변경 ---------- */
+  var pwBtn = q('#mpPwBtn'), pwForm = q('#mpPwForm'), pwCancel = q('#mpPwCancel');
+  if (pwBtn && pwForm) pwBtn.addEventListener('click', function(){
+    pwForm.hidden = !pwForm.hidden;
+    var wd = q('#mpWdBox'); if (wd) wd.hidden = true;
+    var err = q('#mpPwErr'); if (err) err.textContent = '';
+    if (!pwForm.hidden){ setTimeout(function(){ var el = q('#mpPwCur'); if (el) el.focus(); }, 120); }
+  });
+  if (pwCancel) pwCancel.addEventListener('click', function(){
+    if (pwForm){ pwForm.hidden = true; pwForm.reset(); }
+    var err = q('#mpPwErr'); if (err) err.textContent = '';
+  });
+  var pwSave = q('#mpPwSave');
+  if (pwSave) pwSave.addEventListener('click', function(){
+    var s = readS();
+    var err = q('#mpPwErr');
+    var put = function(m){ if (err) err.textContent = m; };
+    if (!s || !s.hash){ put('로그인이 필요합니다. 다시 로그인해 주세요.'); return; }
+    var cur = val('#mpPwCur'), n1 = val('#mpPwNew'), n2 = val('#mpPwNew2');
+    if (!cur){ put('현재 비밀번호를 입력해 주세요'); return; }
+    if (n1.length < 8){ put('새 비밀번호를 8자 이상으로 입력해 주세요'); return; }
+    if (n1 !== n2){ put('새 비밀번호가 일치하지 않습니다'); return; }
+    if (n1 === cur){ put('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); return; }
+    put('');
+    pwSave.disabled = true;
+    pwSave.textContent = '변경 중…';
+    var phone = String(s.phone || s.id || '').replace(/[^0-9]/g, '');
+    /* 현재 비밀번호를 그대로 보내 본인 확인 + bcrypt 저장(서버) */
+    rpc('kronos_member_change_password', { p_phone: phone, p_hash: cur, p_new_password: n1 }).then(function(r){
+      pwSave.disabled = false;
+      pwSave.textContent = '비밀번호 저장';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        s.hash = String(d.token || s.hash);
+        writeS(s);
+        if (pwForm){ pwForm.hidden = true; pwForm.reset(); }
+        say('비밀번호를 변경했습니다', '다른 기기의 로그인은 모두 해제되었습니다');
+        return;
+      }
+      if (r && r.offline){ put('지금은 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
+      if (d.error === 'NOT_FOUND'){ put('현재 비밀번호가 올바르지 않습니다'); return; }
+      if (d.error === 'TOO_SHORT'){ put('새 비밀번호를 8자 이상으로 입력해 주세요'); return; }
+      if (d.error === 'RESERVED'){ put('사용할 수 없는 비밀번호 형식입니다'); return; }
+      if (d.error === 'SAME_AS_OLD'){ put('지금 쓰는 비밀번호와 다른 비밀번호를 입력해 주세요'); return; }
+      put('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }).catch(function(){
+      pwSave.disabled = false;
+      pwSave.textContent = '비밀번호 저장';
+      put('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  });
+
+  /* ---------- 마이페이지: 회원 탈퇴 ---------- */
+  var wdBtn = q('#mpWithdrawBtn'), wdBox = q('#mpWdBox'), wdCancel = q('#mpWdCancel');
+  if (wdBtn && wdBox) wdBtn.addEventListener('click', function(){
+    wdBox.hidden = !wdBox.hidden;
+    if (pwForm) pwForm.hidden = true;
+    var err = q('#mpWdErr'); if (err) err.textContent = '';
+    if (!wdBox.hidden) setTimeout(function(){ var el = q('#mpWdPw'); if (el) el.focus(); }, 120);
+  });
+  if (wdCancel) wdCancel.addEventListener('click', function(){
+    if (wdBox){ wdBox.hidden = true; }
+    var a = q('#mpWdAgree'); if (a) a.checked = false;
+    var p = q('#mpWdPw'); if (p) p.value = '';
+    var err = q('#mpWdErr'); if (err) err.textContent = '';
+  });
+  var wdGo = q('#mpWdGo');
+  if (wdGo) wdGo.addEventListener('click', function(){
+    var s = readS();
+    var err = q('#mpWdErr');
+    var put = function(m){ if (err) err.textContent = m; };
+    if (!s || !s.hash){ put('로그인이 필요합니다. 다시 로그인해 주세요.'); return; }
+    var pw = val('#mpWdPw');
+    var agreed = q('#mpWdAgree');
+    if (!pw){ put('비밀번호를 입력해 주세요'); return; }
+    if (!agreed || !agreed.checked){ put('탈퇴 안내를 확인하고 동의에 체크해 주세요'); return; }
+    put('');
+    wdGo.disabled = true;
+    wdGo.textContent = '처리 중…';
+    var phone = String(s.phone || s.id || '').replace(/[^0-9]/g, '');
+    rpc('kronos_member_withdraw', { p_phone: phone, p_hash: pw, p_reason: 'self' }).then(function(r){
+      wdGo.disabled = false;
+      wdGo.textContent = '탈퇴 처리';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        try { localStorage.removeItem('kronos_session_v1'); } catch (e){}
+        try { sessionStorage.removeItem('kronos_session_v1'); } catch (e){}
+        try { localStorage.removeItem('kronos_member_v1'); } catch (e){}
+        if (wdBox) wdBox.hidden = true;
+        say('회원 탈퇴가 완료되었습니다', '개인정보가 파기되었습니다. 그동안 이용해 주셔서 감사합니다');
+        setTimeout(function(){ location.reload(); }, 1400);
+        return;
+      }
+      if (r && r.offline){ put('지금은 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return; }
+      if (d.error === 'NOT_FOUND'){ put('비밀번호가 올바르지 않습니다'); return; }
+      put('탈퇴 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    }).catch(function(){
+      wdGo.disabled = false;
+      wdGo.textContent = '탈퇴 처리';
+      put('탈퇴 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  });
+
+  /* ---------- 관리자: 회원 비밀번호 초기화 ---------- */
+  function buildResetModal(){
+    if (document.getElementById('admResetModal')) return;
+    var d = document.createElement('div');
+    d.className = 'pmodal';
+    d.id = 'admResetModal';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML =
+      '<div class="pmodal__panel pmodal__panel--sm">' +
+        '<div class="pmodal__hd"><b>회원 비밀번호 초기화</b>' +
+          '<button type="button" class="pmodal__x" data-admreset-close aria-label="닫기">✕</button></div>' +
+        '<div class="pmodal__bd">' +
+          '<p>회원의 휴대폰 번호를 넣으면 <b>임시 비밀번호</b>를 만들어 화면에 한 번만 보여 줍니다. ' +
+          '임시 비밀번호는 회원에게 직접 안내해 주세요(회원은 로그인 후 [비밀번호 변경]에서 바꿀 수 습니다).</p>' +
+          '<label class="mp-field"><span>회원 휴대폰 번호</span>' +
+            '<input id="admResetPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" /></label>' +
+          '<p class="err" id="admResetErr"></p>' +
+          '<div id="admResetOut" hidden style="margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#F2F7EE;border:1px solid #D6E6C9">' +
+            '<div style="font-size:12px;color:#4A5A75">임시 비밀번호 (한 번만 표시)</div>' +
+            '<div id="admResetTempPw" style="font-size:22px;font-weight:800;letter-spacing:.12em;color:#1B2739;margin:4px 0 2px"></div>' +
+            '<div id="admResetWho" style="font-size:12px;color:#4A5A75"></div>' +
+          '</div>' +
+          '<h4 style="margin:18px 0 6px;font-size:12.5px;color:#0E1B2E">최근 초기화 요청</h4>' +
+          '<div id="admResetReq" style="font-size:12.4px;line-height:1.8;color:#33405A">—</div>' +
+        '</div>' +
+        '<div class="pmodal__ft">' +
+          '<button type="button" class="pmodal__ok" id="admResetGo">임시 비밀번호 발급</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function(e){
+      if (e.target === d) closeModal('admResetModal');
+      if (e.target.closest && e.target.closest('[data-admreset-close]')) closeModal('admResetModal');
+    });
+  }
+  function loadResetRequests(){
+    var box = q('#admResetReq');
+    if (!box) return;
+    var secret = window.KronosDB && window.KronosDB.adminSecret ? window.KronosDB.adminSecret() : '';
+    rpc('kronos_admin_list_reset_requests', { p_password: secret }).then(function(r){
+      var d = (r && r.data) || {};
+      if (!(r && r.ok && d.ok)) { box.textContent = '요청 목록을 불러오지 못했습니다.'; return; }
+      var list = (d.requests || []).filter(function(x){ return x.status === 'pending'; });
+      if (!list.length){ box.textContent = '대기 중인 요청이 없습니다.'; return; }
+      box.innerHTML = list.map(function(x){
+        var pod = x.created_at ? String(x.created_at).slice(0, 16).replace('T', ' ') : '';
+        return '<div style="padding:6px 0;border-bottom:1px solid #EEF1F6">' +
+          '<b>' + (x.member_name || x.name || '—') + '</b> · ' + (x.phone || '') +
+          '<div style="font-size:11.5px;color:#7A879C">' + pod + ' · ' + (x.member_exists ? '가입 회원' : '확인 필요') + '</div></div>';
+      }).join('');
+    }).catch(function(){ box.textContent = '요청 목록을 불러오지 못했습니다.'; });
+  }
+  var resetBtn = document.getElementById('admResetPw');
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    buildResetModal();
+    var err = q('#admResetErr'); if (err) err.textContent = '';
+    var out = q('#admResetOut'); if (out) out.hidden = true;
+    openModal('admResetModal');
+    loadResetRequests();
+    setTimeout(function(){ var el = q('#admResetPhone'); if (el) el.focus(); }, 150);
+  });
+  document.addEventListener('click', function(e){
+    var go = e.target.closest && e.target.closest('#admResetGo');
+    if (!go) return;
+    var err = q('#admResetErr');
+    var phone = String(val('#admResetPhone')).replace(/[^0-9]/g, '');
+    var secret = window.KronosDB && window.KronosDB.adminSecret ? window.KronosDB.adminSecret() : '';
+    if (phone.length < 10){ if (err) err.textContent = '휴대폰 번호를 정확히 입력해 주세요'; return; }
+    if (err) err.textContent = '';
+    go.disabled = true;
+    go.textContent = '발급 중…';
+    rpc('kronos_admin_reset_member_password', { p_password: secret, p_phone: phone }).then(function(r){
+      go.disabled = false;
+      go.textContent = '임시 비밀번호 발급';
+      var d = (r && r.data) || {};
+      if (r && r.ok && d.ok){
+        var out = q('#admResetOut'), pw = q('#admResetTempPw'), who = q('#admResetWho');
+        if (out) out.hidden = false;
+        if (pw) pw.textContent = d.temp_password || '';
+        if (who) who.textContent = (d.name || '회원') + ' · ' + (d.phone || phone) + ' · 이 화면을 닫으면 다시 볼 수 없습니다';
+        loadResetRequests();
+        return;
+      }
+      if (d.error === 'NOT_FOUND'){ if (err) err.textContent = '탈퇴했거나 없는 회원입니다'; return; }
+      if (d.error === 'DENIED'){ if (err) err.textContent = '관리자 권한이 필요합니다 — 다시 로그인해 주세요'; return; }
+      if (err) err.textContent = '발급하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    }).catch(function(){
+      go.disabled = false;
+      go.textContent = '임시 비밀번호 발급';
+      if (err) err.textContent = '발급하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    });
+  });
+
+  /* ---------- 엑셀(CSV) 다운로드 감사 기록 ----------
+     개인정보가 담긴 CSV 를 내려받았을 때 관리자 감사 기록을 남깁니다. */
+  function logExport(kind){
+    var secret = window.KronosDB && window.KronosDB.adminSecret ? window.KronosDB.adminSecret() : '';
+    if (!secret) return;
+    rpc('kronos_admin_log_export', { p_password: secret, p_kind: kind, p_count: 0 }).catch(function(){});
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('button, a');
+    if (!t) return;
+    var label = (t.textContent || '').replace(/\s+/g, ' ');
+    if (!/CSV|엑셀/.test(label)) return;
+    if (!document.body.classList.contains('adm-on')) return;
+    if (/회원/.test(label)) logExport('members');
+    else if (/접수|대회/.test(label)) logExport('entries');
+    else if (/문의/.test(label)) logExport('inquiries');
+    else if (/클럽|월례/.test(label)) logExport('club');
+  });
+})();
+</script>
+
 </body>
 </html>
