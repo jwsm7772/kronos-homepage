@@ -3572,8 +3572,8 @@ html.xmas .xmas-snow i{
 html.xmas .hero .xmas-tree{
   display:block;position:absolute;pointer-events:none;z-index:0;
   left:0;top:50%;transform:translateY(-50%);
-  height:min(790px,96%);aspect-ratio:420/560;opacity:.6;
-  filter:drop-shadow(0 0 10px rgba(240,214,160,.35));
+  height:min(790px,96%);aspect-ratio:420/560;opacity:.3;
+  filter:drop-shadow(0 0 12px rgba(240,214,160,.2));
 }
 html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
 @media (max-width:1180px){
@@ -3583,7 +3583,7 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
   /* 모바일: 한 줄 배치라 트리를 위쪽 복사 영역 뒤에 가운데로 — 옆으로 잘리지 않게 */
   html.xmas .hero .xmas-tree{
     left:50%;top:9%;transform:translateX(-50%);
-    height:auto;width:min(96vw,470px);opacity:.5;
+    height:auto;width:min(96vw,470px);opacity:.25;
   }
 }
 @media (max-width:760px){
@@ -3792,9 +3792,9 @@ html.xmas .hero .xmas-tree svg{display:block;width:100%;height:100%}
         <!-- 나뭇잎 실루엣용 — 선만으로는 멀리서 트리로 읽히지 않아 은은한 골드 채움을 더합니다.
              세 층을 한 path에 모아 겹침 구간의 알파가 두 번 곱해지지 않게 했습니다. -->
         <linearGradient id="xmasTreeFill" x1="210" y1="70" x2="210" y2="500" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#FFE2A8" stop-opacity=".2"/>
-          <stop offset=".55" stop-color="#E7C690" stop-opacity=".12"/>
-          <stop offset="1" stop-color="#D2AE74" stop-opacity=".07"/>
+          <stop offset="0" stop-color="#FFE2A8" stop-opacity=".14"/>
+          <stop offset=".55" stop-color="#E7C690" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#D2AE74" stop-opacity=".045"/>
         </linearGradient>
       </defs>
       <path fill="url(#xmasTreeFill)" stroke="none"
