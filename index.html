@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- 갤럭시 다크 모드·삼성 인터넷·인앱 웹뷰의 강제 다크 모드(Auto Dark) 색 반전 차단 -->
+<meta name="color-scheme" content="light only" />
 <title>KRONOS | K-파크골프의 새로운 기준</title>
 <meta name="description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. (사)대한프로파크골프연맹(KPPGF) 공식 공인구 인증 업체이자, 연맹 공식 전국대회·경기 운영과 스마트 스코어링 시스템을 총괄 대행하는 공식 운영 파트너. 프리미엄 파크골프 볼·모자와 KPPGF × KRONOS 스마트 스코어링." />
 <meta name="theme-color" content="#0D1B2A" />
@@ -38,6 +40,9 @@
    Deep Navy #0D1B2A / #13263B · Champagne Gold #C8AE7D / #D4AF37
    ============================================================ */
 :root{
+  /* 강제 다크 모드 자동 반전 차단 — 이 사이트는 밝은 테마만 지원 */
+  color-scheme: light;        /* 구형 브라우저용 */
+  color-scheme: light only;   /* 다크 모드 강제 반전 차단 */
   --navy:#0D1B2A;
   --navy-2:#13263B;
   --navy-3:#0A1622;
