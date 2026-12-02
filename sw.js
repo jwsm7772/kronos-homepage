@@ -1,7 +1,7 @@
 /* 크로노스 서비스 워커 — 홈 화면 앱(PWA) 설치 조건 충족 + 가벼운 오프라인 대응
    · 문서(index.html)는 항상 네트워크 우선: 새 배포가 바로 반영됩니다.
    · 이미지·아이콘은 캐시 우선: 두 번째부터 빠르게 뜹니다. */
-const CACHE = 'kronos-shell-v10';
+const CACHE = 'kronos-shell-v11';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -10,6 +10,7 @@ const PRECACHE = [
   '/assets/img/icon-512.png',
   '/assets/img/apple-touch-icon.png',
   '/assets/img/og_kronos.png',
+  '/assets/img/wm_santa_v2.png',
   '/assets/img/club_scorecard_preview.png',
   '/assets/brand/emblem_wingedk.png',
   '/assets/brand/emblem_bronze.png'
