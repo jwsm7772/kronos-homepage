@@ -11143,6 +11143,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
      🖨️ A4 18홀 공식 스코어카드 · QR 현장 점수 입력 · 순위표
         · 시안 A(1장 1조) / 시안 B(1장 2조) — 조편성 데이터 자동 채움
         · 구장·코스 자동 전환(A·B → A/B, C·D → C/D) · 샷건 출발 홀 자동 강조
+        · 2026-12-02: 상단 이름 박스(개인전 4인 카드 · 혼성 2팀 밴드) 삭제 →
+          띠에 [그룹] [조] [★출발 홀] 배지만 큼직하게(4.5~5.5mm) · 타수 행 확대(14.2mm / 혼성 28.4mm)
+        · 2조 가로형 머리는 1안(왼쪽 ‘A코스’ 병합)이 기본 — 비교는 ?halfhead=2
         · 외부 CDN 없는 자체 QR(오프라인 현장) + 4자리 확인코드(PIN)
         · QR 입력 → 총타·백카운트(18→1) → 상위 50% 선발 자동 반영
      ====================================================================== */
@@ -11250,6 +11253,11 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
 
   function scUrl(u){ return /^data:/i.test(u) ? u : (function(){ try { return new URL(u, location.href).href; } catch (e){ return u; } })(); }
   function scMm(v){ return v + 'mm'; }
+  /* 18홀 가로형(2조) 머리 안 — 1 = 왼쪽 ‘A코스’ 병합(2026-12-02 확정 · 기본) · 2 = 왼쪽 ‘선수’ + 코스 이름 두 단(비교용, ?halfhead=2)
+ */
+  var SC_HALF_HEAD = (function(){
+    try { var m = /[?&]halfhead=(\d)/.exec(location.search); return m ? Number(m[1]) : 1; } catch (e){ return 1; }
+  })();
   function scPad2(n){ return ('0' + n).slice(-2); }
   function scDivLetter(div){ return div === '여자부' ? 'F' : (div === '혼성부' ? 'X' : 'M'); }
   function scDivOfLetter(L){ return L === 'F' ? '여자부' : (L === 'X' ? '혼성부' : '남자부'); }
@@ -11430,8 +11438,13 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         'table.sc tr.bar.cc' + L + '{background:' + c.d + ';border-color:' + c.d + '}' +
         'table.sc tr.bar.cc' + L + ' th{background:' + c.d + ';border-color:' + c.d + '}' +
         'table.sc tr.bar.cc' + L + ' th.r{border-left:.45mm solid ' + GOLD + '}' +
-        'table.sc tr.bar th.cc' + L + '{background:' + c.d + ';border-color:' + c.d + '}' +
+        'table.sc tr.bar th.cc' + L + ':not(.hl){background:' + c.d + ';border-color:' + c.d + '}' +      /* 출발 홀(td.hl 샴페인)은 코스 색으로 덮지 않음 */
+        'table.sc tr.bar th.pl.cc' + L + '{background:' + c.m + ';border-color:' + c.m + '}' +
         'table.sc tr.bar th.cc' + L + '.r{border-left:.45mm solid ' + GOLD + '}' +
+        'table.sc tr.hd1.cc' + L + ' th.l{background:' + c.d + ';border-color:' + c.d + '}' +
+        'table.sc tr.hd1 th.l.cc' + L + '{background:' + c.d + ';border-color:' + c.d + '}' +
+        'table.sc tr.hd1.cc' + L + ' th:not(.l):not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}' +
+        'table.sc tr.hd1 th.cc' + L + ':not(.l):not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}' +
         'table.sc tr.holes th.cc' + L + ':not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}' +
         'table.sc tr.holes.cc' + L + ' th:not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}' +
         'table.sc tr.holes th.sub.cc' + L + '{background:' + c.m + ';border-color:' + c.m + ';color:#F5EAD4}';
@@ -11448,8 +11461,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       if (!SC_CC.hasOwnProperty(L)) continue;
       c = SC_CC[L];
       out +=
-        '.kff table.kt tr.kbar.cc' + L + ' th{background:' + c.d + ';border-color:' + c.d + '}' +
-        '.kff table.kt tr.kbar.cc' + L + ' th.rt{border-left:.5mm solid ' + GOLD + ';color:' + GOLD_L + '}' +
+        '.kff table.kt tr.kbar.cc' + L + ' th.crs{background:' + c.d + ';border-color:' + c.d + '}' +
+        '.kff table.kt tr.kbar.cc' + L + ' th.hh:not(.hl){background:' + c.m + ';border-color:' + c.m + '}' +
+        '.kff table.kt tr.kbar.cc' + L + ' th.sub{background:' + GOLD + ';border-color:' + GOLD + '}' +
         '.kff table.kt tr.khd.cc' + L + ' th:not(.hl):not(.sub){background:' + c.m + ';border-color:' + c.m + '}';
     }
     return out;
@@ -11488,7 +11502,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.chip b{color:' + GOLD_L + '}' +
       '.sbadge{background:' + GOLD + ';color:#fff;font-weight:700;border-radius:.8mm;display:inline-flex;align-items:center;letter-spacing:.06mm;border:.3mm solid #96773F;white-space:nowrap}' +
       '.sbadge u{text-decoration:none;color:#FFF6E2;margin-right:1.2mm}' +
-      '.sbadge em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700}' +
+      '.sbadge em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;margin-right:.6mm}' +
       '.strip .meta{color:' + NAVY + ';letter-spacing:.02mm}' +
       '.strip .meta b{font-variant-numeric:tabular-nums}' +
       '.strip .r{margin-left:auto;color:' + GRAY + ';text-align:right;white-space:nowrap}' +
@@ -11513,6 +11527,22 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       'table.sc tr.bar th.l{padding-left:2.2mm}' +
       'table.sc tr.bar th.r{text-align:center;color:' + GOLD_L + ';border-left:.4mm solid ' + GOLD + ';white-space:nowrap;letter-spacing:.03mm}' +
       'table.sc tr.bar th.m{text-align:center;border-left:.3mm solid #3A4860}' +
+      /* 18홀 가로형(2조) — ‘선수’·‘A 소계/B 소계/합계’는 두 줄 병합, ‘A코스’‘B코스’는 9칸 병합 */
+      'table.sc tr.bar th.pl{background:' + NAVY + ';text-align:center;padding:0;letter-spacing:.06mm;line-height:1}' +
+      'table.sc tr.bar th.cn{text-align:center;padding:0;font-weight:700;line-height:1;letter-spacing:.08mm}' +
+      'table.sc tr.bar th.sub{background:' + GOLD + ';border-color:' + GOLD + ';text-align:center;padding:0;' +
+        'font-weight:700;white-space:nowrap;letter-spacing:.02mm}' +
+      'table.sc tr.bar th.hl{background:' + HL_HEAD + ';color:' + NAVY + ';border:.5mm solid ' + HL_LINE + ';padding:0;line-height:1;text-align:center}' +      /* 1안 병합 칸 */
+      'table.sc tr.bar th.hl .hn{display:block;font-weight:700;line-height:1.05}' +
+      'table.sc tr.bar th.hl .hs{display:block;font-weight:700;color:' + HL_INK + ';line-height:1.12;letter-spacing:.01mm}' +
+      /* 한 줄 머리 — 코스명 바와 홀 번호줄을 합친 헤더(tournament). ‘A코스’·홀 번호·소계가 큼직하게 */
+      'table.sc tr.hd1 th{color:#fff;font-weight:700;text-align:center;border-color:' + NAVY + ';line-height:1;' +
+        'font-variant-numeric:tabular-nums}' +
+      'table.sc tr.hd1 th.l{background:' + NAVY + ';letter-spacing:.06mm;font-variant-numeric:normal}' +
+      'table.sc tr.hd1 th.sub{background:' + GOLD + ';border-color:' + GOLD + ';letter-spacing:.03mm;white-space:nowrap}' +
+      'table.sc tr.hd1 th.hl{background:' + HL_HEAD + ';color:' + NAVY + ';border:.5mm solid ' + HL_LINE + ';padding:0;line-height:1}' +
+      'table.sc tr.hd1 th.hl .hn{display:block;font-weight:700;line-height:1.06}' +
+      'table.sc tr.hd1 th.hl .hs{display:block;font-weight:700;color:' + HL_INK + ';line-height:1.12;letter-spacing:.01mm}' +
       'table.sc tr.holes th{background:' + NAVY + ';color:#fff;font-weight:700;text-align:center;border-color:' + NAVY + ';font-variant-numeric:tabular-nums;line-height:1}' +
       'table.sc tr.holes th.pl{text-align:left;padding-left:2mm;letter-spacing:.05mm;font-variant-numeric:normal}' +
       'table.sc tr.holes th.sub{background:' + GOLD + ';border-color:' + GOLD + '}' +
@@ -11605,23 +11635,15 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     '</div>';
   }
 
-  function scRosterCards(slots, nameSize, teamSize, noSize, block){
-    /* 번호·지역/클럽명 없이 이름만 — 카드 안쪽 흰 면 정중앙 */
-    var html = '';
-    for (var i = 0; i < 4; i++){
-      var p = slots[i] || null;
-      html += '<div class="pcard' + (p ? '' : ' is-empty') + '">' +
-        '<span style="min-width:0;width:100%;text-align:center">' +
-          '<span class="pname" style="font-size:' + scMm(nameSize) + '">' + (p ? aesc(p.member_name || '') : (block ? '—' : '빈 자리')) + '</span>' +
-        '</span></div>';
-    }
-    return html;
-  }
+  /* 2026-12-02 — 상단 이름 박스(개인전 4인 카드 · 혼성 2팀 밴드)는 삭제했습니다.
+     표 왼쪽 ‘선수’ 칸에 이름이 이미 크게 들어가므로 위쪽에 같은 이름을 또 두지 않습니다.
+     (scRosterCards · scBestBallBand 는 쓰는 곳이 없어 함께 지웠습니다.) */
 
-  function scHoleTh(i, hl, fsNo, fsSt, cc){
+  function scHoleTh(i, hl, fsNo, fsSt, cc, rs){
     var cl = (hl ? 'hl' : '') + (cc ? (hl ? ' ' : '') + 'cc' + cc : '');
-    if (hl) return '<th class="' + cl + '"><span class="hn" style="font-size:' + scMm(fsNo) + '">' + i + '</span><span class="hs" style="font-size:' + scMm(fsSt) + '">★출발</span></th>';
-    return '<th' + (cl ? ' class="' + cl + '"' : '') + '>' + i + '</th>';
+    var span = rs ? ' rowspan="' + rs + '"' : '';
+    if (hl) return '<th class="' + cl + '"' + span + '><span class="hn" style="font-size:' + scMm(fsNo) + '">' + i + '</span><span class="hs" style="font-size:' + scMm(fsSt) + '">★출발</span></th>';
+    return '<th' + (cl ? ' class="' + cl + '"' : '') + span + ' style="font-size:' + scMm(fsNo) + '">' + i + '</th>';
   }
   function scHoleCell(hl, fsZw){
     return '<td class="hc' + (hl ? ' hl' : '') + '"><span class="tw" style="font-size:' + scMm(fsZw) + '">正</span><span class="nb"></span></td>';
@@ -11659,26 +11681,6 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '<span class="nm" style="font-size:' + scMm(nameSize) + '">' + aesc(line.names) + '</span>' +
       '</span></div></td>';
   }
-  /* 혼성 베스트볼 카드 — v4 시안(downloads/sc_final_mixed.png) 그대로:
-     [★ C3 / 출 발] 네이비 카드 + [팀1 이름·베스트볼] + [팀2 …] 3단 가로·세로 정중앙 (지역/클럽명 없음) */
-  function scBestBallBand(g, start, CL, part){
-    var lines = scGroupLines(g);
-    var card = function(l){
-      return '<div style="flex:1 1 0;min-width:0;border:.28mm solid #CBD2DE;border-left:1.3mm solid #B4945C;' +
-        'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm 2mm;background:#fff">' +
-        '<b style="font-size:' + (part ? '3.4mm' : '4.9mm') + ';font-weight:700;line-height:1.12;letter-spacing:.1mm;white-space:nowrap">' +
-          (l.empty ? '—' : aesc(l.names)) + '</b>' +
-        '<small style="font-size:' + (part ? '1.9mm' : '2.5mm') + ';color:#5B6779;margin-top:.9mm">남·여 2인 1팀 베스트볼</small>' +
-        '</div>';
-    };
-    return '<div style="display:flex;align-items:stretch;height:' + (part ? '11mm' : '17.4mm') + '">' +
-      '<div style="flex:0 0 ' + (part ? '22mm' : '28mm') + ';background:' + scCcOf(CL).d + ';border:.28mm solid ' + scCcOf(CL).d + ';border-left:1.3mm solid #B4945C;' +
-        'display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">' +
-        '<span style="font-size:' + (part ? '4mm' : '5.4mm') + ';font-weight:700;line-height:1.06;white-space:nowrap">' +
-          '<i style="font-style:normal;color:#D9C49A;font-size:' + (part ? '3.1mm' : '4.4mm') + '">★</i> ' + aesc(CL + start) + '</span>' +
-        '<span style="color:#D9C49A;font-size:' + (part ? '2.1mm' : '2.8mm') + ';font-weight:700;letter-spacing:1.4mm;text-indent:1.4mm;margin-top:.7mm">출 발</span>' +
-      '</div>' + card(lines[0]) + card(lines[1]) + '</div>';
-  }
   function scPlayerCell(p, nameSize, teamSize, noSize){
     /* 번호·지역/클럽명 없이 이름만 (현재 다른 화면에서 쓰지 않지만 규칙을 맞춰 둡니다) */
     if (!p) return '<td class="pl is-empty"><div class="row" style="justify-content:center">' +
@@ -11693,11 +11695,12 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
        두 번째 표 홀 번호는 10~18 이 아니라 1~9 (출발 홀은 start-9 로 강조)입니다. */
     var best = grpIsBestBall(g.division);
     var nRows = best ? 2 : 4;
-    var rowH = best ? 25.6 : 12.8, headH = 7.0, parH = 5.2, barH = 4.4, sigH = 8.8;
+    var rowH = best ? 27.1 : 13.5, headH = 7.2, parH = 5.6, barH = 4.4, sigH = 9.4;
     var tblH = barH + headH + parH + rowH * nRows + sigH;
+    var hdH = barH + headH;                 /* 코스명 바 + 홀 번호줄 → 한 줄 머리(11.4mm) */
     var fw = (186 - 36 - 16) / 9, bw = (186 - 36 - 13 - 16) / 9;
     var CL = front ? scCourseLetter(g.course) : (g.course === 'CD' ? 'D' : 'B');
-    var label = CL + '코스 1~9홀';
+    var label = CL + '코스';
     var holes = [1,2,3,4,5,6,7,8,9];
     /* 두 번째 표는 홀 표기 1~9 · 실제 홀 10~18 → start(10~18)를 1~9로 되돌려 강조 */
     var isStart = function(i){ return front ? (i === start) : (i + 9 === start); };
@@ -11709,15 +11712,13 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       holes.map(function(){ return '<col style="width:' + (front ? fw : bw).toFixed(3) + 'mm">'; }).join('') +
       (front ? '<col style="width:16mm">' : '<col style="width:13mm"><col style="width:16mm">') + '</colgroup>';
     var h = '<table class="sc" style="height:' + scMm(tblH) + ';' + (front ? '' : 'margin-top:2.2mm') + '">' + colgroup;
-    if (front){
-      h += '<tr class="bar cc' + CL + '" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" style="font-size:2.3mm">' + subLbl + '</th></tr>';
-    } else {
-      h += '<tr class="bar cc' + CL + '" style="height:' + scMm(barH) + '"><th class="l" colspan="10">' + label + '</th><th class="r" colspan="2">' + subLbl + ' · 합계</th></tr>';
-    }
-    h += '<tr class="holes cc' + CL + '" style="height:' + scMm(headH) + '"><th class="pl" style="font-size:2.5mm">선수 / 성명</th>' +
-      holes.map(function(i){ return scHoleTh(i, isStart(i), 3.9, 1.75); }).join('') +
-      (front ? '<th class="sub" style="font-size:' + (best ? 3.4 : 3.9) + 'mm">' + subLbl + '</th>'
-             : '<th class="sub" style="font-size:' + (best ? 3.4 : 3.9) + 'mm">' + subLbl + '</th><th class="sub" style="font-size:3.9mm">합계</th>') +
+    /* 한 줄 머리 — 왼쪽 ‘A코스’ + 홀 1~9(큼직) + 오른쪽 ‘A 소계’(B코스는 ‘B 소계·합계’). 코스명 바는 없습니다. */
+    h += '<tr class="hd1 cc' + CL + '" style="height:' + scMm(hdH) + '">' +
+      '<th class="l" style="font-size:5.3mm">' + label + '</th>' +
+      holes.map(function(i){ return scHoleTh(i, isStart(i), 5.2, 2.3); }).join('') +
+      (front ? '<th class="sub" style="font-size:' + (best ? 4.2 : 4.6) + 'mm">' + subLbl + '</th>'
+             : '<th class="sub" style="font-size:' + (best ? 3.5 : 3.8) + 'mm">' + subLbl + '</th>' +
+               '<th class="sub" style="font-size:' + (best ? 3.5 : 3.8) + 'mm">합계</th>') +
       '</tr>';
     h += '<tr class="par" style="height:' + scMm(parH) + '"><th class="pl" style="font-size:2.5mm">PAR</th>' +
       holes.map(function(i, k){ return '<th class="' + (isStart(i) ? 'hl' : '') + '" style="font-size:3.2mm">' + par[k] + '</th>'; }).join('') +
@@ -11750,43 +11751,40 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     h += scBandHTML({ code: code, pin: pin, tour: ctx.tour, meta: meta, bandH: 32, sealMm: 19.5,
       titleSize: 4.55, subSize: 2.95, cardW: 29, cardH: 29, qrPx: 16.2,
       codeSize: 1.6, pinSize: 2.2, descSize: 1.2 });
-    h += '<div class="strip" style="height:10mm">' +
-      (g.group_label ? '<span class="chip" style="font-size:3.7mm;margin-right:1.4mm">' + aesc(g.group_label) + '</span>' : '') +
-      '<span class="chip" style="font-size:4.2mm">' + (g.hole_label ? ('<b>' + aesc(g.hole_label) + '</b> 대기조') : ('제 <b>' + g.group_no + '</b> 조')) + '</span>' +
-      (grpIsBestBall(g.division) ? '' : '<span class="sbadge" style="font-size:3.4mm;padding:.75mm 2.8mm"><u style="font-size:2.6mm">★</u><em>' + CL + start + '</em>번 홀 출발</span>') +
-      '<span class="meta" style="font-size:2.75mm;margin-left:1.2mm">' + scCourseLabelOf(g.course) + ' 구장 · 18홀 · PAR <b>' + scParTotals(g.course).tot + '</b> (' + scParTotals(g.course).front + ' + ' + scParTotals(g.course).back + ') · ' +
-        (grpIsBestBall(g.division) ? '베스트볼 2인 1팀 · 2팀 편성' : '4명 편성') + '</span>' +
-      '<span class="r" style="font-size:2.05mm">출발 홀 · 심판 서명란 자동 강조</span>' +
+    /* 조 정보 띠 — 2026-12-02 개편: [그룹] [조] [★출발 홀] 세 배지만 큼직하게.
+       구장·홀수·PAR·편성 같은 자질구레한 문구는 띄지 않습니다(밴드 부제에 이미 있음).
+       띠 24mm · 배지 21mm · 글자 8.4mm (기존 13mm/5.0mm 대비 약 2.2배) —
+       세 배지는 flex-grow로 폭을 나눠 한 줄에 좌우 균형 있게 꽉 채웁니다. */
+    h += '<div class="strip" style="height:24mm;gap:4mm">' +
+      (g.group_label ? '<span class="chip" style="flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;height:21mm;font-size:8.4mm;padding:0 5mm;border-radius:2.2mm;letter-spacing:.25mm">' + aesc(g.group_label) + '</span>' : '') +
+      '<span class="chip" style="flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;height:21mm;font-size:8.4mm;padding:0 5mm;border-radius:2.2mm;letter-spacing:.25mm">' + (g.hole_label ? ('<b>' + aesc(g.hole_label) + '</b>&nbsp;대기조') : ('제&nbsp;<b>' + g.group_no + '</b>&nbsp;조')) + '</span>' +
+      '<span class="sbadge" style="flex:1 1 auto;justify-content:center;height:21mm;font-size:8.4mm;padding:0 5mm;border-radius:2.2mm"><u style="font-size:6.2mm;margin-right:1.8mm">★</u><em>' + CL + start + '</em>번 홀 출발</span>' +
       '</div>';
-    if (grpIsBestBall(g.division)){
-      h += '<div style="flex:0 0 17.4mm;height:17.4mm;margin-top:1.5mm;overflow:hidden">' + scBestBallBand(g, start, CL, false) + '</div>';
-    } else {
-      h += '<div class="roster" style="height:18mm;margin-top:1.5mm">' + scRosterCards(g.slots, 4.1, 2.4, 2.9) + '</div>';
-    }
     h += grpIsBestBall(g.division)
-      ? '<div style="flex:0 0 7mm;height:7mm;margin-top:1.5mm;display:flex;align-items:center;gap:2mm;padding:0 2.2mm;' +
+      ? '<div style="flex:0 0 7mm;height:7mm;margin-top:1.8mm;display:flex;align-items:center;gap:2mm;padding:0 2.2mm;' +
         'border:.3mm dashed #B4945C;background:#fff">' +
         '<span style="flex:0 0 auto;background:#16243E;color:#D9C49A;font-weight:700;font-size:3.2mm;padding:.6mm 1.6mm;border-radius:.8mm">★</span>' +
         '<span style="font-size:2.7mm;line-height:1.45;color:#16243E">출발 홀은 <b style="color:#6B4E1E">' + CL + start + '번 홀</b>입니다. ' +
         '<em style="font-style:normal;font-weight:700;color:#B4945C">2인 1팀 베스트볼</em> — 팀당 한 줄로 기록합니다.</span></div>'
-      : '<div class="instr" style="height:6.6mm;margin-top:1.6mm"><span class="zbadge" style="font-size:3.3mm">★</span>' +
+      : '<div class="instr" style="height:6.8mm;margin-top:1.8mm"><span class="zbadge" style="font-size:3.3mm">★</span>' +
         '<span class="t" style="font-size:2.95mm">출발 홀은 <u>' + CL + start + '번 홀</u>입니다. 각 홀마다 타수 숫자를 <em>아래 칸에 크게</em> 기입하고, 위 칸(<em>正</em>)은 보조 체크용으로 활용해 주세요.</span></div>';
     h += '<div style="margin-top:2mm">' + scTableA(g, true, start) + '</div>';
     h += scTableA(g, false, start);
     var sigSlots = g.slots.map(function(p, i){
       return { names: p ? String(p.member_name || '') : '', empty: !p, no: String(i + 1) };
     });
-    h += '<div class="sig" style="height:18.6mm;margin-top:2.2mm">' +
+    h += '<div class="sig" style="height:19mm;margin-top:2.2mm">' +
       '<div class="lbl" style="font-size:2.5mm;height:4mm">선수 본인 서명 <span style="font-weight:400;font-size:2.2mm;color:#5B6779">&nbsp;PLAYER SIGNATURE</span><span class="rule"></span></div>' +
       '<div class="sigrow" style="flex:1">' +
         sigSlots.map(function(p){
           return '<div class="sigbox"><div class="cap" style="font-size:2.1mm;text-align:center">' + (p.empty ? '—' : '<b>' + aesc(p.names || '') + '</b>') + ' 본인 서명</div><div class="ln"></div></div>';
         }).join('') +
       '</div></div>';
-    h += '<div style="display:flex;height:19.4mm;margin-top:1.6mm">' +
+    /* 2026-12-02 — 메모/특이사항 칸은 20mm → 16.5mm로 줄여 띠·표에 높이를 넘깁니다(QR 14.4mm). */
+    h += '<div style="display:flex;height:16.5mm;margin-top:1.6mm">' +
       '<div class="memo" style="flex:1"><div class="cap" style="font-size:2.1mm">메모 / 특이사항 &nbsp;<b>MEMO</b></div>' +
-        '<div class="ln" style="bottom:4.2mm"></div><div class="ln" style="bottom:10.9mm"></div></div>' +
-      '<div class="hq" style="flex:0 0 54mm;margin-left:3mm">' + scQr(scScoreUrl(code), 15.6 * SC_PX) +
+        '<div class="ln" style="bottom:3.6mm"></div><div class="ln" style="bottom:8.6mm"></div></div>' +
+      '<div class="hq" style="flex:0 0 54mm;margin-left:3mm;padding:.9mm 1.6mm">' + scQr(scScoreUrl(code), 14.4 * SC_PX) +
         '<div class="t"><b style="font-size:2.05mm">본부 접수용 QR</b><span style="font-size:1.75mm">제출 시 스캔<br>' + aesc(code) + ' · PIN ' + aesc(pin) + '</span></div></div>' +
       '</div>';
     h += '<div class="foot" style="height:7.8mm;margin-top:auto">' +
@@ -11807,8 +11805,8 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var pin = scPinOf(code) || '····';
     var meta = (g.group_label ? g.group_label + ' · ' : '') + ctx.dayLabel + ' · ' + g.start_time + ' ' + grpTeeLabel(g.tee) + ' · ' + g.division +
       ' · ' + scCourseLabelOf(g.course) + ' 구장 (18홀) · ' + scGroupTitle(g);
-    var rowH = 12.2, headH = 6.0, parH = 4.6, sigH = 7.6;
-    var tblH = 4.4 + headH + parH + rowH * 4 + sigH;
+    var rowH = 12.2, cnH = 4.6, headH = 6.6, parH = 4.6, sigH = 7.6;
+    var tblH = cnH + headH + parH + rowH * 4 + sigH;
     var holeW = (190 - 27 - 10.5 - 10.5 - 12.5) / 18;
     var h = '<div class="half">';
     h += scBandHTML({ code: code, pin: pin, tour: ctx.tour, meta: meta, bandH: 26.5, sealMm: 14.2,
@@ -11830,15 +11828,35 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     h += '<div style="margin-top:1.4mm;position:relative">' + '<img class="scwm" src="' + aesc(scUrl(SC_IMG_WM)) + '" alt="" ' +
       'style="left:50%;top:50%;width:99.8mm;transform:translate(-50%,-50%)">' +
       '<table class="sc" style="height:' + scMm(tblH) + '">' + colgroup;
-    /* 헤더 띠 — 왼쪽 9홀 = 전반 코스 색, 오른쪽 9홀 = 후반 코스 색, 소계·합계 = 샴페인 골드 */
-    h += '<tr class="bar" style="height:4.4mm"><th class="l cc' + CLf + '" colspan="10" style="font-size:2.15mm">' + CLf + '코스 1~9홀</th>' +
-      '<th class="m cc' + CLb + '" colspan="9" style="font-size:2.15mm">' + CLb + '코스 1~9홀</th>' +
-      '<th class="r ccG" colspan="3" style="font-size:2.15mm">소계 · 합계</th></tr>';
-    h += '<tr class="holes" style="height:' + scMm(headH) + '"><th class="pl cc' + CLf + '" style="font-size:2.2mm">선수</th>';
-    /* 두 번째 9홀도 1~9 로 표기 — 출발 홀은 실제 10~18 을 1~9 로 되돌려 강조 */
-    for (var i2 = 1; i2 <= 9; i2++) h += scHoleTh(i2, i2 === start, 2.85, 1.3, CLf);
-    for (var i2b = 1; i2b <= 9; i2b++) h += scHoleTh(i2b, i2b + 9 === start, 2.85, 1.3, CLb);
-    h += '<th class="sub cc' + CLf + '" style="font-size:2.85mm">' + CLf + ' 소계</th><th class="sub cc' + CLb + '" style="font-size:2.85mm">' + CLb + ' 소계</th><th class="sub" style="font-size:2.85mm">합계</th></tr>';
+    /* 머리 — 18홀 가로형(2조) 두 가지 안
+       1안(SC_HALF_HEAD=1): 왼쪽 ‘A코스’(두 줄 병합) + 앞 9홀 숫자를 두 줄 높이로 크게 · 뒤 9홀은 ‘B코스’ 두 단
+       2안(SC_HALF_HEAD=2·기본): 왼쪽 ‘선수’ + ‘A코스’‘B코스’ 대칭 두 단
+       1~9홀·‘소계 · 합계’ 같은 중복 글씨는 두 안 모두 넣지 않습니다. */
+    if (SC_HALF_HEAD === 1){
+      h += '<tr class="bar" style="height:' + scMm(cnH) + '">' +
+        '<th class="pl cnbig cc' + CLf + '" rowspan="2" style="font-size:4.0mm">' + CLf + '코스</th>';
+      for (var i0 = 1; i0 <= 9; i0++) h += scHoleTh(i0, i0 === start, 5.2, 1.8, CLf, 2);
+      h += '<th class="cn cc' + CLb + '" colspan="9" style="font-size:3.3mm">' + CLb + '코스</th>' +
+        '<th class="sub" rowspan="2" style="font-size:2.8mm">' + CLf + ' 소계</th>' +
+        '<th class="sub" rowspan="2" style="font-size:2.8mm">' + CLb + ' 소계</th>' +
+        '<th class="sub" rowspan="2" style="font-size:2.8mm">합계</th></tr>';
+      h += '<tr class="holes" style="height:' + scMm(headH) + '">';
+      for (var i1 = 1; i1 <= 9; i1++) h += scHoleTh(i1, i1 + 9 === start, 4.3, 1.8, CLb);
+      h += '</tr>';
+    } else {
+      h += '<tr class="bar" style="height:' + scMm(cnH) + '">' +
+        '<th class="pl cc' + CLf + '" rowspan="2" style="font-size:3.5mm">선수</th>' +
+        '<th class="cn cc' + CLf + '" colspan="9" style="font-size:3.3mm">' + CLf + '코스</th>' +
+        '<th class="cn cc' + CLb + '" colspan="9" style="font-size:3.3mm">' + CLb + '코스</th>' +
+        '<th class="sub" rowspan="2" style="font-size:2.8mm">' + CLf + ' 소계</th>' +
+        '<th class="sub" rowspan="2" style="font-size:2.8mm">' + CLb + ' 소계</th>' +
+        '<th class="sub" rowspan="2" style="font-size:2.8mm">합계</th></tr>';
+      h += '<tr class="holes" style="height:' + scMm(headH) + '">';
+      /* 두 번째 9홀도 1~9 로 표기 — 출발 홀은 실제 10~18 을 1~9 로 되돌려 강조 */
+      for (var i2 = 1; i2 <= 9; i2++) h += scHoleTh(i2, i2 === start, 4.3, 1.8, CLf);
+      for (var i2b = 1; i2b <= 9; i2b++) h += scHoleTh(i2b, i2b + 9 === start, 4.3, 1.8, CLb);
+      h += '</tr>';
+    }
     h += '<tr class="par" style="height:' + scMm(parH) + '"><th class="pl" style="font-size:2.1mm">PAR</th>';
     var parB = scParsOf(g.course);
     for (var i3 = 1; i3 <= 9; i3++) h += '<th class="' + (i3 === start ? 'hl' : '') + '" style="font-size:2.5mm">' + parB[i3 - 1] + '</th>';
@@ -15349,9 +15367,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.kff .hqp b{color:' + GOLD + '}' +
       '.kff .hqd{color:#5B6779;line-height:1;letter-spacing:.02mm}' +
       /* 헤더 아래 한 줄 안내 */
-      '.kff .hnote{color:#5B6779;letter-spacing:.02mm;line-height:1.15;display:flex;align-items:center}' +
-      '.kff .hnote .zb{flex:0 0 auto;background:' + NAVY + ';color:' + FF_GOLD_L + ';font-weight:700;' +
-        'display:flex;align-items:center;justify-content:center;border-radius:.5mm;margin-right:1.8mm}' +
+      /* 한 줄 안내 — 2.7mm 한 줄(nowrap). 작은 글씨로 줄바꿈·글리프 뭉침이 생기지 않게 크기·자간을 고정 */
+      '.kff .hnote{color:#5B6779;letter-spacing:0;line-height:1;white-space:nowrap;display:flex;align-items:center}' +
+      '.kff .hnote .st{flex:0 0 auto;color:' + GOLD + ';margin-right:1.9mm}' +
       '.kff .hnote b{color:' + NAVY + '}' +
       '.kff .hnote u{text-decoration:none;color:#6B4E1E;font-weight:700}' +
       /* 9홀 표 */
@@ -15359,8 +15377,17 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.kff table.kt th,.kff table.kt td{border:.26mm solid ' + LINE + ';padding:0;overflow:hidden;line-height:1}' +
       '.kff table.kt tr.kbar th{background:' + NAVY + ';color:#fff;font-weight:700;border-color:' + NAVY + ';' +
         'border-bottom:.3mm solid #46536A;letter-spacing:.1mm;text-align:left}' +
-      '.kff table.kt tr.kbar th.pl{padding:0 2.4mm}' +
-      '.kff table.kt tr.kbar th.rt{text-align:center;color:' + FF_GOLD_L + ';border-left:.5mm solid ' + GOLD + ';letter-spacing:.06mm}' +
+      /* 한 줄 머리 — 통합 코스 칸(A코스) · 홀 1~9 · 소계 · 누계(총합)가 같은 높이에 큼직하게 */
+      '.kff table.kt tr.kbar th{text-align:center;line-height:1;letter-spacing:.04mm}' +
+      '.kff table.kt tr.kbar th.crs{vertical-align:middle;letter-spacing:.06mm;font-weight:700}' +
+      '.kff table.kt tr.kbar th.crs .cn{display:block;line-height:1;white-space:nowrap}' +
+      '.kff table.kt tr.kbar th.crs .cn i{font-style:normal;color:' + FF_GOLD_L + '}' +
+      '.kff table.kt tr.kbar th.crs .cn em{font-style:normal;font-size:.58em;color:#C3CEDD;letter-spacing:.02mm}' +
+      '.kff table.kt tr.kbar th.hh{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02mm}' +
+      '.kff table.kt tr.kbar th.sub{background:' + GOLD + ';border-color:' + GOLD + ';font-weight:700;letter-spacing:.04mm}' +
+      '.kff table.kt tr.kbar th.hl{background:#E9D5A8;color:' + NAVY + ';border:.45mm solid #8E7038;padding:0;line-height:1}' +
+      '.kff table.kt tr.kbar th.hl .hn{display:block;font-weight:700}' +
+      '.kff table.kt tr.kbar th.hl .hs{display:block;font-weight:700;color:#6B4E1E;line-height:1;margin-top:.25mm}' +
       '.kff table.kt tr.khd th{background:' + NAVY + ';color:#fff;font-weight:700;text-align:center;' +
         'border-color:' + NAVY + ';line-height:1}' +
       '.kff table.kt tr.khd th.pl{text-align:left;padding-left:2.2mm;letter-spacing:.06mm;color:#E4E9F1}' +
@@ -15368,7 +15395,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
       '.kff table.kt tr.khd th.hl{background:#E9D5A8;color:' + NAVY + ';border:.45mm solid #8E7038;padding:0;line-height:1}' +
       '.kff table.kt tr.khd th.hl .hn{display:block;font-weight:700}' +
       '.kff table.kt tr.khd th.hl .hs{display:block;font-weight:700;color:#6B4E1E;line-height:1}' +
-      '.kff table.kt tr.kpar th{background:#EDEFF4;color:' + NAVY + ';text-align:center;font-weight:700}' +
+      '.kff table.kt tr.kpar th{background:#EDEFF4;color:' + NAVY + ';text-align:center;font-weight:700;border-top:.45mm solid #46536A}' +
       '.kff table.kt tr.kpar th.pl{text-align:left;padding-left:2.2mm;color:#5B6779;letter-spacing:.12mm}' +
       '.kff table.kt tr.kpar th.pl b{font-weight:400;color:#98A2B3}' +
       '.kff table.kt tr.kpar th.ph{background:#F6F3EA}' +
@@ -15409,23 +15436,23 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     var cols = '<colgroup><col style="width:21mm">' +
       holes.map(function(){ return '<col style="width:5.889mm">'; }).join('') +
       '<col style="width:10mm"><col style="width:11mm"></colgroup>';
-    var bar = '<tr class="kbar' + (o.used && scCc(o.letter) ? ' cc' + String(o.letter).toUpperCase() : '') + '" style="height:7mm">' +
-      '<th class="pl" colspan="10" style="font-size:2.55mm">' +
-      (o.used
-        ? '<div style="display:flex;align-items:baseline;justify-content:space-between">' +
-          '<span><i style="font-style:normal;color:' + FF_GOLD_L + '">' + aesc(o.letter) + '</i>코스' + aesc(o.tag) + ' &nbsp;·&nbsp; 1~9홀</span>' +
-          '<span style="color:#AEBACE;font-weight:400;font-size:1.85mm;letter-spacing:.04mm">' + aesc(o.meetName) + ' · 제 ' + o.groupNo + ' 조</span></div>'
-        : '') + '</th>' +
-      '<th class="rt" colspan="2" style="font-size:2.2mm">' +
-      (o.used ? aesc(o.letter) + ' 소계 · ' + tail2 : '') + '</th></tr>';
-    var hd = '<tr class="khd' + (o.used && scCc(o.letter) ? ' cc' + String(o.letter).toUpperCase() : '') + '" style="height:9mm"><th class="pl" style="font-size:2.2mm">선수 / 성명</th>' +
+    var ccs = (o.used && scCc(o.letter)) ? ' cc' + String(o.letter).toUpperCase() : '';
+    /* 한 줄 머리 — 통합 코스 칸(‘A코스’) + 홀 1~9 + 소계 · 누계(총합). 모임·조는 상단 헤더에만 적습니다. */
+    var crsFs = ffFit(o.letter + '코스' + (o.tag || ''), 7.0, 18.4).toFixed(2);
+    var head = '<tr class="kbar' + ccs + '" style="height:16mm">' +
+      '<th class="crs">' +
+        (o.used
+          ? '<span class="cn" style="font-size:' + crsFs + 'mm"><i>' + aesc(o.letter) + '</i>코스' +
+            (o.tag ? '<em>' + aesc(o.tag) + '</em>' : '') + '</span>'
+          : '') + '</th>' +
       holes.map(function(h){
         return h === o.start
-          ? '<th class="hl"><span class="hn" style="font-size:3.6mm">' + h + '</span><span class="hs" style="font-size:1.9mm;margin-top:.3mm">★</span></th>'
-          : '<th style="font-size:3.5mm">' + h + '</th>';
+          ? '<th class="hh hl"><span class="hn" style="font-size:5.4mm">' + h + '</span>' +
+            '<span class="hs" style="font-size:2.3mm">★</span></th>'
+          : '<th class="hh" style="font-size:5.4mm">' + h + '</th>';
       }).join('') +
-      '<th class="sub" style="font-size:2.2mm">소계</th>' +
-      '<th class="sub" style="font-size:2.05mm">' + tail2 + '</th></tr>';
+      '<th class="sub" style="font-size:3.6mm">소계</th>' +
+      '<th class="sub" style="font-size:' + (tail2.length > 1 ? '3.4' : '3.6') + 'mm">' + tail2 + '</th></tr>';
     var par = '<tr class="kpar" style="height:8mm"><th class="pl" style="font-size:2.15mm">PAR <b>수기</b></th>' +
       holes.map(function(h){ return '<th class="' + (h === o.start ? 'hl' : 'ph') + '"></th>'; }).join('') +
       '<th class="sub"></th><th class="sub"></th></tr>';
@@ -15447,7 +15474,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '<td class="sub"></td><td class="sub2"></td></tr>';
     }
     return '<table class="kt" style="left:' + o.x + 'mm;top:' + o.y + 'mm;height:106mm">' +
-      cols + bar + hd + par + rows + '</table>';
+      cols + head + par + rows + '</table>';
   }
 
   /* 서명칸 4개 — 상단 헤더와 대칭 높이, 조편성된 선수 이름 + 사인 공란 */
@@ -15536,9 +15563,9 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
         '</div>' +
       '</div>' +
       /* 헤더 아래 한 줄 안내 */
-      '<div class="hnote ab" style="left:7mm;top:33.8mm;width:95mm;font-size:1.95mm">' +
-        '<span style="color:' + FF_GOLD + ';font-size:2.1mm;margin-right:1.6mm">★</span>' +
-        '<span>타수는 <b>아래 큰 칸</b>에 · 위 <u>正</u> 칸은 보조 체크 · <b>PAR</b>은 구장 홀별로 미리 기입</span>' +
+      '<div class="hnote ab" style="left:7mm;top:33.9mm;width:95mm;font-size:2.7mm">' +
+        '<span class="st">★</span>' +
+        '<span>타수는 <b>아래 큰 칸</b>에 · 위 <u>正</u> 칸은 보조 체크 · <b>PAR</b>은 구장 <b>홀별</b>로 미리 기입</span>' +
       '</div>' +
       faces +
       wms +
