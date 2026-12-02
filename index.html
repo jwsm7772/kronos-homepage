@@ -163,7 +163,7 @@ h4,h5,h6{font-family:var(--sans);letter-spacing:-.018em}
 .hero{
   position:relative;overflow:hidden;color:#fff;
   background:linear-gradient(160deg,#0D203D 0%,#0A1B33 52%,#081426 100%);
-  padding:150px 0 86px;
+  padding:96px 0 86px;
 }
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.30;
@@ -1172,7 +1172,7 @@ section{position:relative}
   .menu-btn{display:inline-flex}
   .hero__grid{grid-template-columns:1fr;gap:52px}
   .heroemblem{max-width:400px}
-  .hero{padding:132px 0 72px}
+  .hero{padding:88px 0 72px}
   .scoring-grid{grid-template-columns:1fr;gap:40px}
   .story-grid{grid-template-columns:1fr;gap:40px}
   .support-grid{grid-template-columns:1fr;gap:40px}
@@ -1182,7 +1182,7 @@ section{position:relative}
 @media (max-width:760px){
   .wrap{padding:0 20px}
   .sec{padding:86px 0}
-  .hero{padding:120px 0 64px}
+  .hero{padding:76px 0 64px}
   .hero h1{font-size:clamp(2rem,8.4vw,2.6rem)}
   .hero__cta .btn{flex:1;min-width:0;padding:0 18px;font-size:13.5px;font-size:calc(13.5px * var(--fs-scale, 1))}
   .hero__meta{gap:12px;margin-top:34px;padding-top:22px}
@@ -3466,11 +3466,12 @@ body.appx-on .toast{bottom:154px}
 
 /* ============================================================
    바로가기 · 동그란 퀵 아이콘 (네이버 스타일 · 어르신 친화)
-   히어로 바로 아래 — 뉴스·광고 없이 원형 뱃지와 짧은 이름만 단정하게.
+   상단 고정 헤더 바로 아래(최상단) — 뉴스·광고 없이 원형 뱃지와 짧은 이름만 단정하게.
    ============================================================ */
 .finder{
   position:relative;background:#FFFFFF;
-  padding:32px 0 30px;border-bottom:1px solid #E6EDF5;
+  /* 최상단 배치(2026-12-02) — 고정 헤더(78px) 바로 아래에서 가리지 않도록 상단 여백 확보 */
+  padding:calc(78px + 30px) 0 30px;border-bottom:1px solid #E6EDF5;
 }
 .finder__in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .finder__head{flex:0 0 auto;min-width:0}
@@ -3507,7 +3508,7 @@ body.appx-on .toast{bottom:154px}
   .quick{width:100%;margin-top:16px;gap:2px}
 }
 @media (max-width:760px){
-  .finder{padding:26px 0 24px}
+  .finder{padding:calc(78px + 22px) 0 24px}
   .finder__head h2{font-size:1.1rem;margin-top:7px}
   .quick{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:2px}
   .quick__item{gap:7px;padding:7px 2px 5px}
@@ -3579,11 +3580,13 @@ html.xmas .xmas-snow i{
        → 산타·썰매·선물 상자·루돌프 4마리가 엠블럼에 가리지 않고 모두 보입니다.
          썰매 뒷부분과 엠블럼 왼쪽 날개 사이 약 48px 여백. 표준 투명도 .55
    태블릿·모바일(1단 레이아웃): 썰매 오른쪽 끝이 '스마트 스코어링 체험' 버튼의 오른쪽 위 테두리에
-       걸치도록 배치(히어로 상단 기준 top 고정, 폭 구간별로 값 보정). 투명도 .48 */
+       걸치도록 배치(히어로 상단 기준 top 고정, 폭 구간별로 값 보정). 투명도 .48
+   ※ 2026-12-02 최상단 자주 찾는 메뉴 배치로 히어로 상단 여백을 150→96px(≤1080 132→88 · ≤760 120→76)로 줄이고,
+     워터마크 top 도 같은 값(각 54px·44px)만큼 당겨 글자·썰매 걸침 관계는 그대로 유지합니다. */
 .xmas-tree{display:none}
 html.xmas .hero .xmas-tree{
   display:block;position:absolute;pointer-events:none;z-index:0;
-  left:max(12px,calc(50% - 700px));top:186px;right:auto;bottom:auto;transform:none;
+  left:max(12px,calc(50% - 700px));top:132px;right:auto;bottom:auto;transform:none;
   width:min(770px,53.5vw);height:auto;aspect-ratio:1396/697;
   opacity:.55;
   filter:drop-shadow(0 0 12px rgba(245,222,168,.38));
@@ -3594,7 +3597,7 @@ html.xmas .hero .xmas-tree img{display:block;width:100%;height:100%;object-fit:c
 }
 @media (max-width:1080px){
   html.xmas .hero .xmas-tree{
-    left:0;top:200px;bottom:auto;right:auto;transform:none;
+    left:0;top:156px;bottom:auto;right:auto;transform:none;
     width:min(100vw,560px);height:auto;aspect-ratio:1396/697;opacity:.48;
     filter:drop-shadow(0 0 10px rgba(245,222,168,.34));
   }
@@ -3605,13 +3608,13 @@ html.xmas .hero .xmas-tree img{display:block;width:100%;height:100%;object-fit:c
    이미지 폭이 100vw(≤560) / 560px 상한(561~760)으로 달라져
    썰매 끝의 세로 오프셋이 변하므로 폭 구간마다 top 을 보정합니다. */
 @media (max-width:760px){
-  html.xmas .hero .xmas-tree{top:189px}
+  html.xmas .hero .xmas-tree{top:145px}
 }
 @media (max-width:560px){
-  html.xmas .hero .xmas-tree{top:205px}
+  html.xmas .hero .xmas-tree{top:161px}
 }
 @media (max-width:480px){
-  html.xmas .hero .xmas-tree{top:245px}
+  html.xmas .hero .xmas-tree{top:201px}
 }
 @media (max-width:760px){
   html.xmas .xmas-badge{font-size:9.4px;font-size:calc(9.4px * var(--fs-scale, 1));letter-spacing:.1em;gap:7px;padding:6px 12px 6px 10px;margin-bottom:12px}
@@ -3765,8 +3768,9 @@ html.bigtext .bigtext-btn .bt-a{color:#231a05}
 }
 
 /* ============================================================
-   섹션 재배치 (2026-12-02) — 홈 → 바로가기 → 공지 → 대회접수 → 명예의전당
+   섹션 재배치 (2026-12-02) — 바로가기 → 홈 → 공지 → 대회접수 → 명예의전당
    → 룰사전 → 스마트스코어링 → 월례회 → 연맹소개 → 맞춤진단 → 스토어 → 고객지원
+   (2026-12-02 재배치) 자주 찾는 메뉴 6종을 상단 고정 헤더 바로 아래 최상단으로 올렸습니다.
    상단 내비 10개 항목이 한 줄에 들어가도록 간격·글자 크기를 조정했습니다.
    ============================================================ */
 .anchor-alias{display:block;height:0;overflow:hidden}
@@ -3974,6 +3978,24 @@ html.bigtext .bigtext-btn .bt-a{color:#231a05}
   <div id="mobileAuth"></div>
 </div>
 
+<!-- ============================ 바로가기 · 동그란 퀵 아이콘 (네이버 스타일) ============================ -->
+<section class="finder" id="find" aria-labelledby="findTitle">
+  <div class="wrap finder__in">
+    <div class="finder__head">
+      <span class="finder__kicker">바로가기</span>
+      <h2 id="findTitle">자주 찾는 메뉴</h2>
+    </div>
+    <nav class="quick" aria-label="자주 찾는 메뉴">
+      <a class="quick__item" href="#tournaments" data-quick="tournaments"><span class="quick__ico" aria-hidden="true">🏆</span><b>전국대회</b></a>
+      <a class="quick__item" href="#records" data-quick="records"><span class="quick__ico" aria-hidden="true">🏅</span><b>명예의 전당</b></a>
+      <a class="quick__item" href="#rules" data-quick="rules"><span class="quick__ico" aria-hidden="true">📋</span><b>룰·벌타</b></a>
+      <a class="quick__item" href="#club" data-quick="club"><span class="quick__ico" aria-hidden="true">⛳</span><b>월례회 무료</b></a>
+      <a class="quick__item" href="#diag" data-quick="fit"><span class="quick__ico" aria-hidden="true">🎯</span><b>맞춤진단</b></a>
+      <a class="quick__item" href="#store" data-quick="store"><span class="quick__ico" aria-hidden="true">🛒</span><b>공인구·용품</b></a>
+    </nav>
+  </div>
+</section>
+
 <!-- ============================ HERO ============================ -->
 <section class="hero" id="top">
   <span class="xmas-glow" aria-hidden="true"></span>
@@ -4013,23 +4035,7 @@ html.bigtext .bigtext-btn .bt-a{color:#231a05}
   </div>
 </section>
 
-<!-- ============================ 바로가기 · 동그란 퀵 아이콘 (네이버 스타일) ============================ -->
-<section class="finder" id="find" aria-labelledby="findTitle">
-  <div class="wrap finder__in">
-    <div class="finder__head">
-      <span class="finder__kicker">바로가기</span>
-      <h2 id="findTitle">자주 찾는 메뉴</h2>
-    </div>
-    <nav class="quick" aria-label="자주 찾는 메뉴">
-      <a class="quick__item" href="#tournaments" data-quick="tournaments"><span class="quick__ico" aria-hidden="true">🏆</span><b>전국대회</b></a>
-      <a class="quick__item" href="#records" data-quick="records"><span class="quick__ico" aria-hidden="true">🏅</span><b>명예의 전당</b></a>
-      <a class="quick__item" href="#rules" data-quick="rules"><span class="quick__ico" aria-hidden="true">📋</span><b>룰·벌타</b></a>
-      <a class="quick__item" href="#club" data-quick="club"><span class="quick__ico" aria-hidden="true">⛳</span><b>월례회 무료</b></a>
-      <a class="quick__item" href="#diag" data-quick="fit"><span class="quick__ico" aria-hidden="true">🎯</span><b>맞춤진단</b></a>
-      <a class="quick__item" href="#store" data-quick="store"><span class="quick__ico" aria-hidden="true">🛒</span><b>공인구·용품</b></a>
-    </nav>
-  </div>
-</section>
+
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track" id="marquee">
@@ -22145,12 +22151,20 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
 
 <script>
 /* ============================ 바로가기 · 동그란 퀵 아이콘 ============================
-   히어로 바로 아래 원형 아이콘 — 누르면 고정 헤더에 가리지 않게 부드럽게 이동합니다.
+   최상단 원형 아이콘 — 누르면 고정 헤더에 가리지 않게 부드럽게 이동합니다.
    · 룰·벌타는 #rules, 맞춤진단은 #diag 섹션으로 바로 이동합니다 (2026-12-02 섹션 분리).
+   · 로고(홈)는 이제 최상단(자주 찾는 메뉴)부터 보이도록 맨 위로 이동합니다.
    ==================================================================================== */
 (function(){
   'use strict';
   var HEADER = 78;
+
+  /* 로고 = 홈: 페이지 맨 위(자주 찾는 메뉴)부터 보이게 */
+  var brand = document.querySelector('.site-header .brand');
+  if (brand) brand.addEventListener('click', function(e){
+    e.preventDefault();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err){ window.scrollTo(0, 0); }
+  });
 
   function scrollToId(id){
     var el = document.getElementById(id);
