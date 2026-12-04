@@ -3533,9 +3533,12 @@ html.xmas .site-header::before{
   opacity:.92;
 }
 html.xmas .brand__mark{position:relative;display:block;flex:none}
+/* 2026-12-04: 산타모자 방향 수정 — 왼쪽(뽀글이 끝)이 높고 오른쪽(챙 끝)이 낮게.
+   S 첫 부분(오른쪽 끝)에 챙이 걸치고, 모자 끝 뽀글이 왼쪽 위로 자연스럽게 흘러내립니다. */
 html.xmas .brand__xmas{
-  display:block;position:absolute;right:-17px;top:-20px;z-index:2;pointer-events:none;
-  transform:rotate(-12deg);filter:drop-shadow(0 2px 2px rgba(13,27,42,.22));
+  display:block;position:absolute;right:-13px;top:-11px;width:29px;height:23px;z-index:2;pointer-events:none;
+  transform:rotate(22deg);transform-origin:35% 88%;
+  filter:drop-shadow(0 2px 2px rgba(13,27,42,.20));
 }
 html.xmas .xmas-badge{
   display:flex;align-items:center;gap:9px;flex-wrap:wrap;
@@ -3623,7 +3626,7 @@ html.xmas .hero .xmas-tree img{display:block;width:100%;height:100%;object-fit:c
 @media (max-width:760px){
   html.xmas .xmas-badge{font-size:9.4px;font-size:calc(9.4px * var(--fs-scale, 1));letter-spacing:.1em;gap:7px;padding:6px 12px 6px 10px;margin-bottom:12px}
   .xmas-badge__t{font-size:12px;font-size:calc(12px * var(--fs-scale, 1))}
-  html.xmas .brand__xmas{right:-11px;top:-17px}
+  html.xmas .brand__xmas{right:-10px;top:-9px;width:23px;height:18px}
 }
 @media (prefers-reduced-motion:reduce){
   html.xmas .hero .xmas-snow{display:none}
@@ -3808,7 +3811,7 @@ html.bigtext .bigtext-btn .bt-a{color:#231a05}
 .hero__media{position:absolute;left:0;right:0;top:79px;bottom:0;overflow:hidden;z-index:0;pointer-events:none}
 .hero__fit{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  background:url('assets/img/hero_field_mobile.jpg') center/100% 100% no-repeat;
+  background:url('assets/img/hero_field_mobile.jpg?v=20261204') center/100% 100% no-repeat;
 }
 .hero__shade{
   position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -3871,7 +3874,7 @@ html.xmas .hero .xmas-tree img{width:100%;height:100%;object-fit:contain}
 }
 
 @media (max-width:1080px){
-  .hero__fit{background-image:url('assets/img/hero_field_mobile.jpg')}
+  .hero__fit{background-image:url('assets/img/hero_field_mobile.jpg?v=20261204')}
   .heroemblem{max-width:300px}
   .svc__ico{width:74px;height:74px}
   html.xmas .hero .xmas-tree{right:20%;bottom:45%;width:30%;opacity:.55}
@@ -3879,7 +3882,7 @@ html.xmas .hero .xmas-tree img{width:100%;height:100%;object-fit:contain}
 @media (max-width:760px){
   .hero{min-height:0;padding:calc(78px + 14px) 0 26px;display:block}
   .hero__grid{grid-template-columns:1fr;gap:20px}
-  .hero__fit{background-image:url('assets/img/hero_field_mobile.jpg')}
+  .hero__fit{background-image:url('assets/img/hero_field_mobile.jpg?v=20261204')}
   .hero__shade{
     background:
       linear-gradient(180deg,rgba(3,17,11,.62) 0%,rgba(3,17,11,.34) 26%,rgba(3,17,11,.06) 46%,rgba(3,17,11,.10) 72%,rgba(3,17,11,.55) 100%),
@@ -3927,7 +3930,7 @@ html.xmas .hero .xmas-tree img{width:100%;height:100%;object-fit:contain}
 .hero__fit{
   position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;
   transform:none!important;
-  background:url('assets/img/hero_field_mobile.jpg') center/100% 100% no-repeat!important;
+  background:url('assets/img/hero_field_mobile.jpg?v=20261204') center/100% 100% no-repeat!important;
 }
 .hero__shade{
   z-index:1;
@@ -4045,7 +4048,7 @@ html.xmas .hero .xmas-tree{display:none!important}
 /* 2026-12-03: 창작 1안은 761px부터 PC 와이드 레이아웃을 씁니다(모바일 세로 배경은 ≤760 전용). */
 @media (min-width:761px){
   .hero{height:calc(100vh - 79px);min-height:640px;max-height:960px;padding:79px 0 0}
-  .hero__fit{background:url('assets/img/hero_field_pc.jpg') center bottom/cover no-repeat!important}
+  .hero__fit{background:url('assets/img/hero_field_pc.jpg?v=20261204') center bottom/cover no-repeat!important}
   .hero__shade{
     background:
       linear-gradient(90deg,rgba(4,22,13,.86) 0%,rgba(4,22,13,.62) 26%,rgba(4,22,13,.18) 48%,rgba(4,22,13,0) 64%),
@@ -4245,7 +4248,7 @@ html.xmas .hero .xmas-tree{display:none!important}
 /* 히어로 필드 배경 = 새 창작 시안 v2 (휴대폰 세로 전용) */
 @media (max-width:760px){
 .hero__fit{
-  background-image:url('assets/img/hero_field_mobile.jpg')!important;
+  background-image:url('assets/img/hero_field_mobile.jpg?v=20261204')!important;
   background-size:100% 100%!important;
   background-position:center!important;
   background-repeat:no-repeat!important;
@@ -4256,7 +4259,7 @@ html.xmas .hero .xmas-tree{display:none!important}
 /* 900~1280px의 'height:auto' 규칙보다 화면 높이를 우선해 구도를 일정하게 유지 */
 .hero{height:calc(100vh - 79px)!important;min-height:640px!important}
 .hero__fit{
-  background-image:url('assets/img/hero_field_pc.jpg')!important;
+  background-image:url('assets/img/hero_field_pc.jpg?v=20261204')!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
@@ -4348,6 +4351,40 @@ html.xmas .hero .xmas-tree{display:none!important}
   .hero{padding-bottom:10px!important}
   .marquee{padding:11px 0!important}
 }
+
+/* ============================================================
+   2026-12-04 시안 — 7번 깃발 흔들림 (사진에서 빨간 천만 지운 자리에 얹는 SVG 천)
+   · .hero__fit(사진 좌표계) 안에서 JS가 사진 픽셀 좌표 → 화면 px 로 배치합니다.
+   · 천 모양은 SMIL <animate attributeName="d">로 파도치고, 접힘 음영은 CSS로 흐릅니다.
+   ============================================================ */
+.hero-flag{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1;
+  filter:drop-shadow(0 1px 2px rgba(18,40,60,.16))}
+.hero-flag svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-flag .hp-flag-body{transform-origin:0px 46px}
+.hero-flag .hp-flag-body{animation:hpFlagSway 2.4s ease-in-out infinite alternate}
+.hero-flag .hp-flag-foldband{animation:hpFlagFold 2.4s linear infinite}
+.hero-flag .hp-flag-seven{animation:hpFlagSeven 2.4s ease-in-out infinite alternate;transform-origin:57px 46px}
+@keyframes hpFlagSway{
+  0%{transform:rotate(-1.15deg) skewY(.35deg)}
+  100%{transform:rotate(.95deg) skewY(-.35deg)}
+}
+@keyframes hpFlagFold{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-42px)}
+}
+@keyframes hpFlagSeven{
+  0%{transform:translateX(-1.6px) scaleX(1.03)}
+  100%{transform:translateX(1.6px) scaleX(.97)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-flag .hp-flag-body,.hero-flag .hp-flag-foldband,.hero-flag .hp-flag-seven{animation:none}
+}
+/* 좁은 가로 화면(761~1200px)에서는 사진이 좌우로 잘려 7번 깃발이 화면 밖으로 나가므로
+   배경 초점을 오른쪽으로 조금 옮겨 깃발·홀컵이 화면 안에 남게 한다. */
+@media (min-width:761px) and (max-width:1200px) and (min-aspect-ratio:1/1){
+  .hero__fit{background-position:74% center!important}
+}
+
 </style>
 </head>
 <body>
@@ -4358,7 +4395,7 @@ html.xmas .hero .xmas-tree{display:none!important}
     <a class="brand" href="#top" aria-label="KRONOS 홈">
       <span class="brand__mark">
         <img class="brand__wm" src="assets/brand/wordmark_navy.png" alt="KRONOS 크로노스" />
-        <span class="brand__xmas" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M3.6 16.6C5.6 9.8 8.6 4.4 13.4 2.3c1.9-.8 3.9-.2 4.8 1.4.8 1.4.5 3-.6 4.4l-1.4 1.8c3 .1 4.6 2.6 4.2 4.6-.2 1-1 1.8-2.1 1.9L3.6 16.6z" fill="#B4453A" stroke="#8E2F26" stroke-width="0.7" stroke-linejoin="round"/><path d="M4 16.6h16.4" stroke="#DCD2C2" stroke-width="4.1" stroke-linecap="round"/><path d="M4 16.6h16.4" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round"/><circle cx="16.9" cy="3.4" r="2.8" fill="#FFFFFF" stroke="#DCD2C2" stroke-width="0.8"/></svg></span>
+        <span class="brand__xmas" aria-hidden="true"><svg viewBox="0 0 24 20" fill="none" style="display:block;width:100%;height:100%;overflow:visible"><path d="M3.6 16.6C5.6 9.8 8.6 4.4 13.4 2.3c1.9-.8 3.9-.2 4.8 1.4.8 1.4.5 3-.6 4.4l-1.4 1.8c3 .1 4.6 2.6 4.2 4.6-.2 1-1 1.8-2.1 1.9L3.6 16.6z" fill="#B4453A" stroke="#8E2F26" stroke-width="0.7" stroke-linejoin="round"/><path d="M3.9 16.65h16.3" stroke="#DCD2C2" stroke-width="4.1" stroke-linecap="round"/><path d="M3.9 16.65h16.3" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round"/><circle cx="17.8" cy="10.6" r="2.4" fill="#FFFFFF" stroke="#DCD2C2" stroke-width="0.8"/></svg></span>
       </span>
       <span class="brand__kr">크로노스</span>
     </a>
@@ -4369,7 +4406,7 @@ html.xmas .hero .xmas-tree{display:none!important}
       <a href="#rules">룰 사전</a>
       <a href="#scoring">스마트 스코어링</a>
       <a href="#club">클럽 조편성</a>
-      <a href="#story">연맹 소개</a>
+      <a href="#story">크로노스 소개</a>
       <a href="#diag">맞춤 진단</a>
       <a href="#store">제품 스토어</a>
       <a href="#support">고객지원</a>
@@ -4395,7 +4432,7 @@ html.xmas .hero .xmas-tree{display:none!important}
   <a href="#rules">룰 사전</a>
   <a href="#scoring">스마트 스코어링</a>
   <a href="#club">클럽 조편성 · 스코어카드</a>
-  <a href="#story">연맹 소개</a>
+  <a href="#story">크로노스 소개</a>
   <a href="#diag">맞춤 진단</a>
   <a href="#store">제품 스토어</a>
   <a href="#support">고객지원</a>
@@ -4410,6 +4447,47 @@ html.xmas .hero .xmas-tree{display:none!important}
   <div class="hero__media" aria-hidden="true">
     <div class="hero__fit" id="heroFit">
       <div class="xmas-tree" aria-hidden="true"><img src="assets/img/wm_santa_v2.png" alt="" /></div>
+      <!-- 7번 깃발: 배경 사진에서 빨간 천만 지우고, 그 자리에 바람에 흔들리는 천을 얹습니다 -->
+      <div class="hero-flag" id="heroFlag" aria-hidden="true">
+        <svg viewBox="0 0 100 86" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hpFlagBase" x1="0" y1="0" x2=".22" y2="1">
+              <stop offset="0" stop-color="#D9492F"/><stop offset=".45" stop-color="#C0392B"/><stop offset="1" stop-color="#9E281C"/>
+            </linearGradient>
+            <linearGradient id="hpFlagFold" x1="0" y1="0" x2="42" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
+              <stop offset="0" stop-color="#54130D" stop-opacity="0"/>
+              <stop offset=".28" stop-color="#54130D" stop-opacity=".30"/>
+              <stop offset=".56" stop-color="#FFFFFF" stop-opacity=".10"/>
+              <stop offset=".82" stop-color="#54130D" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#54130D" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="hpFlagClip">
+              <path d="M0,2 C22,-6 56,10 98,24 C104,34 101,60 88,84 C62,92 26,82 0,86 Z">
+                <animate attributeName="d" dur="2.4s" repeatCount="indefinite" calcMode="spline"
+                  keyTimes="0;0.25;0.5;0.75;1"
+                  keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"
+                  values="M0,2 C22,-6 56,10 98,24 C104,34 101,60 88,84 C62,92 26,82 0,86 Z;M0,2 C22,6 56,4 98,30 C103,39 99,62 88,84 C62,84 26,90 0,86 Z;M0,2 C22,-3 56,16 98,21 C105,32 102,58 88,84 C62,95 26,77 0,86 Z;M0,2 C22,3 56,7 98,27 C104,36 100,61 88,84 C62,88 26,84 0,86 Z;M0,2 C22,-6 56,10 98,24 C104,34 101,60 88,84 C62,92 26,82 0,86 Z"/>
+              </path>
+            </clipPath>
+          </defs>
+          <g class="hp-flag-body">
+            <path class="hp-flag-cloth" d="M0,2 C22,-6 56,10 98,24 C104,34 101,60 88,84 C62,92 26,82 0,86 Z"
+              fill="url(#hpFlagBase)" stroke="#8A2A1E" stroke-width=".7" stroke-opacity=".55">
+              <animate attributeName="d" dur="2.4s" repeatCount="indefinite" calcMode="spline"
+                keyTimes="0;0.25;0.5;0.75;1"
+                keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"
+                values="M0,2 C22,-6 56,10 98,24 C104,34 101,60 88,84 C62,92 26,82 0,86 Z;M0,2 C22,6 56,4 98,30 C103,39 99,62 88,84 C62,84 26,90 0,86 Z;M0,2 C22,-3 56,16 98,21 C105,32 102,58 88,84 C62,95 26,77 0,86 Z;M0,2 C22,3 56,7 98,27 C104,36 100,61 88,84 C62,88 26,84 0,86 Z;M0,2 C22,-6 56,10 98,24 C104,34 101,60 88,84 C62,92 26,82 0,86 Z"/>
+            </path>
+            <g clip-path="url(#hpFlagClip)">
+              <rect class="hp-flag-foldband" x="-46" y="-10" width="200" height="110" fill="url(#hpFlagFold)"/>
+              <g class="hp-flag-seven">
+                <text x="58" y="74" text-anchor="middle" font-size="74" font-weight="700" fill="#FFFFFF"
+                  font-family="Helvetica Neue,Helvetica,Arial,sans-serif">7</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
   <span class="hero__shade" aria-hidden="true"></span>
@@ -4463,7 +4541,7 @@ html.xmas .hero .xmas-tree{display:none!important}
       <a class="svc" href="#records" data-quick="records"><span class="svc__ico svc__ico--emoji" aria-hidden="true">🏅</span><b>명예의 전당</b></a>
       <a class="svc" href="#rules" data-quick="rules"><span class="svc__ico"><img src="assets/img/services/ico_rules.png" alt="" loading="lazy" /></span><b>룰 사전</b></a>
       <a class="svc" href="#club" data-quick="club"><span class="svc__ico"><img src="assets/img/services/ico_grouping.png" alt="" loading="lazy" /></span><b>스마트조편성</b></a>
-      <a class="svc" href="#story" data-quick="story"><span class="svc__ico"><img src="assets/img/services/ico_federation.png" alt="" loading="lazy" /></span><b>연맹 소개</b></a>
+      <a class="svc" href="#story" data-quick="story"><span class="svc__ico"><img src="assets/img/services/ico_federation.png" alt="" loading="lazy" /></span><b>크로노스 소개</b></a>
       <a class="svc" href="#diag" data-quick="fit"><span class="svc__ico"><img src="assets/img/services/ico_diagnosis.png" alt="" loading="lazy" /></span><b>맞춤진단</b></a>
       <a class="svc" href="#store" data-quick="store"><span class="svc__ico"><img src="assets/img/services/ico_store.png" alt="" loading="lazy" /></span><b>제품스토어</b></a>
       <a class="svc" href="#support" data-quick="support"><span class="svc__ico"><img src="assets/img/services/ico_support.png" alt="" loading="lazy" /></span><b>고객지원.문의</b></a>
@@ -5157,7 +5235,7 @@ html.xmas .hero .xmas-tree{display:none!important}
         </div>
       </div>
       <div class="story-copy rv">
-        <span class="kicker">브랜드 이야기</span>
+        <span class="kicker">크로노스 소개</span>
         <h2 style="font-size:clamp(1.8rem,2.8vw,2.5rem);margin:18px 0 20px"><span data-edit-key="story.title.a">K는 코리아에서</span><br /><span data-edit-key="story.title.b">시작됩니다</span></h2>
         <p><b>크로노스(KRONOS)</b>는 시간의 신에서 이름을 가져왔습니다. 앞의 <b>K</b>는 코리아 — 한국의 색과 결로 만든 프리미엄 파크골프입니다.</p>
         <p>KPPGF <b>공식 공인구 인증 업체</b>이자 전국대회·경기 운영 <b>공식 파트너</b>로, 용품과 대회·전자 스코어링을 한 흐름으로 잇습니다.</p>
@@ -5627,7 +5705,7 @@ html.xmas .hero .xmas-tree{display:none!important}
           <li><a href="#records">명예의 전당 · 내 기록관</a></li>
           <li><a href="#rules">3초 룰 · 벌타 사전</a></li>
           <li><a href="#club">클럽 · 월례회 조편성</a></li>
-          <li><a href="#story">연맹 소개 · KPPGF 파트너십</a></li>
+          <li><a href="#story">크로노스 소개 · KPPGF 파트너십</a></li>
           <li><a href="#diag">1분 맞춤 클럽·공 진단</a></li>
           <li><a href="#store">제품 스토어</a></li>
           <li><a href="#support">고객지원 · 문의</a></li>
@@ -22992,6 +23070,49 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   window.addEventListener('resize', run);
   window.addEventListener('load', run);
   try { new ResizeObserver(run).observe(hero); } catch(e){}
+})();
+</script>
+
+<script>
+/* 7번 깃발 오버레이 — 배경 사진(cover / 100% 100%) 위의 정확한 사진 좌표에 천을 붙입니다.
+   사진 픽셀 좌표(깃대 오른쪽 끝 x, 천 상단 y, 천 폭·높이)를 화면 px 로 환산합니다. */
+(function(){
+  var FLAG={ pc:{x:1364,y:226,w:99,h:85}, mo:{x:798,y:130,w:148,h:144} };
+  var IMG={ pc:[1600,900], mo:[1024,1536] };
+  var fit=document.getElementById('heroFit'), flag=document.getElementById('heroFlag');
+  if(!fit||!flag) return;
+
+  function pct(v,total){ return /%$/.test(v) ? parseFloat(v)/100*total : parseFloat(v); }
+
+  function layout(){
+    var w=fit.clientWidth, h=fit.clientHeight;
+    if(!w||!h) return;
+    var mob = window.matchMedia('(max-width:760px)').matches;
+    var cfg = mob ? FLAG.mo : FLAG.pc, img = mob ? IMG.mo : IMG.pc;
+    var cs=getComputedStyle(fit);
+    var size=(cs.backgroundSize||'cover').split(' ');
+    var dispW, dispH;
+    if((size[0]||'').indexOf('cover')>=0 || size[0]==='cover'){
+      var s=Math.max(w/img[0], h/img[1]);
+      dispW=img[0]*s; dispH=img[1]*s;
+    }else{
+      dispW=pct(size[0]||'100%',w); dispH=pct(size[1]||size[0]||'100%',h);
+    }
+    var pos=(cs.backgroundPosition||'50% 50%').split(' ');
+    var ox=(w-dispW)*(/%$/.test(pos[0])?parseFloat(pos[0])/100:0) + (/px$/.test(pos[0])?parseFloat(pos[0]):0);
+    var oy=(h-dispH)*(/%$/.test(pos[1]||pos[0])?parseFloat(pos[1]||pos[0])/100:0) + (/px$/.test(pos[1]||'')?parseFloat(pos[1]):0);
+    var k=dispW/img[0];
+    flag.style.left=(ox+cfg.x*k)+'px';
+    flag.style.top =(oy+cfg.y*k)+'px';
+    flag.style.width=(cfg.w*k)+'px';
+    flag.style.height=(cfg.h*k)+'px';
+  }
+  layout();
+  window.addEventListener('resize',layout);
+  window.addEventListener('orientationchange',layout);
+  window.addEventListener('load',layout);
+  try{ new ResizeObserver(layout).observe(fit); }catch(e){}
+  document.addEventListener('DOMContentLoaded',layout);
 })();
 </script>
 </body>
