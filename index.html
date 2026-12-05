@@ -4711,12 +4711,10 @@ html.xmas .hero .xmas-tree{display:none!important}
   position:absolute;inset:0;z-index:0;display:block;
   background:#0C4028 url('assets/img/hof_banner_field.jpg') center bottom/cover no-repeat;
 }
-/* 글자 대비용 어둡기 — 왼쪽(글)은 진하게, 오른쪽(트로피·하늘)은 그대로 */
+/* 글자 대비용 아주 옅은 균일 톤 — 좌우 명암 편차 없이 사진의 밝은 하늘·잔디를 그대로 살립니다 */
 .krx-banner__veil{
   position:absolute;inset:0;z-index:1;display:block;
-  background:
-    linear-gradient(96deg,rgba(3,24,14,.90) 0%,rgba(3,24,14,.78) 20%,rgba(3,24,14,.52) 42%,rgba(3,24,14,.20) 62%,rgba(3,24,14,.02) 78%,rgba(3,24,14,0) 88%),
-    linear-gradient(180deg,rgba(3,24,14,.28) 0%,rgba(3,24,14,0) 26%,rgba(3,24,14,.06) 72%,rgba(3,24,14,.42) 100%);
+  background:linear-gradient(180deg,rgba(3,24,14,.10) 0%,rgba(3,24,14,.02) 28%,rgba(3,24,14,.02) 68%,rgba(3,24,14,.20) 100%);
 }
 .krx-banner__in{position:relative;z-index:3;display:flex;align-items:flex-start;padding-right:330px;min-height:212px}
 .krx-banner__txt{max-width:660px;min-width:0}
@@ -4730,17 +4728,18 @@ html.xmas .hero .xmas-tree{display:none!important}
   margin:12px 0 10px;font-weight:900;letter-spacing:-.035em;line-height:1.1;
   font-size:calc(clamp(30px,3.5vw,46px) * var(--fs-scale, 1));
 }
-.krx-banner__w{color:#FFFFFF;text-shadow:0 2px 0 #0A4A2B, 0 4px 0 rgba(5,38,22,.6), 0 12px 24px rgba(3,26,14,.55)}
-.krx-banner__amp{color:#FFD86B;text-shadow:0 2px 0 #7A4E06, 0 4px 0 rgba(5,38,22,.55), 0 12px 24px rgba(3,26,14,.5)}
+.krx-banner__w{color:#FFFFFF;text-shadow:0 1px 2px rgba(6,24,14,.6), 0 2px 7px rgba(6,24,14,.5), 0 4px 16px rgba(6,24,14,.35)}
+.krx-banner__amp{color:#FFD86B;text-shadow:0 1px 2px rgba(6,24,14,.6), 0 2px 7px rgba(6,24,14,.5), 0 4px 16px rgba(6,24,14,.35)}
 .krx-banner__g{
   background:linear-gradient(180deg,#FFF8DC 0%,#FFD86B 48%,#E4A02F 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 rgba(10,58,34,.85)) drop-shadow(0 6px 14px rgba(3,26,14,.5));
+  filter:drop-shadow(0 1px 2px rgba(6,24,14,.6)) drop-shadow(0 2px 7px rgba(6,24,14,.5));
 }
 .krx-banner__desc{
   margin:0;color:#FFFFFF;max-width:600px;
-  font-size:14.2px;font-size:calc(14.2px * var(--fs-scale, 1));line-height:1.65;font-weight:600;
-  text-shadow:0 1px 2px rgba(4,32,18,.75), 0 0 12px rgba(4,32,18,.4);
+  font-size:14.2px;font-size:calc(14.2px * var(--fs-scale, 1));line-height:1.65;font-weight:700;
+  word-break:keep-all;overflow-wrap:break-word;
+  text-shadow:0 1px 2px rgba(6,24,14,.9), 0 2px 9px rgba(6,24,14,.55);
 }
 .krx-banner__tag{
   display:inline-block;margin:12px 0 0;padding:5px 13px;border-radius:8px;
