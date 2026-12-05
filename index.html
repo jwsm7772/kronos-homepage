@@ -24732,15 +24732,20 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
 </script>
 <script>
 /* ============================================================
-   거주 지역 공용 목록 (시·도 + 시·군·구)
-   · 회원가입 · 마이페이지 수정 · 대회 접수에서 같은 목록을 씁니다.
+   거주 지역 — 시·도 → 시·군·구 2단 선택 (2026-12-05 개편)
+   · 회원가입 · 마이페이지 수정 · 대회 접수에서 같은 선택기를 씁니다.
    · 저장 값은 "대구광역시 북구"처럼 시·도 + 시·군·구 전체 이름입니다.
+   · 화면에는 네이티브 <select> 대신 순백 2단 패널을 띄웁니다.
+     (네이티브 select 는 값 보관용으로만 남기고 감춥니다 —
+      모바일에서 첫 줄 '거주 지역 선택 (필수)' 에 파란 선택 동그라미가 찍혀
+      이미 고른 것처럼 보이던 문제를 없앱니다. '시·도 전체' 항목도 없습니다.)
    · 전국대회 조편성은 이 값을 기준으로 같은 지역이 한 조에 겹치지 않게 배정합니다.
    ============================================================ */
 (function(){
   'use strict';
   if (window.KXRegion) return;
 
+  /* 시·도 → 시·군·구. 하위가 없는 곳(세종)은 빈 목록 — 1단계 클릭으로 바로 확정합니다. */
   var DATA = {
     '서울특별시': ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구'],
     '부산광역시': ['중구','서구','동구','영도구','부산진구','동래구','남구','북구','해운대구','사하구','금정구','강서구','연제구','수영구','사상구','기장군'],
@@ -24749,7 +24754,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     '광주광역시': ['동구','서구','남구','북구','광산구'],
     '대전광역시': ['동구','중구','서구','유성구','대덕구'],
     '울산광역시': ['중구','남구','동구','북구','울주군'],
-    '세종특별자치시': ['세종시'],
+    '세종특별자치시': [],
     '경기도': ['수원시','고양시','용인시','성남시','부천시','화성시','안산시','남양주시','안양시','평택시','시흥시','파주시','의정부시','김포시','광주시','광명시','군포시','하남시','오산시','이천시','안성시','양주시','구리시','포천시','여주시','동두천시','과천시','가평군','양평군','연천군'],
     '강원특별자치도': ['춘천시','원주시','강릉시','동해시','태백시','속초시','삼척시','홍천군','횡성군','영월군','평창군','정선군','철원군','화천군','양구군','인제군','고성군','양양군'],
     '충청북도': ['청주시','충주시','제천시','보은군','옥천군','영동군','증평군','진천군','괴산군','음성군','단양군'],
@@ -24769,11 +24774,15 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     '전남':'전라남도','경북':'경상북도','경남':'경상남도','제주':'제주특별자치도','제주도':'제주특별자치도'
   };
 
+  var ORDER = Object.keys(DATA);
+  var EMPTY = '시·도 → 시·군·구 선택 (필수)';
+
+  function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
   function norm(v){ return String(v == null ? '' : v).replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); }
 
   function build(){
     var out = [];
-    Object.keys(DATA).forEach(function(prov){
+    ORDER.forEach(function(prov){
       out.push(prov);
       DATA[prov].forEach(function(g){ out.push(prov + ' ' + g); });
     });
@@ -24781,56 +24790,339 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   }
   var ALL = build();
 
-  function fill(sel, current){
-    if (!sel) return;
-    if (sel.dataset.kxRegionFilled !== '1'){
-      sel.dataset.kxRegionFilled = '1';
-      var html = ['<option value="">거주 지역 선택 (필수)</option>'];
-      Object.keys(DATA).forEach(function(prov){
-        html.push('<optgroup label="' + prov + '">');
-        html.push('<option value="' + prov + '">' + prov + ' · 시·도 전체</option>');
-        DATA[prov].forEach(function(g){
-          html.push('<option value="' + prov + ' ' + g + '">' + prov + ' ' + g + '</option>');
-        });
-        html.push('</optgroup>');
-      });
-      sel.innerHTML = html.join('');
-    }
-    if (current !== undefined) set(sel, current);
+  /* ---------- 저장 값 해석 ---------- */
+  /* "대구" · "대구 북구" · "대구광역시 북구" · "세종특별자치시 세종시" 어느 쪽이 와도 표준 값으로. */
+  function resolve(value){
+    var v = norm(value);
+    if (!v) return '';
+    if (ALL.indexOf(v) >= 0) return v;
+    if (ALIAS[v] && ALL.indexOf(ALIAS[v]) >= 0) return ALIAS[v];
+    var parts = v.split(' ');
+    var head = parts.shift();
+    var prov = ALIAS[head] || head;
+    if (!has(DATA, prov)) return '';
+    var rest = parts.join(' ');
+    if (!rest) return ALL.indexOf(prov) >= 0 ? prov : '';
+    /* 하위가 없는 시·도(세종) — "세종특별자치시 세종시" 같은 옛 값은 시·도 이름만 */
+    if (!DATA[prov].length) return prov;
+    var cand = prov + ' ' + rest;
+    if (ALL.indexOf(cand) >= 0) return cand;
+    /* "대구 수성" · "경기 수원" 같은 줄인 표기 */
+    var hit = DATA[prov].filter(function(g){ return g.indexOf(rest) === 0 || rest.indexOf(g) === 0; })[0];
+    if (hit) return prov + ' ' + hit;
+    return prov;
   }
 
-  /* "대구" · "대구 북구" · "대구광역시 북구" 어느 쪽이 와도 목록에서 골라 줍니다. */
-  function set(sel, value){
-    if (!sel) return '';
-    var v = norm(value);
-    if (!v){ sel.value = ''; return ''; }
-    var i = ALL.indexOf(v);
-    if (i < 0 && ALIAS[v]) { i = ALL.indexOf(ALIAS[v]); }
-    if (i < 0){
-      var parts = v.split(' ');
-      var prov = ALIAS[parts.shift()] || parts.shift();
-      if (prov){
-        var rest = parts.join(' ');
-        var cand = rest ? prov + ' ' + rest : prov;
-        if (ALL.indexOf(cand) >= 0) i = ALL.indexOf(cand);
-        else if (ALL.indexOf(prov) >= 0) i = ALL.indexOf(prov);
-        else {
-          var hit = ALL.filter(function(x){ return x.indexOf(prov) === 0 && rest && x.indexOf(rest) >= 0; })[0];
-          if (hit) i = ALL.indexOf(hit);
-        }
-      }
-    }
-    sel.value = i >= 0 ? ALL[i] : '';
-    return sel.value;
+  /* 값에서 시·도만 */
+  function provOf(v){
+    v = norm(v);
+    if (!v) return '';
+    if (has(DATA, v)) return v;
+    var head = v.split(' ')[0];
+    var p = ALIAS[head] || head;
+    return has(DATA, p) ? p : '';
   }
 
   /* 시·도만 뽑기 — 같은 지역 판정의 넓은 기준 */
   function province(value){
     var v = norm(value);
     if (!v) return '';
-    if (DATA[v]) return v;
+    if (has(DATA, v)) return v;
     var p = v.split(' ')[0];
     return ALIAS[p] || p;
+  }
+
+  /* ---------- 스타일 (한 번만 주입 · 양 사이트 공통) ---------- */
+  var CSS = [
+    '.kxrg,.kxrg-btn{--kxrg-fs:var(--fs-scale,var(--kppgf-fs,1))}',
+    'select.kxrg-native{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important;-webkit-appearance:none!important;appearance:none!important;background:none!important}',
+    '.kxrg-btn{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:10px 13px;border:1px solid #C9D4E2;border-radius:11px;background:#FFFFFF;color:var(--ink,#0D1B2A);font-family:var(--sans,inherit);font-size:calc(13.6px * var(--kxrg-fs, 1));line-height:1.35;text-align:left;cursor:pointer;transition:border-color .18s,box-shadow .18s,background .18s;-webkit-tap-highlight-color:transparent}',
+    '.kxrg-btn:hover{border-color:var(--gold,#C8AE7D)}',
+    '.kxrg-btn:active{transform:translateY(1px)}',
+    '.kxrg-btn:focus-visible{outline:none;border-color:var(--gold,#C8AE7D);box-shadow:0 0 0 3px rgba(200,174,125,.22)}',
+    '.kxrg-btn__txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;letter-spacing:-.01em}',
+    '.kxrg-btn__txt.is-empty{font-weight:500;color:#8794A6}',
+    '.kxrg-btn__ar{flex:none;color:#95A2B4;transition:color .18s}',
+    '.kxrg-btn.has-value .kxrg-btn__ar{color:var(--ink,#0D1B2A)}',
+    '.auth-body .field .kxrg-btn{padding:11px 13px;border-radius:10px;font-size:calc(13px * var(--kxrg-fs, 1))}',
+    '.mp-field .kxrg-btn{padding:10px 12px;border-radius:9px;font-size:calc(12.5px * var(--kxrg-fs, 1))}',
+    '.entry-region .kxrg-btn{border-color:rgba(13,27,42,.14);border-radius:10px;padding:10px 12px;font-size:calc(12.8px * var(--kxrg-fs, 1))}',
+    '.field.bad .kxrg-btn,.mp-field.bad .kxrg-btn{border-color:#FECACA;background:#FEF2F2}',
+    '.entry-region.is-miss .kxrg-btn{border-color:#E7A79B;background:#FEF6F4}',
+    '.kxrg{position:fixed;inset:0;z-index:3000;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,visibility 0s .24s}',
+    '.kxrg.on{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .2s}',
+    '.kxrg__scrim{position:absolute;inset:0;background:rgba(7,17,27,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
+    '.kxrg__panel{position:absolute;left:50%;bottom:0;width:min(560px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;background:#FFFFFF;border-radius:22px 22px 0 0;box-shadow:0 -28px 70px -30px rgba(0,0,0,.5);transform:translate(-50%,16px);transition:transform .26s cubic-bezier(.2,.9,.3,1);padding-bottom:env(safe-area-inset-bottom)}',
+    '.kxrg.on .kxrg__panel{transform:translate(-50%,0)}',
+    '.kxrg__grab{flex:none;width:44px;height:4px;border-radius:999px;background:#E4E9F1;margin:9px auto 0}',
+    '.kxrg__hd{flex:none;display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #EFF2F7}',
+    '.kxrg__back,.kxrg__x{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:38px;padding:0 11px;border:1px solid #E1E7EF;border-radius:10px;background:#F7F9FC;color:#334155;font-family:inherit;font-size:calc(12.4px * var(--kxrg-fs, 1));font-weight:800;cursor:pointer;transition:border-color .16s,color .16s}',
+    '.kxrg__back[hidden]{display:none!important}',
+    '.kxrg__back:hover,.kxrg__x:hover{border-color:var(--gold,#C8AE7D);color:#7A5F1E}',
+    '.kxrg__x{background:#FFFFFF}',
+    '.kxrg__ttl{flex:1;min-width:0}',
+    '.kxrg__ttl b{display:block;font-family:var(--serif,var(--sans,inherit));font-size:calc(16.5px * var(--kxrg-fs, 1));font-weight:800;letter-spacing:-.01em;color:#0D1B2A;line-height:1.28;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.kxrg__ttl span{display:block;margin-top:2px;font-size:calc(11.4px * var(--kxrg-fs, 1));color:#6B7789;line-height:1.4}',
+    '.kxrg__body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:13px 14px 20px}',
+    '.kxrg__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
+    '.kxrg__grid[hidden]{display:none!important}',
+    '.kxrg__opt{display:flex;align-items:center;justify-content:center;min-height:50px;padding:9px 6px;border:1.5px solid #DFE6F0;border-radius:12px;background:#FFFFFF;color:#16283D;font-family:inherit;font-size:calc(14.6px * var(--kxrg-fs, 1));font-weight:700;letter-spacing:-.01em;line-height:1.25;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;-webkit-tap-highlight-color:transparent}',
+    '.kxrg__opt:hover{border-color:var(--gold,#C8AE7D);background:#FFFCF3}',
+    '.kxrg__opt:active{transform:scale(.985)}',
+    '.kxrg__opt:focus-visible{outline:none;border-color:var(--gold,#C8AE7D);box-shadow:0 0 0 3px rgba(200,174,125,.24)}',
+    '.kxrg__opt.is-cur{border-color:var(--gold,#C8AE7D);background:#FFFBF0}',
+    '.kxrg__opt.is-on{background:var(--navy,var(--forest,#0D1B2A));border-color:var(--navy,var(--forest,#0D1B2A));color:#FFFFFF}',
+    '@media (min-width:721px){',
+    '  .kxrg__grab{display:none}',
+    '  .kxrg__panel{top:50%;bottom:auto;width:min(600px,calc(100vw - 40px));max-height:86vh;border-radius:20px;transform:translate(-50%,calc(-50% + 12px));box-shadow:0 40px 90px -40px rgba(0,0,0,.55)}',
+    '  .kxrg.on .kxrg__panel{transform:translate(-50%,-50%)}',
+    '  .kxrg__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}',
+    '  .kxrg__opt{min-height:52px;font-size:calc(15px * var(--kxrg-fs, 1))}',
+    '}'
+  ].join('\n');
+
+  function injectCSS(){
+    if (document.getElementById('kxrg-style')) return;
+    var st = document.createElement('style');
+    st.id = 'kxrg-style';
+    st.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  /* ---------- 화면(버튼 + 2단 패널) 만들기 ---------- */
+  function panelHTML(){
+    return '<div class="kxrg__scrim" data-kxrg-close></div>' +
+      '<div class="kxrg__panel" role="dialog" aria-modal="true" aria-label="거주 지역 선택">' +
+        '<div class="kxrg__grab" aria-hidden="true"></div>' +
+        '<div class="kxrg__hd">' +
+          '<button type="button" class="kxrg__back" data-kxrg-back hidden><span aria-hidden="true">‹</span>시·도</button>' +
+          '<div class="kxrg__ttl"><b></b><span></span></div>' +
+          '<button type="button" class="kxrg__x" data-kxrg-close>닫기</button>' +
+        '</div>' +
+        '<div class="kxrg__body">' +
+          '<div class="kxrg__grid kxrg__grid--prov"></div>' +
+          '<div class="kxrg__grid kxrg__grid--dist" hidden></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function buildUI(sel){
+    if (sel.__kxrg) return;
+    injectCSS();
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'kxrg-btn';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="kxrg-btn__txt is-empty"></span>' +
+      '<svg class="kxrg-btn__ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    sel.parentNode.insertBefore(btn, sel.nextSibling);
+
+    sel.classList.add('kxrg-native');
+    sel.setAttribute('aria-hidden', 'true');
+    sel.setAttribute('tabindex', '-1');
+
+    var root = document.createElement('div');
+    root.className = 'kxrg';
+    root.setAttribute('aria-hidden', 'true');
+    root.innerHTML = panelHTML();
+    document.body.appendChild(root);
+
+    var st = sel.__kxrg = {
+      btn: btn, root: root,
+      ttl: root.querySelector('.kxrg__ttl b'),
+      sub: root.querySelector('.kxrg__ttl span'),
+      back: root.querySelector('[data-kxrg-back]'),
+      body: root.querySelector('.kxrg__body'),
+      provGrid: root.querySelector('.kxrg__grid--prov'),
+      distGrid: root.querySelector('.kxrg__grid--dist'),
+      prov: '', open: false, prevOverflow: ''
+    };
+
+    btn.addEventListener('click', function(){ open(sel); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-kxrg-close]'), function(b){
+      b.addEventListener('click', function(){ close(sel); });
+    });
+    st.back.addEventListener('click', function(){ showProv(sel); });
+
+    st.provGrid.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-kxrg-prov]') : null;
+      if (!b) return;
+      var prov = b.getAttribute('data-kxrg-prov');
+      if (!has(DATA, prov)) return;
+      /* 세종특별자치시처럼 하위 시·군·구가 없는 곳은 1단계 클릭으로 확정 */
+      if (!DATA[prov].length){ commit(sel, prov); return; }
+      showDist(sel, prov);
+    });
+    st.distGrid.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-kxrg-dist]') : null;
+      if (!b) return;
+      commit(sel, st.prov + ' ' + b.getAttribute('data-kxrg-dist'));
+    });
+
+    root.addEventListener('keydown', function(e){
+      var k = e.key, code = e.keyCode;
+      if (k === 'Escape' || code === 27){
+        /* 뒤에 열린 로그인·접수 모달까지 같이 닫히지 않게 여기서 멈춥니다. */
+        e.preventDefault(); e.stopPropagation();
+        close(sel); return;
+      }
+      if (k !== 'Tab' && code !== 9) return;
+      var list = root.querySelectorAll('.kxrg__opt, .kxrg__back:not([hidden]), .kxrg__x');
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); try{ last.focus(); }catch(err){} }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); try{ first.focus(); }catch(err){} }
+    });
+
+    /* 값이 밖에서 바뀌면(폼 초기화·코드 대입) 화면 글자도 따라갑니다. */
+    sel.addEventListener('change', function(){ paint(sel); });
+    if (sel.form){
+      sel.form.addEventListener('reset', function(){ setTimeout(function(){ paint(sel); }, 0); });
+    }
+    /* 감춘 select 로 focus() 가 오면(필수 입력 오류 안내 등) 화면 버튼으로 넘깁니다. */
+    sel.addEventListener('focus', function(){
+      if (document.activeElement === sel){ try{ btn.focus({preventScroll:true}); }catch(err){ try{ btn.focus(); }catch(err2){} } }
+    });
+  }
+
+  function paint(sel){
+    var st = sel.__kxrg; if (!st) return;
+    var v = norm(sel.value);
+    var t = st.btn.querySelector('.kxrg-btn__txt');
+    if (t){
+      t.textContent = v || EMPTY;
+      t.classList.toggle('is-empty', !v);
+    }
+    st.btn.classList.toggle('has-value', !!v);
+    st.btn.setAttribute('aria-label', v ? ('거주 지역 ' + v + ' · 눌러서 변경') : '거주 지역 선택 (필수)');
+  }
+
+  /* ---------- 1단계 : 시·도 ---------- */
+  function showProv(sel){
+    var st = sel.__kxrg; if (!st) return;
+    st.prov = '';
+    st.ttl.textContent = '거주 지역 선택';
+    st.sub.textContent = '시·도를 먼저 눌러 주세요';
+    st.back.hidden = true;
+    st.distGrid.hidden = true;
+    st.provGrid.hidden = false;
+
+    if (st.provGrid.getAttribute('data-built') !== '1'){
+      var html = [];
+      ORDER.forEach(function(prov){
+        html.push('<button type="button" class="kxrg__opt" data-kxrg-prov="' + prov + '">' + prov + '</button>');
+      });
+      st.provGrid.innerHTML = html.join('');
+      st.provGrid.setAttribute('data-built', '1');
+    }
+    var cur = provOf(norm(sel.value));
+    Array.prototype.forEach.call(st.provGrid.children, function(b){
+      b.classList.toggle('is-cur', !!cur && b.getAttribute('data-kxrg-prov') === cur);
+    });
+    st.body.scrollTop = 0;
+  }
+
+  /* ---------- 2단계 : 시·군·구 ---------- */
+  function showDist(sel, prov){
+    var st = sel.__kxrg; if (!st) return;
+    st.prov = prov;
+    st.ttl.textContent = prov;
+    st.sub.textContent = DATA[prov].length + '곳 중 하나를 눌러 주세요';
+    st.back.hidden = false;
+    st.provGrid.hidden = true;
+    st.distGrid.hidden = false;
+
+    var cur = norm(sel.value);
+    st.distGrid.innerHTML = DATA[prov].map(function(g){
+      var v = prov + ' ' + g;
+      return '<button type="button" class="kxrg__opt' + (cur === v ? ' is-on' : '') + '" data-kxrg-dist="' + g + '">' + g + '</button>';
+    }).join('');
+    st.body.scrollTop = 0;
+  }
+
+  /* ---------- 열기 / 닫기 / 확정 ---------- */
+  function open(sel){
+    var st = sel && sel.__kxrg;
+    if (!st || st.open) return;
+    st.open = true;
+    st.prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    st.btn.setAttribute('aria-expanded', 'true');
+    st.root.classList.add('on');
+    st.root.setAttribute('aria-hidden', 'false');
+
+    var v = norm(sel.value);
+    var p = provOf(v);
+    if (p && DATA[p] && DATA[p].length) showDist(sel, p);
+    else showProv(sel);
+
+    setTimeout(function(){
+      var t = st.distGrid.querySelector('.is-on') || st.provGrid.querySelector('.is-cur');
+      if (!t) t = st.root.querySelector('.kxrg__grid:not([hidden]) .kxrg__opt');
+      if (!t) t = st.back;
+      if (t){ try{ t.focus({preventScroll:true}); }catch(e){ try{ t.focus(); }catch(e2){} } }
+    }, 60);
+  }
+
+  function close(sel){
+    var st = sel && sel.__kxrg;
+    if (!st || !st.open) return;
+    st.open = false;
+    st.root.classList.remove('on');
+    st.root.setAttribute('aria-hidden', 'true');
+    st.btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = st.prevOverflow || '';
+    st.prevOverflow = '';
+    try{ st.btn.focus({preventScroll:true}); }catch(e){ try{ st.btn.focus(); }catch(e2){} }
+  }
+
+  function clearError(sel){
+    if (!sel.closest) return;
+    var f = sel.closest('.field'); if (f) f.classList.remove('bad');
+    var m = sel.closest('.mp-field'); if (m) m.classList.remove('bad');
+    var r = sel.closest('.entry-region'); if (r) r.classList.remove('is-miss');
+  }
+
+  function commit(sel, value){
+    var picked = value && ALL.indexOf(value) >= 0 ? value : '';
+    sel.value = picked;
+    paint(sel);
+    clearError(sel);
+    close(sel);
+    try{ sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    catch(e){
+      var ev = document.createEvent('HTMLEvents');
+      ev.initEvent('change', true, true);
+      sel.dispatchEvent(ev);
+    }
+  }
+
+  /* ---------- 공개 API ---------- */
+  function fill(sel, current){
+    if (!sel) return;
+    if (sel.dataset.kxRegionV !== '2'){
+      sel.dataset.kxRegionV = '2';
+      var html = ['<option value="">' + EMPTY + '</option>'];
+      ORDER.forEach(function(prov){
+        /* 옛 값(시·도만 저장된 경우) 호환용 — 화면에는 보이지 않습니다. */
+        html.push('<option value="' + prov + '">' + prov + '</option>');
+        DATA[prov].forEach(function(g){
+          html.push('<option value="' + prov + ' ' + g + '">' + prov + ' ' + g + '</option>');
+        });
+      });
+      sel.innerHTML = html.join('');
+    }
+    buildUI(sel);
+    if (current !== undefined) set(sel, current); else paint(sel);
+  }
+
+  function set(sel, value){
+    if (!sel) return '';
+    sel.value = resolve(value);
+    paint(sel);
+    return sel.value;
   }
 
   function ready(fn){
@@ -24841,7 +25133,7 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     Array.prototype.forEach.call(document.querySelectorAll('select[data-kx-region]'), function(sel){ fill(sel); });
   });
 
-  window.KXRegion = { data: DATA, all: ALL, fill: fill, set: set, province: province, norm: norm };
+  window.KXRegion = { data: DATA, all: ALL, fill: fill, set: set, province: province, norm: norm, resolve: resolve, open: open };
 })();
 
 </script>
