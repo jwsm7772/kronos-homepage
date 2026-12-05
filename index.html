@@ -5444,6 +5444,66 @@ body.krx-lock{overflow:hidden}
 .krx-sync--err b{color:#9A3A2A}
 .krx-sync--err::before{background:#D9564A;box-shadow:0 0 0 4px rgba(217,86,74,.18)}
 
+/* ============================================================
+   룰 사전 상단 · 연맹 슬라이드(5장) 카드 + 확대 뷰어  (2026-12-05)
+   순백 라운드 프레임 카드 · 누르면 화면 꽉 찬 확대 뷰어(핀치/휠/버튼)
+   ============================================================ */
+.krs-slide{margin:26px 0 0}
+.krs-shot{
+  position:relative;display:block;width:100%;margin:0;padding:10px 10px 0;
+  -webkit-appearance:none;appearance:none;font:inherit;text-align:left;
+  background:#FFFFFF;border:1px solid var(--line-gold);border-radius:22px;
+  box-shadow:0 30px 64px -46px rgba(13,27,42,.55);cursor:zoom-in;
+  transition:transform .22s cubic-bezier(.22,.7,.3,1),border-color .22s,box-shadow .25s;
+}
+.krs-shot:hover{transform:translateY(-2px);border-color:rgba(200,174,125,.78);box-shadow:0 36px 72px -44px rgba(13,27,42,.6)}
+.krs-shot:active{transform:none}
+.krs-shot:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.krs-shot img{display:block;width:100%;height:auto;border-radius:13px}
+/* 확대 안내는 사진 위가 아니라 카드 아래 줄에 둡니다 — 슬라이드 내용을 가리지 않도록 */
+.krs-shot__zoom{
+  display:flex;align-items:center;justify-content:flex-start;gap:7px;
+  padding:10px 9px 12px;color:var(--navy);
+  font-size:12.5px;font-size:calc(12.5px * var(--fs-scale, 1));font-weight:800;letter-spacing:-.01em;
+  transition:color .2s;
+}
+.krs-shot__zoom svg{width:14px;height:14px;flex:none;color:var(--gold-deep)}
+.krs-shot:hover .krs-shot__zoom{color:var(--gold-deep)}
+
+/* 확대 뷰어 */
+.krs-lb{position:fixed;inset:0;z-index:900;display:none;flex-direction:column;background:#FFFFFF;overscroll-behavior:contain}
+.krs-lb.on{display:flex}
+.krs-lb__bar{flex:none;display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 16px;border-bottom:1px solid #E2E8F0;background:#FFFFFF}
+.krs-lb__title{flex:1;min-width:0;font-size:14.5px;font-size:calc(14.5px * var(--fs-scale, 1));font-weight:700;color:var(--navy);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krs-lb__chip{flex:none;font-size:11px;font-size:calc(11px * var(--fs-scale, 1));font-weight:700;color:var(--gold-deep);background:rgba(200,174,125,.16);border:1px solid rgba(200,174,125,.5);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.krs-lb__x{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--ink);background:#F1F5F9;transition:background .2s}
+.krs-lb__x:hover{background:#E2E8F0}
+.krs-lb__stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#F8FAFC}
+.krs-lb__frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;touch-action:none;cursor:zoom-in}
+.krs-lb__frame img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform;box-shadow:0 18px 44px -30px rgba(13,27,42,.65)}
+.krs-lb__foot{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #E2E8F0;background:#FFFFFF}
+.krs-lb__zbtn{height:46px;min-width:56px;padding:0 16px;border-radius:12px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:15px;font-size:calc(15px * var(--fs-scale, 1));font-weight:800;color:var(--navy);line-height:1}
+.krs-lb__zbtn:hover{background:#F1F5F9;border-color:var(--navy)}
+.krs-lb__hint{margin-left:6px;font-size:11.5px;font-size:calc(11.5px * var(--fs-scale, 1));color:#5F6B7C;letter-spacing:-.01em}
+.krs-lb__hint--mo{display:none}
+@media (max-width:860px){
+  .krs-slide{margin-top:20px}
+  .krs-shot{padding:7px 7px 0;border-radius:18px}
+  .krs-shot img{border-radius:11px}
+  .krs-shot__zoom{padding:8px 7px 10px;font-size:12px;font-size:calc(12px * var(--fs-scale, 1))}
+  .krs-shot__zoom svg{width:13px;height:13px}
+  .krs-lb__bar{min-height:56px;padding:6px 12px;gap:8px}
+  .krs-lb__title{font-size:13px;font-size:calc(13px * var(--fs-scale, 1))}
+  .krs-lb__chip{display:none}
+  .krs-lb__x{width:44px;height:44px;font-size:18px}
+  .krs-lb__frame{padding:10px}
+  .krs-lb__frame img{border-radius:6px}
+  .krs-lb__foot{flex-wrap:wrap;row-gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+  .krs-lb__hint{display:block;order:3;width:100%;text-align:center;margin:0;font-size:11px;font-size:calc(11px * var(--fs-scale, 1))}
+  .krs-lb__hint--pc{display:none}
+  .krs-lb__hint--mo{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -6216,6 +6276,12 @@ body.krx-lock{overflow:hidden}
       </div>
       <span class="vt-head__seal vt-head__seal--light"><i aria-hidden="true"></i>KPPGF 공식 규정 기준</span>
     </div>
+    <figure class="krs-slide rv">
+      <button type="button" class="krs-shot" id="krsOpen" aria-label="연맹 5장 슬라이드 크게 보기 — The Standard, 판정의 기준, 현장에서 3초면 충분합니다">
+        <img src="assets/slides/slide_05.webp" alt="The Standard — 판정의 기준, 현장에서 3초면 충분합니다. 모든 판정의 근거는 규정집 원문이며, 76개 항목의 벌타 적용 기준과 8편으로 구성된 체계적인 조문을 갖추고 있습니다." width="1376" height="768" loading="lazy" decoding="async" />
+        <span class="krs-shot__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>눌러서 크게 보기</span>
+      </button>
+    </figure>
     <div class="vt-rules-wrap">
     <div class="vt-card vt-rules" id="vtPanelRules" role="region" aria-label="3초 구장 룰·벌타 사전">
       <div class="vt-search">
@@ -26915,6 +26981,180 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
   else wire();
 })();
 
+</script>
+
+<!-- ============================ 룰 사전 · 연맹 슬라이드(5장) 확대 뷰어 ============================ -->
+<div class="krs-lb" id="krsLb" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="krsLbTitle">
+  <div class="krs-lb__bar">
+    <b class="krs-lb__title" id="krsLbTitle">KPPGF 판정 기준 · The Standard</b>
+    <span class="krs-lb__chip">공식 규정집 117개 조문</span>
+    <button type="button" class="krs-lb__x" id="krsLbClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="krs-lb__stage">
+    <div class="krs-lb__frame" id="krsLbFrame">
+      <img id="krsLbImg" src="assets/slides/slide_05.webp" alt="The Standard — 판정의 기준, 현장에서 3초면 충분합니다. 모든 판정의 근거는 규정집 원문이며, 76개 항목의 벌타 적용 기준과 8편으로 구성된 체계적인 조문을 갖추고 있습니다." width="1376" height="768" decoding="async" />
+    </div>
+  </div>
+  <div class="krs-lb__foot">
+    <button type="button" class="krs-lb__zbtn" id="krsLbOut" aria-label="축소">−</button>
+    <button type="button" class="krs-lb__zbtn" id="krsLbFit">맞춤</button>
+    <button type="button" class="krs-lb__zbtn" id="krsLbIn" aria-label="확대">＋</button>
+    <span class="krs-lb__hint krs-lb__hint--pc">마우스 휠·더블클릭으로 확대 · Esc 로 닫기</span>
+    <span class="krs-lb__hint krs-lb__hint--mo">두 손가락으로 벌려 확대 · 두 번 누르면 원래 크기</span>
+  </div>
+</div>
+
+<script>
+/* 룰 사전 상단 연맹 슬라이드 확대 뷰어 (2026-12-05 추가) */
+(function(){
+  var lb = document.getElementById('krsLb');
+  var openBtn = document.getElementById('krsOpen');
+  if (!lb || !openBtn) return;
+  var img = document.getElementById('krsLbImg');
+  var frame = document.getElementById('krsLbFrame');
+  var btnClose = document.getElementById('krsLbClose');
+  var btnIn = document.getElementById('krsLbIn');
+  var btnOut = document.getElementById('krsLbOut');
+  var btnFit = document.getElementById('krsLbFit');
+  var MAX = 6, scale = 1, tx = 0, ty = 0, lastFocus = null;
+  var drag = null, pinch = null, touchStart = null, lastTap = 0, touchZoomAt = 0;
+
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function apply(){
+    img.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+    frame.style.cursor = scale > 1.01 ? 'grab' : 'zoom-in';
+  }
+  function bound(){
+    var w = img.clientWidth, h = img.clientHeight;
+    var mx = Math.max(0, (w * (scale - 1)) / 2), my = Math.max(0, (h * (scale - 1)) / 2);
+    tx = clamp(tx, -mx, mx); ty = clamp(ty, -my, my);
+  }
+  function reset(){ scale = 1; tx = 0; ty = 0; apply(); }
+  function zoomTo(ns, cx, cy){
+    ns = clamp(ns, 1, MAX);
+    if (cx === undefined){ cx = 0; cy = 0; }
+    var k = ns / scale;
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = ns;
+    if (scale <= 1.001){ tx = 0; ty = 0; scale = 1; }
+    bound(); apply();
+  }
+  function open(){
+    lastFocus = document.activeElement;
+    lb.classList.add('on');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    reset();
+    setTimeout(function(){ try { btnClose.focus(); } catch (e){} }, 40);
+  }
+  function close(){
+    lb.classList.remove('on');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    drag = null; pinch = null; touchStart = null;
+    reset();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  openBtn.addEventListener('click', open);
+  btnClose.addEventListener('click', close);
+  btnFit.addEventListener('click', reset);
+  btnIn.addEventListener('click', function(){ zoomTo(scale * 1.5); });
+  btnOut.addEventListener('click', function(){ zoomTo(scale / 1.5); });
+
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape'){ close(); }
+    else if (e.key === '+' || e.key === '='){ e.preventDefault(); zoomTo(scale * 1.4); }
+    else if (e.key === '-' || e.key === '_'){ e.preventDefault(); zoomTo(scale / 1.4); }
+    else if (e.key === '0'){ e.preventDefault(); reset(); }
+    else if (e.key === 'Tab'){
+      var f = [btnClose, btnOut, btnFit, btnIn];
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      if (e.shiftKey) f[(i <= 0 ? f.length : i) - 1].focus();
+      else f[(i + 1) % f.length].focus();
+    }
+  });
+
+  img.addEventListener('dblclick', function(e){
+    e.preventDefault();
+    /* 터치 두 번 톡톡으로 이미 확대/복원된 직후 브라우저가 보내는 dblclick 은 무시 */
+    if (Date.now() - touchZoomAt < 700) return;
+    if (scale > 1.01){ reset(); return; }
+    var r = frame.getBoundingClientRect();
+    zoomTo(2.6, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+  });
+  frame.addEventListener('wheel', function(e){
+    if (!lb.classList.contains('on')) return;
+    e.preventDefault();
+    var r = frame.getBoundingClientRect();
+    zoomTo(scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+  }, { passive: false });
+
+  frame.addEventListener('mousedown', function(e){
+    if (scale <= 1.01) return;
+    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+    frame.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function(e){
+    if (!drag) return;
+    tx = drag.tx + (e.clientX - drag.x);
+    ty = drag.ty + (e.clientY - drag.y);
+    bound(); apply();
+  });
+  window.addEventListener('mouseup', function(){
+    if (drag){ drag = null; frame.style.cursor = scale > 1.01 ? 'grab' : 'zoom-in'; }
+  });
+
+  function dist(t){
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  frame.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2){
+      pinch = { d: dist(e.touches), s: scale };
+      touchStart = null;
+      e.preventDefault();
+    } else if (e.touches.length === 1){
+      touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+      if (scale > 1.01) drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx: tx, ty: ty };
+    }
+  }, { passive: false });
+  frame.addEventListener('touchmove', function(e){
+    if (e.touches.length === 2 && pinch){
+      e.preventDefault();
+      zoomTo(pinch.s * (dist(e.touches) / pinch.d));
+    } else if (drag && e.touches.length === 1){
+      e.preventDefault();
+      tx = drag.tx + (e.touches[0].clientX - drag.x);
+      ty = drag.ty + (e.touches[0].clientY - drag.y);
+      bound(); apply();
+    }
+  }, { passive: false });
+  /* 두 번 톡톡 = 확대 / 원래 크기 (모바일) */
+  frame.addEventListener('touchend', function(e){
+    if (pinch){ pinch = null; touchStart = null; return; }
+    var el = e.changedTouches[0];
+    var moved = (touchStart && el) ? Math.abs(el.clientX - touchStart.x) + Math.abs(el.clientY - touchStart.y) : 99;
+    drag = null;
+    if (touchStart && moved < 14){
+      var now = Date.now();
+      if (now - lastTap < 340){
+        touchZoomAt = Date.now();
+        if (scale > 1.01){ reset(); }
+        else {
+          var r = frame.getBoundingClientRect();
+          zoomTo(2.6, el.clientX - r.left - r.width / 2, el.clientY - r.top - r.height / 2);
+        }
+        lastTap = 0;
+      } else { lastTap = now; }
+    }
+    touchStart = null;
+  });
+})();
 </script>
 </body>
 </html>
