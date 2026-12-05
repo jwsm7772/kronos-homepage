@@ -5503,6 +5503,623 @@ body.krx-lock{overflow:hidden}
   .krs-lb__hint--mo{display:block}
 }
 
+/* ============================================================
+   2026-12-05 · 파크골프 DNA 테스트(#dna) — 상단 메뉴 + 주요 서비스 9번째 아이콘
+   · 상단 메뉴가 11개가 되어 PC(1280·1440)에서도 한 줄로 유지되도록 간격·글자 크기 미세 조정
+   · 주요 서비스 9종: 모바일·태블릿 3×3, PC 한 줄 9개 — 빈 칸 없이 대칭 배치
+   ============================================================ */
+#dna{scroll-margin-top:84px}
+.svc__ico--dna{border-radius:50%;overflow:hidden;background:radial-gradient(120% 120% at 30% 22%,#FFFFFF 0%,#F0F6FD 58%,#DFEBF7 100%);box-shadow:inset 0 0 0 1px #DCE6F2,0 8px 16px -14px rgba(13,27,42,.5)}
+.svc__ico--dna svg{display:block;width:100%;height:100%}
+.svc--dna:hover .svc__ico--dna{box-shadow:inset 0 0 0 1px #BFD9F0,0 10px 18px -14px rgba(13,27,42,.55)}
+/* 상단 메뉴 11개 — 한 줄 유지 (1241~1499px) */
+@media (min-width:1241px){
+  .site-header .wrap.hd{max-width:1320px;gap:10px}
+  .brand{margin-right:14px}
+  .nav{gap:9px}
+  .nav a{font-size:12.1px;font-size:calc(12.1px * var(--fs-scale, 1));letter-spacing:-.014em}
+}
+@media (min-width:1241px) and (max-width:1340px){
+  .site-header .wrap.hd{padding:0 22px}
+  .nav{gap:7px}
+  .nav a{font-size:11.6px;font-size:calc(11.6px * var(--fs-scale, 1))}
+}
+@media (min-width:1500px){
+  .nav{gap:12px}
+  .nav a{font-size:12.7px;font-size:calc(12.7px * var(--fs-scale, 1));letter-spacing:.01em}
+}
+/* 주요 서비스 9종 — 모바일·태블릿 3×3 */
+@media (max-width:899px){
+  .svc-grid{grid-template-columns:repeat(3,minmax(0,1fr));width:min(560px,100%);gap:12px 8px}
+  .svc__ico{width:70px;height:70px}
+}
+@media (max-width:760px){
+  .svc-grid{width:100%;gap:7px 6px}
+  .svc__ico{width:70px;height:70px}
+}
+@media (max-width:400px){
+  .svc__ico{width:62px;height:62px}
+}
+/* 주요 서비스 9종 — PC 한 줄 9개 */
+@media (min-width:900px){
+  .svc-grid{grid-template-columns:repeat(9,minmax(0,1fr));width:min(1120px,100%);gap:14px 8px}
+  .svc__ico{width:76px;height:76px}
+  .svc b{font-size:12.6px;font-size:calc(12.6px * var(--fs-scale, 1));min-height:2.7em}
+}
+@media (min-width:1180px){
+  .svc-grid{gap:16px 12px}
+  .svc__ico{width:86px;height:86px}
+  .svc b{font-size:13.2px;font-size:calc(13.2px * var(--fs-scale, 1))}
+}
+</style>
+<style id="dna-css">
+/* ============================================================
+   🧬 5번째 고객 가치 · 파크골프 DNA 테스트 (18문항 · 2분 컷 · 6유형)
+   순백 바탕 · 딥그린 #0F5132 · 샴페인골드 #C59B27
+   ============================================================ */
+.sec--dna{
+  word-break:keep-all;
+  --dna-green:#0F5132;
+  --dna-green-2:#14603C;
+  --dna-green-soft:#F2F7F3;
+  --dna-green-line:#CFDED3;
+  --dna-gold:#C59B27;
+  --dna-gold-deep:#8A6C22;
+  background:
+    radial-gradient(1100px 420px at 50% -140px,#F1F7F2 0%,rgba(241,247,242,0) 70%),
+    linear-gradient(180deg,#FFFFFF 0%,#FBFDFB 40%,#FFFFFF 100%);
+  position:relative;
+  overflow:hidden;
+  padding:92px 0 104px;
+}
+.sec--dna::before{
+  content:"";position:absolute;left:50%;top:-120px;width:620px;height:620px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(197,155,39,.08),rgba(197,155,39,0) 68%);pointer-events:none;
+}
+.sec--dna .wrap{position:relative}
+
+/* ---------- 머리말 ---------- */
+.dna-head{max-width:820px;margin:0 auto 20px;text-align:center}
+.dna-head .kicker{justify-content:center;color:var(--dna-gold-deep)}
+.dna-head .kicker::before{background:var(--dna-gold)}
+.dna-head h2{font-size:clamp(1.75rem,3.1vw,2.7rem);margin:16px 0 14px;letter-spacing:-.028em;line-height:1.3;color:#0B2418}
+.dna-head h2 em{font-style:normal;color:var(--dna-gold-deep);white-space:nowrap}
+.dna-head p{margin:0 auto;max-width:640px;color:#3E4653;font-size:15.5px;font-size:calc(15.5px * var(--fs-scale, 1));line-height:1.8}
+.dna-head p b{color:var(--dna-green);font-weight:700}
+.dna-head p.dna-head__lead{margin:-2px auto 13px;font-size:clamp(1.1rem,1.85vw,1.42rem);font-weight:800;color:#143D28;letter-spacing:-.025em;line-height:1.45;max-width:720px}
+.dna-head__lead em{font-style:normal;color:var(--dna-gold-deep);white-space:nowrap}
+.dna-head__meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dna-head__meta span{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid var(--dna-green-line);border-radius:999px;padding:6px 13px;font-size:12.4px;font-size:calc(12.4px * var(--fs-scale, 1));font-weight:700;color:#1F3B2A;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.dna-head__meta span b{color:var(--dna-gold-deep);font-variant-numeric:tabular-nums}
+
+/* ---------- 무대 · 화면 카드 ---------- */
+.dna-stage{position:relative;max-width:880px;margin:0 auto}
+.dna-screen{
+  background:#FFFFFF;border:1px solid var(--dna-green-line);border-radius:24px;
+  box-shadow:0 30px 70px -46px rgba(11,36,24,.55),0 2px 6px -3px rgba(11,36,24,.10);
+  padding:30px 32px 32px;position:relative;overflow:hidden;
+}
+.dna-screen[hidden]{display:none}
+.dna-screen::after{
+  content:"";position:absolute;inset:0 0 auto 0;height:5px;
+  background:linear-gradient(90deg,var(--dna-green) 0%,#1B7A4B 42%,var(--dna-gold) 100%);
+}
+
+/* ---------- 시작 화면 ---------- */
+.dna-start__lead{text-align:center;margin-bottom:22px}
+.dna-start__lead b{display:block;font-size:22px;font-size:calc(22px * var(--fs-scale, 1));font-weight:800;color:#0B2418;letter-spacing:-.02em;line-height:1.45}
+.dna-start__lead span{display:block;margin-top:8px;font-size:14px;font-size:calc(14px * var(--fs-scale, 1));color:#55606F;line-height:1.7}
+.dna-start__lead .dna-start__cert{margin-top:3px;color:#0E5C3C;font-weight:700;font-size:13.4px;font-size:calc(13.4px * var(--fs-scale, 1));word-break:keep-all}
+.dna-types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.dna-type{
+  display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:14px;
+  background:#FFFFFF;border:1.5px solid #E3EAE5;text-align:left;
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.dna-type:hover{border-color:var(--dna-green-line);box-shadow:0 10px 22px -20px rgba(11,36,24,.5)}
+.dna-type__ico{
+  flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  font-size:20px;font-size:calc(20px * var(--fs-scale, 1));line-height:1;
+  background:var(--dna-green-soft);border:1px solid var(--dna-green-line);
+}
+.dna-type__bd{min-width:0}
+.dna-type__bd b{display:block;font-size:14.6px;font-size:calc(14.6px * var(--fs-scale, 1));font-weight:800;color:#12261B;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dna-type__bd span{display:block;margin-top:2px;font-size:11.6px;font-size:calc(11.6px * var(--fs-scale, 1));font-weight:700;letter-spacing:.04em;color:#7A8A7F}
+.dna-start__note{
+  margin:0 auto 20px;max-width:640px;text-align:center;font-size:12.6px;font-size:calc(12.6px * var(--fs-scale, 1));
+  color:#5F6B5C;line-height:1.65;background:#FAFCFA;border:1px dashed #D7E3D9;border-radius:12px;padding:10px 14px;
+}
+.dna-start__note b{color:var(--dna-green)}
+.dna-start__acts{display:flex;justify-content:center}
+
+/* ---------- 공통 큰 버튼 ---------- */
+.dna-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:62px;padding:0 34px;border-radius:16px;
+  font-size:18px;font-size:calc(18px * var(--fs-scale, 1));font-weight:800;letter-spacing:-.01em;
+  transition:transform .16s ease,box-shadow .2s ease,filter .2s ease,border-color .2s ease,background .2s ease;
+}
+.dna-btn--go{
+  background:linear-gradient(135deg,#14603C 0%,#0F5132 100%);color:#FFFFFF;
+  box-shadow:0 18px 34px -22px rgba(15,81,50,.95),inset 0 1px 0 rgba(255,255,255,.22);
+  border:1px solid #0B3F27;min-width:280px;
+}
+.dna-btn--go:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 22px 40px -22px rgba(15,81,50,1)}
+.dna-btn--go i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px;font-size:calc(14px * var(--fs-scale, 1))}
+.dna-btn--ghost{
+  background:#FFFFFF;border:1.5px solid #CFDCD3;color:#26402F;
+  box-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+.dna-btn--ghost:hover{border-color:var(--dna-green);color:var(--dna-green);background:#F7FBF8}
+.dna-btn--sm{min-height:50px;padding:0 20px;font-size:14.6px;font-size:calc(14.6px * var(--fs-scale, 1));border-radius:13px}
+
+/* ---------- 질문 화면 ---------- */
+.dna-quiz__top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.dna-quiz__num{
+  flex:none;display:inline-flex;align-items:baseline;gap:2px;
+  font-variant-numeric:tabular-nums;font-weight:800;color:var(--dna-green);letter-spacing:-.01em;
+}
+.dna-quiz__num b{font-size:26px;font-size:calc(26px * var(--fs-scale, 1));line-height:1}
+.dna-quiz__num span{font-size:14px;font-size:calc(14px * var(--fs-scale, 1));color:#7A8A7F;font-weight:700}
+.dna-quiz__bar{flex:1;display:flex;align-items:center;gap:3px;min-width:80px;height:16px}
+.dna-quiz__bar i{flex:1;height:13px;border-radius:4px;background:#E6EDE8;transition:background .25s ease,transform .25s ease}
+.dna-quiz__bar i.is-done{background:linear-gradient(180deg,#1B7A4B,#0F5132)}
+.dna-quiz__bar i.is-cur{background:linear-gradient(180deg,#D9B44A,#C59B27);transform:scaleY(1.18)}
+.dna-quiz__pct{flex:none;font-size:12.4px;font-size:calc(12.4px * var(--fs-scale, 1));font-weight:800;color:#6B7A6F;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.dna-quiz__q{
+  margin:0 0 6px;font-size:clamp(1.3rem,2.1vw,1.72rem);line-height:1.45;letter-spacing:-.03em;color:#0B2418;font-weight:800;
+  min-height:2.9em;display:flex;align-items:center;
+}
+.dna-quiz__sub{margin:0 0 20px;font-size:13px;font-size:calc(13px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600}
+.dna-opts{display:flex;flex-direction:column;gap:11px;counter-reset:dnaopt}
+.dna-opt{
+  position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  min-height:70px;padding:14px 18px;border-radius:16px;
+  background:#FFFFFF;border:1.5px solid #DCE6DF;
+  box-shadow:0 1px 2px rgba(15,23,42,.045);
+  transition:border-color .16s,background .16s,box-shadow .18s,transform .16s;
+}
+.dna-opt:hover{border-color:#A8C7B2;background:#FAFDFB;transform:translateY(-1px);box-shadow:0 12px 24px -20px rgba(11,36,24,.55)}
+.dna-opt:active{transform:translateY(0)}
+.dna-opt__no{
+  flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:#F1F6F2;border:1px solid #DBE7DE;color:#33513D;
+  font-size:15px;font-size:calc(15px * var(--fs-scale, 1));font-weight:800;
+}
+.dna-opt__tx{flex:1;min-width:0;font-size:16.4px;font-size:calc(16.4px * var(--fs-scale, 1));font-weight:700;color:#15251C;line-height:1.5;letter-spacing:-.02em}
+.dna-opt__ar{flex:none;color:#B6C6BA;font-size:16px;font-size:calc(16px * var(--fs-scale, 1));transition:color .16s,transform .16s}
+.dna-opt.is-pick{border-color:var(--dna-green);background:#F2F9F4;box-shadow:0 0 0 3px rgba(15,81,50,.13)}
+.dna-opt.is-pick .dna-opt__no{background:var(--dna-green);border-color:var(--dna-green);color:#fff}
+.dna-opt.is-pick .dna-opt__ar{color:var(--dna-green);transform:translateX(3px)}
+.dna-quiz__foot{display:flex;align-items:center;gap:10px;margin-top:20px}
+.dna-quiz__hint{margin-right:auto;font-size:12.2px;font-size:calc(12.2px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600;line-height:1.5}
+.dna-prev{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid #DCE6DF;background:#FFFFFF;color:#3F5548;font-size:13.8px;font-size:calc(13.8px * var(--fs-scale, 1));font-weight:800;transition:.16s}
+.dna-prev:hover{border-color:#9FBFAA;color:var(--dna-green);background:#F8FBF9}
+.dna-prev[disabled]{opacity:.45;cursor:default}
+
+/* ---------- 결과 화면 ---------- */
+.dna-result__top{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.dna-badge{
+  flex:none;width:112px;height:112px;border-radius:26px;display:grid;place-items:center;gap:2px;
+  background:linear-gradient(150deg,#FFFFFF 0%,#F4F9F5 100%);
+  border:2px solid var(--dna-green-line);
+  box-shadow:0 14px 30px -24px rgba(11,36,24,.7),inset 0 0 0 6px #FFFFFF;
+  position:relative;
+}
+.dna-badge__ico{font-size:34px;font-size:calc(34px * var(--fs-scale, 1));line-height:1.05}
+.dna-badge__code{font-size:10.4px;font-size:calc(10.4px * var(--fs-scale, 1));font-weight:800;letter-spacing:.16em;color:#6E7F72}
+.dna-badge::after{content:"";position:absolute;inset:-6px;border-radius:32px;border:1px solid rgba(197,155,39,.35);pointer-events:none}
+.dna-result__hd{flex:1;min-width:240px}
+.dna-result__eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));font-weight:800;letter-spacing:.12em;color:var(--dna-gold-deep);text-transform:uppercase}
+.dna-result__eyebrow::before{content:"";width:20px;height:1px;background:var(--dna-gold)}
+.dna-result__title{margin:6px 0 8px;font-size:clamp(1.55rem,2.6vw,2.15rem);line-height:1.28;letter-spacing:-.035em;color:#0B2418;font-weight:800}
+.dna-result__title em{font-style:normal;color:var(--dna-green)}
+.dna-result__tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.dna-result__tags i{font-style:normal;font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));font-weight:800;color:#31513C;background:#F2F7F3;border:1px solid #D8E5DB;border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.dna-result__tag{margin:0;font-size:15px;font-size:calc(15px * var(--fs-scale, 1));line-height:1.72;color:#3B4A40;font-weight:700;letter-spacing:-.02em}
+
+/* 적성 막대 */
+.dna-bars{margin:6px 0 22px;padding:20px 22px;border-radius:18px;background:#FBFDFB;border:1px solid #E4EDE6}
+.dna-bars__hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dna-bars__hd b{font-size:15.4px;font-size:calc(15.4px * var(--fs-scale, 1));font-weight:800;color:#12261B;letter-spacing:-.02em}
+.dna-bars__hd span{font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600}
+.dna-bar{display:flex;align-items:center;gap:11px;padding:6px 0}
+.dna-bar+.dna-bar{border-top:1px dashed #E6EEE8}
+.dna-bar__nm{flex:none;width:172px;display:flex;align-items:center;gap:7px;min-width:0}
+.dna-bar__nm i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,#0F5132)}
+.dna-bar__nm span{font-size:13.2px;font-size:calc(13.2px * var(--fs-scale, 1));font-weight:700;color:#3B4A40;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dna-bar__track{flex:1;height:16px;border-radius:999px;background:#EDF2EE;overflow:hidden;min-width:60px}
+.dna-bar__fill{display:block;height:100%;width:0;border-radius:999px;background:var(--c,#0F5132);opacity:.9;transition:width .7s cubic-bezier(.3,.8,.3,1)}
+.dna-bar__val{flex:none;width:62px;text-align:right;font-size:12.6px;font-size:calc(12.6px * var(--fs-scale, 1));font-weight:800;color:#4A5C50;font-variant-numeric:tabular-nums}
+.dna-bar.is-top .dna-bar__nm span{color:#0B2418;font-weight:800}
+.dna-bar.is-top .dna-bar__fill{opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset}
+.dna-bar.is-top .dna-bar__val{color:var(--dna-green)}
+.dna-bar__crown{flex:none;font-size:12px;font-size:calc(12px * var(--fs-scale, 1));color:var(--dna-gold);margin-left:-4px}
+
+/* 결과 하단 2단 */
+.dna-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.dna-card{padding:17px 18px;border-radius:16px;background:#FFFFFF;border:1.5px solid #E1EBE4;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.dna-card--pair{background:linear-gradient(160deg,#FFFDF6 0%,#FFFFFF 62%);border-color:#EFE2BF}
+.dna-card__lb{display:flex;align-items:center;gap:7px;font-size:11.6px;font-size:calc(11.6px * var(--fs-scale, 1));font-weight:800;letter-spacing:.1em;color:var(--dna-gold-deep);text-transform:uppercase;margin-bottom:9px}
+.dna-card__lb i{font-style:normal;font-size:14px;font-size:calc(14px * var(--fs-scale, 1));letter-spacing:0}
+.dna-card__t{margin:0 0 7px;font-size:16px;font-size:calc(16px * var(--fs-scale, 1));font-weight:800;color:#12261B;letter-spacing:-.025em;line-height:1.4}
+.dna-card__t b{color:var(--dna-green)}
+.dna-card__p{margin:0;font-size:13.4px;font-size:calc(13.4px * var(--fs-scale, 1));line-height:1.72;color:#4A5C50;letter-spacing:-.01em}
+.dna-card--gear .dna-card__lb{color:var(--dna-green)}
+.dna-card--gear{background:linear-gradient(160deg,#F5FAF6 0%,#FFFFFF 62%);border-color:#D9E7DD}
+.dna-gear{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #DCE8DF}
+.dna-gear span{font-size:11.6px;font-size:calc(11.6px * var(--fs-scale, 1));font-weight:800;color:#6B7A6F;letter-spacing:.02em}
+.dna-gear b{font-size:13px;font-size:calc(13px * var(--fs-scale, 1));font-weight:800;color:#1F3B2A}
+
+/* CTA */
+.dna-cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0F5132 0%,#14603C 58%,#0B3F27 100%);box-shadow:0 22px 44px -30px rgba(15,81,50,.95)}
+.dna-cta__hd{flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));font-weight:800;letter-spacing:.1em;color:#D9EBDD;text-transform:uppercase;margin-bottom:2px}
+.dna-cta__hd::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+.dna-cta__btn{
+  flex:1 1 240px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:58px;padding:0 18px;border-radius:14px;text-align:left;
+  font-size:15.4px;font-size:calc(15.4px * var(--fs-scale, 1));font-weight:800;letter-spacing:-.02em;
+  background:#FFFFFF;color:#0F5132;border:1px solid rgba(197,155,39,.55);
+  box-shadow:0 12px 24px -20px rgba(0,0,0,.7);transition:.18s;
+}
+.dna-cta__btn:hover{transform:translateY(-2px);border-color:#C59B27;box-shadow:0 18px 30px -20px rgba(0,0,0,.75)}
+.dna-cta__btn--gold{background:linear-gradient(135deg,#F6E7B8 0%,#E7CE86 100%);color:#3E2F0B;border-color:#C59B27}
+.dna-cta__btn small{display:block;font-size:10.8px;font-size:calc(10.8px * var(--fs-scale, 1));font-weight:700;color:#6E7F72;letter-spacing:0;margin-top:1px}
+.dna-cta__btn--gold small{color:#6B5314}
+.dna-cta__btn span{flex:1;min-width:0}
+.dna-cta__btn i{font-style:normal;flex:none;font-size:16px;font-size:calc(16px * var(--fs-scale, 1))}
+.dna-result__foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:6px}
+.dna-result__note{margin-right:auto;font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600;line-height:1.5}
+.dna-toast{
+  position:fixed;left:50%;bottom:34px;z-index:200;transform:translate(-50%,20px);
+  width:max-content;max-width:min(560px,calc(100vw - 32px));text-align:center;
+  background:#0B2418;color:#FFFFFF!important;border:1px solid rgba(197,155,39,.6);
+  padding:12px 20px;border-radius:12px;font-size:14px;font-size:calc(14px * var(--fs-scale, 1));font-weight:700;
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transition:.25s;pointer-events:none;
+}
+.dna-toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:900px){
+  .dna-bar__nm{width:140px}
+  .dna-types{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .sec--dna{padding-left:0;padding-right:0}
+  .dna-screen{padding:24px 18px 24px;border-radius:20px}
+  .dna-head h2 em{white-space:normal}
+  .dna-head h2{margin:12px 0 10px}
+  .dna-head p.dna-head__lead{font-size:16.4px;font-size:calc(16.4px * var(--fs-scale, 1));margin:0 auto 11px;letter-spacing:-.02em}
+  .dna-head__meta{gap:5px;margin:13px auto 0;max-width:360px}
+  .dna-head__meta span{justify-content:center;padding:5px 7px;font-size:10.8px;font-size:calc(10.8px * var(--fs-scale, 1));letter-spacing:-.02em}
+  .dna-head__meta span b{font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1))}
+  .dna-start__lead b{font-size:19px;font-size:calc(19px * var(--fs-scale, 1))}
+  .dna-types{gap:8px;margin-bottom:18px}
+  .dna-type{padding:10px 11px;gap:9px;border-radius:12px}
+  .dna-type__ico{width:34px;height:34px;border-radius:10px;font-size:16px;font-size:calc(16px * var(--fs-scale, 1))}
+  .dna-type__bd b{font-size:12.8px;font-size:calc(12.8px * var(--fs-scale, 1));white-space:normal;line-height:1.3}
+  .dna-type__bd span{font-size:10.2px;font-size:calc(10.2px * var(--fs-scale, 1))}
+  .dna-btn--go{width:100%;min-width:0;font-size:17px;font-size:calc(17px * var(--fs-scale, 1));min-height:60px}
+  .dna-quiz__q{font-size:20px;font-size:calc(20px * var(--fs-scale, 1));min-height:3.1em;margin-bottom:4px}
+  .dna-quiz__sub{font-size:12px;font-size:calc(12px * var(--fs-scale, 1));margin-bottom:16px}
+  .dna-opt{min-height:64px;padding:12px 13px;gap:11px;border-radius:14px}
+  .dna-opt__no{width:32px;height:32px;border-radius:9px;font-size:13.6px;font-size:calc(13.6px * var(--fs-scale, 1))}
+  .dna-opt__tx{font-size:15px;font-size:calc(15px * var(--fs-scale, 1))}
+  .dna-opt__ar{display:none}
+  .dna-quiz__hint{display:none}
+  .dna-quiz__foot{justify-content:space-between}
+  .dna-quiz__num b{font-size:22px;font-size:calc(22px * var(--fs-scale, 1))}
+  .dna-result__top{gap:12px;margin-bottom:14px;align-items:flex-start;flex-wrap:nowrap}
+  .dna-badge{width:66px;height:66px;border-radius:16px}
+  .dna-badge__ico{font-size:22px;font-size:calc(22px * var(--fs-scale, 1))}
+  .dna-badge__code{font-size:8.2px;font-size:calc(8.2px * var(--fs-scale, 1));letter-spacing:.1em}
+  .dna-result__hd{flex:1 1 0;min-width:0}
+  .dna-result__eyebrow{font-size:10.4px;font-size:calc(10.4px * var(--fs-scale, 1));letter-spacing:.08em}
+  .dna-result__eyebrow::before{width:12px}
+  .dna-result__title{font-size:20px;font-size:calc(20px * var(--fs-scale, 1));line-height:1.32}
+  .dna-result__tag{font-size:13.6px;font-size:calc(13.6px * var(--fs-scale, 1))}
+  .dna-bars{padding:15px 14px;border-radius:15px}
+  .dna-bar{gap:8px}
+  .dna-bar__nm{width:112px}
+  .dna-bar__nm span{font-size:11.6px;font-size:calc(11.6px * var(--fs-scale, 1))}
+  .dna-bar__track{height:13px}
+  .dna-bar__val{width:46px;font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1))}
+  .dna-duo{grid-template-columns:1fr}
+  .dna-cta{padding:13px;border-radius:16px}
+  .dna-cta__btn{flex:1 1 100%;min-height:56px;font-size:14.4px;font-size:calc(14.4px * var(--fs-scale, 1))}
+  .dna-result__foot .dna-btn{flex:1 1 140px;min-height:50px;padding:0 12px;font-size:13.4px;font-size:calc(13.4px * var(--fs-scale, 1))}
+  .dna-result__note{flex:1 1 100%;margin:0 0 4px;text-align:center}
+}
+@media (max-width:420px){
+  .dna-types{grid-template-columns:1fr 1fr}
+  .dna-type__bd b{font-size:12.2px;font-size:calc(12.2px * var(--fs-scale, 1))}
+  .dna-bar__nm{width:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dna-quiz__bar i,.dna-bar__fill,.dna-btn,.dna-opt{transition:none!important}
+}
+
+/* ============================================================
+   🧬 MBTI 4축 게이지 (파크골프 × MBTI 하이브리드)
+   ============================================================ */
+.dna-result__title .dna-mbti{
+  font-style:normal;color:var(--dna-green);letter-spacing:.02em;font-weight:900;
+  display:inline-block;padding:0 2px;
+}
+.dna-result__title .dna-dot{color:var(--dna-gold);font-weight:800;padding:0 2px}
+.dna-mbti-line{margin:0 0 10px;font-size:14.2px;font-size:calc(14.2px * var(--fs-scale, 1));line-height:1.7;color:#3B4A40;font-weight:700;letter-spacing:-.02em}
+.dna-mbti-line b{
+  display:inline-block;margin-right:6px;padding:2px 8px;border-radius:7px;
+  background:#FBF3DC;border:1px solid #EBD9A9;color:#7A5A12;
+  font-size:10.8px;font-size:calc(10.8px * var(--fs-scale, 1));font-weight:800;letter-spacing:.02em;
+  vertical-align:2px;
+}
+
+.dna-gauges{margin:0 0 16px;padding:18px 20px 14px;border-radius:18px;background:#FBFDFB;border:1px solid #E4EDE6}
+.dna-gauges__hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dna-gauges__hd b{font-size:15.4px;font-size:calc(15.4px * var(--fs-scale, 1));font-weight:800;color:#12261B;letter-spacing:-.02em}
+.dna-gauges__hd span{font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));font-weight:600;color:#7A8A7F}
+.dna-gauge{padding:7px 0}
+.dna-gauge+.dna-gauge{border-top:1px dashed #E6EEE8}
+.dna-gauge__hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.dna-gauge__hd b{font-size:12.6px;font-size:calc(12.6px * var(--fs-scale, 1));font-weight:800;color:#26402F;letter-spacing:-.01em}
+.dna-gauge__hd span{font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600;letter-spacing:-.01em}
+.dna-gauge__row{display:flex;align-items:center;gap:9px}
+.dna-gauge__end{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12.4px;font-size:calc(12.4px * var(--fs-scale, 1));font-weight:700;color:#6B7A6F;letter-spacing:-.01em;min-width:96px;font-variant-numeric:tabular-nums}
+.dna-gauge__end i{font-style:normal;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:#EDF2EE;border:1px solid #DDE7E0;font-size:10.6px;font-size:calc(10.6px * var(--fs-scale, 1));font-weight:800;color:#5A6B5E}
+.dna-gauge__end.is-r{justify-content:flex-end}
+.dna-gauge__end b{font-size:12.6px;font-size:calc(12.6px * var(--fs-scale, 1));font-weight:800;color:#8A968C}
+.dna-gauge.is-win-l .dna-gauge__end.is-l{color:#0B2418}
+.dna-gauge.is-win-l .dna-gauge__end.is-l b{color:var(--dna-green)}
+.dna-gauge.is-win-l .dna-gauge__end.is-l i{background:var(--dna-green);border-color:var(--dna-green);color:#fff}
+.dna-gauge.is-win-r .dna-gauge__end.is-r{color:#0B2418}
+.dna-gauge.is-win-r .dna-gauge__end.is-r b{color:var(--dna-gold-deep)}
+.dna-gauge.is-win-r .dna-gauge__end.is-r i{background:var(--dna-gold);border-color:#B08A1E;color:#fff}
+.dna-gauge__track{flex:1;height:15px;border-radius:999px;background:#EDF2EE;display:flex;overflow:hidden;min-width:80px;box-shadow:inset 0 1px 2px rgba(11,36,24,.08)}
+.dna-gauge__track i{display:block;height:100%;background:linear-gradient(90deg,#1B7A4B,#0F5132);transition:width .7s cubic-bezier(.3,.8,.3,1)}
+.dna-gauge__track u{display:block;height:100%;flex:0 0 auto;background:linear-gradient(90deg,#D9C179,#C59B27);transition:width .7s cubic-bezier(.3,.8,.3,1)}
+.dna-gauge__track em{display:none}
+
+/* 찰떡 궁합 카드 내부 */
+.dna-pair{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.dna-pair__row{display:flex;align-items:flex-start;gap:9px}
+.dna-pair__k{flex:none;display:inline-grid;place-items:center;min-width:52px;height:24px;padding:0 7px;border-radius:7px;background:#FBF3DC;border:1px solid #EBD9A9;color:#7A5A12;font-size:10.8px;font-size:calc(10.8px * var(--fs-scale, 1));font-weight:800;letter-spacing:.02em;margin-top:2px}
+.dna-pair__v{flex:1;min-width:0;font-size:13px;font-size:calc(13px * var(--fs-scale, 1));line-height:1.62;color:#4A5C50;letter-spacing:-.01em}
+.dna-pair__v b{display:block;font-size:14px;font-size:calc(14px * var(--fs-scale, 1));font-weight:800;color:#12261B;letter-spacing:-.02em;margin-bottom:1px}
+.dna-pair__v b i{font-style:normal;color:var(--dna-green);letter-spacing:.04em}
+.dna-share-note{margin:0 0 8px;font-size:11.8px;font-size:calc(11.8px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600;line-height:1.55;text-align:center}
+@media (max-width:760px){
+  .dna-gauges{padding:15px 14px 12px;border-radius:15px}
+  .dna-gauge__end{min-width:82px;font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1));gap:3px}
+  .dna-gauge__end i{width:17px;height:17px;font-size:9.6px;font-size:calc(9.6px * var(--fs-scale, 1))}
+  .dna-gauge__end b{font-size:11.6px;font-size:calc(11.6px * var(--fs-scale, 1))}
+  .dna-gauge__hd span{display:none}
+  .dna-result__title .dna-mbti{font-size:24px;font-size:calc(24px * var(--fs-scale, 1))}
+  .dna-mbti-line{font-size:13px;font-size:calc(13px * var(--fs-scale, 1))}
+  .dna-pair__v{font-size:12.4px;font-size:calc(12.4px * var(--fs-scale, 1))}
+}
+
+/* 결과 — 역할 설명 */
+.dna-desc{
+  margin:0 0 16px;padding:15px 18px;border-radius:14px;
+  background:linear-gradient(135deg,#F7FBF8 0%,#FFFFFF 72%);
+  border:1px solid #DEEAE1;border-left:4px solid var(--dna-green);
+  font-size:14.2px;font-size:calc(14.2px * var(--fs-scale, 1));line-height:1.8;color:#33453A;letter-spacing:-.015em;
+}
+.dna-cta__btns{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 100%}
+@media (max-width:760px){
+  .dna-desc{padding:13px 14px;font-size:13.2px;font-size:calc(13.2px * var(--fs-scale, 1));line-height:1.75}
+  .dna-cta__btns{gap:8px}
+}
+
+/* 동점 안내 */
+.dna-tie-note{margin:10px 0 2px;font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1));color:#7A8A7F;font-weight:600;line-height:1.5}
+.dna-tie-note b{color:#4A5C50;font-weight:800}
+
+/* 모바일 시작 화면 — 큰 버튼을 먼저 보이게(어르신 스크롤 부담 줄임) */
+@media (max-width:760px){
+  .dna-screen--start{display:flex;flex-direction:column}
+  .dna-start__lead{order:1}
+  .dna-start__acts{order:2;margin-bottom:18px}
+  .dna-types{order:3}
+  .dna-start__note{order:4;margin-bottom:0}
+  .sec--dna{padding:64px 0 84px}
+}
+
+/* ============================================================
+   🎨 v2 — 즐겁고 화사한 전용 바탕 (파스텔 하늘·민트·햇살 크림)
+   ============================================================ */
+/* 딥링크(#dna) · 공유 링크가 고정 헤더에 가리지 않도록 */
+#dna{scroll-margin-top:84px}
+@media (max-width:760px){ #dna{scroll-margin-top:84px} }
+.sec--dna{
+  background:
+    radial-gradient(720px 360px at 6% -4%, rgba(255,214,150,.46), rgba(255,214,150,0) 70%),
+    radial-gradient(820px 400px at 96% 4%, rgba(168,208,255,.44), rgba(168,208,255,0) 72%),
+    radial-gradient(680px 320px at 50% 102%, rgba(255,226,214,.5), rgba(255,226,214,0) 72%),
+    linear-gradient(180deg,#EFFAF3 0%,#F7FBEE 22%,#FFF9E8 50%,#F4FAFF 78%,#EEF6FF 100%);
+}
+.sec--dna::before{
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 66%);
+  top:-160px;width:760px;height:760px;
+}
+.dna-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dna-deco::before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:
+    radial-gradient(rgba(15,81,50,.07) 1.6px, transparent 1.7px),
+    radial-gradient(rgba(197,155,39,.09) 1.6px, transparent 1.7px);
+  background-size:38px 38px,38px 38px;
+  background-position:0 0,19px 19px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 96%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 96%);
+}
+.dna-deco__sun{
+  position:absolute;right:4%;top:-120px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,150,.78) 0%,rgba(255,224,150,.28) 46%,rgba(255,224,150,0) 70%);
+}
+.dna-deco__cloud{position:absolute;opacity:.92;filter:drop-shadow(0 14px 22px rgba(21,79,50,.07))}
+.dna-deco__cloud--l{left:-30px;top:26px;width:214px}
+.dna-deco__cloud--r{right:-24px;top:118px;width:246px}
+.dna-deco__cloud--b{right:3%;bottom:26px;width:176px;opacity:.8}
+.dna-deco__ball{position:absolute;left:2.2%;bottom:40px;width:132px;opacity:.95}
+.dna-deco__sp{position:absolute;width:20px;height:20px;opacity:.85}
+.dna-deco__sp--1{left:11%;top:196px;width:26px;height:26px}
+.dna-deco__sp--2{right:13%;top:262px;width:18px;height:18px}
+.dna-deco__sp--3{left:7%;bottom:210px;width:16px;height:16px}
+.dna-deco__sp--4{right:8%;bottom:150px;width:22px;height:22px}
+
+/* 머리말 — 화사한 포인트 */
+.dna-head .kicker{background:rgba(255,255,255,.72);border:1px solid rgba(197,155,39,.34);border-radius:999px;padding:5px 13px}
+.dna-head h2 em{
+  color:#8A6C22;
+  background:linear-gradient(180deg,rgba(255,233,168,0) 58%,rgba(255,227,150,.72) 58%,rgba(255,227,150,.72) 94%,rgba(255,227,150,0) 94%);
+  padding:0 3px;border-radius:3px;
+}
+.dna-head__meta span{background:rgba(255,255,255,.9);border-color:#D9EADD;box-shadow:0 2px 6px -4px rgba(15,81,50,.4)}
+.dna-head__meta span:nth-child(1){background:#F0FBF4;border-color:#CBEBd8}
+.dna-head__meta span:nth-child(2){background:#FFFAE8;border-color:#EFE0B4}
+.dna-head__meta span:nth-child(3){background:#F1F7FF;border-color:#D3E3F7}
+.dna-head__meta span:nth-child(4){background:#FFF3EC;border-color:#F6DCCD}
+
+/* 카드 — 크림빛 종이 + 파스텔 테두리 + 무지개 상단 띠 */
+.dna-screen{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFFDF8 58%,#FDFBF4 100%);
+  border:1.5px solid #D8EBDF;
+  box-shadow:0 34px 74px -48px rgba(15,81,50,.55),0 3px 10px -6px rgba(15,81,50,.14);
+}
+.dna-screen::after{background:linear-gradient(90deg,#8FD3AE 0%,#F0DA95 30%,#A9CDF3 62%,#F3B99A 100%)}
+.dna-head p{color:#33453A}
+
+/* 6역할 칩 — 유형별 파스텔 */
+.dna-type{background:var(--tb,#FFFFFF);border-color:var(--td,#E3EAE5)}
+.dna-type:hover{box-shadow:0 12px 24px -20px rgba(15,81,50,.55);transform:translateY(-1px)}
+.dna-type__bd b{color:#12261B}
+.dna-type__bd span{color:#5E7064}
+.dna-type__ico{background:var(--ti,#F2F7F3);border-color:var(--td,#DCE9E0)}
+.dna-start__note{background:rgba(255,255,255,.78);border-color:#D6E8DB;color:#4C5B50}
+
+/* 질문 선택지 — 파스텔 번호 + 부드러운 호버 */
+.dna-opt{background:#FFFFFF;border-color:#DCE9E0}
+.dna-opt:nth-child(1) .dna-opt__no{background:#E9F8EF;border-color:#C9E8D5;color:#14603C}
+.dna-opt:nth-child(2) .dna-opt__no{background:#FFF6D9;border-color:#EEDCA6;color:#7A5A12}
+.dna-opt:nth-child(3) .dna-opt__no{background:#EAF2FF;border-color:#CFE0F7;color:#24507E}
+.dna-opt:nth-child(4) .dna-opt__no{background:#FFF0E8;border-color:#F6D6C4;color:#8A4526}
+.dna-opt:hover{background:#FBFEF9;border-color:#B4D8C2}
+.dna-opt:focus-visible{outline:3px solid rgba(15,81,50,.28);outline-offset:2px}
+.dna-opt.is-pick{border-color:#0F5132;background:linear-gradient(135deg,#F0FAF4,#FFFFFF 70%);box-shadow:0 0 0 3px rgba(15,81,50,.14)}
+.dna-opt.is-pick .dna-opt__no{background:#0F5132;border-color:#0F5132;color:#fff}
+
+/* 결과 — 파스텔 포인트 */
+.dna-badge{background:radial-gradient(circle at 34% 22%,#FFFFFF 0%,#F2FBF5 58%,#FFF6E2 100%);border-color:#CFE8D8}
+.dna-badge::after{border-color:rgba(197,155,39,.45)}
+.dna-result__tags i:nth-child(1){background:#EFF9F2;border-color:#D2E9DA;color:#235039}
+.dna-result__tags i:nth-child(2){background:#FFF8E4;border-color:#EEDFB6;color:#6E5412}
+.dna-result__tags i:nth-child(3){background:#EFF5FF;border-color:#D5E3F7;color:#2A4F79}
+.dna-result__tags i:nth-child(4){background:#FFF1EA;border-color:#F5D9CA;color:#7E4326}
+.dna-desc{background:linear-gradient(135deg,#F2FBF6 0%,#FFFFFF 60%,#FFF9EA 100%);border-color:#DDECE2;border-left-color:#0F5132}
+.dna-gauges{background:linear-gradient(170deg,#F1FBF5 0%,#FFFFFF 72%);border-color:#D8EDE1}
+.dna-bars{background:linear-gradient(170deg,#F1F7FF 0%,#FFFFFF 72%);border-color:#D9E6F7}
+.dna-bar__track{background:rgba(15,81,50,.08)}
+.dna-card--gear{background:linear-gradient(160deg,#EFFAF2 0%,#FFFFFF 68%);border-color:#CEE8D8}
+.dna-card--pair{background:linear-gradient(160deg,#FFFAEA 0%,#FFFFFF 66%);border-color:#EEDFB4}
+.dna-prev{background:#FFFFFF}
+
+/* 성향 해설 3장 */
+.dna-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.dna-insight{
+  padding:13px 14px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid #E2EDE6;
+  box-shadow:0 10px 22px -24px rgba(15,81,50,.5);
+}
+.dna-insight b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.01em;color:#26402F}
+.dna-insight b i{font-style:normal;font-size:15px;line-height:1}
+.dna-insight p{margin:6px 0 0;font-size:13px;font-size:calc(13px * var(--fs-scale, 1));line-height:1.72;color:#33453A;font-weight:600;letter-spacing:-.01em;word-break:keep-all}
+.dna-insight--a{background:linear-gradient(165deg,#F1FBF5,#FFFFFF 74%);border-color:#CFE9DA}
+.dna-insight--b{background:linear-gradient(165deg,#FFF6EE,#FFFFFF 74%);border-color:#F5D9C8}
+.dna-insight--c{background:linear-gradient(165deg,#F1F7FF,#FFFFFF 74%);border-color:#D5E4F8}
+
+/* 상장 만들기 박스 */
+.dna-certbox{
+  margin:18px 0 16px;padding:18px 20px 16px;border-radius:18px;
+  background:
+    radial-gradient(420px 180px at 100% 0%,rgba(255,227,150,.35),rgba(255,227,150,0) 70%),
+    linear-gradient(135deg,#FFFCF2 0%,#FFFFFF 56%,#F3FBF6 100%);
+  border:1.5px solid #E9D7A6;
+  box-shadow:0 20px 40px -34px rgba(138,108,34,.7);
+}
+.dna-certbox__k{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#7A5A12;background:#FBF0CE;border:1px solid #EBD9A9;border-radius:999px;padding:3px 10px}
+.dna-certbox__hd > b{display:block;margin:9px 0 5px;font-size:18.5px;font-size:calc(18.5px * var(--fs-scale, 1));font-weight:800;color:#12261B;letter-spacing:-.025em}
+.dna-certbox__hd p{margin:0;font-size:12.8px;font-size:calc(12.8px * var(--fs-scale, 1));line-height:1.65;color:#5B695E;font-weight:600}
+.dna-certbox__hd p b{display:inline;margin:0;font-size:inherit;font-weight:800;color:#0F5132;letter-spacing:inherit}
+.dna-certbox__form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.dna-certbox__form label{flex:none;font-size:13px;font-size:calc(13px * var(--fs-scale, 1));font-weight:800;color:#26402F;letter-spacing:-.01em}
+.dna-certbox__form label small{font-size:10.6px;font-size:calc(10.6px * var(--fs-scale, 1));font-weight:700;color:#8A968C;margin-left:3px}
+.dna-certbox__form input{
+  flex:1 1 180px;min-width:0;min-height:52px;padding:0 15px;border-radius:12px;
+  border:1.5px solid #D9E7DC;background:#FFFFFF;color:#0B2418;
+  font-family:inherit;font-size:16px;font-size:calc(16px * var(--fs-scale, 1));font-weight:700;letter-spacing:-.01em;
+  transition:border-color .16s,box-shadow .16s;
+}
+.dna-certbox__form input::placeholder{color:#A6B3A9;font-weight:600}
+.dna-certbox__form input:focus{outline:none;border-color:#0F5132;box-shadow:0 0 0 3px rgba(15,81,50,.13)}
+.dna-certbox__form .dna-btn{flex:none;min-width:auto;min-height:52px;padding:0 20px;border-radius:12px;font-size:14.6px;font-size:calc(14.6px * var(--fs-scale, 1))}
+.dna-certbox__hint{margin:10px 0 0;font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1));line-height:1.55;color:#7A8A7F;font-weight:600}
+.dna-certbox__hint b{color:#5B4A16}
+
+/* 상장 미리보기 모달 */
+.dna-cmodal{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:16px}
+.dna-cmodal.on{display:flex}
+.dna-cmodal__veil{position:absolute;inset:0;background:rgba(8,27,18,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dna-cmodal__panel{
+  position:relative;width:min(610px,100%);max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(180deg,#FFFDF7,#FFF9ED);border:1px solid #E8D6A8;border-radius:20px;
+  box-shadow:0 46px 100px -40px rgba(0,0,0,.75);padding:13px 14px 15px;
+}
+.dna-cmodal__hd{display:flex;align-items:center;gap:10px;padding:2px 2px 10px}
+.dna-cmodal__hd b{flex:1;font-size:15px;font-size:calc(15px * var(--fs-scale, 1));font-weight:800;color:#26402F;letter-spacing:-.02em}
+.dna-cmodal__x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #E4D7B7;background:#FFFFFF;color:#5B4A16;font-size:20px;line-height:1;font-weight:700;display:grid;place-items:center;transition:.15s}
+.dna-cmodal__x:hover{background:#FBF0CE;border-color:#D9C383}
+.dna-cmodal__body{display:flex;justify-content:center;background:#F6EDDA;border:1px solid #EADCB9;border-radius:12px;padding:8px;box-shadow:inset 0 1px 3px rgba(138,108,34,.12)}
+#dnaCertCanvas{
+  display:block;width:auto;height:auto;max-width:100%;max-height:min(66vh,700px);
+  border-radius:6px;box-shadow:0 12px 26px -16px rgba(90,66,20,.5);background:#FBF5E6;
+}
+.dna-cmodal__acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.dna-cmodal__acts .dna-btn{flex:1 1 210px;min-height:52px;padding:0 14px;font-size:14px;font-size:calc(14px * var(--fs-scale, 1))}
+.dna-cmodal__hint{margin:9px 0 0;text-align:center;font-size:11px;font-size:calc(11px * var(--fs-scale, 1));font-weight:600;color:#8A968C}
+body.dna-lock{overflow:hidden}
+.dna-toast{z-index:940}
+
+/* 반응형 — 화사한 바탕 장식 */
+@media (max-width:900px){
+  .dna-insights{grid-template-columns:1fr}
+  .dna-insight{display:grid;grid-template-columns:104px 1fr;align-items:start;gap:8px}
+  .dna-insight b{margin-top:2px}
+  .dna-insight p{margin:0}
+}
+@media (max-width:760px){
+  .dna-deco__ball{width:92px;left:-14px;bottom:24px}
+  .dna-deco__cloud--l{width:150px;left:-46px;top:16px}
+  .dna-deco__cloud--r{width:168px;right:-56px;top:74px}
+  .dna-deco__cloud--b{display:none}
+  .dna-deco__sun{width:240px;right:-40px;top:-100px}
+  .dna-deco__sp--1{left:6%;top:150px}
+  .dna-deco__sp--2{right:7%;top:214px}
+  .dna-deco__sp--3,.dna-deco__sp--4{display:none}
+  .dna-certbox{padding:15px 14px 14px;border-radius:16px}
+  .dna-certbox__hd > b{font-size:17px;font-size:calc(17px * var(--fs-scale, 1))}
+  .dna-certbox__form{gap:8px}
+  .dna-certbox__form label{flex:1 1 100%}
+  .dna-certbox__form input{flex:1 1 100%}
+  .dna-certbox__form .dna-btn{flex:1 1 100%;width:100%}
+  #dnaCertCanvas{max-height:56vh}
+  .dna-cmodal{padding:10px}
+  .dna-cmodal__panel{max-height:calc(100vh - 20px);padding:11px 11px 13px;border-radius:16px}
+  .dna-cmodal__acts .dna-btn{flex:1 1 100%}
+  .dna-insight{grid-template-columns:96px 1fr;padding:11px 12px}
+  .dna-insight p{font-size:12.6px;font-size:calc(12.6px * var(--fs-scale, 1))}
+}
+
 </style>
 </head>
 <body>
@@ -5525,6 +6142,7 @@ body.krx-lock{overflow:hidden}
       <a href="#scoring">스마트 스코어링</a>
       <a href="#club">클럽 조편성</a>
       <a href="#story">크로노스 소개</a>
+      <a href="#dna">파크골프 DNA 테스트</a>
       <a href="#diag">맞춤 진단</a>
       <a href="#store">제품 스토어</a>
       <a href="#support">고객지원</a>
@@ -5551,6 +6169,7 @@ body.krx-lock{overflow:hidden}
   <a href="#scoring">스마트 스코어링</a>
   <a href="#club">클럽 조편성 · 스코어카드</a>
   <a href="#story">크로노스 소개</a>
+  <a href="#dna">파크골프 DNA 테스트</a>
   <a href="#diag">맞춤 진단</a>
   <a href="#store">제품 스토어</a>
   <a href="#support">고객지원</a>
@@ -5678,6 +6297,52 @@ body.krx-lock{overflow:hidden}
       <a class="svc" href="#rules" data-quick="rules"><span class="svc__ico"><img src="assets/img/services/ico_rules.png" alt="" loading="lazy" /></span><b>룰 사전</b></a>
       <a class="svc" href="#club" data-quick="club"><span class="svc__ico"><img src="assets/img/services/ico_grouping.png" alt="" loading="lazy" /></span><b>스마트조편성</b></a>
       <a class="svc" href="#story" data-quick="story"><span class="svc__ico"><img src="assets/img/services/ico_federation.png" alt="" loading="lazy" /></span><b>크로노스 소개</b></a>
+      <a class="svc svc--dna" href="#dna" data-quick="dna"><span class="svc__ico svc__ico--dna"><svg class="svc-dna" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="svcDnaDisc" cx="32%" cy="22%" r="86%">
+                    <stop offset="0" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#F2F8FD"/><stop offset="100%" stop-color="#DDEBF7"/>
+                  </radialGradient>
+                  <linearGradient id="svcDnaA" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#0E6B45"/><stop offset=".30" stop-color="#3DBE7C"/><stop offset=".55" stop-color="#7FE0AC"/><stop offset=".80" stop-color="#2FA76B"/><stop offset="1" stop-color="#0B5A3A"/>
+                  </linearGradient>
+                  <linearGradient id="svcDnaB" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#B98314"/><stop offset=".32" stop-color="#F5CE63"/><stop offset=".58" stop-color="#FFEFAE"/><stop offset=".82" stop-color="#E9B740"/><stop offset="1" stop-color="#9C6A0C"/>
+                  </linearGradient>
+                  <linearGradient id="svcDnaR" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="94">
+                    <stop offset="0" stop-color="#DCEBF8"/><stop offset=".55" stop-color="#A9C9E4"/><stop offset="1" stop-color="#7FA9CE"/>
+                  </linearGradient>
+                  <radialGradient id="svcDnaBall" cx="34%" cy="28%" r="78%">
+                    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FAFDFF"/><stop offset=".86" stop-color="#E4EFF8"/><stop offset="1" stop-color="#C9DCEC"/>
+                  </radialGradient>
+                  <linearGradient id="svcDnaSp" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#F7C948"/><stop offset="1" stop-color="#D89B18"/>
+                  </linearGradient>
+                  <filter id="svcDnaSoft" x="-30%" y="-30%" width="160%" height="170%">
+                    <feDropShadow dx="0" dy="2.4" stdDeviation="2.4" flood-color="#0B3D28" flood-opacity=".24"/>
+                  </filter>
+                </defs>
+                <circle cx="50" cy="50" r="48" fill="url(#svcDnaDisc)"/>
+                <circle cx="50" cy="50" r="47.2" fill="none" stroke="#DCE7F2" stroke-width="1.2"/>
+                <g filter="url(#svcDnaSoft)" transform="rotate(-10 50 50)">
+                  <g stroke="url(#svcDnaR)" stroke-width="3.2" stroke-linecap="round" opacity=".92">
+                    <line x1="32.0" y1="37.3" x2="68.0" y2="37.3" />
+                <line x1="32.0" y1="62.7" x2="68.0" y2="62.7" />
+                  </g>
+                  <path d="M68.00 12.00 L67.90 12.84 L67.61 13.69 L67.12 14.53 L66.44 15.38 L65.59 16.22 L64.56 17.07 L63.38 17.91 L62.04 18.76 L60.58 19.60 L59.00 20.44 L57.32 21.29 L55.56 22.13 L53.74 22.98 L51.88 23.82 L50.00 24.67 L48.12 25.51 L46.26 26.36 L44.44 27.20 L42.68 28.04 L41.00 28.89 L39.42 29.73 L37.96 30.58 L36.62 31.42 L35.44 32.27 L34.41 33.11 L33.56 33.96 L32.88 34.80 L32.39 35.64 L32.10 36.49 L32.00 37.33 L32.10 38.18 L32.39 39.02 L32.88 39.87 L33.56 40.71 L34.41 41.56 L35.44 42.40 L36.62 43.24 L37.96 44.09 L39.42 44.93 L41.00 45.78 L42.68 46.62 L44.44 47.47 L46.26 48.31 L48.12 49.16 L50.00 50.00 L51.88 50.84 L53.74 51.69 L55.56 52.53 L57.32 53.38 L59.00 54.22 L60.58 55.07 L62.04 55.91 L63.38 56.76 L64.56 57.60 L65.59 58.44 L66.44 59.29 L67.12 60.13 L67.61 60.98 L67.90 61.82 L68.00 62.67 L67.90 63.51 L67.61 64.36 L67.12 65.20 L66.44 66.04 L65.59 66.89 L64.56 67.73 L63.38 68.58 L62.04 69.42 L60.58 70.27 L59.00 71.11 L57.32 71.96 L55.56 72.80 L53.74 73.64 L51.88 74.49 L50.00 75.33 L48.12 76.18 L46.26 77.02 L44.44 77.87 L42.68 78.71 L41.00 79.56 L39.42 80.40 L37.96 81.24 L36.62 82.09 L35.44 82.93 L34.41 83.78 L33.56 84.62 L32.88 85.47 L32.39 86.31 L32.10 87.16 L32.00 88.00" fill="none" stroke="url(#svcDnaB)" stroke-width="7.2" stroke-linecap="round"/>
+                  <path d="M68.00 12.00 L67.90 12.84 L67.61 13.69 L67.12 14.53 L66.44 15.38 L65.59 16.22 L64.56 17.07 L63.38 17.91 L62.04 18.76 L60.58 19.60 L59.00 20.44 L57.32 21.29 L55.56 22.13 L53.74 22.98 L51.88 23.82 L50.00 24.67 L48.12 25.51 L46.26 26.36 L44.44 27.20 L42.68 28.04 L41.00 28.89 L39.42 29.73 L37.96 30.58 L36.62 31.42 L35.44 32.27 L34.41 33.11 L33.56 33.96 L32.88 34.80 L32.39 35.64 L32.10 36.49 L32.00 37.33 L32.10 38.18 L32.39 39.02 L32.88 39.87 L33.56 40.71 L34.41 41.56 L35.44 42.40 L36.62 43.24 L37.96 44.09 L39.42 44.93 L41.00 45.78 L42.68 46.62 L44.44 47.47 L46.26 48.31 L48.12 49.16 L50.00 50.00 L51.88 50.84 L53.74 51.69 L55.56 52.53 L57.32 53.38 L59.00 54.22 L60.58 55.07 L62.04 55.91 L63.38 56.76 L64.56 57.60 L65.59 58.44 L66.44 59.29 L67.12 60.13 L67.61 60.98 L67.90 61.82 L68.00 62.67 L67.90 63.51 L67.61 64.36 L67.12 65.20 L66.44 66.04 L65.59 66.89 L64.56 67.73 L63.38 68.58 L62.04 69.42 L60.58 70.27 L59.00 71.11 L57.32 71.96 L55.56 72.80 L53.74 73.64 L51.88 74.49 L50.00 75.33 L48.12 76.18 L46.26 77.02 L44.44 77.87 L42.68 78.71 L41.00 79.56 L39.42 80.40 L37.96 81.24 L36.62 82.09 L35.44 82.93 L34.41 83.78 L33.56 84.62 L32.88 85.47 L32.39 86.31 L32.10 87.16 L32.00 88.00" fill="none" stroke="#FFF6D8" stroke-width="2" stroke-linecap="round" opacity=".45" transform="translate(-1.2 -1)"/>
+                  <path d="M32.00 12.00 L32.10 12.84 L32.39 13.69 L32.88 14.53 L33.56 15.38 L34.41 16.22 L35.44 17.07 L36.62 17.91 L37.96 18.76 L39.42 19.60 L41.00 20.44 L42.68 21.29 L44.44 22.13 L46.26 22.98 L48.12 23.82 L50.00 24.67 L51.88 25.51 L53.74 26.36 L55.56 27.20 L57.32 28.04 L59.00 28.89 L60.58 29.73 L62.04 30.58 L63.38 31.42 L64.56 32.27 L65.59 33.11 L66.44 33.96 L67.12 34.80 L67.61 35.64 L67.90 36.49 L68.00 37.33 L67.90 38.18 L67.61 39.02 L67.12 39.87 L66.44 40.71 L65.59 41.56 L64.56 42.40 L63.38 43.24 L62.04 44.09 L60.58 44.93 L59.00 45.78 L57.32 46.62 L55.56 47.47 L53.74 48.31 L51.88 49.16 L50.00 50.00 L48.12 50.84 L46.26 51.69 L44.44 52.53 L42.68 53.38 L41.00 54.22 L39.42 55.07 L37.96 55.91 L36.62 56.76 L35.44 57.60 L34.41 58.44 L33.56 59.29 L32.88 60.13 L32.39 60.98 L32.10 61.82 L32.00 62.67 L32.10 63.51 L32.39 64.36 L32.88 65.20 L33.56 66.04 L34.41 66.89 L35.44 67.73 L36.62 68.58 L37.96 69.42 L39.42 70.27 L41.00 71.11 L42.68 71.96 L44.44 72.80 L46.26 73.64 L48.12 74.49 L50.00 75.33 L51.88 76.18 L53.74 77.02 L55.56 77.87 L57.32 78.71 L59.00 79.56 L60.58 80.40 L62.04 81.24 L63.38 82.09 L64.56 82.93 L65.59 83.78 L66.44 84.62 L67.12 85.47 L67.61 86.31 L67.90 87.16 L68.00 88.00" fill="none" stroke="url(#svcDnaA)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M32.00 12.00 L32.10 12.84 L32.39 13.69 L32.88 14.53 L33.56 15.38 L34.41 16.22 L35.44 17.07 L36.62 17.91 L37.96 18.76 L39.42 19.60 L41.00 20.44 L42.68 21.29 L44.44 22.13 L46.26 22.98 L48.12 23.82 L50.00 24.67 L51.88 25.51 L53.74 26.36 L55.56 27.20 L57.32 28.04 L59.00 28.89 L60.58 29.73 L62.04 30.58 L63.38 31.42 L64.56 32.27 L65.59 33.11 L66.44 33.96 L67.12 34.80 L67.61 35.64 L67.90 36.49 L68.00 37.33 L67.90 38.18 L67.61 39.02 L67.12 39.87 L66.44 40.71 L65.59 41.56 L64.56 42.40 L63.38 43.24 L62.04 44.09 L60.58 44.93 L59.00 45.78 L57.32 46.62 L55.56 47.47 L53.74 48.31 L51.88 49.16 L50.00 50.00 L48.12 50.84 L46.26 51.69 L44.44 52.53 L42.68 53.38 L41.00 54.22 L39.42 55.07 L37.96 55.91 L36.62 56.76 L35.44 57.60 L34.41 58.44 L33.56 59.29 L32.88 60.13 L32.39 60.98 L32.10 61.82 L32.00 62.67 L32.10 63.51 L32.39 64.36 L32.88 65.20 L33.56 66.04 L34.41 66.89 L35.44 67.73 L36.62 68.58 L37.96 69.42 L39.42 70.27 L41.00 71.11 L42.68 71.96 L44.44 72.80 L46.26 73.64 L48.12 74.49 L50.00 75.33 L51.88 76.18 L53.74 77.02 L55.56 77.87 L57.32 78.71 L59.00 79.56 L60.58 80.40 L62.04 81.24 L63.38 82.09 L64.56 82.93 L65.59 83.78 L66.44 84.62 L67.12 85.47 L67.61 86.31 L67.90 87.16 L68.00 88.00" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".40" transform="translate(-1.4 -1.1)"/>
+                </g>
+                <g filter="url(#svcDnaSoft)">
+                  <circle cx="67.5" cy="69.5" r="11.8" fill="url(#svcDnaBall)"/>
+                  <g fill="#CFE2F0">
+                    <circle cx="63.0" cy="64.8" r="1.5"/><circle cx="67.3" cy="63.4" r="1.5"/><circle cx="71.7" cy="65.5" r="1.5"/><circle cx="60.9" cy="69.0" r="1.5"/><circle cx="65.4" cy="68.3" r="1.5"/><circle cx="70.1" cy="69.0" r="1.5"/><circle cx="74.3" cy="68.1" r="1.5"/><circle cx="64.0" cy="74.5" r="1.5"/>
+                  </g>
+                  <ellipse cx="63.3" cy="63.6" rx="5.0" ry="3.3" fill="#FFFFFF" opacity=".82"/>
+                </g>
+                <path d="M79.5 20.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z" fill="url(#svcDnaSp)"/>
+                <path d="M22 30c.5 2.7 1.7 3.9 4.4 4.4-2.7.5-3.9 1.7-4.4 4.4-.5-2.7-1.7-3.9-4.4-4.4 2.7-.5 3.9-1.7 4.4-4.4z" fill="#8FD3AE"/>
+              </svg></span><b>파크골프 DNA 테스트</b></a>
       <a class="svc" href="#diag" data-quick="fit"><span class="svc__ico"><img src="assets/img/services/ico_diagnosis.png" alt="" loading="lazy" /></span><b>맞춤진단</b></a>
       <a class="svc" href="#store" data-quick="store"><span class="svc__ico"><img src="assets/img/services/ico_store.png" alt="" loading="lazy" /></span><b>제품스토어</b></a>
       <a class="svc" href="#support" data-quick="support"><span class="svc__ico"><img src="assets/img/services/ico_support.png" alt="" loading="lazy" /></span><b>고객지원.문의</b></a>
@@ -6785,6 +7450,179 @@ body.krx-lock{overflow:hidden}
   </div>
 </section>
 
+<!-- ============================ VALUE No.5 · 파크골프 DNA 테스트 (18문항 · MBTI 하이브리드) ============================ -->
+<section class="sec sec--dna" id="dna">
+  <!-- 즐겁고 화사한 전용 바탕 — 둥근 구름 · 골프공 · 반짝임 -->
+  <div class="dna-deco" aria-hidden="true">
+    <span class="dna-deco__sun"></span>
+    <svg class="dna-deco__cloud dna-deco__cloud--l" viewBox="0 0 220 90">
+      <g fill="#FFFFFF"><circle cx="52" cy="58" r="26"/><circle cx="88" cy="42" r="32"/><circle cx="128" cy="48" r="28"/><circle cx="162" cy="62" r="22"/><rect x="52" y="58" width="110" height="26" rx="13"/></g>
+    </svg>
+    <svg class="dna-deco__cloud dna-deco__cloud--r" viewBox="0 0 220 90">
+      <g fill="#FFFFFF"><circle cx="46" cy="60" r="22"/><circle cx="82" cy="44" r="30"/><circle cx="124" cy="50" r="26"/><circle cx="156" cy="64" r="18"/><rect x="46" y="60" width="110" height="22" rx="11"/></g>
+    </svg>
+    <svg class="dna-deco__ball" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="44" fill="#FFFFFF"/>
+      <circle cx="60" cy="62" r="44" fill="none" stroke="#CFE8D8" stroke-width="2"/>
+      <g fill="#DDF0E3"><circle cx="44" cy="44" r="4"/><circle cx="60" cy="38" r="4"/><circle cx="76" cy="46" r="4"/><circle cx="36" cy="62" r="4"/><circle cx="53" cy="57" r="4"/><circle cx="70" cy="62" r="4"/><circle cx="85" cy="58" r="4"/><circle cx="43" cy="79" r="4"/><circle cx="61" cy="76" r="4"/><circle cx="78" cy="79" r="4"/><circle cx="52" cy="92" r="4"/><circle cx="69" cy="91" r="4"/></g>
+      <ellipse cx="60" cy="112" rx="30" ry="5" fill="#0F5132" opacity=".07"/>
+    </svg>
+    <svg class="dna-deco__sp dna-deco__sp--1" viewBox="0 0 24 24"><path d="M12 0c1.1 7.4 4.6 10.9 12 12-7.4 1.1-10.9 4.6-12 12-1.1-7.4-4.6-10.9-12-12C7.4 10.9 10.9 7.4 12 0z" fill="#E7C766"/></svg>
+    <svg class="dna-deco__sp dna-deco__sp--2" viewBox="0 0 24 24"><path d="M12 0c1.1 7.4 4.6 10.9 12 12-7.4 1.1-10.9 4.6-12 12-1.1-7.4-4.6-10.9-12-12C7.4 10.9 10.9 7.4 12 0z" fill="#8FD3AE"/></svg>
+    <svg class="dna-deco__sp dna-deco__sp--3" viewBox="0 0 24 24"><path d="M12 0c1.1 7.4 4.6 10.9 12 12-7.4 1.1-10.9 4.6-12 12-1.1-7.4-4.6-10.9-12-12C7.4 10.9 10.9 7.4 12 0z" fill="#9EC8F2"/></svg>
+    <svg class="dna-deco__sp dna-deco__sp--4" viewBox="0 0 24 24"><path d="M12 0c1.1 7.4 4.6 10.9 12 12-7.4 1.1-10.9 4.6-12 12-1.1-7.4-4.6-10.9-12-12C7.4 10.9 10.9 7.4 12 0z" fill="#F3B99A"/></svg>
+    <svg class="dna-deco__cloud dna-deco__cloud--b" viewBox="0 0 220 90">
+      <g fill="#FFFFFF"><circle cx="52" cy="58" r="26"/><circle cx="88" cy="42" r="32"/><circle cx="128" cy="48" r="28"/><circle cx="162" cy="62" r="22"/><rect x="52" y="58" width="110" height="26" rx="13"/></g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="dna-head rv">
+      <span class="kicker">고객 가치 5 · 파크골프 성향 테스트</span>
+      <h2>파크골프 DNA 테스트</h2>
+      <p class="dna-head__lead">나는 필드에서 <em>어떤 타입</em>일까요?</p>
+      <p>MBTI는 문항이 많고 어려워서 선뜻 못 하셨죠. <b>파크골프 현장 이야기 18개</b>만 고르시면 내 <b>MBTI 네 글자</b>와 <b>필드 역할 6가지</b>가 한 번에 나옵니다.<br />정답은 없습니다. 떠오르는 대로 편하게 눌러 주세요.</p>
+      <div class="dna-head__meta">
+        <span><b>18</b>문항</span>
+        <span><b>2</b>분이면 끝</span>
+        <span><b>MBTI</b> 16가지</span>
+        <span>필드 역할 <b>6</b>유형</span>
+      </div>
+    </div>
+
+    <div class="dna-stage" id="dnaStage">
+      <!-- ① 시작 화면 -->
+      <div class="dna-screen dna-screen--start" data-dna="start">
+        <div class="dna-start__lead">
+          <b>파크골프 이야기로 보는 내 성향</b>
+          <span>18문항 · 약 2분 · 로그인 후 이용</span>
+          <span class="dna-start__cert">🏆 로그인하시면 내 이름으로 인증서 발급</span>
+        </div>
+        <div class="dna-types" id="dnaTypeChips"><!-- JS --></div>
+        <p class="dna-start__note">
+          <b>MBTI를 몰라도 괜찮습니다.</b> 18문항 안에 MBTI 4가지 성향(에너지·시야·판단·경기스타일)을 함께 담았습니다. 파크골프 상황만 고르시면 내 네 글자까지 자동으로 나옵니다.
+        </p>
+        <div class="dna-start__acts">
+          <button type="button" class="dna-btn dna-btn--go" id="dnaStart">
+            테스트 시작하기 <i aria-hidden="true">→</i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ② 질문 진행 화면 -->
+      <div class="dna-screen dna-screen--quiz" data-dna="quiz" hidden>
+        <div class="dna-quiz__top">
+          <span class="dna-quiz__num"><b id="dnaNo">1</b><span>/ 18</span></span>
+          <span class="dna-quiz__bar" id="dnaBarWrap" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="18" aria-valuenow="1"></span>
+          <span class="dna-quiz__pct" id="dnaPct">6%</span>
+        </div>
+        <h3 class="dna-quiz__q" id="dnaQ">질문</h3>
+        <p class="dna-quiz__sub" id="dnaQsub">가장 가까운 것을 하나만 골라 주세요.</p>
+        <div class="dna-opts" id="dnaOpts" role="group" aria-labelledby="dnaQ"></div>
+        <div class="dna-quiz__foot">
+          <span class="dna-quiz__hint">고르면 다음 질문으로 넘어갑니다 · 언제든 이전 질문으로 돌아갈 수 있습니다.</span>
+          <button type="button" class="dna-prev" id="dnaPrev" disabled>← 이전 질문</button>
+        </div>
+      </div>
+
+      <!-- ③ 결과 화면 -->
+      <div class="dna-screen dna-screen--result" data-dna="result" aria-live="polite" hidden>
+        <div class="dna-result__top">
+          <div class="dna-badge">
+            <span class="dna-badge__ico" id="dnaBadgeIco">🏆</span>
+            <span class="dna-badge__code" id="dnaBadgeCode">PRO</span>
+          </div>
+          <div class="dna-result__hd">
+            <span class="dna-result__eyebrow">나의 파크골프 DNA</span>
+            <h3 class="dna-result__title">
+              <em class="dna-mbti" id="dnaMbti">ENTJ</em><span class="dna-dot">·</span><span id="dnaRoleName">승부사 프로 선수형</span>
+            </h3>
+            <p class="dna-mbti-line" id="dnaMbtiLine"></p>
+            <div class="dna-result__tags" id="dnaRoleTags"></div>
+          </div>
+        </div>
+
+        <p class="dna-desc" id="dnaRoleDesc"></p>
+
+        <div class="dna-insights" id="dnaInsights"><!-- JS --></div>
+
+        <div class="dna-gauges">
+          <div class="dna-gauges__hd">
+            <b>MBTI 4가지 성향</b>
+            <span>18문항에 함께 담아 계산했습니다</span>
+          </div>
+          <div id="dnaGauges"><!-- JS --></div>
+          <p class="dna-tie-note" id="dnaTieNote" hidden></p>
+        </div>
+
+        <div class="dna-bars">
+          <div class="dna-bars__hd">
+            <b>필드 역할 적성 6가지</b>
+            <span id="dnaBarsNote">가장 높은 유형을 100%로 표시</span>
+          </div>
+          <div id="dnaBars"><!-- JS --></div>
+        </div>
+
+        <div class="dna-duo">
+          <div class="dna-card dna-card--pair">
+            <div class="dna-card__lb"><i aria-hidden="true">🤝</i>나와 찰떡인 라운드 궁합</div>
+            <div class="dna-pair" id="dnaPair"><!-- JS --></div>
+          </div>
+          <div class="dna-card dna-card--gear">
+            <div class="dna-card__lb"><i aria-hidden="true">🎒</i>추천 크로노스 장비 · 기능</div>
+            <p class="dna-card__p" id="dnaGear"></p>
+            <div class="dna-gear"><span>바로 쓰기</span><b id="dnaGearName"></b></div>
+          </div>
+        </div>
+
+        <div class="dna-certbox">
+          <div class="dna-certbox__hd">
+            <span class="dna-certbox__k">🎁 기념 · 선물용</span>
+            <b>🏆 상장(인증서) 스타일 결과표</b>
+            <p>이름을 넣으면 <b>1080×1440 고해상도 상장 이미지</b>로 바로 저장하고 공유할 수 있습니다.</p>
+          </div>
+          <div class="dna-certbox__form">
+            <label for="dnaName">성명 <small>선택</small></label>
+            <input id="dnaName" type="text" maxlength="16" placeholder="파크골프 동호인" autocomplete="name" enterkeyhint="done" />
+            <button type="button" class="dna-btn dna-btn--go dna-btn--sm" id="dnaCertMake">🏆 상장 스타일 결과표 만들기</button>
+          </div>
+          <p class="dna-certbox__hint">로그인한 <b>회원 이름</b>이 자동으로 들어갑니다(직접 고칠 수 있습니다) · 결과는 내 폰 안에서만 만들어집니다</p>
+        </div>
+
+        <div class="dna-cta">
+          <span class="dna-cta__hd">다음 한 걸음 · 연맹 자격과 크로노스 기능</span>
+          <div class="dna-cta__btns" id="dnaCtas"><!-- JS --></div>
+        </div>
+
+        <p class="dna-share-note">결과는 내 폰 안에서만 계산됩니다 · 저장되지 않습니다</p>
+        <div class="dna-result__foot">
+          <button type="button" class="dna-btn dna-btn--go dna-btn--sm" id="dnaShare">📤 자녀·동호회에 내 MBTI 결과 공유하기</button>
+          <button type="button" class="dna-btn dna-btn--ghost dna-btn--sm" id="dnaAgain">↺ 다시 테스트하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 🏆 상장 미리보기 모달 -->
+  <div class="dna-cmodal" id="dnaCertModal" aria-hidden="true">
+    <div class="dna-cmodal__veil" data-cert-close></div>
+    <div class="dna-cmodal__panel" role="dialog" aria-modal="true" aria-labelledby="dnaCertTitle">
+      <div class="dna-cmodal__hd">
+        <b id="dnaCertTitle">파크골프 DNA 성향 인증서</b>
+        <button type="button" class="dna-cmodal__x" id="dnaCertClose" aria-label="상장 미리보기 닫기">×</button>
+      </div>
+      <div class="dna-cmodal__body">
+        <canvas id="dnaCertCanvas" width="1080" height="1440" aria-label="파크골프 DNA 성향 인증서 이미지 미리보기"></canvas>
+      </div>
+      <div class="dna-cmodal__acts">
+        <button type="button" class="dna-btn dna-btn--go dna-btn--sm" id="dnaCertDownload">📥 상장 이미지 저장(다운로드)</button>
+        <button type="button" class="dna-btn dna-btn--ghost dna-btn--sm" id="dnaCertCopy">📋 결과 문구 복사 / 공유하기</button>
+      </div>
+      <p class="dna-cmodal__hint">PNG 1080×1440 · 카카오톡·문자로 보내거나 인쇄해도 선명합니다</p>
+    </div>
+  </div>
+  <div class="dna-toast" id="dnaToast" role="status" aria-live="polite"></div>
+</section>
+
+
 <!-- ============================ DIAG · 1분 맞춤 클럽·공 진단기 ============================ -->
 <section class="sec sec--navy" id="diag">
   <div class="wrap">
@@ -7216,6 +8054,7 @@ body.krx-lock{overflow:hidden}
           <li><a href="#rules">3초 룰 · 벌타 사전</a></li>
           <li><a href="#club">클럽 · 월례회 조편성</a></li>
           <li><a href="#story">크로노스 소개 · KPPGF 파트너십</a></li>
+          <li><a href="#dna">파크골프 DNA 테스트</a></li>
           <li><a href="#diag">1분 맞춤 클럽·공 진단</a></li>
           <li><a href="#store">제품 스토어</a></li>
           <li><a href="#support">고객지원 · 문의</a></li>
@@ -27154,6 +27993,1088 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     touchStart = null;
   });
 })();
+</script>
+<script id="dna-js">
+(function () {
+  "use strict";
+
+  /* ============================================================
+     ① 6가지 필드 역할 유형
+     ============================================================ */
+  var TYPES = {
+    PRO: {
+      code: "PRO", key: "승부사", roleShort: "프로 선수형", ico: "🏆", name: "승부사 프로 선수형", color: "#0F5132",
+      tags: ["집중력", "승부욕", "기록 관리", "결단력"],
+      desc: "한 번 잡은 목표는 끝까지 밀고 나갑니다. 스코어를 정확히 기억하고, 지고 있으면 오히려 더 집중하는 타입입니다. 연습한 만큼 기록으로 돌려받는 순간을 가장 좋아합니다. 대회에 나가면 본인은 물론 클럽의 얼굴이 되어 줍니다.",
+      pair: { code: "INS", why: "흔들릴 때 자세를 다시 잡아 주는 코치" },
+      gear: "KPPGF 공인구 크로노스 투어 볼과 스마트 스코어링 — 1타 단위 기록과 백카운트까지 자동으로 남습니다.",
+      gearName: "스마트 스코어링 · 공인구",
+      ctas: [
+        { label: "KPPGF 프로 인증서 보기", sub: "연맹 자격 안내", href: "https://kppgf.org/#qualification", ext: true, gold: true },
+        { label: "전국대회 참가하기", sub: "접수 창구 바로가기", href: "#tournaments" }
+      ]
+    },
+    INS: {
+      code: "INS", key: "코칭", roleShort: "공인 지도자형", ico: "🎓", name: "코칭 공인 지도자형", color: "#16304A",
+      tags: ["설명력", "인내심", "관찰력", "성장 지원"],
+      desc: "내가 잘 치는 것보다 누가 늘어날 때 더 기쁩니다. 상대의 자세와 스윙을 금방 알아보고, 어려운 말 없이 쉽게 알려 줍니다. 초보가 많은 모임에서 없어서는 안 될 사람입니다.",
+      pair: { code: "PRO", why: "배우려는 마음이 큰 선수" },
+      gear: "1분 맞춤 진단기로 제자 키와 스윙에 맞는 채·공을 찾아 주고, 연맹 규정집으로 정확하게 가르칩니다.",
+      gearName: "맞춤 진단기 · 규정집",
+      ctas: [
+        { label: "KPPGF 공인 지도자 자격", sub: "연맹 자격 안내", href: "https://kppgf.org/#qualification", ext: true, gold: true },
+        { label: "맞춤 진단기 열기", sub: "제자 채·공 찾기", href: "#diag" }
+      ]
+    },
+    REF: {
+      code: "REF", key: "원칙", roleShort: "공인 심판형", ico: "⚖️", name: "원칙 공인 심판형", color: "#6E2B33",
+      tags: ["정확", "규정 이해", "공정", "신뢰"],
+      desc: "모두가 같은 규칙으로 쳐야 라운드가 즐겁다고 믿습니다. 애매한 상황을 그냥 넘기지 않고 규정에서 답을 찾습니다. 처음엔 엄격해 보여도, 시간이 지나면 가장 믿음직한 사람이 됩니다.",
+      pair: { code: "GAL", why: "딱딱해지기 쉬운 판정을 부드럽게 감싸 주는 짝" },
+      gear: "3초 룰 사전으로 벌타 판정을 바로 확인하고, A4 4면 스코어카드로 조 진행을 정확하게 기록합니다.",
+      gearName: "3초 룰 사전 · 스코어카드",
+      ctas: [
+        { label: "KPPGF 공인 심판 자격", sub: "연맹 자격 안내", href: "https://kppgf.org/#qualification", ext: true, gold: true },
+        { label: "3초 룰 사전 열기", sub: "벌타 판정 바로 보기", href: "#rules" }
+      ]
+    },
+    DIR: {
+      code: "DIR", key: "리더", roleShort: "클럽 총무형", ico: "🤝", name: "리더 클럽 총무형", color: "#2E5A88",
+      tags: ["조직력", "책임감", "일정 관리", "화합"],
+      desc: "모임이 척척 돌아가야 내 라운드도 즐겁습니다. 명단과 조편성, 차량과 식사까지 머릿속에 정리되어 있습니다. 회원들이 \"총무님 덕분에 편했다\"고 말할 때 가장 보람을 느낍니다.",
+      pair: { code: "PAR", why: "운영을 함께 짊어질 기획자" },
+      gear: "클럽 월례회 스마트 조편성(40명까지 무료) — 명단만 넣으면 조편성과 스코어카드 인쇄까지 한 번에 끝납니다.",
+      gearName: "스마트 조편성 · 40명 무료",
+      ctas: [
+        { label: "클럽 조편성 시작하기", sub: "월례회 40명까지 무료", href: "#club", gold: true },
+        { label: "전국대회 운영 대행 문의", sub: "010-3803-1110", href: "#support" }
+      ]
+    },
+    PAR: {
+      code: "PAR", key: "전략", roleShort: "비즈니스형", ico: "📈", name: "전략 파크골프 비즈니스형", color: "#8A6C22",
+      tags: ["시장 감각", "기획", "협상", "네트워킹"],
+      desc: "필드 밖에서도 파크골프의 판이 보입니다. 사람이 모이는 곳에 무엇이 필요한지 빨리 알아채고, 숫자로 따져 계획을 세웁니다. 좋아하는 일이 사업이 될 수 있다는 걸 아는 사람입니다.",
+      pair: { code: "DIR", why: "현장을 맡아 줄 총무" },
+      gear: "크로노스 공인 파트너 프로그램으로 용품 유통과 대회 운영 제휴를 함께합니다.",
+      gearName: "공인 파트너 · 사업 제휴",
+      ctas: [
+        { label: "크로노스 공인 파트너 문의", sub: "용품·사업 제휴", href: "#support", gold: true },
+        { label: "용품 스토어 보기", sub: "공인구·모자 라인업", href: "#store" }
+      ]
+    },
+    GAL: {
+      code: "GAL", key: "분위기 메이커", roleShort: "갤러리형", ico: "🎉", name: "분위기 메이커 명품 갤러리형", color: "#A8503A",
+      tags: ["친화력", "유머", "배려", "추억 만들기"],
+      desc: "오늘 라운드의 온도는 내가 만듭니다. 잘 못 쳐도 웃게 만들고, 사진과 이야기로 하루를 남깁니다. 상금보다 함께 웃은 기억을 오래 간직하는 타입입니다.",
+      pair: { code: "REF", why: "흐트러짐 없이 판을 잡아 주는 짝" },
+      gear: "전국대회 참가·응원 안내와 명예의 전당에서 우리 클럽의 기록과 추억을 함께 남깁니다.",
+      gearName: "전국대회 · 명예의 전당",
+      ctas: [
+        { label: "전국대회 참가·응원 신청", sub: "접수·관람 안내", href: "#tournaments", gold: true },
+        { label: "명예의 전당 보기", sub: "우리 클럽 기록", href: "#records" }
+      ]
+    }
+  };
+  var TYPE_ORDER = ["PRO", "INS", "REF", "DIR", "PAR", "GAL"];
+
+  /* 유형별 파스텔 포인트 (칩 바탕 · 테두리 · 아이콘 바탕) */
+  var PASTEL = {
+    PRO: { b: "#EDF9F1", d: "#C9E8D5", i: "#F4FCF7" },
+    INS: { b: "#EEF4FC", d: "#CFDFF4", i: "#F4F8FD" },
+    REF: { b: "#FDF0F2", d: "#EDCDD3", i: "#FDF4F5" },
+    DIR: { b: "#EFF5FF", d: "#D3E2F8", i: "#F4F8FF" },
+    PAR: { b: "#FFF9E6", d: "#EDDCA9", i: "#FFFBEE" },
+    GAL: { b: "#FFF3ED", d: "#F5D8C8", i: "#FFF6F1" }
+  };
+
+  /* 성향 해설 — 친근한 세 줄 (강점 · 조심 · 팁) */
+  var INSIGHT = {
+    PRO: {
+      strength: "압박 속에서도 손이 흔들리지 않아요. 중요한 한 타를 남겨 두는 담대함이 있습니다.",
+      watch: "지고 있으면 말수가 확 줄어요. 함께 치는 사람이 눈치를 볼 수 있습니다.",
+      tip: "이긴 날엔 동반자 칭찬부터, 진 날엔 다음 라운드 약속부터 꺼내 보세요."
+    },
+    INS: {
+      strength: "상대의 자세에서 원인을 금방 찾아내고, 어려운 말 없이 짧게 알려 줍니다.",
+      watch: "가르치고 싶은 마음이 앞서면 내 라운드가 뒤로 밀려요. 내 차례도 챙기세요.",
+      tip: "한 라운드에 한 가지만 알려 주세요. 배우는 사람이 훨씬 편안해집니다."
+    },
+    REF: {
+      strength: "애매한 상황에서도 규정이라는 기준이 있어 흔들리지 않습니다.",
+      watch: "옳은 말도 말투가 딱딱하면 오해를 사요. 한 박자 부드럽게 꺼내 보세요.",
+      tip: "판정 전에 ‘같이 한번 확인해 볼까요’ 한마디면 신뢰가 두 배가 됩니다."
+    },
+    DIR: {
+      strength: "명단·차량·식사까지 미리 챙겨 두어 모두가 편하게 라운드합니다.",
+      watch: "혼자 다 짊어지다 지쳐요. 맡길 수 있는 일은 나눠도 괜찮습니다.",
+      tip: "조편성은 스마트 조편성에 맡기고, 현장 인사에 집중해 보세요."
+    },
+    PAR: {
+      strength: "사람이 모이는 곳에서 필요한 것을 빨리 알아채고 숫자로 계획합니다.",
+      watch: "재미를 다 계산하면 함께 치는 사람이 부담을 느낄 수 있어요.",
+      tip: "사업 이야기는 18홀 뒤에, 앞 9홀은 온전히 라운드로 즐겨 보세요."
+    },
+    GAL: {
+      strength: "잘 못 쳐도 모두를 웃게 만드는 힘이 있어요. 라운드의 온도를 올립니다.",
+      watch: "분위기에 집중하다 보면 내 스코어가 흘러가기 쉬워요.",
+      tip: "사진은 마지막 홀에서 한 장, 그 전엔 샷에 집중해 보세요."
+    }
+  };
+
+  /* 상장 3줄 요약 */
+  var CERT_SUMMARY = {
+    PRO: ["목표를 세우면 끝까지 밀고 나가는 승부사", "스코어와 기록을 숫자로 챙기는 결단력의 소유자", "지고 있을수록 더 강해지는 대회형 선수"],
+    INS: ["누가 늘어날 때 가장 기뻐하는 코치형", "상대의 자세를 한눈에 읽고 쉽게 알려주는 사람", "초보가 많은 모임에 꼭 필요한 든든한 안내자"],
+    REF: ["모두가 같은 규칙으로 쳐야 즐겁다 믿는 원칙주의자", "애매한 상황을 규정에서 답 찾는 정확한 심판형", "시간이 지날수록 가장 믿음직해지는 사람"],
+    DIR: ["모임이 척척 돌아가게 만드는 클럽의 총무형", "명단·일정·차량까지 머릿속에 정리된 운영 달인", "‘총무님 덕분에 편했다’는 말에 보람을 느끼는 사람"],
+    PAR: ["필드 밖에서 파크골프의 판을 읽는 전략가", "사람이 모이는 곳에서 기회를 찾는 사업형", "좋아하는 일을 숫자로 키워내는 기획자"],
+    GAL: ["오늘 라운드의 온도를 만드는 분위기 메이커", "잘 못 쳐도 모두를 웃게 만드는 친화력", "사진과 이야기로 하루를 남기는 추억 수집가"]
+  };
+
+  /* ============================================================
+     ② 18문항 — 파크골프 상황 + MBTI 4축 + 역할 6유형 동시 측정
+        o.t = 역할 유형, o.p = 역할 점수(2 강 / 1 약)
+        o.a = MBTI 극, o.w = 극 점수(1~2)
+     ============================================================ */
+  var QUESTIONS = [
+    { ax: "EI", q: "필드에 도착했습니다. 라운드 전, 내가 먼저 하는 일은?",
+      o: [
+        { t: "PRO", p: 2, a: "I", w: 2, x: "혼자 조용히 퍼팅 연습부터 한다" },
+        { t: "INS", p: 2, a: "E", w: 1, x: "아는 얼굴 보면 먼저 다가가 안부를 묻는다" },
+        { t: "REF", p: 1, a: "I", w: 1, x: "오늘 코스 규정과 순서를 확인한다" },
+        { t: "DIR", p: 1, a: "E", w: 2, x: "조원들에게 오늘 일정을 큰 소리로 알린다" }
+      ] },
+    { ax: "SN", q: "동반자가 OB 라인인지 애매한 공을 쳤습니다. 나는?",
+      o: [
+        { t: "REF", p: 1, a: "S", w: 2, x: "규정대로 OB로 보고 다시 치게 한다" },
+        { t: "DIR", p: 2, a: "S", w: 1, x: "조장과 상의해 지금 자리에서 정한다" },
+        { t: "INS", p: 1, a: "N", w: 1, x: "왜 그런 샷이 나왔는지 짚어 준다" },
+        { t: "PAR", p: 2, a: "N", w: 2, x: "우리 클럽만의 규칙을 글로 만들자고 한다" }
+      ] },
+    { ax: "TF", q: "새 파크골프 채를 살 때, 내가 제일 먼저 보는 것은?",
+      o: [
+        { t: "REF", p: 2, a: "T", w: 2, x: "규격과 품질이 검증된 제품인지" },
+        { t: "DIR", p: 2, a: "F", w: 2, x: "우리 회원들이 많이 쓰는 채인지" },
+        { t: "PAR", p: 1, a: "T", w: 1, x: "가격과 쓸모를 따져 본다" },
+        { t: "GAL", p: 1, a: "F", w: 1, x: "들었을 때 느낌과 디자인이 좋은지" }
+      ] },
+    { ax: "JP", q: "월례회 날 아침, 내가 가장 먼저 하는 일은?",
+      o: [
+        { t: "DIR", p: 1, a: "J", w: 2, x: "조편성과 도착 시간을 다시 확인한다" },
+        { t: "GAL", p: 2, a: "P", w: 2, x: "그날 기분과 날씨에 따라 계획을 정한다" },
+        { t: "PRO", p: 2, a: "P", w: 1, x: "발 닿는 대로 몸을 풀며 컨디션을 살핀다" },
+        { t: "PAR", p: 1, a: "J", w: 1, x: "준비물과 코스 순서를 미리 챙긴다" }
+      ] },
+    { ax: "EI", q: "3홀 연속 보기가 나왔습니다. 그때 내가 하는 말은?",
+      o: [
+        { t: "GAL", p: 2, a: "E", w: 2, x: "\"오늘은 그런 날이야\" 하고 크게 웃는다" },
+        { t: "PRO", p: 1, a: "I", w: 1, x: "말없이 다음 홀 전략을 다시 짠다" },
+        { t: "PAR", p: 2, a: "I", w: 2, x: "혼자 원인을 정리하고 다음 홀을 준비한다" },
+        { t: "INS", p: 1, a: "E", w: 1, x: "\"이렇게 해 보세요\" 하고 옆사람을 돕는다" }
+      ] },
+    { ax: "SN", q: "클럽 회장이 \"다음 달 대회, 도와줄 사람?\" 하고 물었습니다.",
+      o: [
+        { t: "REF", p: 2, a: "S", w: 2, x: "작년 요강 그대로 준비하자고 말한다" },
+        { t: "PRO", p: 1, a: "S", w: 1, x: "작년 내 성적부터 확인해 목표를 세운다" },
+        { t: "INS", p: 2, a: "N", w: 1, x: "처음 나가는 회원을 위한 안내를 만들자고 한다" },
+        { t: "GAL", p: 1, a: "N", w: 2, x: "어떤 재미난 순서를 넣을지 상상해 본다" }
+      ] },
+    { ax: "TF", q: "한 타 차 승부, 마지막 퍼팅을 앞두고 내 머릿속은?",
+      o: [
+        { t: "PRO", p: 2, a: "T", w: 2, x: "넣어야 이긴다는 계산부터 한다" },
+        { t: "INS", p: 2, a: "F", w: 2, x: "상대에게 \"좋은 승부였다\"고 먼저 말한다" },
+        { t: "REF", p: 1, a: "T", w: 1, x: "순서와 룰을 한 번 더 확인한다" },
+        { t: "DIR", p: 1, a: "F", w: 1, x: "함께 치는 분 기분이 상하지 않았는지 살핀다" }
+      ] },
+    { ax: "JP", q: "파크골프를 처음 시작한 지인이 \"어떻게 쳐?\" 하고 묻습니다.",
+      o: [
+        { t: "INS", p: 1, a: "J", w: 2, x: "미리 정한 순서대로 하나씩 가르친다" },
+        { t: "DIR", p: 2, a: "P", w: 2, x: "일단 나와서 편하게 쳐 보자고 한다" },
+        { t: "PAR", p: 2, a: "J", w: 1, x: "장비와 시작 비용을 정리해 준다" },
+        { t: "REF", p: 1, a: "P", w: 1, x: "그날그날 궁금한 것부터 알려준다" }
+      ] },
+    { ax: "EI", q: "다른 조가 규칙을 어긴 것 같습니다. 나는?",
+      o: [
+        { t: "REF", p: 2, a: "E", w: 2, x: "조장에게 가서 바로 이야기한다" },
+        { t: "DIR", p: 2, a: "E", w: 1, x: "우리 조 사람들과 먼저 의논한다" },
+        { t: "GAL", p: 1, a: "I", w: 1, x: "모르는 척 조용히 넘어간다" },
+        { t: "PAR", p: 1, a: "I", w: 2, x: "다음에 생길 일까지 생각하며 지켜본다" }
+      ] },
+    { ax: "SN", q: "점심시간, 내가 앉아 있는 자리는?",
+      o: [
+        { t: "GAL", p: 2, a: "S", w: 2, x: "오늘 라운드 이야기로 웃음이 끊이지 않는 자리" },
+        { t: "PAR", p: 1, a: "N", w: 1, x: "다음 대회와 용품 이야기가 오가는 자리" },
+        { t: "PRO", p: 2, a: "S", w: 1, x: "내 기록과 장비를 정리하는 자리" },
+        { t: "DIR", p: 1, a: "N", w: 2, x: "클럽을 앞으로 어떻게 키울지 이야기하는 자리" }
+      ] },
+    { ax: "TF", q: "새로 생긴 구장에 가 봤습니다. 가장 먼저 궁금한 것은?",
+      o: [
+        { t: "PAR", p: 2, a: "T", w: 2, x: "이용료와 운영 방식" },
+        { t: "GAL", p: 2, a: "F", w: 2, x: "경치와 사진 찍을 자리" },
+        { t: "PRO", p: 1, a: "T", w: 1, x: "코스 난이도와 홀 길이" },
+        { t: "INS", p: 1, a: "F", w: 1, x: "함께 온 사람들이 좋아할지" }
+      ] },
+    { ax: "JP", q: "내 채가 마음처럼 안 될 때, 나는?",
+      o: [
+        { t: "INS", p: 2, a: "J", w: 2, x: "연습 계획을 세워 매일 조금씩 고친다" },
+        { t: "REF", p: 2, a: "J", w: 1, x: "규격과 그립을 하나씩 점검한다" },
+        { t: "GAL", p: 1, a: "P", w: 2, x: "기분 전환으로 다른 코스를 찾아 나선다" },
+        { t: "PRO", p: 1, a: "P", w: 1, x: "일단 많이 쳐 보며 몸에 익힌다" }
+      ] },
+    { ax: "EI", q: "클럽 회비를 어떻게 쓸지 이야기할 때, 나는?",
+      o: [
+        { t: "PRO", p: 2, a: "E", w: 2, x: "먼저 나서서 내 생각을 말한다" },
+        { t: "DIR", p: 1, a: "E", w: 1, x: "다들 어떻게 생각하는지 듣고 정리한다" },
+        { t: "INS", p: 2, a: "I", w: 2, x: "혼자 계산해 보고 조용히 건의한다" },
+        { t: "REF", p: 1, a: "I", w: 1, x: "정해진 규정대로 하자고 말한다" }
+      ] },
+    { ax: "SN", q: "전국대회 소식이 들렸습니다. 나는?",
+      o: [
+        { t: "REF", p: 1, a: "S", w: 2, x: "요강과 일정부터 꼼꼼히 확인한다" },
+        { t: "DIR", p: 2, a: "N", w: 1, x: "우리 클럽이 나갈 판을 그려 본다" },
+        { t: "INS", p: 1, a: "S", w: 1, x: "작년 우승자와 기록을 찾아본다" },
+        { t: "PAR", p: 2, a: "N", w: 2, x: "대회를 우리 사업으로 키울 수 있을지 본다" }
+      ] },
+    { ax: "TF", q: "동반자가 \"허리가 아프다\"고 합니다. 나는?",
+      o: [
+        { t: "REF", p: 2, a: "T", w: 2, x: "대타 규정과 진행 방법을 확인한다" },
+        { t: "GAL", p: 1, a: "F", w: 1, x: "오늘은 쉬자고 하고 자리를 만든다" },
+        { t: "DIR", p: 2, a: "F", w: 2, x: "괜찮은지 살피며 옆에서 함께 쉰다" },
+        { t: "PAR", p: 1, a: "T", w: 1, x: "일정과 조를 다시 짜서 무리 없게 한다" }
+      ] },
+    { ax: "SN", q: "내 공과 동반자 공이 딱 붙어 있습니다. 나는?",
+      o: [
+        { t: "PRO", p: 2, a: "S", w: 2, x: "마크하고 순서를 확인한다" },
+        { t: "GAL", p: 2, a: "S", w: 1, x: "웃으며 \"누구 공이지?\" 하고 확인한다" },
+        { t: "DIR", p: 1, a: "N", w: 1, x: "다음부터는 공에 표시를 하자고 제안한다" },
+        { t: "PAR", p: 1, a: "N", w: 2, x: "클럽 차원의 표시 규칙을 만들자고 한다" }
+      ] },
+    { ax: "JP", q: "크로노스 같은 용품과 서비스에 바라는 점은?",
+      o: [
+        { t: "GAL", p: 2, a: "P", w: 1, x: "쓸 때마다 기분 좋은 디자인이면 좋겠다" },
+        { t: "PAR", p: 2, a: "J", w: 2, x: "가격과 혜택이 미리 정해져 있으면 좋겠다" },
+        { t: "PRO", p: 1, a: "J", w: 1, x: "성능이 숫자로 보이면 좋겠다" },
+        { t: "INS", p: 1, a: "P", w: 2, x: "배우기 쉽게 하나씩 안내해 주면 좋겠다" }
+      ] },
+    { ax: "EI", q: "파크골프에서 가장 뿌듯한 순간은?",
+      o: [
+        { t: "GAL", p: 1, a: "E", w: 1, x: "다 같이 웃으며 라운드를 마쳤을 때" },
+        { t: "PRO", p: 1, a: "E", w: 2, x: "모두 앞에서 우승 소감을 말할 때" },
+        { t: "INS", p: 2, a: "I", w: 2, x: "제자가 조용히 늘어난 걸 확인할 때" },
+        { t: "REF", p: 2, a: "I", w: 1, x: "공정하게 끝났다는 말을 들을 때" }
+      ] }
+  ];
+
+  /* ============================================================
+     ③ MBTI — 4축 · 16가지 쉬운 풀이
+     ============================================================ */
+  var AXES = [
+    { key: "EI", name: "에너지", sub: "사람 사이에서? 혼자서?", L: ["E", "외향"], R: ["I", "내향"] },
+    { key: "SN", name: "시야", sub: "지금 눈앞? 앞으로의 판?", L: ["S", "현실"], R: ["N", "전략"] },
+    { key: "TF", name: "판단 기준", sub: "규칙과 기준? 사람 마음?", L: ["T", "원칙"], R: ["F", "공감"] },
+    { key: "JP", name: "경기 스타일", sub: "미리 정하기? 그때그때?", L: ["J", "계획"], R: ["P", "유연"] }
+  ];
+
+  var MBTI_LINES = {
+    ISTJ: "약속과 규칙을 지키는 필드의 어른. 조용히 제 몫을 다합니다.",
+    ISFJ: "말없이 챙겨 주는 살림꾼. 함께 치는 사람이 편안해집니다.",
+    INFJ: "사람 마음을 먼저 읽는 조언자. 한마디가 오래 남습니다.",
+    INTJ: "혼자 판을 그리는 설계자. 조용히 이기는 길을 찾습니다.",
+    ISTP: "군더더기 없이 해내는 장인. 채 하나로 말합니다.",
+    ISFP: "자기 감각을 믿는 낭만파. 필드의 공기를 즐깁니다.",
+    INFP: "마음이 따뜻한 이야기꾼. 라운드마다 이야기를 만듭니다.",
+    INTP: "왜 그런지 궁금한 탐구자. 원리를 알면 못 칠 게 없습니다.",
+    ESTP: "지금 이 순간에 강한 승부사. 과감한 한 타가 무기입니다.",
+    ESFP: "필드의 분위기 메이커. 어디서든 웃음이 따라옵니다.",
+    ENFP: "새로운 걸 좋아하는 개척자. 사람을 불러 모으는 힘이 있습니다.",
+    ENTP: "아이디어가 끊이지 않는 책사. 판을 바꾸는 재미를 압니다.",
+    ESTJ: "맡으면 끝내는 총무형. 모임이 척척 돌아갑니다.",
+    ESFJ: "먼저 챙기고 먼저 웃는 살림 리더. 모두의 편이 되어 줍니다.",
+    ENFJ: "사람을 키우는 코치. 함께 잘되는 길을 찾습니다.",
+    ENTJ: "목표가 정해지면 밀어붙이는 지휘자. 판을 키웁니다."
+  };
+
+  /* 역할 유형의 기본 성향 — 4축 동점일 때만 사용 */
+  var ROLE_MBTI = { PRO: "ENTJ", INS: "ENFJ", REF: "ISTJ", DIR: "ESFJ", PAR: "ESTJ", GAL: "ESFP" };
+
+  /* ============================================================
+     ④ 상태 · 화면 전환
+     ============================================================ */
+  var root = document.getElementById("dna");
+  if (!root) return;
+
+  var el = {
+    stage: document.getElementById("dnaStage"),
+    screens: root.querySelectorAll("[data-dna]"),
+    chips: document.getElementById("dnaTypeChips"),
+    start: document.getElementById("dnaStart"),
+    no: document.getElementById("dnaNo"),
+    bar: document.getElementById("dnaBarWrap"),
+    barWrap: root.querySelector(".dna-quiz__bar"),
+    pct: document.getElementById("dnaPct"),
+    q: document.getElementById("dnaQ"),
+    qsub: document.getElementById("dnaQsub"),
+    opts: document.getElementById("dnaOpts"),
+    prev: document.getElementById("dnaPrev"),
+    badgeIco: document.getElementById("dnaBadgeIco"),
+    badgeCode: document.getElementById("dnaBadgeCode"),
+    mbti: document.getElementById("dnaMbti"),
+    roleName: document.getElementById("dnaRoleName"),
+    mbtiLine: document.getElementById("dnaMbtiLine"),
+    roleTags: document.getElementById("dnaRoleTags"),
+    roleDesc: document.getElementById("dnaRoleDesc"),
+    insights: document.getElementById("dnaInsights"),
+    name: document.getElementById("dnaName"),
+    certMake: document.getElementById("dnaCertMake"),
+    certModal: document.getElementById("dnaCertModal"),
+    certCanvas: document.getElementById("dnaCertCanvas"),
+    certDownload: document.getElementById("dnaCertDownload"),
+    certCopy: document.getElementById("dnaCertCopy"),
+    certClose: document.getElementById("dnaCertClose"),
+    gauges: document.getElementById("dnaGauges"),
+    bars: document.getElementById("dnaBars"),
+    barsNote: document.getElementById("dnaBarsNote"),
+    pair: document.getElementById("dnaPair"),
+    gear: document.getElementById("dnaGear"),
+    gearName: document.getElementById("dnaGearName"),
+    ctas: document.getElementById("dnaCtas"),
+    tieNote: document.getElementById("dnaTieNote"),
+    share: document.getElementById("dnaShare"),
+    again: document.getElementById("dnaAgain"),
+    toast: document.getElementById("dnaToast")
+  };
+
+  var answers = new Array(QUESTIONS.length).fill(-1);
+  var cur = 0;
+  var lastResult = null;
+  var locked = false;
+
+  function show(name) {
+    el.screens.forEach(function (s) {
+      if (s.getAttribute("data-dna") === name) {
+        s.hidden = false;
+        s.classList.add("is-on");
+      } else {
+        s.hidden = true;
+        s.classList.remove("is-on");
+      }
+    });
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.classList.remove("on"); }, 2600);
+  }
+
+  /* ============================================================
+     로그인 필수 — 상장(인증서)에 회원 이름이 들어가므로 로그인 후 이용
+     · 크로노스 기존 로그인 세션(kronos_session_v1)과 로그인 모달을 그대로 씁니다.
+     ============================================================ */
+  var SESSION_KEY = "kronos_session_v1";
+  var nameEdited = false;
+  var pendingStart = false;
+
+  function readSession() {
+    var out = null;
+    try { out = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) { out = null; }
+    if (!out) { try { out = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (e) { out = null; } }
+    return out && typeof out === "object" ? out : null;
+  }
+  function isMember() { return !!readSession(); }
+  function memberName() {
+    var s = readSession();
+    if (!s) return "";
+    var n = s.name || s.nick || "";
+    return String(n).replace(/\s+/g, " ").trim();
+  }
+  function openLoginModal() {
+    var opener = document.querySelector('[data-authopen="login"]');
+    if (opener) { opener.click(); return true; }
+    return false;
+  }
+  /* 결과 화면 성명란을 로그인 회원 이름으로 자동 세팅(직접 고친 값은 그대로 둡니다) */
+  function fillMemberName() {
+    if (!el.name) return;
+    var nm = memberName();
+    if (!nm) return;
+    if (!nameEdited || !el.name.value.trim()) el.name.value = nm;
+  }
+  if (el.name) el.name.addEventListener("input", function () { nameEdited = true; });
+  fillMemberName();
+  /* 로그인/로그아웃이 끝나면 이름을 다시 채우고, 시작을 눌렀던 경우 바로 시작 */
+  document.addEventListener("kronos:session", function () {
+    fillMemberName();
+    if (pendingStart && isMember()) { pendingStart = false; beginQuiz(); }
+  });
+
+  /* --- 시작 화면: 6유형 칩 --- */
+  el.chips.innerHTML = TYPE_ORDER.map(function (code) {
+    var t = TYPES[code], p = PASTEL[code];
+    return '<div class="dna-type" style="--tb:' + p.b + ';--td:' + p.d + ';--ti:' + p.i + '">' +
+      '<span class="dna-type__ico" aria-hidden="true">' + t.ico +
+      '</span><span class="dna-type__bd"><b>' + t.key + "</b><span>" + t.roleShort +
+      "</span></span></div>";
+  }).join("");
+
+  /* --- 질문 렌더 --- */
+  function renderQ() {
+    var q = QUESTIONS[cur];
+    el.no.textContent = cur + 1;
+    var pct = Math.round(((cur + 1) / QUESTIONS.length) * 100);
+    if (!el.bar.children.length) {
+      el.bar.innerHTML = QUESTIONS.map(function () { return "<i></i>"; }).join("");
+    }
+    Array.prototype.forEach.call(el.bar.children, function (seg, si) {
+      seg.className = si < cur ? "is-done" : (si === cur ? "is-cur" : "");
+    });
+    el.pct.textContent = pct + "%";
+    el.bar.setAttribute("aria-valuenow", String(cur + 1));
+    el.q.textContent = q.q;
+    el.qsub.textContent = "가장 가까운 것을 하나만 골라 주세요.";
+    el.opts.innerHTML = "";
+    q.o.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dna-opt" + (answers[cur] === i ? " is-pick" : "");
+      b.setAttribute("data-i", String(i));
+      b.innerHTML = '<span class="dna-opt__no" aria-hidden="true">' + (i + 1) + "</span>" +
+        '<span class="dna-opt__tx">' + o.x + "</span>" +
+        '<span class="dna-opt__ar" aria-hidden="true">›</span>';
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+    el.prev.disabled = cur === 0;
+  }
+
+  function pick(i) {
+    if (locked) return;
+    locked = true;
+    answers[cur] = i;
+    var nodes = el.opts.querySelectorAll(".dna-opt");
+    nodes.forEach(function (n) { n.classList.remove("is-pick"); });
+    if (nodes[i]) nodes[i].classList.add("is-pick");
+    setTimeout(function () {
+      locked = false;
+      if (cur < QUESTIONS.length - 1) {
+        cur += 1;
+        renderQ();
+      } else {
+        finish();
+      }
+    }, 240);
+  }
+
+  function prevQ() {
+    if (cur === 0) return;
+    cur -= 1;
+    renderQ();
+  }
+
+  /* --- 계산 --- */
+  function compute() {
+    var role = { PRO: 0, INS: 0, REF: 0, DIR: 0, PAR: 0, GAL: 0 };
+    var ax = { EI: { L: 0, R: 0 }, SN: { L: 0, R: 0 }, TF: { L: 0, R: 0 }, JP: { L: 0, R: 0 } };
+    var axDef = { EI: ["E", "I"], SN: ["S", "N"], TF: ["T", "F"], JP: ["J", "P"] };
+    answers.forEach(function (ai, qi) {
+      if (ai < 0) return;
+      var o = QUESTIONS[qi].o[ai];
+      role[o.t] += o.p;
+      var pair = axDef[QUESTIONS[qi].ax];
+      if (o.a === pair[0]) ax[QUESTIONS[qi].ax].L += o.w;
+      else ax[QUESTIONS[qi].ax].R += o.w;
+    });
+
+    var ranked = TYPE_ORDER.map(function (c) { return { code: c, score: role[c] }; })
+      .sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return TYPE_ORDER.indexOf(a.code) - TYPE_ORDER.indexOf(b.code);
+      });
+    var top = ranked[0];
+    var def = ROLE_MBTI[top.code];
+
+    var letters = "", gauges = [];
+    AXES.forEach(function (a, idx) {
+      var s = ax[a.key], tot = s.L + s.R;
+      var lPct = Math.round(((s.L + 1) / (tot + 2)) * 100);
+      var tie = s.L === s.R;
+      var letter = tie ? def.charAt(idx) : (s.L > s.R ? a.L[0] : a.R[0]);
+      letters += letter;
+      gauges.push({ axis: a, letter: letter, lPct: lPct, rPct: 100 - lPct, winL: letter === a.L[0], tie: tie });
+    });
+
+    return { role: role, ranked: ranked, top: top, mbti: letters, gauges: gauges };
+  }
+
+  /* --- 결과 렌더 --- */
+  function finish() {
+    var r = compute();
+    lastResult = r;
+    fillMemberName();
+    var t = TYPES[r.top.code];
+    var mbtiPair = r.mbti.split("").map(function (ch) {
+      return { E: "I", I: "E", S: "N", N: "S", T: "F", F: "T", J: "P", P: "J" }[ch];
+    }).join("");
+    var rolePair = TYPES[t.pair.code];
+
+    el.badgeIco.textContent = t.ico;
+    el.badgeCode.textContent = t.code;
+    el.mbti.textContent = r.mbti;
+    el.roleName.textContent = t.name;
+    el.mbtiLine.innerHTML = "<b>쉬운 풀이</b> " + MBTI_LINES[r.mbti];
+    el.roleTags.innerHTML = t.tags.map(function (x) { return "<i>" + x + "</i>"; }).join("");
+    el.roleDesc.textContent = t.desc;
+
+    var ins = INSIGHT[r.top.code];
+    el.insights.innerHTML =
+      '<div class="dna-insight dna-insight--a"><b><i aria-hidden="true">💪</i>필드에서의 강점</b><p>' + ins.strength + '</p></div>' +
+      '<div class="dna-insight dna-insight--b"><b><i aria-hidden="true">🧊</i>이런 때 조심</b><p>' + ins.watch + '</p></div>' +
+      '<div class="dna-insight dna-insight--c"><b><i aria-hidden="true">🌱</i>더 즐기는 팁</b><p>' + ins.tip + '</p></div>';
+
+    el.gauges.innerHTML = r.gauges.map(function (g) {
+      return '<div class="dna-gauge ' + (g.winL ? "is-win-l" : "is-win-r") + '">' +
+        '<div class="dna-gauge__hd"><b>' + g.axis.name + "</b><span>" + g.axis.sub + "</span></div>" +
+        '<div class="dna-gauge__row">' +
+          '<span class="dna-gauge__end is-l"><i>' + g.axis.L[0] + "</i>" + g.axis.L[1] + " <b>" + g.lPct + "%</b></span>" +
+          '<span class="dna-gauge__track"><i style="width:' + g.lPct + '%"></i><u style="width:' + g.rPct + '%"></u></span>' +
+          '<span class="dna-gauge__end is-r"><b>' + g.rPct + "%</b> " + g.axis.R[1] + ' <i>' + g.axis.R[0] + "</i></span>" +
+        "</div></div>";
+    }).join("");
+
+    var anyTie = r.gauges.some(function (g) { return g.tie; });
+    el.tieNote.hidden = !anyTie;
+    if (anyTie) {
+      el.tieNote.innerHTML = "※ 두 성향이 똑같이 나온 축(50 대 50)은 <b>가장 높은 역할 유형의 성향</b>으로 정했습니다.";
+    }
+
+    var second = r.ranked[1];
+    el.barsNote.innerHTML = "보조 성향 · <b style=\"color:#0F5132\">" + TYPES[second.code].ico + " " +
+      TYPES[second.code].roleShort + "</b>";
+
+    var max = Math.max.apply(null, r.ranked.map(function (x) { return x.score; })) || 1;
+    el.bars.innerHTML = r.ranked.map(function (x) {
+      var T2 = TYPES[x.code];
+      var w = Math.round((x.score / max) * 100);
+      return '<div class="dna-bar' + (x.code === r.top.code ? " is-top" : "") + '" style="--c:' + T2.color + '">' +
+        '<span class="dna-bar__nm"><i></i><span>' + T2.ico + " " + T2.roleShort + "</span></span>" +
+        '<span class="dna-bar__track"><i class="dna-bar__fill" data-w="' + w + '"></i></span>' +
+        '<span class="dna-bar__val">' + x.score + " / 18</span>" +
+        (x.code === r.top.code ? '<span class="dna-bar__crown" aria-label="최고 적성">★</span>' : "") +
+        "</div>";
+    }).join("");
+
+    el.pair.innerHTML =
+      '<div class="dna-pair__row"><span class="dna-pair__k">MBTI 짝</span><span class="dna-pair__v"><b><i>' +
+        mbtiPair + "</i> · 네 글자가 모두 반대 — 서로를 채워 주는 짝</b>" + MBTI_LINES[mbtiPair] + "</span></div>" +
+      '<div class="dna-pair__row"><span class="dna-pair__k">역할 짝</span><span class="dna-pair__v"><b><i>' +
+        rolePair.ico + " " + rolePair.name + "</i></b>" + t.pair.why + "</span></div>";
+
+    el.gear.textContent = t.gear;
+    el.gearName.textContent = t.gearName;
+
+    el.ctas.innerHTML = t.ctas.map(function (c) {
+      return '<a class="dna-cta__btn' + (c.gold ? " dna-cta__btn--gold" : "") + '" href="' + c.href + '"' +
+        (c.ext ? ' target="_blank" rel="noopener"' : "") + "><span>" + c.label +
+        (c.sub ? "<small>" + c.sub + "</small>" : "") + '</span><i aria-hidden="true">' + (c.ext ? "↗" : "→") + "</i></a>";
+    }).join("");
+
+    show("result");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        el.bars.querySelectorAll(".dna-bar__fill").forEach(function (f) {
+          f.style.width = f.getAttribute("data-w") + "%";
+        });
+      });
+    });
+
+    if (el.stage && el.stage.scrollIntoView) {
+      var y = el.stage.getBoundingClientRect().top + window.pageYOffset - 92;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  }
+
+  /* --- 공유 --- */
+  function share() {
+    if (!lastResult) return;
+    var t = TYPES[lastResult.top.code];
+    var txt = "[크로노스 파크골프 DNA 테스트]\n나의 결과: " + lastResult.mbti + " · " + t.name +
+      "\n\"" + MBTI_LINES[lastResult.mbti] + "\"\n파크골프 이야기 18문항, 2분이면 나옵니다.\nhttps://kronosparkgolf.com/#dna";
+    if (navigator.share) {
+      navigator.share({ title: "내 파크골프 DNA 결과", text: txt, url: "https://kronosparkgolf.com/#dna" })
+        .catch(function () { copy(txt); });
+    } else {
+      copy(txt);
+    }
+  }
+
+  function copy(txt) {
+    var done = function () { toast("결과를 복사했어요. 자녀·동호회에 붙여 넣어 보세요."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { legacyCopy(txt, done); });
+    } else {
+      legacyCopy(txt, done);
+    }
+  }
+
+  function legacyCopy(txt, done) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast("복사가 안 되면 화면을 길게 눌러 저장해 주세요."); }
+    document.body.removeChild(ta);
+  }
+
+  /* ============================================================
+     ⑤ 🏆 상장(인증서) 스타일 결과표 — Canvas 1080×1440
+     ============================================================ */
+  var CERT_W = 1080, CERT_H = 1440;
+  var CERT_FONT = '"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var certLogo = null, certLogoTried = false;
+
+  function certSetF(ctx, w, s) { ctx.font = w + " " + s + "px " + CERT_FONT; }
+
+  function loadCertLogo() {
+    if (certLogo || certLogoTried) return Promise.resolve(certLogo);
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { certLogo = im; certLogoTried = true; res(im); };
+      im.onerror = function () { certLogoTried = true; res(null); };
+      im.src = "assets/brand/wordmark_navy.png";
+    });
+  }
+
+  function cTxt(ctx, txt, x, y, o) {
+    o = o || {};
+    ctx.save();
+    certSetF(ctx, o.w || 600, o.size || 24);
+    ctx.fillStyle = o.color || "#2B3A2E";
+    ctx.textAlign = o.align || "center";
+    ctx.textBaseline = o.base || "alphabetic";
+    if (o.track) { try { ctx.letterSpacing = o.track + "px"; } catch (e) {} }
+    if (o.alpha != null) ctx.globalAlpha = o.alpha;
+    ctx.fillText(String(txt == null ? "" : txt), x, y);
+    ctx.restore();
+  }
+
+  function cTrack(ctx, txt, cx, y, size, weight, color, track) {
+    certSetF(ctx, weight, size);
+    var chars = Array.from(txt);
+    var ws = chars.map(function (c) { return ctx.measureText(c).width; });
+    var total = ws.reduce(function (a, b) { return a + b; }, 0) + track * (chars.length - 1);
+    var x = cx - total / 2;
+    ctx.save(); ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    chars.forEach(function (c, i) { ctx.fillText(c, x, y); x += ws[i] + track; });
+    ctx.restore();
+    return total;
+  }
+
+  function cRR(ctx, x, y, w, h, r) {
+    r = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function cLine(ctx, x1, y1, x2, y2, color, w) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 1;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+  }
+
+  function cDiamond(ctx, x, y, r, color) {
+    ctx.save(); ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function cLeaf(ctx, x, y, ang, len, wid, fill) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    ctx.beginPath(); ctx.ellipse(0, 0, len, wid, 0, 0, Math.PI * 2);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.restore();
+  }
+
+  function cLaurel(ctx, sx, sy, cx, cy, ex, ey) {
+    ctx.save();
+    ctx.strokeStyle = "#A98A46"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(cx, cy, ex, ey); ctx.stroke();
+    var N = 9;
+    for (var i = 0; i < N; i++) {
+      var t = 0.10 + (i / (N - 1)) * 0.84, mt = 1 - t;
+      var x = mt * mt * sx + 2 * mt * t * cx + t * t * ex;
+      var y = mt * mt * sy + 2 * mt * t * cy + t * t * ey;
+      var dx = 2 * mt * (cx - sx) + 2 * t * (ex - cx);
+      var dy = 2 * mt * (cy - sy) + 2 * t * (ey - cy);
+      var ang = Math.atan2(dy, dx);
+      var len = 19 - Math.abs(t - 0.5) * 8;
+      var gold = i % 3 === 0;
+      cLeaf(ctx, x - Math.sin(ang) * 7, y + Math.cos(ang) * 7, ang - 0.92, len, 6.6, gold ? "#C7A052" : "#8D9A55");
+      cLeaf(ctx, x + Math.sin(ang) * 7, y - Math.cos(ang) * 7, ang + 0.92, len - 2, 5.8, gold ? "#D4B061" : "#9AA763");
+    }
+    ctx.restore();
+  }
+
+  function cArcText(ctx, txt, cx, cy, r, center, span, size, weight, reverse) {
+    var chars = Array.from(txt);
+    var step = span / Math.max(1, chars.length - 1);
+    ctx.save();
+    certSetF(ctx, weight || 700, size || 16);
+    ctx.fillStyle = "rgba(176,58,44,.92)";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    chars.forEach(function (ch, i) {
+      var idx = reverse ? (chars.length - 1 - i) : i;
+      var a = center - span / 2 + step * idx;
+      ctx.save();
+      ctx.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      ctx.rotate(a + (reverse ? -Math.PI / 2 : Math.PI / 2));
+      ctx.fillText(ch, 0, 0);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  function kstParts() {
+    var out = {};
+    try {
+      new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(new Date()).forEach(function (p) { out[p.type] = p.value; });
+    } catch (e) {
+      var d = new Date();
+      out.year = String(d.getFullYear()); out.month = ("0" + (d.getMonth() + 1)).slice(-2); out.day = ("0" + d.getDate()).slice(-2);
+    }
+    return out;
+  }
+  function certDateKo() {
+    var o = kstParts();
+    return o.year + "년 " + parseInt(o.month, 10) + "월 " + parseInt(o.day, 10) + "일";
+  }
+  function certNo() {
+    var o = kstParts();
+    return "KR-DNA-" + o.year + o.month + o.day + "-" + (lastResult ? lastResult.mbti : "XXXX");
+  }
+  function mbtiPairOf(mbti) {
+    return mbti.split("").map(function (ch) {
+      return { E: "I", I: "E", S: "N", N: "S", T: "F", F: "T", J: "P", P: "J" }[ch];
+    }).join("");
+  }
+
+  function paintCertificate(ctx, r, t, name, logo) {
+    var W = CERT_W, H = CERT_H;
+
+    /* ---- 크림빛 한지 바탕 ---- */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#FCF7EA"); bg.addColorStop(0.44, "#FDFAF1"); bg.addColorStop(1, "#F6EDDA");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W / 2, 430, 60, W / 2, 430, 780);
+    glow.addColorStop(0, "rgba(255,255,255,.92)"); glow.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+    var vig = ctx.createRadialGradient(W / 2, H / 2, 320, W / 2, H / 2, 860);
+    vig.addColorStop(0, "rgba(122,90,40,0)"); vig.addColorStop(1, "rgba(122,90,40,.11)");
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+
+    /* 한지 섬유질 */
+    var seed = 20261205;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    ctx.save();
+    for (var i = 0; i < 1150; i++) {
+      var fx = rnd() * W, fy = rnd() * H, fl = 5 + rnd() * 34, fa = rnd() * Math.PI;
+      ctx.strokeStyle = "rgba(158,128,74," + (0.026 + rnd() * 0.05) + ")";
+      ctx.lineWidth = 0.7 + rnd() * 0.7;
+      ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(fa) * fl, fy + Math.sin(fa) * fl); ctx.stroke();
+    }
+    ctx.restore();
+
+    /* ---- 이중 금테 ---- */
+    ctx.strokeStyle = "#B8913C"; ctx.lineWidth = 3.2; ctx.strokeRect(46, 46, W - 92, H - 92);
+    ctx.strokeStyle = "rgba(184,145,60,.55)"; ctx.lineWidth = 1.2; ctx.strokeRect(61, 61, W - 122, H - 122);
+    ctx.strokeStyle = "rgba(184,145,60,.30)"; ctx.lineWidth = 1; ctx.strokeRect(74, 74, W - 148, H - 148);
+    function corner(x, y, sx, sy) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+      ctx.strokeStyle = "#B8913C"; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(0, 40); ctx.lineTo(0, 0); ctx.lineTo(40, 0); ctx.stroke();
+      ctx.strokeStyle = "rgba(184,145,60,.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(10, 52); ctx.lineTo(10, 10); ctx.lineTo(52, 10); ctx.stroke();
+      cDiamond(ctx, 20, 20, 5, "#C7A052");
+      ctx.restore();
+    }
+    corner(46, 46, 1, 1); corner(W - 46, 46, -1, 1);
+    corner(46, H - 46, 1, -1); corner(W - 46, H - 46, -1, -1);
+
+    /* ---- 상단 KRONOS 로고 ---- */
+    if (logo) {
+      var lw = 300, lh = lw * (logo.height / logo.width);
+      ctx.drawImage(logo, (W - lw) / 2, 92, lw, lh);
+    } else {
+      cTxt(ctx, "KRONOS", W / 2, 122, { size: 40, w: 800, track: 10, color: "#0B1D44" });
+    }
+    cTxt(ctx, "KRONOS × KPPGF · PARK GOLF DNA TEST", W / 2, 160, { size: 16, w: 700, track: 6, color: "#8A6C22" });
+
+    cTxt(ctx, "파크골프 DNA 성향 인증서", W / 2, 228, { size: 54, w: 800, color: "#143024" });
+    cTxt(ctx, "PARK GOLF DNA CERTIFICATE", W / 2, 258, { size: 14, w: 600, track: 8, color: "#AC8C48" });
+
+    cLine(ctx, 300, 290, 480, 290, "rgba(184,145,60,.55)", 1);
+    cLine(ctx, 600, 290, 780, 290, "rgba(184,145,60,.55)", 1);
+    cDiamond(ctx, W / 2, 290, 6, "#C7A052");
+
+    /* ---- 성명 ---- */
+    cTxt(ctx, "성 명", W / 2, 344, { size: 16, w: 700, track: 10, color: "#A98A46" });
+    var nameSize = 48, nm = String(name).trim() || "파크골프 동호인";
+    function nameWidth(size) {
+      certSetF(ctx, 800, size);
+      return Array.from(nm).reduce(function (a, c) { return a + ctx.measureText(c).width; }, 0) + 10 * (Array.from(nm).length - 1);
+    }
+    while (nameSize > 30 && nameWidth(nameSize) > 620) nameSize -= 2;
+    cTrack(ctx, nm, W / 2, 404, nameSize, 800, "#0B2418", 10);
+
+    var ug = ctx.createLinearGradient(200, 0, W - 200, 0);
+    ug.addColorStop(0, "rgba(184,145,60,0)"); ug.addColorStop(0.5, "rgba(184,145,60,.85)"); ug.addColorStop(1, "rgba(184,145,60,0)");
+    ctx.strokeStyle = ug; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(200, 426); ctx.lineTo(W - 200, 426); ctx.stroke();
+
+    /* ---- 월계수 + 대문자 배지 ---- */
+    cLaurel(ctx, 540, 590, 408, 566, 252, 470);
+    cLaurel(ctx, 540, 590, 672, 566, 828, 470);
+
+    var badgeTxt = r.mbti + "  ·  " + t.name;
+    certSetF(ctx, 800, 30);
+    var badgeW = Math.min(740, ctx.measureText(badgeTxt).width + 92);
+    var badgeH = 74, badgeX = (W - badgeW) / 2, badgeY = 462;
+    ctx.save();
+    ctx.shadowColor = "rgba(80,58,16,.28)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+    cRR(ctx, badgeX, badgeY, badgeW, badgeH, 14); ctx.fillStyle = "#0F5132"; ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "#C7A052"; ctx.lineWidth = 2; cRR(ctx, badgeX + 1.5, badgeY + 1.5, badgeW - 3, badgeH - 3, 12.5); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,246,220,.35)"; ctx.lineWidth = 1; cRR(ctx, badgeX + 7, badgeY + 7, badgeW - 14, badgeH - 14, 9); ctx.stroke();
+    cTxt(ctx, badgeTxt, W / 2, badgeY + 48, { size: 30, w: 800, color: "#FFF8E4", track: 1 });
+
+    /* ---- 핵심 성향 3줄 ---- */
+    cTxt(ctx, "핵 심 성 향", W / 2, 642, { size: 15, w: 700, track: 8, color: "#A98A46" });
+    cLine(ctx, 240, 636, 430, 636, "rgba(184,145,60,.4)", 1);
+    cLine(ctx, 650, 636, 840, 636, "rgba(184,145,60,.4)", 1);
+    (CERT_SUMMARY[r.top.code] || []).forEach(function (line, i) {
+      cTxt(ctx, line, W / 2, 694 + i * 54, { size: 27, w: 600, color: "#2E3D31" });
+    });
+
+    /* ---- MBTI 4축 미니 막대 ---- */
+    cTxt(ctx, "MBTI 4가지 성향", W / 2, 872, { size: 15, w: 700, track: 6, color: "#A98A46" });
+    cLine(ctx, 250, 866, 430, 866, "rgba(184,145,60,.4)", 1);
+    cLine(ctx, 650, 866, 830, 866, "rgba(184,145,60,.4)", 1);
+
+    var cellX = [160, 552], cellW = 368;
+    r.gauges.forEach(function (g, idx) {
+      var col = idx % 2, row = Math.floor(idx / 2);
+      var x = cellX[col], y = 906 + row * 90;
+      var lPct = Math.round(g.lPct), rPct = 100 - lPct;
+
+      cTxt(ctx, g.axis.name, x, y, { size: 19, w: 800, color: "#26402F", align: "left" });
+      cTxt(ctx, g.axis.L[0] + "  ·  " + g.axis.R[0], x + cellW, y, { size: 14, w: 700, color: "#A6B0A6", align: "right" });
+
+      /* 트랙 */
+      var bx = x, by = y + 12, bw = cellW, bh = 20;
+      ctx.save(); cRR(ctx, bx, by, bw, bh, 10); ctx.clip();
+      ctx.fillStyle = "#EFDDA6"; ctx.fillRect(bx, by, bw, bh);
+      var lg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+      lg.addColorStop(0, "#1B7A4B"); lg.addColorStop(1, "#0F5132");
+      ctx.fillStyle = lg; ctx.fillRect(bx, by, bw * lPct / 100, bh);
+      ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(bx, by, bw, 3);
+      ctx.restore();
+      ctx.strokeStyle = "rgba(138,108,34,.35)"; ctx.lineWidth = 1; cRR(ctx, bx, by, bw, bh, 10); ctx.stroke();
+      cLine(ctx, bx + bw * lPct / 100, by - 2, bx + bw * lPct / 100, by + bh + 2, "rgba(255,255,255,.9)", 2);
+
+      var winL = g.letter === g.axis.L[0];
+      cTxt(ctx, g.axis.L[0] + " " + g.axis.L[1] + " " + lPct + "%", x, y + 58, { size: 14, w: winL ? 800 : 600, color: winL ? "#0F5132" : "#9AA79C", align: "left" });
+      cTxt(ctx, rPct + "% " + g.axis.R[1] + " " + g.axis.R[0], x + cellW, y + 58, { size: 14, w: winL ? 600 : 800, color: winL ? "#9AA79C" : "#8A6C22", align: "right" });
+    });
+
+    /* ---- 찰떡 궁합 ---- */
+    var px = 140, py = 1090, pw = W - 280, ph = 92;
+    cRR(ctx, px, py, pw, ph, 14); ctx.fillStyle = "rgba(255,249,232,.9)"; ctx.fill();
+    ctx.strokeStyle = "#E7D6A6"; ctx.lineWidth = 1.4; cRR(ctx, px, py, pw, ph, 14); ctx.stroke();
+    cTxt(ctx, "찰 떡 궁 합", W / 2, py + 27, { size: 14, w: 700, track: 5, color: "#8A6C22" });
+    var pairCode = TYPES[t.pair.code];
+    var pairMbti = mbtiPairOf(r.mbti);
+    cTxt(ctx, pairMbti + " · " + pairCode.name, W / 2, py + 58, { size: 25, w: 800, color: "#26402F" });
+    cTxt(ctx, t.pair.why, W / 2, py + 80, { size: 16, w: 600, color: "#6B7A6F" });
+
+    /* ---- 발급일 · 인장 ---- */
+    cLine(ctx, 120, 1216, W - 120, 1216, "rgba(184,145,60,.35)", 1);
+    cTxt(ctx, certDateKo() + " 발급", 132, 1256, { size: 20, w: 700, color: "#4A5C50", align: "left" });
+    cTxt(ctx, "인증번호 " + certNo(), 132, 1284, { size: 14, w: 600, color: "#9A8757", align: "left" });
+
+    /* 붉은 인장 (KRONOS × KPPGF) */
+    var scx = 876, scy = 1270, sr = 72;
+    ctx.save(); ctx.translate(scx, scy); ctx.rotate(-0.10);
+    ctx.strokeStyle = "rgba(176,58,44,.9)"; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, sr - 11, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    cArcText(ctx, "KRONOS", scx, scy, sr - 26, -Math.PI / 2, 1.5, 15, 800, false);
+    cArcText(ctx, "KPPGF", scx, scy, sr - 26, Math.PI / 2, 1.0, 14, 800, true);
+    cTxt(ctx, "DNA", scx, scy + 2, { size: 30, w: 900, color: "rgba(176,58,44,.95)", track: 1 });
+    cTxt(ctx, "인 증", scx, scy + 26, { size: 12, w: 700, color: "rgba(176,58,44,.9)", track: 3 });
+
+    /* ---- 하단 ---- */
+    cTxt(ctx, "kronosparkgolf.com  ·  KRONOS × KPPGF", W / 2, 1362, { size: 14, w: 600, track: 4, color: "#A08A5A" });
+
+    /* 파스텔 미세 광택 (상단) */
+    var shine = ctx.createLinearGradient(0, 46, 0, 260);
+    shine.addColorStop(0, "rgba(255,244,214,.5)"); shine.addColorStop(1, "rgba(255,244,214,0)");
+    ctx.fillStyle = shine; ctx.fillRect(47, 47, W - 94, 214);
+  }
+
+  function drawCertificate(name) {
+    var r = lastResult;
+    if (!r) return Promise.resolve(false);
+    var t = TYPES[r.top.code];
+    var cv = el.certCanvas;
+    cv.width = CERT_W; cv.height = CERT_H;
+    var ctx = cv.getContext("2d");
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    return Promise.all([fontsReady, loadCertLogo()]).then(function (res) {
+      paintCertificate(ctx, r, t, name, res[1]);
+      return true;
+    });
+  }
+
+  function certCurrentName() {
+    var v = (el.name && el.name.value ? el.name.value : "").replace(/\s+/g, " ").trim();
+    return Array.from(v || "파크골프 동호인").slice(0, 16).join("");
+  }
+
+  function openCert() {
+    if (!lastResult) { toast("먼저 테스트를 완료해 주세요."); return; }
+    el.certModal.classList.add("on");
+    el.certModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("dna-lock");
+    drawCertificate(certCurrentName()).then(function () {
+      setTimeout(function () { try { el.certClose.focus(); } catch (e) {} }, 50);
+    });
+  }
+
+  function closeCert() {
+    el.certModal.classList.remove("on");
+    el.certModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("dna-lock");
+    try { el.certMake.focus(); } catch (e) {}
+  }
+
+  function certFileName() {
+    return "크로노스-파크골프-DNA-상장_" + (lastResult ? lastResult.mbti : "") + ".png";
+  }
+
+  function downloadCert() {
+    var cv = el.certCanvas;
+    function save(url) {
+      var a = document.createElement("a");
+      a.href = url; a.download = certFileName();
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast("상장 이미지를 저장했어요. 다운로드 폴더를 확인해 보세요.");
+    }
+    if (cv.toBlob) {
+      cv.toBlob(function (blob) {
+        if (!blob) { toast("저장이 안 되었어요. 이미지를 길게 눌러 저장해 주세요."); return; }
+        var url = URL.createObjectURL(blob);
+        save(url);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
+      }, "image/png");
+    } else {
+      save(cv.toDataURL("image/png"));
+    }
+  }
+
+  function certText() {
+    var r = lastResult, t = TYPES[r.top.code];
+    var out = [];
+    out.push("[크로노스 파크골프 DNA 성향 인증서]");
+    out.push("성명: " + certCurrentName());
+    out.push("성향: " + r.mbti + " · " + t.name);
+    out.push("MBTI: " + r.gauges.map(function (g) {
+      return g.axis.L[0] + " " + Math.round(g.lPct) + "% / " + g.axis.R[0] + " " + Math.round(g.rPct) + "%";
+    }).join(" · "));
+    out.push("");
+    out.push("핵심 성향");
+    (CERT_SUMMARY[r.top.code] || []).forEach(function (s, i) { out.push((i + 1) + ". " + s); });
+    out.push("찰떡 궁합: " + mbtiPairOf(r.mbti) + " · " + TYPES[t.pair.code].name);
+    out.push("발급일: " + certDateKo() + " · " + certNo());
+    out.push("https://kronosparkgolf.com/#dna");
+    return out.join("\n");
+  }
+
+  function copyCertText() {
+    var txt = certText();
+    function done() { toast("결과 문구를 복사했어요. 카카오톡·문자에 붙여 넣어 보세요."); }
+    if (navigator.share) {
+      navigator.share({ title: "내 파크골프 DNA 성향 인증서", text: txt })
+        .then(function () { toast("공유 창을 열었어요."); })
+        .catch(function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () { legacyCopy(txt, done); });
+          } else legacyCopy(txt, done);
+        });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { legacyCopy(txt, done); });
+    } else legacyCopy(txt, done);
+  }
+
+  /* --- 이벤트 --- */
+  function beginQuiz() {
+    cur = 0;
+    answers = new Array(QUESTIONS.length).fill(-1);
+    renderQ();
+    show("quiz");
+  }
+  el.start.addEventListener("click", function () {
+    if (!isMember()) {
+      pendingStart = true;
+      toast("로그인하시면 내 이름으로 된 파크골프 DNA 성향 인증서를 바로 발급받으실 수 있습니다.");
+      if (!openLoginModal()) pendingStart = false;
+      return;
+    }
+    pendingStart = false;
+    fillMemberName();
+    beginQuiz();
+  });
+  el.prev.addEventListener("click", prevQ);
+  el.again.addEventListener("click", function () {
+    cur = 0;
+    answers = new Array(QUESTIONS.length).fill(-1);
+    lastResult = null;
+    show("start");
+    var y = el.stage.getBoundingClientRect().top + window.pageYOffset - 92;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  });
+  el.share.addEventListener("click", share);
+
+  /* 상장 */
+  el.certMake.addEventListener("click", openCert);
+  el.certDownload.addEventListener("click", downloadCert);
+  el.certCopy.addEventListener("click", copyCertText);
+  el.certClose.addEventListener("click", closeCert);
+  Array.prototype.forEach.call(el.certModal.querySelectorAll("[data-cert-close]"), function (n) {
+    n.addEventListener("click", closeCert);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && el.certModal.classList.contains("on")) closeCert();
+  });
+  if (el.name) {
+    el.name.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); openCert(); }
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
