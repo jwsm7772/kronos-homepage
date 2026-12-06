@@ -1859,6 +1859,116 @@ body.adm-on .saga__bubble{display:none !important}
 .adm-data__dl:disabled{opacity:.55}
 .adm-data__note{display:none;flex:none;margin:0;padding:9px 16px;font-size:11.4px;font-size:calc(11.4px * var(--fs-scale, 1));line-height:1.6;color:#7a5a1e;background:#FFFBEB;border-bottom:1px solid #FDE68A}
 .adm-data__note.on{display:block}
+
+/*SMS-CSS-START*/
+/* ============================ 관리자 · 안내 문자 발송 (SMS) ============================ */
+.adm-bar .adm-tool--sms{border-color:rgba(212,175,55,.9);background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05;font-weight:800;box-shadow:0 4px 14px -6px rgba(0,0,0,.6)}
+.adm-bar .adm-tool--sms:hover{filter:brightness(1.06);color:#231a05;border-color:#F0DFB8}
+.adm-data__send{height:38px;padding:0 14px;border-radius:9px;background:linear-gradient(135deg,#0D1B2A,#16304A);color:#fff;
+  font-size:calc(12.2px * var(--fs-scale, 1));font-weight:800;white-space:nowrap;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+.adm-data__send:hover{filter:brightness(1.07)}
+.adm-data__send:disabled{opacity:.45;filter:none;cursor:not-allowed}
+.adm-data__send--soft{background:#fff;color:#0D1B2A;border:1.5px solid rgba(13,27,42,.3);font-weight:700}
+.adm-data__send--soft:hover{background:#F1F5F9}
+.adm-data__send[hidden]{display:none !important}
+.adm-data__bar select{height:38px;border:1px solid rgba(12,46,35,.14);border-radius:9px;padding:0 8px;background:#fff;color:var(--ink);
+  font-size:calc(12px * var(--fs-scale, 1));font-weight:600;font-family:var(--sans)}
+.adm-table .adm-ck{width:17px;height:17px;accent-color:#C8AE7D;cursor:pointer}
+.adm-table--members col.adm-ck-col{width:34px}
+.adm-table td.adm-ck-td{text-align:center}
+
+.smsx-scrim{position:fixed;inset:0;z-index:250;background:rgba(8,26,20,.55);opacity:0;pointer-events:none;transition:opacity .22s}
+.smsx-scrim.on{opacity:1;pointer-events:auto}
+.smsx{position:fixed;z-index:251;left:50%;top:50%;transform:translate(-50%,-48%) scale(.985);opacity:0;visibility:hidden;
+  width:min(760px,calc(100vw - 22px));max-height:92vh;display:flex;flex-direction:column;overflow:hidden;
+  background:#FBFDFB;border:1px solid rgba(20,107,79,.28);border-radius:18px;
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.35) inset;
+  transition:opacity .24s,transform .3s cubic-bezier(.2,.9,.3,1),visibility .24s}
+.smsx.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.smsx__hd{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 12px;
+  background:linear-gradient(135deg,#0D1B2A,#16304A);color:#fff}
+.smsx__hd b{display:block;font-family:var(--serif);font-size:calc(17px * var(--fs-scale, 1));font-weight:700;letter-spacing:-.01em}
+.smsx__hd span{display:block;margin-top:3px;font-size:calc(10px * var(--fs-scale, 1));letter-spacing:.16em;color:rgba(255,255,255,.66)}
+.smsx__x{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+.smsx__x:hover{background:rgba(255,255,255,.28)}
+.smsx__tabs{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 0;background:#F2F8F4;border-bottom:1px solid rgba(12,46,35,.08)}
+.smsx-tab{height:40px;border-radius:10px 10px 0 0;font-size:calc(12.4px * var(--fs-scale, 1));font-weight:800;color:#4B6A5E;background:transparent}
+.smsx-tab.on{background:#fff;color:#0D1B2A;box-shadow:0 -2px 0 #C8AE7D inset}
+.smsx__body{flex:1;overflow:auto;padding:14px 16px 16px;background:#fff}
+.smsx-banner{display:flex;gap:9px;padding:11px 13px;margin:0 0 12px;border-radius:11px;background:#FBF3DF;border:1px solid #EFE1BC;
+  font-size:calc(11.4px * var(--fs-scale, 1));line-height:1.6;color:#6D5318}
+.smsx-banner b{color:#5D4413}
+.smsx-banner i{font-style:normal;font-size:15px;line-height:1.3}
+.smsx-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 7px}
+.smsx-h b{font-size:calc(12.6px * var(--fs-scale, 1));font-weight:800;color:#0D1B2A}
+.smsx-h span{font-size:calc(11.2px * var(--fs-scale, 1));color:#5E7368;font-weight:700}
+.smsx-groups{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.smsx-grp{height:36px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(20,107,79,.28);background:#fff;color:#255B47;
+  font-size:calc(12px * var(--fs-scale, 1));font-weight:700;white-space:nowrap}
+.smsx-grp:hover{background:#F1F5F9}
+.smsx-grp.on{background:linear-gradient(135deg,#DFC79A,#C8AE7D);border-color:#C8AE7D;color:#231a05}
+.smsx-grp em{font-style:normal;margin-left:5px;font-weight:800;opacity:.85}
+.smsx-count{font-size:calc(13px * var(--fs-scale, 1));font-weight:800;color:#0D1B2A}
+.smsx-count small{font-weight:600;color:#7A8C81;font-size:calc(11px * var(--fs-scale, 1))}
+.smsx-list{max-height:132px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:9px;border:1px solid rgba(12,46,35,.12);border-radius:11px;background:#F7FAF8}
+.smsx-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid rgba(12,46,35,.12);
+  font-size:calc(11.2px * var(--fs-scale, 1));color:#33473E;white-space:nowrap}
+.smsx-chip b{font-weight:800;color:#0D1B2A}
+.smsx-chip span{color:#6C7F75;font-variant-numeric:tabular-nums}
+.smsx-empty{padding:14px;text-align:center;font-size:calc(11.6px * var(--fs-scale, 1));color:#6C7F75}
+.smsx-warn{margin:8px 0 0;padding:8px 11px;border-radius:9px;background:#FDF2F2;border:1px solid #F3D6D6;color:#8A2F2F;
+  font-size:calc(11.2px * var(--fs-scale, 1));line-height:1.55}
+.smsx-field{display:grid;gap:5px;margin-top:12px}
+.smsx-field label{font-size:calc(10.4px * var(--fs-scale, 1));letter-spacing:.12em;text-transform:uppercase;color:#8A6C22;font-weight:800}
+.smsx-field select,.smsx-field textarea{width:100%;border:1px solid rgba(12,46,35,.16);border-radius:10px;background:#fff;color:var(--ink);font-family:var(--sans)}
+.smsx-field select{height:42px;padding:0 10px;font-size:calc(13px * var(--fs-scale, 1));font-weight:700}
+.smsx-field textarea{min-height:118px;padding:11px 12px;font-size:calc(13.2px * var(--fs-scale, 1));line-height:1.62;resize:vertical}
+.smsx-field select:focus,.smsx-field textarea:focus{outline:none;border-color:#C8AE7D;box-shadow:0 0 0 3px rgba(200,174,125,.22)}
+.smsx-meta{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:calc(11px * var(--fs-scale, 1));color:#6C7F75}
+.smsx-prev{margin-top:10px;padding:10px 12px;border-radius:10px;background:#FAF7F0;border:1px dashed rgba(138,108,34,.4);
+  font-size:calc(12px * var(--fs-scale, 1));line-height:1.6;color:#3B3420;white-space:pre-wrap;word-break:keep-all}
+.smsx-prev b{display:block;margin-bottom:4px;font-size:calc(10.4px * var(--fs-scale, 1));letter-spacing:.1em;color:#8A6C22}
+.smsx-acts{display:grid;gap:8px;margin-top:14px}
+.smsx-btn{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:12px;text-align:left;transition:.18s;
+  border:1px solid transparent;font-family:var(--sans)}
+.smsx-btn i{font-style:normal;font-size:20px;line-height:1}
+.smsx-btn b{display:block;font-size:calc(13.6px * var(--fs-scale, 1));font-weight:800}
+.smsx-btn small{display:block;margin-top:2px;font-size:calc(11px * var(--fs-scale, 1));line-height:1.45;font-weight:600;opacity:.85}
+.smsx-btn--main{background:linear-gradient(135deg,#DFC79A,#C8AE7D);color:#231a05;box-shadow:0 8px 20px -12px rgba(0,0,0,.55)}
+.smsx-btn--main:hover{filter:brightness(1.06)}
+.smsx-btn--dev{background:#fff;color:#0D1B2A;border:1.5px solid rgba(13,27,42,.3)}
+.smsx-btn--dev:hover{background:#F1F5F9}
+.smsx-btn--api{background:#F4F5F4;color:#5E6E66;border:1px dashed rgba(12,46,35,.28)}
+.smsx-btn--api:hover{background:#EDEFEE}
+.smsx-btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.smsx-status{margin-top:9px;padding:9px 12px;border-radius:9px;font-size:calc(11.6px * var(--fs-scale, 1));line-height:1.55;display:none}
+.smsx-status.on{display:block}
+.smsx-status.ok{background:#EDF7F1;border:1px solid #C6E6D6;color:#1F5E3D}
+.smsx-status.bad{background:#FDF2F2;border:1px solid #F3D6D6;color:#8A2F2F}
+.smsx-status.info{background:#F1F5FB;border:1px solid #D6E2F3;color:#2C4A78}
+.smsx-copybox{display:none;margin-top:8px}
+.smsx-copybox.on{display:block}
+.smsx-copybox input{width:100%;height:38px;border:1px solid rgba(12,46,35,.2);border-radius:9px;padding:0 10px;font-size:calc(11.6px * var(--fs-scale, 1));background:#fff;color:#33473E}
+.smsx-log{border:1px solid rgba(12,46,35,.12);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:#fff}
+.smsx-log__hd{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.smsx-log__hd b{font-size:calc(12.4px * var(--fs-scale, 1));color:#0D1B2A}
+.smsx-log__hd time{margin-left:auto;font-size:calc(10.8px * var(--fs-scale, 1));color:#7A8C81;font-variant-numeric:tabular-nums}
+.smsx-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:calc(10.2px * var(--fs-scale, 1));font-weight:800;background:#EDF5EF;color:#1E5A3A}
+.smsx-tag--dev{background:#EAF1FB;color:#2C4A78}
+.smsx-tag--api{background:#F3EFFB;color:#4B3A78}
+.smsx-log__msg{margin:7px 0 0;font-size:calc(11.8px * var(--fs-scale, 1));line-height:1.6;color:#3B4A41;white-space:pre-wrap}
+.smsx-log__acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.smsx-log__acts button{height:32px;padding:0 11px;border-radius:8px;border:1px solid rgba(13,27,42,.18);background:#fff;color:#1B2A3E;
+  font-size:calc(11px * var(--fs-scale, 1));font-weight:700}
+.smsx-log__acts button:hover{background:#F1F5F9}
+.smsx-hist-empty{padding:26px 14px;text-align:center;font-size:calc(12px * var(--fs-scale, 1));color:#6C7F75;line-height:1.7}
+@media (max-width:620px){
+  .smsx{width:calc(100vw - 14px);max-height:94vh;border-radius:14px}
+  .smsx__hd{padding:13px 14px 10px}
+  .smsx__body{padding:11px 12px 13px}
+  .smsx-btn{min-height:56px}
+}
+/*SMS-CSS-END*/
 .adm-data__note b{color:#5d4413}
 .adm-data__body{flex:1;overflow:auto;background:#fff;margin:0 16px 16px;border:1px solid rgba(13,27,42,.1);border-radius:12px;scrollbar-width:thin}
 .adm-table{width:100%;border-collapse:collapse;font-size:11.9px;font-size:calc(11.9px * var(--fs-scale, 1));white-space:nowrap}
@@ -8710,6 +8820,74 @@ body.dna-lock{overflow:hidden}
     </form>
   </div>
 </div>
+<!--SMS-HTML-START-->
+<!-- ============================ 관리자 · 안내 문자 발송 (SMS) ============================ -->
+<div class="smsx-scrim" id="smsScrim"></div>
+<div class="smsx" id="smsModal" role="dialog" aria-modal="true" aria-labelledby="smsTitle" aria-hidden="true">
+  <div class="smsx__hd">
+    <div><b id="smsTitle">크로노스 안내 문자 발송</b><span id="smsSub">KRONOS ADMIN · SMS</span></div>
+    <button class="smsx__x" id="smsClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="smsx__tabs" role="tablist" aria-label="문자 발송 · 이력">
+    <button type="button" class="smsx-tab on" id="smsTabWrite" role="tab" aria-selected="true">✍️ 문자 보내기</button>
+    <button type="button" class="smsx-tab" id="smsTabHist" role="tab" aria-selected="false">🗂 발송 이력</button>
+  </div>
+  <div class="smsx__body">
+    <div id="smsPaneWrite">
+      <div class="smsx-banner">
+        <i aria-hidden="true">📮</i>
+        <div id="smsBannerText"><b>사업자등록 및 발신번호 사전등록이 끝나면</b> 유료 대량 문자 API(알리고 · 솔라피 등)의 <b>키만 연결</b>하면 이 화면에서 곧바로 자동 발송됩니다. 지금은 <b>번호 일괄 복사</b>와 <b>휴대폰 문자앱</b>으로 바로 보낼 수 있습니다.</div>
+      </div>
+
+      <div class="smsx-h">
+        <b>받는 사람</b>
+        <span class="smsx-count" id="smsCount">0명</span>
+      </div>
+      <div class="smsx-groups" id="smsGroups"></div>
+      <div class="smsx-list" id="smsList"></div>
+      <p class="smsx-warn" id="smsWarn" hidden></p>
+
+      <div class="smsx-field">
+        <label for="smsTpl">안내 문자 템플릿</label>
+        <select id="smsTpl"></select>
+      </div>
+      <div class="smsx-field">
+        <label for="smsText">보낼 문구 <span style="letter-spacing:0;text-transform:none;font-weight:700;color:#7A8C81">— {성명} · {대회명} 은 받는 사람별로 자동 치환됩니다</span></label>
+        <textarea id="smsText" placeholder="보낼 문구를 입력하거나 위에서 템플릿을 고르세요."></textarea>
+        <div class="smsx-meta"><span id="smsBytes">0자 · SMS</span><span id="smsReplaceNote"></span></div>
+      </div>
+      <div class="smsx-prev" id="smsPrev"><b>받는 사람에게 이렇게 보입니다</b>—</div>
+
+      <div class="smsx-acts">
+        <button type="button" class="smsx-btn smsx-btn--main" id="smsBtnCopy">
+          <i aria-hidden="true">📋</i>
+          <span><b>발송 이력 저장 + 번호 일괄 복사</b><small>누구에게 무슨 문자를 보냈는지 남기고, 번호를 복사해 문자앱·대량문자에 붙여넣습니다.</small></span>
+        </button>
+        <button type="button" class="smsx-btn smsx-btn--dev" id="smsBtnDevice">
+          <i aria-hidden="true">📱</i>
+          <span><b>휴대폰 문자앱 열기 (sms:)</b><small>소규모·테스트용 — 이 휴대폰의 문자앱에 받는 번호와 문구가 채워집니다.</small></span>
+        </button>
+        <button type="button" class="smsx-btn smsx-btn--api" id="smsBtnApi">
+          <i aria-hidden="true">🚀</i>
+          <span><b>유료 API 자동 발송 (사업자 연동 후 활성화)</b><small>사업자등록 · 발신번호 사전등록 후 알리고/솔라피 API 키를 연결하면 켜집니다.</small></span>
+        </button>
+      </div>
+      <div class="smsx-status" id="smsStatus" role="status"></div>
+      <div class="smsx-copybox" id="smsCopyBox"><input id="smsCopyInput" type="text" readonly aria-label="복사할 전화번호" /></div>
+    </div>
+
+    <div id="smsPaneHist" hidden>
+      <div class="smsx-h">
+        <b>최근 발송 이력</b>
+        <span id="smsHistCount">—</span>
+      </div>
+      <div id="smsHistList"><div class="smsx-hist-empty">이력을 불러오는 중…</div></div>
+      <button type="button" class="smsx-log__acts" style="list-style:none" id="smsHistRefresh" hidden>새로고침</button>
+    </div>
+  </div>
+</div>
+<!--SMS-HTML-END-->
+
 <div class="adm-bar" id="admBar" role="region" aria-label="관리자 메뉴" aria-hidden="true">
   <div class="adm-bar__lead">
     <span class="adm-bar__state"><i aria-hidden="true"></i>관리자 모드</span>
@@ -8717,6 +8895,7 @@ body.dna-lock{overflow:hidden}
     <span class="adm-bar__lock" id="admBarLock"><b>편집 잠김</b> · 홈페이지 내용은 안전합니다</span>
   </div>
   <div class="adm-bar__btns">
+    <button type="button" class="adm-tool adm-tool--sms" id="admSmsAll" title="가입 회원 전체에게 안내 문자를 보냅니다 — 받는 사람 미리보기 · 번호 복사 · 휴대폰 문자앱 · 발송 이력"><span class="adm-ico" aria-hidden="true">💬</span>전체 회원 문자 발송</button>
     <button type="button" class="adm-tool" id="admEditToggle" aria-pressed="false" title="문구 편집 모드를 켜고 끕니다 — 켜야만 홈페이지 문구가 수정됩니다"><span class="adm-ico" aria-hidden="true">✏️</span>문구 편집<span class="adm-switch" aria-hidden="true">OFF</span></button>
     <button type="button" class="adm-tool" id="admSeason" aria-pressed="false" title="크리스마스 시즌 테마를 켜고 끕니다 — 모든 방문자 화면에 바로 적용됩니다"><span class="adm-ico" aria-hidden="true">🎄</span>시즌 테마<span class="adm-switch" aria-hidden="true">OFF</span></button>
     <button type="button" class="adm-tool" id="admMembers" title="가입 회원 전체 명단 · 엑셀(CSV) 다운로드"><span class="adm-ico" aria-hidden="true">👥</span>회원 명단 · 엑셀</button>
@@ -8747,6 +8926,11 @@ body.dna-lock{overflow:hidden}
       <button type="button" role="tab" data-adm-tab="inquiries" aria-selected="false">문의 관리</button>
       <button type="button" role="tab" data-adm-tab="club" aria-selected="false">⛳ 클럽 월례회 이용기록</button>
     </div>
+    <button type="button" class="adm-data__send" id="admSmsAll2" title="가입 회원 전체에게 안내 문자를 보냅니다">💬 전체 회원 문자 발송</button>
+    <button type="button" class="adm-data__send adm-data__send--soft" id="admSmsSel" disabled title="아래 표에서 체크한 회원에게만 문자를 보냅니다">💬 선택 인원 문자</button>
+    <select id="admRegionFilter" aria-label="지역별로 보기"><option value="">전체 지역</option></select>
+    <button type="button" class="adm-data__send" id="admSmsEntries" hidden title="대회 접수자에게 안내 문자를 보냅니다 — 전체 · 입금대기 · 입금완료 · 부문별">💬 접수자 문자 발송</button>
+    <button type="button" class="adm-data__send adm-data__send--soft" id="admSmsEntrySel" disabled hidden title="아래 표에서 체크한 접수자에게만 문자를 보냅니다">💬 선택 접수자 문자</button>
     <input id="admDataSearch" type="search" placeholder="이름 · 연락처 · 소속 검색" aria-label="명단 검색" />
     <select id="admTourFilter" aria-label="대회 선택" hidden><option value="">전체 대회</option></select>
     <select id="admInqFilter" aria-label="문의 상태" hidden>
@@ -10046,7 +10230,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
   }
 
-  var adminData = { tab: 'members', members: [], entries: [], inquiries: [], query: '', tour: '', inq: '', inqPending: 0, inqAnswered: 0, note: '' };
+  var adminData = { tab: 'members', members: [], entries: [], inquiries: [], query: '', tour: '', inq: '', inqPending: 0, inqAnswered: 0, note: '', region: '' };
 
   function localMemberRows(){
     var m = null;
@@ -10134,6 +10318,12 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     if (isE) paintNotifyPhone();
     var dl = $('#admDataDownload');
     if (dl) dl.textContent = isG ? '조편성표 엑셀(CSV)' : (isC ? '이용기록 엑셀(CSV)' : '엑셀 파일 다운로드');
+    var isM = adminData.tab === 'members';
+    ['#admSmsAll2', '#admSmsSel', '#admRegionFilter'].forEach(function(q){ var el = $(q); if (el) el.hidden = !isM; });
+    ['#admSmsEntries', '#admSmsEntrySel'].forEach(function(q){ var el = $(q); if (el) el.hidden = !isE; });
+    if (isM) smsFillRegionFilter();
+    smsSyncMemberSel();
+    smsSyncEntrySel();
     var noteEl = $('#admDataNote');
     if (noteEl){
       noteEl.innerHTML = adminData.note || '';
@@ -10156,8 +10346,8 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     return loadAdmMembers();
   }
   function loadAdmMembers(){
-    if (!adminHash) return;
-    rpc('kronos_admin_list_members', { p_password: adminHash }).then(function(r){
+    if (!adminHash) return Promise.resolve();
+    return rpc('kronos_admin_list_members', { p_password: adminHash }).then(function(r){
       var d = r.data || {};
       if (r.ok && d.ok){
         adminData.members = Array.isArray(d.members) ? d.members : [];
@@ -10739,7 +10929,11 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     if (adminData.tab === 'inquiries'){ renderAdmInquiries(); return; }
     if (adminData.tab === 'members'){
       var all = adminData.members || [];
-      var rows = all.filter(function(m){ return matchQuery(m, ['name','phone','club','region','email'], q); });
+      var regionF = norm(adminData.region || '');
+      var rows = all.filter(function(m){
+        if (regionF && norm(m.region || '') !== regionF) return false;
+        return matchQuery(m, ['name','phone','club','region','email'], q);
+      });
       if (cnt) cnt.textContent = rows.length + '명' + (rows.length !== all.length ? ' / 전체 ' + all.length + '명' : '');
       if (!rows.length){
         body.innerHTML = '<div class="adm-empty"><b>표시할 회원이 없습니다</b>' +
@@ -10748,11 +10942,15 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
         return;
       }
       body.innerHTML = '<table class="adm-table adm-table--members"><colgroup>' +
-        [38,60,96,34,78,165,95,145,90,52,82,44,78].map(function(w){ return '<col style="width:' + w + 'px" />'; }).join('') +
+        [34,38,60,96,34,78,165,95,145,90,52,82,44,78].map(function(w){ return '<col style="width:' + w + 'px" />'; }).join('') +
         '</colgroup><thead><tr>' +
+        '<th><input type="checkbox" id="admCkAll" aria-label="이 목록 전체 선택" title="이 목록 전체 선택"></th>' +
         ['번호','이름','연락처','성별','생년월일','기본주소','상세주소','이메일','소속클럽','거주지역','등급','마케팅','가입일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
         '</tr></thead><tbody>' + rows.map(function(m, i){
-          return '<tr>' +
+          var ph = smsDigits(m.phone);
+          var onM = !!smsMemberSel[ph];
+          return '<tr' + (onM ? ' class="is-sel"' : '') + '>' +
+            '<td class="adm-ck-td"><input type="checkbox" class="adm-ck" data-phone="' + aesc(ph) + '"' + (onM ? ' checked' : '') + (smsValidPhone(ph) ? '' : ' disabled title="휴대폰 번호가 없습니다"') + ' aria-label="' + aesc(m.name || '') + ' 선택"></td>' +
             '<td class="num">' + (i + 1) + '</td>' +
             '<td><b>' + aesc(m.name) + '</b></td>' +
             '<td>' + aesc(fmtTel(m.phone)) + '</td>' +
@@ -10768,6 +10966,31 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
             '<td>' + aesc(admDate(m.created_at)) + '</td>' +
           '</tr>';
         }).join('') + '</tbody></table>';
+      var allCk = $('#admCkAll');
+      if (allCk){
+        allCk.checked = rows.length > 0 && rows.every(function(m){ return smsMemberSel[smsDigits(m.phone)]; });
+        allCk.addEventListener('change', function(){
+          $$('#admDataBody .adm-ck').forEach(function(ck){
+            if (ck.disabled) return;
+            ck.checked = allCk.checked;
+            var tr = ck.closest ? ck.closest('tr') : null;
+            if (tr) tr.classList.toggle('is-sel', allCk.checked);
+            var ph = ck.getAttribute('data-phone');
+            if (allCk.checked) smsMemberSel[ph] = true; else delete smsMemberSel[ph];
+          });
+          smsSyncMemberSel();
+        });
+      }
+      $$('#admDataBody .adm-ck').forEach(function(ck){
+        ck.addEventListener('change', function(){
+          var ph = ck.getAttribute('data-phone');
+          if (ck.checked) smsMemberSel[ph] = true; else delete smsMemberSel[ph];
+          var tr = ck.closest ? ck.closest('tr') : null;
+          if (tr) tr.classList.toggle('is-sel', ck.checked);
+          smsSyncMemberSel();
+        });
+      });
+      smsSyncMemberSel();
       return;
     }
 
@@ -10784,6 +11007,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
       return;
     }
     body.innerHTML = '<table class="adm-table adm-table--entries"><thead><tr>' +
+      '<th><input type="checkbox" id="admEntryCkAll" aria-label="이 목록 전체 선택" title="이 목록 전체 선택"></th>' +
       ['접수번호','대회명','부문','종목','참가 일차','이름','연락처','소속클럽','메모','입금자명','참가비','입금·환불','처리','입금확인','접수상태','접수일'].map(function(h){ return '<th>' + h + '</th>'; }).join('') +
       '</tr></thead><tbody>' + er.map(function(e){
         var off = String(e.id).indexOf('local-') === 0;
@@ -10804,7 +11028,10 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
           act = '<span style="color:#5F6B7C">—</span>';
         }
         var paidAt = pay === 'refunded' ? (e.refunded_at || e.paid_at) : e.paid_at;
-        return '<tr>' +
+        var ekey = String(e.id);
+        var onE = !!smsEntrySel[ekey];
+        return '<tr' + (onE ? ' class="is-sel"' : '') + '>' +
+          '<td class="adm-ck-td"><input type="checkbox" class="adm-ck adm-ck--entry" data-entry="' + aesc(ekey) + '"' + (onE ? ' checked' : '') + ' aria-label="' + aesc(e.member_name || '') + ' 선택"></td>' +
           '<td class="num">' + (off ? '—' : aesc(e.id)) + '</td>' +
           '<td class="tour"><b>' + aesc(e.tournament_name || '—') + '</b></td>' +
           '<td>' + aesc(e.division || '—') + '</td>' +
@@ -10826,6 +11053,30 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
           '<td>' + aesc(admDate(e.created_at, true)) + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table>';
+    var eCkAll = $('#admEntryCkAll');
+    if (eCkAll){
+      eCkAll.checked = er.length > 0 && er.every(function(e){ return smsEntrySel[String(e.id)]; });
+      eCkAll.addEventListener('change', function(){
+        $$('#admDataBody .adm-ck--entry').forEach(function(ck){
+          ck.checked = eCkAll.checked;
+          var tr = ck.closest ? ck.closest('tr') : null;
+          if (tr) tr.classList.toggle('is-sel', eCkAll.checked);
+          var id = ck.getAttribute('data-entry');
+          if (eCkAll.checked) smsEntrySel[id] = true; else delete smsEntrySel[id];
+        });
+        smsSyncEntrySel();
+      });
+    }
+    $$('#admDataBody .adm-ck--entry').forEach(function(ck){
+      ck.addEventListener('change', function(){
+        var id = ck.getAttribute('data-entry');
+        if (ck.checked) smsEntrySel[id] = true; else delete smsEntrySel[id];
+        var tr = ck.closest ? ck.closest('tr') : null;
+        if (tr) tr.classList.toggle('is-sel', ck.checked);
+        smsSyncEntrySel();
+      });
+    });
+    smsSyncEntrySel();
   }
   function admDownload(){
     if (adminData.tab === 'grouping'){ grpDownloadCsv(); return; }
@@ -11395,6 +11646,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     }).catch(function(){ done(); admPwErr('비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요'); });
   }
   function wireAdminData(){
+    smsWireMembers();
     var mb = $('#admMembers'); if (mb) mb.addEventListener('click', function(){ openAdmData('members'); });
     var eb = $('#admEntries'); if (eb) eb.addEventListener('click', function(){ openAdmData('entries'); });
     var ib = $('#admInquiries'); if (ib) ib.addEventListener('click', function(){ openAdmData('inquiries'); });
@@ -11409,6 +11661,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
         adminData.query = '';
         adminData.tour = '';
         adminData.inq = '';
+        adminData.region = '';
         var se = $('#admDataSearch'); if (se) se.value = '';
         var tf = $('#admTourFilter'); if (tf) tf.value = '';
         var inf = $('#admInqFilter'); if (inf) inf.value = '';
@@ -11515,6 +11768,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     });
     document.addEventListener('keydown', function(e){
       if (e.key !== 'Escape') return;
+      if (smsIsOpen()) return;   /* 문자 발송 창이 열려 있으면 이 창은 닫지 않습니다 */
       var pm = $('#admPwModal'), dm = $('#admData');
       if (pm && pm.classList.contains('on')){ closePwModal(); return; }
       if (dm && dm.classList.contains('on')) closeAdmData();
@@ -20240,8 +20494,629 @@ if (typeof module !== 'undefined') module.exports = KronosQR;
     });
   }
 
+/*SMS-JS-START*/
+/* ==================================================================
+   관리자 · 안내 문자 발송 (SMS) — 그룹 / 선택 발송 + 발송 이력
+   - 지금(사업자등록 전): 번호 일괄 복사 · 휴대폰 문자앱(sms:) · 이력 저장
+   - 사업자등록 · 발신번호 사전등록 후: 유료 API(알리고/솔라피) 키를 연결하면
+     같은 화면의 세 번째 버튼이 자동 발송으로 켜집니다.
+   - 이력은 public.admin_sms_logs (site 값으로 연맹/크로노스 구분)에 저장합니다.
+   ================================================================== */
+var SMSX = {
+  site: 'kppgf',
+  title: '안내 문자 발송',
+  sub: 'KPPGF ADMIN · SMS',
+  vars: ['성명', '자격번호'],
+  templates: [],
+  toast: function(){}
+};
+var smsState = {
+  people: [], groups: [], group: '', body: '', tpl: '', logs: [], tab: 'write',
+  dup: 0, bad: 0, busy: false, label: '', onCopy: null
+};
+
+function smsEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function smsPhoneText(v){
+  var d = String(v == null ? '' : v).replace(/\D/g, '').slice(0, 11);
+  if (d.length < 4) return d;
+  if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+  return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+}
+function smsValidPhone(p){ return /^01[016789][0-9]{7,8}$/.test(p); }
+function smsDigits(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+function smsCleanList(list){
+  var seen = {}, out = [], dup = 0, bad = 0;
+  (list || []).forEach(function(p){
+    if (!p) return;
+    var ph = String(p.phone == null ? '' : p.phone).replace(/\D/g, '');
+    if (!smsValidPhone(ph)){ bad++; return; }
+    if (seen[ph]){ dup++; return; }
+    seen[ph] = 1;
+    out.push({
+      name: String(p.name == null ? '' : p.name).trim(),
+      phone: ph,
+      label: String(p.label == null ? '' : p.label).trim(),
+      cert_no: String(p.cert_no == null ? '' : p.cert_no).trim(),
+      tournament: String(p.tournament == null ? '' : p.tournament).trim()
+    });
+  });
+  return { people: out, dup: dup, bad: bad };
+}
+function smsRenderText(text, person){
+  var s = String(text || '');
+  var who = person || {};
+  s = s.replace(/\{성명\}/g, who.name || '회원');
+  s = s.replace(/\{자격번호\}/g, who.cert_no || who.label || '');
+  s = s.replace(/\{대회명\}/g, who.tournament || smsState.tournament || '');
+  return s;
+}
+function smsByteCount(text){
+  var s = String(text || ''), n = 0;
+  for (var i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i);
+    n += (c < 128) ? 1 : 2;
+  }
+  return n;
+}
+function smsNowText(iso){
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace('T', ' ');
+  var p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function smsGroupPeople(){
+  var g = null;
+  (smsState.groups || []).forEach(function(x){ if (x.key === smsState.group) g = x; });
+  return g ? g.people : [];
+}
+function smsSetStatus(msg, tone){
+  var el = $('#smsStatus');
+  if (!el) return;
+  if (!msg){ el.className = 'smsx-status'; el.textContent = ''; return; }
+  el.className = 'smsx-status on ' + (tone || 'info');
+  el.innerHTML = msg;
+}
+function smsCopyText(text, done){
+  var ok = function(){ if (done) done(true); };
+  var fail = function(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var r = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (done) done(!!r);
+    } catch (e){ if (done) done(false); }
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(fail);
+      return;
+    }
+  } catch (e){}
+  fail();
+}
+function smsShowCopyBox(text){
+  var box = $('#smsCopyBox'), inp = $('#smsCopyInput');
+  if (!box || !inp) return;
+  inp.value = text;
+  box.classList.add('on');
+  try { inp.focus(); inp.select(); } catch (e){}
+}
+function smsListChips(people){
+  var host = $('#smsList');
+  if (!host) return;
+  if (!people.length){
+    host.innerHTML = '<div class="smsx-empty">보낼 수 있는 연락처가 없습니다 — 명단에 휴대폰 번호가 있는지 확인해 주세요.</div>';
+    return;
+  }
+  host.innerHTML = people.slice(0, 400).map(function(p){
+    return '<span class="smsx-chip"><b>' + smsEsc(p.name || '이름없음') + '</b><span>' + smsEsc(smsPhoneText(p.phone)) + '</span>' +
+      (p.label ? '<span>· ' + smsEsc(p.label) + '</span>' : '') + '</span>';
+  }).join('') + (people.length > 400 ? '<span class="smsx-chip">+ ' + (people.length - 400) + '명 더</span>' : '');
+}
+function smsRenderGroups(){
+  var host = $('#smsGroups');
+  if (!host) return;
+  host.innerHTML = (smsState.groups || []).map(function(g){
+    return '<button type="button" class="smsx-grp' + (g.key === smsState.group ? ' on' : '') + '" data-sms-group="' + smsEsc(g.key) + '">' +
+      smsEsc(g.label) + '<em>' + g.people.length + '명</em></button>';
+  }).join('');
+}
+function smsRenderInfo(){
+  var people = smsGroupPeople();
+  var cnt = $('#smsCount');
+  if (cnt) cnt.innerHTML = people.length + '명' + (smsState.people.length !== people.length ? ' <small>/ 전체 ' + smsState.people.length + '명</small>' : '');
+  smsListChips(people);
+  var warn = $('#smsWarn');
+  if (warn){
+    var msgs = [];
+    if (smsState.dup) msgs.push('중복 번호 ' + smsState.dup + '개');
+    if (smsState.bad) msgs.push('휴대폰 번호가 아니거나 비어 있는 ' + smsState.bad + '건');
+    if (msgs.length){
+      warn.hidden = false;
+      warn.innerHTML = msgs.join(' · ') + '은 받는 사람에서 자동으로 뺐습니다.';
+    } else {
+      warn.hidden = true;
+      warn.textContent = '';
+    }
+  }
+  var copyBtn = $('#smsBtnCopy'), devBtn = $('#smsBtnDevice');
+  var off = !people.length;
+  if (copyBtn) copyBtn.disabled = off;
+  if (devBtn) devBtn.disabled = off;
+  smsRenderPreview();
+  var dev = $('#smsDevHint');
+  if (!dev){
+    var node = document.createElement('p');
+    node.id = 'smsDevHint';
+    node.className = 'smsx-warn';
+    node.style.background = '#F1F5FB';
+    node.style.borderColor = '#D6E2F3';
+    node.style.color = '#2C4A78';
+    node.hidden = true;
+    var acts = document.querySelector('.smsx-acts');
+    if (acts && acts.parentNode) acts.parentNode.insertBefore(node, acts.nextSibling);
+  }
+}
+function smsRenderPreview(){
+  var box = $('#smsPrev');
+  if (!box) return;
+  var people = smsGroupPeople();
+  var body = smsState.body || '';
+  if (!people.length){ box.innerHTML = '<b>받는 사람에게 이렇게 보입니다</b>받는 사람을 먼저 골라 주세요.'; return; }
+  if (!String(body).trim()){ box.innerHTML = '<b>받는 사람에게 이렇게 보입니다</b>위에서 템플릿을 고르거나 문구를 입력해 주세요.'; return; }
+  var first = people[0];
+  var head = people.length > 1 ? '1번 ' + smsEsc(first.name || '') + ' 님에게' : '이렇게 보입니다';
+  var txt = smsRenderText(body, first);
+  box.innerHTML = '<b>받는 사람에게 이렇게 보입니다 · ' + head + '</b>' + smsEsc(txt);
+  var bytes = smsByteCount(txt);
+  var meta = $('#smsBytes');
+  if (meta) meta.textContent = String(txt).length + '자 · ' + bytes + '바이트 · ' + (bytes > 90 ? 'LMS(장문)' : 'SMS(단문)');
+  var note = $('#smsReplaceNote');
+  if (note) note.textContent = people.length > 1 ? ((SMSX.vars || []).join('·') + '는 한 명씩 보낼 때 자동 치환됩니다') : '';
+  var devHint = $('#smsDevHint');
+  if (devHint){
+    if (people.length > 10){
+      devHint.hidden = false;
+      devHint.textContent = '받는 사람이 ' + people.length + '명입니다 — 휴대폰 문자앱은 10명을 넘으면 한 번에 열리지 않을 수 있으니 [번호 일괄 복사]를 권장합니다.';
+    } else {
+      devHint.hidden = true;
+      devHint.textContent = '';
+    }
+  }
+}
+function smsFillTemplates(){
+  var sel = $('#smsTpl');
+  if (!sel) return;
+  sel.innerHTML = SMSX.templates.map(function(t){
+    return '<option value="' + smsEsc(t.key) + '">' + smsEsc(t.label) + '</option>';
+  }).join('') + '<option value="custom">직접 입력 (빈 문구부터)</option>';
+  sel.value = SMSX.templates.length ? SMSX.templates[0].key : 'custom';
+}
+function smsPickTemplate(key){
+  var t = null;
+  SMSX.templates.forEach(function(x){ if (x.key === key) t = x; });
+  if (!t && SMSX.templates.length && key !== 'custom') key = SMSX.templates[0].key;
+  SMSX.templates.forEach(function(x){ if (x.key === key) t = x; });
+  smsState.tpl = key;
+  var selT = $('#smsTpl'); if (selT) selT.value = key;
+  smsState.body = t ? t.body : '';
+  var ta = $('#smsText');
+  if (ta) ta.value = smsState.body;
+  smsSetStatus('', '');
+  smsRenderPreview();
+}
+function smsTabTo(which){
+  smsState.tab = which === 'hist' ? 'hist' : 'write';
+  var w = $('#smsPaneWrite'), h = $('#smsPaneHist');
+  var bw = $('#smsTabWrite'), bh = $('#smsTabHist');
+  if (w) w.hidden = smsState.tab !== 'write';
+  if (h) h.hidden = smsState.tab !== 'hist';
+  if (bw){ bw.classList.toggle('on', smsState.tab === 'write'); bw.setAttribute('aria-selected', smsState.tab === 'write' ? 'true' : 'false'); }
+  if (bh){ bh.classList.toggle('on', smsState.tab === 'hist'); bh.setAttribute('aria-selected', smsState.tab === 'hist' ? 'true' : 'false'); }
+  if (smsState.tab === 'hist') smsLoadLogs();
+}
+function smsOpenModal(){
+  var m = $('#smsModal'), sc = $('#smsScrim');
+  if (!m) return;
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+  if (sc) sc.classList.add('on');
+  smsTabTo('write');
+  var ta = $('#smsText');
+  if (ta) setTimeout(function(){ try { ta.focus(); } catch (e){} }, 200);
+}
+function smsIsOpen(){ var m = $('#smsModal'); return !!(m && m.classList.contains('on')); }
+function smsCloseModal(){
+  var m = $('#smsModal'), sc = $('#smsScrim');
+  if (m){ m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+  if (sc) sc.classList.remove('on');
+}
+/* cfg: { people, groups:[{key,label,people}], defaultGroup, title, sub, label, onCopy } */
+function smsOpen(cfg){
+  cfg = cfg || {};
+  var clean = smsCleanList(cfg.people || []);
+  smsState.people = clean.people;
+  smsState.dup = clean.dup;
+  smsState.bad = clean.bad;
+  smsState.label = cfg.label || '';
+  smsState.tournament = cfg.tournament || '';
+  smsState.onCopy = cfg.onCopy || null;
+  smsState.groups = (cfg.groups || []).map(function(g){
+    var c = smsCleanList(g.people || []);
+    return { key: g.key, label: g.label, people: c.people };
+  }).filter(function(g){ return g.people.length > 0; });
+  if (!smsState.groups.length) smsState.groups = [{ key: 'all', label: '전체', people: smsState.people }];
+  smsState.group = cfg.defaultGroup && smsState.groups.some(function(g){ return g.key === cfg.defaultGroup; })
+    ? cfg.defaultGroup : smsState.groups[0].key;
+  var t = $('#smsTitle'); if (t) t.textContent = cfg.title || SMSX.title;
+  var s = $('#smsSub'); if (s) s.textContent = cfg.sub || SMSX.sub;
+  smsFillTemplates();
+  smsPickTemplate(cfg.defaultTpl || (SMSX.templates.length ? SMSX.templates[0].key : 'custom'));
+  smsSetStatus('', '');
+  var box = $('#smsCopyBox'); if (box) box.classList.remove('on');
+  smsRenderGroups();
+  smsRenderInfo();
+  smsOpenModal();
+}
+function smsEnsureReady(){
+  var people = smsGroupPeople();
+  if (!people.length){ smsSetStatus('받는 사람이 없습니다 — 그룹을 다시 골라 주세요.', 'bad'); return null; }
+  if (!String(smsState.body || '').trim()){ smsSetStatus('보낼 문구를 입력해 주세요.', 'bad'); var ta = $('#smsText'); if (ta) ta.focus(); return null; }
+  if (!adminHash){ smsSetStatus('관리자 로그인이 풀렸습니다 — 관리자 모드를 다시 열어 주세요.', 'bad'); return null; }
+  return people;
+}
+function smsGroupLabel(){
+  var g = null;
+  (smsState.groups || []).forEach(function(x){ if (x.key === smsState.group) g = x; });
+  return (smsState.label ? smsState.label + ' · ' : '') + (g ? g.label : '전체');
+}
+function smsSaveLog(people, mode, status){
+  var payload = people.map(function(p){
+    return { name: p.name, phone: p.phone, label: p.cert_no || p.label || p.tournament || '' };
+  });
+  return smsCall('admin_sms_log_create', {
+    p_site: SMSX.site,
+    p_group_label: smsGroupLabel(),
+    p_template_key: smsState.tpl,
+    p_message: smsState.body,
+    p_recipients: payload,
+    p_mode: mode,
+    p_status: status
+  });
+}
+function smsCall(name, args){
+  var p = {}, k;
+  for (k in (args || {})) if (Object.prototype.hasOwnProperty.call(args, k)) p[k] = args[k];
+  p.p_password = adminHash;
+  return rpc(name, p).then(function(r){
+    var d = r.data || {};
+    if (r.ok && d.ok) return { ok: true, data: d };
+    if (d && d.error) return { ok: false, error: d.error };
+    if (r.status === 404 || r.status === 400) return { ok: false, error: 'NOT_INSTALLED' };
+    if (r.offline) return { ok: false, error: 'OFFLINE' };
+    return { ok: false, error: 'SERVER' };
+  }).catch(function(){ return { ok: false, error: 'SERVER' }; });
+}
+function smsErrorText(err){
+  if (err === 'DENIED') return '관리자 인증이 만료되었습니다 — 관리자 모드를 다시 열어 주세요.';
+  if (err === 'NOT_INSTALLED') return 'DB에 문자 이력 함수가 아직 없습니다 — Supabase에서 supabase/add_admin_sms_logs.sql 을 한 번 실행해 주세요.';
+  if (err === 'OFFLINE') return '서버에 연결할 수 없습니다 — 네트워크를 확인한 뒤 다시 시도해 주세요.';
+  if (err === 'NO_RECIPIENTS') return '보낼 수 있는 휴대폰 번호가 없습니다.';
+  if (err === 'EMPTY_MESSAGE') return '보낼 문구가 비어 있습니다.';
+  if (err === 'TOO_MANY') return '한 번에 5,000명까지만 저장할 수 있습니다.';
+  return '저장하지 못했습니다 — 잠시 후 다시 시도해 주세요.';
+}
+function smsDoCopy(){
+  var people = smsEnsureReady();
+  if (!people) return;
+  var btn = $('#smsBtnCopy');
+  if (btn) btn.disabled = true;
+  var nums = people.map(function(p){ return p.phone; }).join(', ');
+  smsCopyText(nums, function(ok){
+    var extra = ok ? '' : ' (자동 복사가 막혀 아래 칸의 번호를 직접 복사해 주세요)';
+    smsShowCopyBox(nums);
+    smsSaveLog(people, 'manual_copy', ok ? 'copied' : 'logged').then(function(r){
+      if (btn) btn.disabled = false;
+      if (!r.ok){
+        smsSetStatus('번호는 복사했지만 <b>이력 저장에 실패</b>했습니다. ' + smsErrorText(r.error) + extra, 'bad');
+        return;
+      }
+      smsSetStatus('<b>발송 이력 #' + r.data.id + ' 저장 완료</b> · ' + people.length + '명의 번호를 복사했습니다' + extra +
+        '<br>휴대폰 문자앱 또는 대량문자 사이트의 <b>받는 사람</b> 칸에 붙여넣으세요.', 'ok');
+      SMSX.toast('번호 ' + people.length + '명을 복사했습니다', '발송 이력 #' + r.data.id + ' 저장 완료');
+      if (smsState.tab === 'hist') smsLoadLogs();
+    });
+  });
+}
+function smsDoDevice(){
+  var people = smsEnsureReady();
+  if (!people) return;
+  var nums = people.map(function(p){ return p.phone; }).join(',');
+  var body = smsRenderText(smsState.body, people.length === 1 ? people[0] : { name: '회원' });
+  var url = 'sms:' + nums + (String(body).trim() ? '?body=' + encodeURIComponent(body) : '');
+  var btn = $('#smsBtnDevice');
+  if (btn) btn.disabled = true;
+  smsSaveLog(people, 'device_sms', 'device_opened').then(function(r){
+    if (btn) btn.disabled = false;
+    if (!r.ok){
+      smsSetStatus('휴대폰 문자앱을 여는 대신 <b>이력 저장에 실패</b>했습니다. ' + smsErrorText(r.error), 'bad');
+      return;
+    }
+    smsSetStatus('<b>휴대폰 문자앱을 엽니다</b> · 이력 #' + r.data.id + ' 저장 완료' +
+      '<br>문자앱에서 받는 사람·문구를 확인한 뒤 <b>보내기</b>를 눌러 주세요.', 'ok');
+    try { window.location.href = url; } catch (e){}
+  });
+}
+function smsDoApi(){
+  smsSetStatus('<b>아직 자동 발송은 꺼져 있습니다.</b> 사업자등록증과 <b>발신번호 사전등록</b>(통신 3사 · 알리고/솔라피)이 끝나면, ' +
+    '알리고 또는 솔라피에서 발급한 <b>API 키</b>를 연결하는 즉시 이 버튼이 켜집니다. 그때까지는 <b>번호 일괄 복사</b>와 <b>휴대폰 문자앱</b>을 써 주세요.', 'info');
+}
+function smsLoadLogs(){
+  var host = $('#smsHistList');
+  if (!host) return;
+  var cnt = $('#smsHistCount');
+  if (!adminHash){ host.innerHTML = '<div class="smsx-hist-empty">관리자 로그인이 풀렸습니다 — 다시 열어 주세요.</div>'; return; }
+  host.innerHTML = '<div class="smsx-hist-empty">이력을 불러오는 중…</div>';
+  smsCall('admin_sms_log_list', { p_site: SMSX.site, p_limit: 40 }).then(function(r){
+    if (!r.ok){
+      host.innerHTML = '<div class="smsx-hist-empty">' + smsErrorText(r.error) + '</div>';
+      return;
+    }
+    var logs = (r.data && r.data.logs) || [];
+    smsState.logs = logs;
+    if (cnt) cnt.textContent = logs.length ? logs.length + '건' : '—';
+    if (!logs.length){
+      host.innerHTML = '<div class="smsx-hist-empty">아직 문자 발송 이력이 없습니다.<br>[문자 보내기]에서 이력을 저장하면 여기에 쌓입니다.</div>';
+      return;
+    }
+    var modeLabel = { manual_copy: '번호 복사', device_sms: '휴대폰 문자앱', api_pending: 'API 대기', api_sent: 'API 발송' };
+    host.innerHTML = logs.map(function(l){
+      var nums = (l.recipients || []).map(function(x){ return x.phone; }).join(', ');
+      var names = (l.recipients || []).slice(0, 6).map(function(x){ return x.name || smsPhoneText(x.phone); }).join(' · ');
+      return '<article class="smsx-log" data-sms-log="' + smsEsc(l.id) + '">' +
+        '<div class="smsx-log__hd">' +
+          '<b>' + smsEsc(l.group_label || '안내 문자') + '</b>' +
+          '<span class="smsx-tag' + (l.mode === 'device_sms' ? ' smsx-tag--dev' : (l.mode === 'api_sent' || l.mode === 'api_pending' ? ' smsx-tag--api' : '')) + '">' + smsEsc(modeLabel[l.mode] || l.mode) + '</span>' +
+          '<span class="smsx-tag">' + (l.recipient_count || 0) + '명</span>' +
+          '<time>' + smsEsc(smsNowText(l.created_at)) + '</time>' +
+        '</div>' +
+        '<p class="smsx-log__msg">' + smsEsc(l.message || '') + '</p>' +
+        '<p class="smsx-log__msg" style="color:#6C7F75">' + smsEsc(names) + (l.recipient_count > 6 ? ' 외 ' + (l.recipient_count - 6) + '명' : '') + '</p>' +
+        '<div class="smsx-log__acts">' +
+          '<button type="button" data-sms-copy-nums="' + smsEsc(l.id) + '">📋 번호 복사</button>' +
+          '<button type="button" data-sms-copy-msg="' + smsEsc(l.id) + '">📄 문구 복사</button>' +
+        '</div>' +
+        '<input type="hidden" data-sms-nums="' + smsEsc(l.id) + '" value="' + smsEsc(nums) + '" />' +
+      '</article>';
+    }).join('');
+  });
+}
+function smsFindLog(id){
+  var out = null;
+  (smsState.logs || []).forEach(function(l){ if (String(l.id) === String(id)) out = l; });
+  return out;
+}
+function smsWire(){
+  var m = $('#smsModal');
+  if (!m) return;
+  var c = $('#smsClose'); if (c) c.addEventListener('click', smsCloseModal);
+  var sc = $('#smsScrim'); if (sc) sc.addEventListener('click', smsCloseModal);
+  var tw = $('#smsTabWrite'); if (tw) tw.addEventListener('click', function(){ smsTabTo('write'); });
+  var th = $('#smsTabHist'); if (th) th.addEventListener('click', function(){ smsTabTo('hist'); });
+  var grp = $('#smsGroups');
+  if (grp) grp.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-sms-group]') : null;
+    if (!b) return;
+    smsState.group = b.getAttribute('data-sms-group');
+    smsSetStatus('', '');
+    smsRenderGroups();
+    smsRenderInfo();
+  });
+  var tpl = $('#smsTpl');
+  if (tpl) tpl.addEventListener('change', function(){ smsPickTemplate(tpl.value); });
+  var ta = $('#smsText');
+  if (ta) ta.addEventListener('input', function(){ smsState.body = ta.value; smsRenderPreview(); smsSetStatus('', ''); });
+  var bc = $('#smsBtnCopy'); if (bc) bc.addEventListener('click', smsDoCopy);
+  var bd = $('#smsBtnDevice'); if (bd) bd.addEventListener('click', smsDoDevice);
+  var ba = $('#smsBtnApi'); if (ba) ba.addEventListener('click', smsDoApi);
+  var hr = $('#smsHistRefresh'); if (hr) hr.addEventListener('click', smsLoadLogs);
+  var hl = $('#smsHistList');
+  if (hl) hl.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    var cn = t.closest('[data-sms-copy-nums]');
+    if (cn){
+      var l1 = smsFindLog(cn.getAttribute('data-sms-copy-nums'));
+      if (l1) smsCopyText((l1.recipients || []).map(function(x){ return x.phone; }).join(', '), function(){});
+      return;
+    }
+    var cm = t.closest('[data-sms-copy-msg]');
+    if (cm){
+      var l2 = smsFindLog(cm.getAttribute('data-sms-copy-msg'));
+      if (l2) smsCopyText(l2.message || '', function(){});
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    var mm = $('#smsModal');
+    if (mm && mm.classList.contains('on')) smsCloseModal();
+  });
+}
+
+/* ---------------- 크로노스 — 안내 문자 발송 연결 ---------------- */
+SMSX.site = 'kronos';
+SMSX.title = '크로노스 안내 문자 발송';
+SMSX.sub = 'KRONOS ADMIN · SMS';
+SMSX.vars = ['성명', '대회명'];
+SMSX.templates = [
+  { key: 'entry_apply', label: '대회 접수 · 입금 안내',
+    body: '[크로노스] {성명}님, {대회명} 접수가 완료되었습니다.\n입금 계좌와 입금자명을 확인해 주세요. 입금 확인 후 조편성이 확정됩니다.' },
+  { key: 'entry_paid', label: '입금 확인 · 조편성 안내',
+    body: '[크로노스] {성명}님, {대회명} 참가비 입금이 확인되었습니다.\n조편성과 시간표는 크로노스 홈페이지에서 확인하실 수 있습니다.' },
+  { key: 'entry_notice', label: '대회 일정 · 집결 공지',
+    body: '[크로노스] {대회명} 안내 말씀드립니다.\n\n· 집결 시간: \n· 장소: \n\n시간에 맞춰 도착해 주시기 바랍니다.' },
+  { key: 'member_notice', label: '크로노스 공지 안내',
+    body: '[크로노스] {성명}님, 안내 말씀드립니다.\n\n· \n\n문의: 크로노스 고객센터' }
+];
+SMSX.toast = function(t, s){ try { toast(t, s); } catch (e){} };
+
+var smsMemberSel = {};   /* 회원 명단 — phone(숫자) → true */
+var smsEntrySel = {};    /* 대회 접수 명단 — 접수번호 → true */
+
+function smsMemberPeople(list){
+  return (list || []).map(function(m){
+    return { name: m.name, phone: m.phone, label: m.region || '', cert_no: '', tournament: '' };
+  });
+}
+function smsEntryPeople(list){
+  return (list || []).map(function(e){
+    return { name: e.member_name, phone: e.member_phone, label: e.division || '',
+             cert_no: '', tournament: e.tournament_name || '' };
+  });
+}
+function smsMemberSelected(){
+  return (adminData.members || []).filter(function(m){ return smsMemberSel[smsDigits(m.phone)]; });
+}
+function smsMemberGroups(){
+  var all = adminData.members || [];
+  var groups = [{ key: 'all', label: '전체 회원', people: smsMemberPeople(all) }];
+  var byRegion = {}, order = [];
+  all.forEach(function(m){
+    var r = norm(m.region || '');
+    if (!r) return;
+    if (!byRegion[r]){ byRegion[r] = []; order.push(r); }
+    byRegion[r].push(m);
+  });
+  order.sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+  order.forEach(function(r){ groups.push({ key: 'r:' + r, label: '지역 · ' + r, people: smsMemberPeople(byRegion[r]) }); });
+  var sel = smsMemberSelected();
+  if (sel.length) groups.unshift({ key: 'sel', label: '체크한 회원', people: smsMemberPeople(sel) });
+  return groups;
+}
+function smsOpenMembers(opts){
+  opts = opts || {};
+  var all = adminData.members || [];
+  if (!all.length && adminHash && !opts._retried){
+    toast('회원 명단을 불러오는 중입니다', '잠시만 기다려 주세요 — 곧 문자 발송 창이 열립니다');
+    var p = loadAdmMembers();
+    var go = function(){ opts._retried = true; smsOpenMembers(opts); };
+    if (p && p.then) p.then(function(){ setTimeout(go, 120); }); else setTimeout(go, 900);
+    return;
+  }
+  if (!all.length){
+    toast('회원 명단을 먼저 불러와 주세요', '잠시 후 다시 시도해 주세요');
+    return;
+  }
+  var groups = smsMemberGroups();
+  var region = norm(adminData.region || '');
+  var def = opts.selected ? 'sel' : (region ? 'r:' + region : 'all');
+  smsOpen({
+    people: smsMemberPeople(all),
+    groups: groups,
+    defaultGroup: def,
+    defaultTpl: 'member_notice',
+    label: '크로노스 회원',
+    title: '크로노스 회원 안내 문자',
+    sub: 'KRONOS ADMIN · MEMBERS SMS'
+  });
+}
+function smsEntryBase(){
+  return (adminData.entries || []).filter(function(e){
+    if (adminData.tour && String(e.tournament_name || '') !== adminData.tour) return false;
+    return String(e.status || '') !== '취소';
+  });
+}
+function smsEntryGroups(){
+  var base = smsEntryBase();
+  var groups = [
+    { key: 'all', label: '전체 접수자', people: smsEntryPeople(base) },
+    { key: 'pending', label: '입금대기만', people: smsEntryPeople(base.filter(function(e){ return (e.payment_status || 'pending') === 'pending'; })) },
+    { key: 'paid', label: '입금완료(확정)만', people: smsEntryPeople(base.filter(function(e){ return e.payment_status === 'paid'; })) }
+  ];
+  var byDiv = {}, order = [];
+  base.forEach(function(e){
+    var d = norm(e.division || '');
+    if (!d) return;
+    if (!byDiv[d]){ byDiv[d] = []; order.push(d); }
+    byDiv[d].push(e);
+  });
+  order.sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+  order.forEach(function(d){ groups.push({ key: 'd:' + d, label: '부문 · ' + d, people: smsEntryPeople(byDiv[d]) }); });
+  var sel = base.filter(function(e){ return smsEntrySel[String(e.id)]; });
+  if (sel.length) groups.unshift({ key: 'sel', label: '체크한 접수자', people: smsEntryPeople(sel) });
+  return { base: base, groups: groups, sel: sel };
+}
+function smsOpenEntries(opts){
+  opts = opts || {};
+  var d = smsEntryGroups();
+  if (!d.base.length){
+    toast('대회 접수자가 없습니다', '대회 접수 명단을 먼저 확인해 주세요');
+    return;
+  }
+  smsOpen({
+    people: smsEntryPeople(d.base),
+    groups: d.groups,
+    defaultGroup: d.sel.length ? 'sel' : (opts.group || 'all'),
+    defaultTpl: 'entry_apply',
+    label: '대회 접수자' + (adminData.tour ? ' · ' + adminData.tour : ''),
+    tournament: adminData.tour || '',
+    title: '대회 접수자 안내 문자',
+    sub: 'KRONOS ADMIN · ENTRY SMS'
+  });
+}
+/* 선택 상태 → 버튼 */
+function smsSyncMemberSel(){
+  var n = smsMemberSelected().length;
+  var b = $('#admSmsSel');
+  if (b){
+    b.disabled = !n;
+    b.innerHTML = '💬 선택 인원 문자' + (n ? ' (' + n + ')' : '');
+  }
+}
+function smsSyncEntrySel(){
+  var n = smsEntryBase().filter(function(e){ return smsEntrySel[String(e.id)]; }).length;
+  var b = $('#admSmsEntrySel');
+  if (b){
+    b.disabled = !n;
+    b.innerHTML = '💬 선택 접수자 문자' + (n ? ' (' + n + ')' : '');
+  }
+}
+function smsFillRegionFilter(){
+  var sel = $('#admRegionFilter');
+  if (!sel) return;
+  var seen = {}, order = [];
+  (adminData.members || []).forEach(function(m){
+    var r = norm(m.region || '');
+    if (!r || seen[r]) return;
+    seen[r] = 1; order.push(r);
+  });
+  order.sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+  var cur = adminData.region || '';
+  sel.innerHTML = '<option value="">전체 지역</option>' +
+    order.map(function(r){ return '<option value="' + smsEsc(r) + '"' + (r === cur ? ' selected' : '') + '>' + smsEsc(r) + '</option>'; }).join('');
+  sel.value = cur;
+}
+function smsWireMembers(){
+  var b1 = $('#admSmsAll'); if (b1) b1.addEventListener('click', function(){ smsOpenMembers({}); });
+  var b2 = $('#admSmsAll2'); if (b2) b2.addEventListener('click', function(){ smsOpenMembers({}); });
+  var b3 = $('#admSmsSel'); if (b3) b3.addEventListener('click', function(){ smsOpenMembers({ selected: true }); });
+  var b4 = $('#admSmsEntries'); if (b4) b4.addEventListener('click', function(){ smsOpenEntries({}); });
+  var b5 = $('#admSmsEntrySel'); if (b5) b5.addEventListener('click', function(){ smsOpenEntries({}); });
+  var rg = $('#admRegionFilter');
+  if (rg) rg.addEventListener('change', function(){ adminData.region = rg.value; renderAdmData(); });
+}
+/*SMS-JS-END*/
+
   function init(){
     wireAdmin();
+    try { smsWire(); } catch (e) {}
     loadContent();
     try { seasonApply(document.documentElement.classList.contains('xmas')); } catch (e){}
     try {
