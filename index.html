@@ -8873,7 +8873,10 @@ body.dna-lock{overflow:hidden}
         </button>
       </div>
       <div class="smsx-status" id="smsStatus" role="status"></div>
-      <div class="smsx-copybox" id="smsCopyBox"><input id="smsCopyInput" type="text" readonly aria-label="복사할 전화번호" /></div>
+      <div class="smsx-copybox" id="smsCopyBox">
+        <input id="smsCopyInput" type="text" readonly aria-label="복사할 전화번호" />
+        <div class="smsx-log__acts"><button type="button" id="smsCopyMsg">📄 보낼 문구 복사</button></div>
+      </div>
     </div>
 
     <div id="smsPaneHist" hidden>
@@ -20926,6 +20929,14 @@ function smsWire(){
   var bc = $('#smsBtnCopy'); if (bc) bc.addEventListener('click', smsDoCopy);
   var bd = $('#smsBtnDevice'); if (bd) bd.addEventListener('click', smsDoDevice);
   var ba = $('#smsBtnApi'); if (ba) ba.addEventListener('click', smsDoApi);
+  var cm = $('#smsCopyMsg');
+  if (cm) cm.addEventListener('click', function(){
+    smsCopyText(String(smsState.body || ''), function(ok){
+      smsSetStatus(ok
+        ? '보낼 문구를 복사했습니다 — <b>{성명}</b> 같은 치환 자리는 대량문자 서비스의 치환 문법에 맞게 바꿔 주세요.'
+        : '문구를 복사하지 못했습니다 — 위 문구 칸을 길게 눌러 직접 복사해 주세요.', ok ? 'ok' : 'bad');
+    });
+  });
   var hr = $('#smsHistRefresh'); if (hr) hr.addEventListener('click', smsLoadLogs);
   var hl = $('#smsHistList');
   if (hl) hl.addEventListener('click', function(e){
