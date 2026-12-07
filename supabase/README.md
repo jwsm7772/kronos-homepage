@@ -56,6 +56,11 @@
 > **명예의 전당 참여 순위(비공개 회원 포함 전체 집계)** 는 **`add_participation_ranking.sql`** 을 한 번 더 실행합니다.
 > (함수 1개 `kronos_participation_ranking` 추가 — 16번 항목, 기존 데이터는 그대로)
 >
+> **🧬 파크골프 DNA 테스트 결과 저장(마이페이지 연동)** 은 **`add_dna_results_20261207.sql`** 을 한 번 더 실행합니다.
+> (결과 표 `kronos_dna_results` — 회원별 최신 1건 + 본인 인증 RPC `kronos_dna_save` · `kronos_dna_get`
+> + 회원 탈퇴 시 자동 삭제 트리거. 테이블은 RLS·anon 직접 접근 차단, 세션 토큰(kms_)으로 본인만 조회·저장.
+> 2026-12-07 운영 DB에 이미 적용 완료 — 다시 실행해도 결과가 같습니다)
+>
 > 설치 순서: `setup.sql` → `add_admin_and_tournament.sql` → `add_tournament_payment.sql` →
 > `add_member_avatar.sql` → `add_tournament_capacity.sql` → `add_inquiries.sql` → **`add_admin_roles.sql`** → **`add_tournament_grouping.sql`** → **`add_club_monthly.sql`**
 > (일차별 정원은 문의보다 먼저, 권한 분리는 **항상 맨 마지막** — 앞 파일들을 다시 실행하면 권한 검사가 빠진
