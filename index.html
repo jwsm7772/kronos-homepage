@@ -26131,6 +26131,7 @@ function smsWireMembers(){
   /* 로고 = 홈: 페이지 맨 위(자주 찾는 메뉴)부터 보이게 */
   var brand = document.querySelector('.site-header .brand');
   if (brand) brand.addEventListener('click', function(e){
+    if (e.defaultPrevented) return;   /* 공통 섹션 이동 모듈이 처리 */
     e.preventDefault();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err){ window.scrollTo(0, 0); }
   });
@@ -26145,6 +26146,8 @@ function smsWireMembers(){
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-quick]'), function(a){
     a.addEventListener('click', function(e){
+      /* 공통 섹션 이동 모듈(히스토리 기록 + 뒤로 가기 복귀)이 먼저 처리했으면 그대로 둡니다 */
+      if (e.defaultPrevented) return;
       var k = a.getAttribute('data-quick');
       if (k === 'rules'){ e.preventDefault(); scrollToId('rules'); return; }
       if (k === 'fit'){ e.preventDefault(); scrollToId('diag'); return; }
@@ -30127,6 +30130,8 @@ function smsWireMembers(){
       if (ix >= 0) { closingOwn.splice(ix, 1); return; }
       /* 안의 링크를 눌러 다른 곳으로 이동하며 닫힌 경우에는 기록을 건드리지 않습니다 */
       if (o.href && o.href !== location.href) return;
+      /* 방금 누른 섹션 이동으로 닫혔을 때도 기록을 건드리지 않습니다 */
+      if (jumpAt && Date.now() - jumpAt < 1500) return;
       skipPop++;
       backtrack++;
       try { history.back(); } catch (e) { skipPop--; }
@@ -30158,6 +30163,120 @@ function smsWireMembers(){
     return true;
   }
 
+  /* ==========================================================================
+     같은 페이지 섹션 이동 · 뒤로 가기 복귀 (2026-12-07)
+     · '주요 서비스'(연맹 '자주 찾는 메뉴')·상단 메뉴·히어로 버튼처럼 이 페이지 안의
+       #섹션 으로 이동하는 링크를 누르면, 누르기 직전 스크롤 위치를 히스토리에 한 칸
+       쌓고 이동합니다. (e.preventDefault + scrollIntoView 만 해서 기록이 남지 않던 문제)
+     · 폰의 뒤로 가기는 사이트를 벗어나지 않고 그 자리(주요 서비스 위치)로 돌아옵니다.
+       여러 섹션을 옮겨 다녀도 누른 순서의 거꾸로 한 단계씩 돌아옵니다.
+     ========================================================================== */
+  var JUMP = '__sectionJump';
+  var jumps = [];
+  var jumpAt = 0;
+  var movedAt = 0;
+
+  /* 브라우저 기본 스크롤 복원이 우리 복귀 위치를 덮어쓰지 않도록 직접 관리합니다 */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+  function scrollNow() {
+    return window.pageYOffset || document.documentElement.scrollTop || 0;
+  }
+
+  function jumpIdOf(a) {
+    if (!a || !a.getAttribute) return '';
+    if (a.target === '_blank' || a.hasAttribute('download')) return '';
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#' || h.length < 2) return '';
+    var id = h.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    return document.getElementById(id) ? id : '';
+  }
+
+  function scrollToId(id, smooth) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    if (smooth) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; } catch (e) {}
+    }
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    try { el.scrollIntoView({ block: 'start' }); } catch (e2) {}
+    root.style.scrollBehavior = prev;
+    return true;
+  }
+
+  function scrollToY(y) {
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    function put() {
+      root.style.scrollBehavior = 'auto';
+      try { window.scrollTo(0, y); } catch (e) {}
+      root.style.scrollBehavior = prev;
+    }
+    function check() {
+      if (Date.now() - movedAt < 400) return;          /* 사용자가 먼저 움직였으면 그대로 둡니다 */
+      if (Math.abs(scrollNow() - y) > 2) put();         /* 기본 복원이 덮어썼으면 다시 맞춤 */
+    }
+    put();
+    setTimeout(check, 90);
+    setTimeout(check, 280);
+  }
+
+  /* 해당 섹션으로 실제 이동했을 때의 스크롤 위치 (헤더 가림 여백 반영) */
+  function targetY(id) {
+    var el = document.getElementById(id);
+    if (!el) return null;
+    var pad = 0;
+    try { pad = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0; } catch (e) {}
+    try {
+      var sm = window.getComputedStyle(el).scrollMarginTop;
+      if (sm && sm !== 'auto') pad = Math.max(pad, parseFloat(sm) || 0);
+    } catch (e) {}
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + scrollNow() - pad));
+  }
+
+  function jumpTo(id) {
+    var y = scrollNow();
+    var ty = targetY(id);
+    /* 이미 그 자리면 기록을 쌓지 않습니다(뒤로 가기가 한 번 헛돌지 않게) */
+    if (ty !== null && Math.abs(ty - y) < 8) { scrollToId(id, true); return; }
+    try {
+      history.pushState({ __sectionJump: true, returnY: y, target: id }, '', '#' + id);
+      jumps.push({ y: y, target: id });
+      jumpAt = Date.now();
+    } catch (e) {}
+    scrollToId(id, true);
+  }
+
+  /* 새로고침·다시 열기 뒤에도 섹션 기록을 이어받습니다 */
+  try {
+    var st0 = history.state;
+    if (st0 && st0[JUMP] && st0.target) jumps.push({ y: st0.returnY || 0, target: st0.target });
+  } catch (e) {}
+
+  /* 사용자가 직접 스크롤하기 시작하면 위치 보정을 멈춥니다 */
+  (function () {
+    var evs = ['touchstart', 'touchmove', 'wheel', 'pointerdown', 'keydown'];
+    function mark() { movedAt = Date.now(); }
+    for (var i = 0; i < evs.length; i++) {
+      try { window.addEventListener(evs[i], mark, { passive: true }); } catch (e) { window.addEventListener(evs[i], mark); }
+    }
+  })();
+
+  /* 이 페이지 안의 #섹션 링크 — 캡처 단계에서 먼저 가로채 히스토리를 남깁니다 */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    var a = null;
+    try { a = t && t.closest ? t.closest('a[href]') : null; } catch (err) { a = null; }
+    var id = a ? jumpIdOf(a) : '';
+    if (!id) return;
+    e.preventDefault();
+    jumpTo(id);
+  }, true);
+
+
   window.addEventListener('popstate', function (e) {
     if (skipPop > 0) {
       skipPop--;
@@ -30168,6 +30287,18 @@ function smsWireMembers(){
     if (stack.length) { closeTop(); return; }
     for (var i = hooks.length - 1; i >= 0; i--) {
       try { if (hooks[i]()) return; } catch (err) {}
+    }
+    /* 섹션 이동에서 뒤로 돌아온 경우 — 사이트를 벗어나지 않고 그 자리로 복귀 */
+    if (jumps.length) {
+      var jr = jumps.pop();
+      scrollToY(jr.y);
+      return;
+    }
+    /* 앞으로 가기로 섹션에 다시 들어온 경우 */
+    if (e.state && e.state[JUMP] && e.state.target) {
+      jumps.push({ y: e.state.returnY || 0, target: e.state.target });
+      scrollToId(e.state.target, false);
+      return;
     }
     /* 이미 닫힌 창의 남은 기록을 만나면 조용히 한 칸 더 되돌립니다 */
     if (e.state && e.state[KEY]) {
@@ -30215,7 +30346,7 @@ function smsWireMembers(){
 
   /* 다시 앞으로 돌아왔을 때(pageshow) 상태 초기화 */
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) { stack = []; skipPop = 0; pendingBack = 0; closingOwn = []; queue(); }
+    if (e.persisted) { stack = []; skipPop = 0; pendingBack = 0; closingOwn = []; jumps = []; queue(); }
   });
 
   /* 이 모듈보다 먼저 등록된 뒤로 가기 훅(예: DNA 테스트)을 이어받습니다 */
@@ -30232,6 +30363,7 @@ function smsWireMembers(){
     },
     register: function (fn) { if (typeof fn === 'function') hooks.push(fn); },
     isOpen: function () { return stack.length > 0; },
+    jump: function (id) { if (document.getElementById(id)) jumpTo(id); },
     debug: function () { return { stack: stack.map(function (o) { return o.sp.sel; }) }; }
   };
 
