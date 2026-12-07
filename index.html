@@ -29614,7 +29614,7 @@ function smsWireMembers(){
 
   /* 테스트 완료 → 내 결과 저장(로그인 상태에서만) */
   function dnaSave(r) {
-    if (!canSave()) { paintSaveNote("로그인한 회원은 결과가 마이페이지에 자동 저장됩니다.", "saving"); return; }
+    if (!canSave()) { paintSaveNote("로그인 정보를 확인할 수 없어 저장하지 못했습니다. 로그아웃 후 다시 로그인해 주세요.", "bad"); return; }
     var body = dnaPayload(r);
     paintSaveNote("결과를 마이페이지에 저장하는 중…", "saving");
     window.KronosDB.rpc("kronos_dna_save", {
