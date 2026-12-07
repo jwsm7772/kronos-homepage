@@ -30069,16 +30069,23 @@ function smsWireMembers(){
       btn = el.querySelector('.adm-x, .pmodal__x, .scpv-x, .krs-lb__x, .cert-close-x, .smsx__x, .auth-x, .deck-modal__x, .krx-sheet__x, .dna-cmodal__x, [aria-label*="\uB2EB\uAE30"]');
     }
     if (btn) {
-      try { btn.click(); return; } catch (e) {}
+      try { btn.click(); } catch (e) {}
+      /* 닫기 버튼이 실제로 창을 닫지 못하는 예외 상황(스크립트 오류·미연결 등) 대비 */
+      setTimeout(function () {
+        if (isOpen(o.el, sp)) forceHide(o);
+      }, 180);
+      return;
     }
-    /* 마지막 수단 — 닫기 버튼을 못 찾았을 때 */
+    forceHide(o);
+  }
+
+  /* 마지막 수단 — 열린 상태를 직접 되돌립니다 */
+  function forceHide(o) {
+    var el = o.el, sp = o.sp;
+    if (o.usesHidden) { try { el.hidden = true; } catch (e) {} }
     el.classList.remove('on');
     el.classList.remove('open');
-    if (sp.cls === 'open') {
-      try { el.hidden = true; } catch (e) {}
-    } else if (!sp.cls) {
-      el.setAttribute('aria-hidden', 'true');
-    }
+    if (!sp.cls) el.setAttribute('aria-hidden', 'true');
     if (!document.querySelector('[aria-hidden="false"][role="dialog"]')) {
       document.body.style.overflow = '';
     }
@@ -30134,6 +30141,9 @@ function smsWireMembers(){
     found.forEach(function (f) {
       for (var k = 0; k < stack.length; k++) if (stack[k].el === f.el) return;
       f.href = location.href;
+      /* hidden 속성으로 여닫는 창인지 (닫을 때 hidden=true 로 되돌리기 위해) */
+      f.usesHidden = !f.sp.cls && !f.el.classList.contains('on') &&
+                     f.el.getAttribute('aria-hidden') !== 'false';
       stack.push(f);
       pushEntry();
     });
