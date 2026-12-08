@@ -6171,8 +6171,9 @@ body.krx-lock{overflow:hidden}
 }
 .dna-screen::after{background:linear-gradient(90deg,#8FD3AE 0%,#F0DA95 30%,#A9CDF3 62%,#F3B99A 100%)}
 .dna-head p{color:#33453A}
-/* 2026-12-08 — 첫 문장의 'MBTI'만 Pretendard 900 · 앰버로 한눈에 들어오게 강조 (명조 금지) */
-.dna-head p .dna-mbti{
+/* 2026-12-08 — 첫 문장의 'MBTI'만 Pretendard 900 · 앰버로 한눈에 들어오게 강조 (명조 금지)
+   · 결과 화면의 .dna-mbti(유형 코드)와 구분되는 별도 클래스 */
+.dna-head p .dna-mbti-hl{
   display:inline-block;vertical-align:-.02em;padding:0 1px;margin:0 .06em 0 .02em;
   font-family:var(--sans);font-weight:900;font-size:1.42em;line-height:1;
   letter-spacing:-.03em;color:#B45309;
@@ -7667,7 +7668,7 @@ body.dna-lock{overflow:hidden}
       <span class="kicker">고객 가치 5 · 파크골프 성향 테스트</span>
       <h2>파크골프 DNA 테스트</h2>
       <p class="dna-head__lead">나는 필드에서 <em>어떤 타입</em>일까요?</p>
-      <p><span class="dna-mbti">MBTI</span>는 문항이 많고 어려워서 선뜻 못 하셨죠. <b>파크골프 현장 이야기 18개</b>만 고르시면 내 <b>MBTI 네 글자</b>와 <b>필드 역할 6가지</b>가 한 번에 나옵니다.<br />정답은 없습니다. 떠오르는 대로 편하게 눌러 주세요.</p>
+      <p><span class="dna-mbti-hl">MBTI</span>는 문항이 많고 어려워서 선뜻 못 하셨죠. <b>파크골프 현장 이야기 18개</b>만 고르시면 내 <b>MBTI 네 글자</b>와 <b>필드 역할 6가지</b>가 한 번에 나옵니다.<br />정답은 없습니다. 떠오르는 대로 편하게 눌러 주세요.</p>
       <div class="dna-head__meta">
         <span><b>18</b>문항</span>
         <span><b>2</b>분이면 끝</span>
