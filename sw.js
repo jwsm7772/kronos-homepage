@@ -39,7 +39,9 @@ function timedDocument(req) {
     .then((c) => c.match(DOC_KEY).then((hit) => hit || c.match('/')))
     .catch(() => null);
 
-  const network = fetch(req).then((res) => {
+  // GitHub Pages 가 문서에 max-age=600 을 주기 때문에, 그냥 fetch 하면 새 배포가 최대 10분 늦게 보입니다.
+  // cache:'no-cache' 로 항상 서버에 확인(ETag)해 새 화면을 바로 받습니다.
+  const network = fetch(req, { cache: 'no-cache' }).then((res) => {
     if (res && res.ok) {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(DOC_KEY, copy)).catch(() => {});
