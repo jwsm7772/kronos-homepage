@@ -5679,6 +5679,20 @@ body.krx-lock{overflow:hidden}
 .svc__ico--dna{border-radius:50%;overflow:hidden;background:radial-gradient(120% 120% at 30% 22%,#FFFFFF 0%,#F0F6FD 58%,#DFEBF7 100%);box-shadow:inset 0 0 0 1px #DCE6F2,0 8px 16px -14px rgba(13,27,42,.5)}
 .svc__ico--dna svg{display:block;width:100%;height:100%}
 .svc--dna:hover .svc__ico--dna{box-shadow:inset 0 0 0 1px #BFD9F0,0 10px 18px -14px rgba(13,27,42,.55)}
+/* 2026-12-08 — DNA 타일: 생김새가 꽉 차 보이던 아이콘을 이웃 8종과 같은 시각 크기로 살짝 줄이고,
+   라벨을 두 줄(파크골프 DNA 테스트 / (MBTI))로 나눕니다. 아이콘은 자리(레이아웃)는 그대로 두고 그림만 줄여
+   타일 높이·줄 간격이 흔들리지 않습니다. */
+.svc__ico--dna{transform:scale(.84);transform-origin:50% 50%}
+.svc--dna b{display:block}
+.svc--dna b .svc__name{display:block}
+.svc--dna b .svc__sub{
+  display:block;margin-top:1px;font-size:.92em;font-weight:700;
+  color:#8A6C22;letter-spacing:0;line-height:1.2;
+}
+/* 390px 큰 글씨(1.2배)에서도 첫 줄이 접히지 않도록 아주 살짝만 조입니다 */
+@media (max-width:760px){ .svc--dna b{letter-spacing:-.03em} }
+/* PC 한 줄 9개 구간은 타일 안쪽 여백만 이 타일에 한해 걷어 이름이 한 줄에 들어가게 합니다 */
+@media (min-width:1180px){ .svc--dna{padding-left:0;padding-right:0} }
 /* 상단 메뉴 11개 — 한 줄 유지 (1241~1499px) */
 @media (min-width:1241px){
   .site-header .wrap.hd{max-width:1320px;gap:10px}
@@ -6157,6 +6171,12 @@ body.krx-lock{overflow:hidden}
 }
 .dna-screen::after{background:linear-gradient(90deg,#8FD3AE 0%,#F0DA95 30%,#A9CDF3 62%,#F3B99A 100%)}
 .dna-head p{color:#33453A}
+/* 2026-12-08 — 첫 문장의 'MBTI'만 Pretendard 900 · 앰버로 한눈에 들어오게 강조 (명조 금지) */
+.dna-head p .dna-mbti{
+  display:inline-block;vertical-align:-.02em;padding:0 1px;margin:0 .06em 0 .02em;
+  font-family:var(--sans);font-weight:900;font-size:1.42em;line-height:1;
+  letter-spacing:-.03em;color:#B45309;
+}
 
 /* 6역할 칩 — 유형별 파스텔 */
 .dna-type{background:var(--tb,#FFFFFF);border-color:var(--td,#E3EAE5)}
@@ -6509,7 +6529,7 @@ body.dna-lock{overflow:hidden}
                 </g>
                 <path d="M79.5 20.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z" fill="url(#svcDnaSp)"/>
                 <path d="M22 30c.5 2.7 1.7 3.9 4.4 4.4-2.7.5-3.9 1.7-4.4 4.4-.5-2.7-1.7-3.9-4.4-4.4 2.7-.5 3.9-1.7 4.4-4.4z" fill="#8FD3AE"/>
-              </svg></span><b>파크골프 DNA 테스트</b></a>
+              </svg></span><b><span class="svc__name">파크골프 DNA 테스트</span><span class="svc__sub">(MBTI)</span></b></a>
       <a class="svc" href="#diag" data-quick="fit"><span class="svc__ico"><img src="assets/img/services/ico_diagnosis.png" alt="" loading="lazy" /></span><b>맞춤진단</b></a>
       <a class="svc" href="#store" data-quick="store"><span class="svc__ico"><img src="assets/img/services/ico_store.png" alt="" loading="lazy" /></span><b>제품스토어</b></a>
       <a class="svc" href="#support" data-quick="support"><span class="svc__ico"><img src="assets/img/services/ico_support.png" alt="" loading="lazy" /></span><b>고객지원.문의</b></a>
@@ -7647,7 +7667,7 @@ body.dna-lock{overflow:hidden}
       <span class="kicker">고객 가치 5 · 파크골프 성향 테스트</span>
       <h2>파크골프 DNA 테스트</h2>
       <p class="dna-head__lead">나는 필드에서 <em>어떤 타입</em>일까요?</p>
-      <p>MBTI는 문항이 많고 어려워서 선뜻 못 하셨죠. <b>파크골프 현장 이야기 18개</b>만 고르시면 내 <b>MBTI 네 글자</b>와 <b>필드 역할 6가지</b>가 한 번에 나옵니다.<br />정답은 없습니다. 떠오르는 대로 편하게 눌러 주세요.</p>
+      <p><span class="dna-mbti">MBTI</span>는 문항이 많고 어려워서 선뜻 못 하셨죠. <b>파크골프 현장 이야기 18개</b>만 고르시면 내 <b>MBTI 네 글자</b>와 <b>필드 역할 6가지</b>가 한 번에 나옵니다.<br />정답은 없습니다. 떠오르는 대로 편하게 눌러 주세요.</p>
       <div class="dna-head__meta">
         <span><b>18</b>문항</span>
         <span><b>2</b>분이면 끝</span>
