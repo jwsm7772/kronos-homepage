@@ -1,23 +1,17 @@
 /* 크로노스 서비스 워커 — 홈 화면 앱(PWA) 설치 조건 충족 + 가벼운 오프라인 대응
    · 문서(index.html)는 항상 네트워크 우선: 새 배포가 바로 반영됩니다.
-   · 이미지·아이콘은 캐시 우선: 두 번째부터 빠르게 뜹니다. */
-const CACHE = 'kronos-shell-v36';
+   · 이미지·아이콘은 캐시 우선: 두 번째부터 빠르게 뜹니다.
+   · 2026-12-08: 첫 방문 때 서비스워커가 큰 이미지(히어로 사진 1MB · 산타 1MB · 스코어카드 0.5MB 등)를
+     한꺼번에 내려받아 첫 화면 로딩과 대역폭을 나눠 쓰던 문제를 고쳐, 미리 받는 목록을
+     앱 설치에 꼭 필요한 작은 파일만 남겼습니다. 나머지는 실제로 볼 때 캐시에 담깁니다. */
+const CACHE = 'kronos-shell-v37';
 const PRECACHE = [
   '/',
-  '/index.html',
   '/manifest.json',
+  '/assets/img/favicon-32.png',
   '/assets/img/icon-192.png',
   '/assets/img/icon-512.png',
-  '/assets/img/apple-touch-icon.png',
-  '/assets/img/og_kronos.png',
-  '/assets/img/wm_santa_v2.png',
-  '/assets/img/hero_field_mobile.jpg?v=20261205b',
-  '/assets/img/hero_field_pc.jpg?v=20261205b',
-  '/assets/img/club_scorecard_preview.png?v=20261202',
-  '/assets/img/hof_banner_field.jpg',
-  '/assets/img/hof_trophy.png',
-  '/assets/brand/emblem_wingedk.png',
-  '/assets/brand/emblem_bronze.png'
+  '/assets/img/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -30,8 +24,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
