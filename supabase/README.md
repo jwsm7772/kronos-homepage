@@ -738,3 +738,46 @@ select public.kronos_participation_ranking('all');    -- 전체 기간
 ```
 
 > 대회 접수 0건 · 라운드 기록 0건이면 `rows: []` 가 정상입니다(집계할 실적이 없음).
+
+---
+
+## 📒 수입·지출 웹 장부 (2차 비밀번호 잠금) — `add_accounting_ledger_20261210.sql`
+
+관리자 툴바 **[📒 수입·지출 장부]** 로 여는 웹 장부입니다. 관리자 로그인과 **별개로** 한 번 더
+잠그는 2차 비밀번호(마스터 / 사무국장 / 총무 / 열람전용)를 씁니다. 연맹(`kppgf.org`)과
+크로노스(`kronosparkgolf.com`)가 같은 DB 를 쓰므로 `site` 컬럼(`'kppgf'` / `'kronos'`)으로
+장부·설정·감사로그를 완전히 나눕니다.
+
+### 설치
+
+1. Supabase → SQL Editor → `supabase/add_accounting_ledger_20261210.sql` 전체를 붙여넣고 RUN
+2. 사이트 관리자(대표자 마스터)로 로그인 → **[📒 수입·지출 장부]** → 2차 비밀번호 4개를 정합니다
+   (아직 비밀번호가 없을 때는 마스터 로그인 상태에서만 1회 통과합니다)
+
+### 만드는 것
+
+| 종류 | 이름 | 설명 |
+|---|---|---|
+| 표 | `accounting_config` | 사이트별 2차 비번 4개(bcrypt) + 실패 횟수·잠금 시각 |
+| 표 | `accounting_entries` | 장부 한 줄(수입/지출) · 영수증 사진(압축 JPEG Data URL) · `is_draft` 임시저장 · 논리삭제 |
+| 표 | `accounting_audit_logs` | 입력/수정/삭제마다 변경 전→후·사유 |
+| 표 | `accounting_sessions` | 장부 전용 14일 토큰 |
+| RPC | `accounting_login` · `accounting_session` · `accounting_set_passwords` | 2차 비번 확인·토큰·비번 설정(마스터 전용) |
+| RPC | `accounting_list` · `accounting_upsert` · `accounting_delete` | 조회 · 입력/수정(마스터·사무국장·총무) · 논리삭제(마스터만) |
+| RPC | `accounting_receipt` · `accounting_audit_list` | 영수증 한 장 · 변경 이력(마스터만) |
+
+### 안전장치
+
+- 모든 표에 **RLS 활성 + `revoke all … from anon, authenticated`** — 허용 정책은 없습니다.
+  `SECURITY DEFINER` RPC 로만 접근할 수 있습니다.
+- 2차 비밀번호는 **bcrypt(개별 솔트)** 로만 저장하고 기본값을 두지 않습니다.
+- 2차 비밀번호도 **5회 연속 실패 → 15분 잠금**(장부 전용 카운터, 사이트 관리자 로그인과 분리).
+- 삭제는 `is_deleted = true` 논리삭제만 — 원본과 감사로그가 남습니다.
+
+### 확인 쿼리
+
+```sql
+select site, (master_hash is not null) as master_ready, fail_count, locked_until
+  from public.accounting_config order by site;
+select count(*) from public.accounting_entries where is_deleted = false;
+```

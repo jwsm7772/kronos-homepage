@@ -41,7 +41,7 @@
 <!-- 2026-12-08: 폰트 CSS가 첫 화면(글자) 표시를 막지 않도록 비차단으로 불러옵니다. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
-<link rel="stylesheet" href="kronos.css?v=20261208" />
+<link rel="stylesheet" href="kronos.css?v=20261210" />
 <!-- ============================ 구조화 데이터 (GEO · Schema.org JSON-LD) ============================ -->
 <script type="application/ld+json">
 {
@@ -2934,6 +2934,7 @@
     <button type="button" class="adm-tool" id="admInquiries" title="고객 문의 확인 · 답변 등록"><span class="adm-ico" aria-hidden="true">💬</span>문의 관리</button>
     <button type="button" class="adm-tool" id="admClub" title="클럽·월례회 스마트 조편성 이용기록 · 40명 초과 승인 코드 발급"><span class="adm-ico" aria-hidden="true">⛳</span>클럽 월례회 이용기록</button>
     <button type="button" class="adm-tool" id="admResetPw" title="회원 비밀번호 초기화 · 초기화 요청 확인"><span class="adm-ico" aria-hidden="true">🛠</span>회원 비밀번호 초기화</button>
+    <button type="button" class="adm-tool" id="admLedger" title="수입·지출 장부 열기 — 2차 비밀번호로 한 번 더 잠깁니다 · 영수증 사진 · 엑셀·ZIP 내려받기"><span class="adm-ico" aria-hidden="true">📒</span>수입·지출 장부</button>
     <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경"><span class="adm-ico" aria-hidden="true">🔑</span>비밀번호 변경</button>
     <button type="button" class="adm-undo" id="admUndo" hidden>원래대로</button>
     <button type="button" class="adm-save" id="admSave" hidden disabled>모두 저장</button>
@@ -3405,6 +3406,7 @@
 </div>
 
 <script defer src="assets/js/kronos-app.js?v=20261208"></script>
+<script defer src="assets/js/kronos-ledger.js?v=20261210"></script>
 
 
 
