@@ -6227,6 +6227,7 @@ body.lgd-lock{overflow:hidden}
   padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:800;
   background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);white-space:nowrap;
 }
+.lgd__role[hidden]{display:none}
 .lgd__role--master{background:var(--lgd-accent);color:#231a08;border-color:#E8D9BC}
 .lgd__role--viewer{background:rgba(255,255,255,.2)}
 .lgd__x{
@@ -6244,6 +6245,7 @@ body.lgd-lock{overflow:hidden}
 .lgd__lockCard h3,.lgd__setup h3{margin:0 0 10px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .lgd__hint{color:var(--lgd-muted);font-size:14px;line-height:1.7;margin:0 0 16px}
 .lgd__lockCard form{display:flex;flex-direction:column;gap:10px}
+.lgd__lockCard .lgd__ok{width:100%;margin-top:4px}
 .lgd__lockCard input[type=password]{
   width:100%;height:52px;padding:0 16px;font-size:17px;border:1.5px solid var(--lgd-line);
   border-radius:10px;background:#fff;color:var(--lgd-ink);font-family:inherit;
