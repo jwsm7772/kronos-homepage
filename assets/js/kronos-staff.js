@@ -658,8 +658,10 @@
     var wg = Number(String(q.get('wg') || q.get('wage') || '').replace(/[^0-9]/g, '')) || 0;
     if (!rn && !wh && !wg) return null;
     var lock = String(q.get('lock') || '').toLowerCase();
+    var wantLock = lock === '1' || lock === 'true' || lock === 'yes';
     return {
-      locked: lock === '1' || lock === 'true' || lock === 'yes',
+      /* 직군명과 일당이 둘 다 있어야 잠급니다 — 0원·빈 직군으로 잠기지 않게 */
+      locked: wantLock && !!rn && wg > 0,
       role: rn, hours: wh, wage: wg, preset: '', source: 'custom'
     };
   }
@@ -708,7 +710,7 @@
             '<input type="text" id="stfCqRole" maxlength="30" placeholder="예: 주차안내" /></div>' +
           '<div class="stf-field"><label for="stfCqWage">일당(원) <em>*</em></label>' +
             '<input type="number" id="stfCqWage" min="0" max="2000000" step="1000" placeholder="예: 120000" /></div>' +
-          '<div class="stf-field stf-field--full"><label for="stfCqHours">근무시간</label>' +
+          '<div class="stf-field stf-field--full"><label for="stfCqHours">근무시간 <em>*</em></label>' +
             '<input type="text" id="stfCqHours" maxlength="60" placeholder="예: 07:00~18:00 (점심 1시간 제외, 실근무 10시간)" /></div>' +
         '</div>' +
         '<div class="stf-row" style="margin-top:10px">' +
@@ -732,6 +734,7 @@
     var hours = (($('#stfCqHours') || {}).value || '').trim();
     var wage = Number((($('#stfCqWage') || {}).value || 0)) || 0;
     if (!role) { toast('직군명을 입력해 주세요', '예: 주차안내 · 총괄스텝'); try { $('#stfCqRole').focus(); } catch (e) {} return; }
+    if (!hours) { toast('근무시간을 적어 주세요', '예: 07:00~18:00 (점심 1시간 제외, 실근무 10시간)'); try { $('#stfCqHours').focus(); } catch (e) {} return; }
     if (!wage) { toast('일당을 입력해 주세요', '예: 120000 · 200000'); try { $('#stfCqWage').focus(); } catch (e) {} return; }
     if (wage > 2000000) { toast('일당이 너무 큽니다', '200만 원 이하로 적어 주세요.'); return; }
     if (!S.qrAdminId) return;
@@ -1863,8 +1866,8 @@
     var locked = !!(lock && lock.locked);
     var preset = PRESETS[0];
     var preRole = (lock && lock.role) || ev.default_role || preset.label;
-    var preHours = (lock && lock.hours) || ev.default_hours || preset.hours;
-    var preWage = (lock && lock.wage) || ev.default_wage || preset.wage;
+    var preHours = locked ? (lock.hours || '') : ((lock && lock.hours) || ev.default_hours || preset.hours);
+    var preWage = locked ? (Number(lock.wage) || 0) : ((lock && lock.wage) || ev.default_wage || preset.wage);
     var lockBadge = !locked ? '' :
       '<p class="stf-qr__msg is-info" id="qcLockNote">🔒 <b>직군 및 일당 고정됨</b> — 이 QR은 <b>' + esc(preRole) + '</b> 전용입니다. ' +
       '근무시간·일당(' + esc(wonW(preWage)) + ')은 본부석이 정한 값이라 바꿀 수 없습니다. 다른 직군은 본부석에서 받은 QR로 서명해 주세요.</p>';
