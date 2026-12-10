@@ -134,6 +134,11 @@
   function safeName(v) {
     return String(v || '').replace(/[\\/:*?"<>|\r\n\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 36) || '행사';
   }
+  function roleKo(r) {
+    if (r === 'master') return '마스터';
+    if (r === 'staff') return '사무국장';
+    return r || '';
+  }
   function maskId(v) {
     var s = String(v || '').trim();
     if (!s) return '—';
@@ -1025,7 +1030,7 @@
         .forEach(function (a) {
           a3.push([a.worker_name, phoneText(a.worker_phone), a.work_date,
             a.check_in_at ? isoToKstDT(a.check_in_at) : '', a.check_out_at ? isoToKstDT(a.check_out_at) : '',
-            statusKo[a.status] || a.status, a.adjusted_by || '', a.adjust_reason || '']);
+            statusKo[a.status] || a.status, roleKo(a.adjusted_by), a.adjust_reason || '']);
         });
       var ws3 = XLSX.utils.aoa_to_sheet(a3);
       ws3['!cols'] = [{ wch: 10 }, { wch: 14 }, { wch: 12 }, { wch: 17 }, { wch: 17 }, { wch: 7 }, { wch: 9 }, { wch: 40 }];
@@ -1276,7 +1281,8 @@
       '<div class="stf-proofCard__hd">' +
         '<div class="stf-grow"><b>' + esc(c.worker_name || '(이름 없음)') + '</b> ' +
           '<span>' + esc(phoneText(c.worker_phone)) + ' · ' + esc(c.role_type || '직군 미기재') + '</span>' +
-          '<div class="stf-muted">' + esc(ev.title || '') + ' · 지급처 ' + esc(ev.host_name || '—') + ' · 근무 ' + days + '일</div></div>' +
+          '<div class="stf-muted">' + esc(ev.title || '') + ' · 지급처 ' + esc(ev.host_name || '—') + ' · 근무 ' + days + '일' +
+            (ev.status === 'deleted' ? ' <span class="stf-chip stf-chip--mute">보관(행사 삭제)</span>' : '') + '</div></div>' +
         '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="proofPrint" data-i="' + i + '">🖨 인쇄</button>' +
       '</div>' +
       '<div class="stf-proofSec"><h4>① 서명된 근로계약서</h4>' +
@@ -1300,7 +1306,7 @@
           return '<div class="stf-log"><div class="stf-log__hd"><b>' + esc(isoToKstDT(l.sent_at)) + '</b>' +
             '<span class="stf-chip">' + esc(mKo[l.send_method] || l.send_method) + '</span>' +
             '<span class="stf-chip">' + esc(phoneText(l.worker_phone)) + '</span>' +
-            '<span class="stf-chip">' + esc(l.actor_role === 'master' ? '마스터' : l.actor_role === 'staff' ? '사무국장' : l.actor_role || '') + '</span></div>' +
+            '<span class="stf-chip">' + esc(roleKo(l.actor_role)) + '</span></div>' +
             '<div class="stf-prev">' + esc(l.message_body || '') + '</div></div>';
         }).join('') : '<div class="stf-proofEmpty">발송 이력이 없습니다.</div>') +
       '</div>' +
@@ -1397,7 +1403,7 @@
       '<h3>③ 급여명세서 문자 발송 이력</h3>' +
       (sms.length ? sms.map(function (l) {
         var mKo = { device_sms: '문자앱', manual_copy: '번호 복사', api_sent: 'API 발송', api_pending: 'API 대기' };
-        return '<p class="muted">' + esc(isoToKstDT(l.sent_at)) + ' · ' + esc(mKo[l.send_method] || l.send_method) + ' · ' + esc(phoneText(l.worker_phone)) + ' · ' + esc(l.actor_role) + '</p>' +
+        return '<p class="muted">' + esc(isoToKstDT(l.sent_at)) + ' · ' + esc(mKo[l.send_method] || l.send_method) + ' · ' + esc(phoneText(l.worker_phone)) + ' · ' + esc(roleKo(l.actor_role)) + '</p>' +
           '<div class="sms">' + esc(l.message_body || '') + '</div>';
       }).join('') : '<p class="muted">발송 이력 없음</p>') +
     '</div>';

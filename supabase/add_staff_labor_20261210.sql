@@ -1241,6 +1241,7 @@ end;
 $$;
 
 -- 8-11) 증빙 보관함 — 성명·휴대폰·대회명·기간으로 ① 계약서 ② 출퇴근 ③ 급여명세서 발송 이력
+--       (행사를 목록에서 삭제해도 증빙은 계속 검색됩니다 — 노동청 감사 대비)
 create or replace function public.staff_evidence_search(
   p_admin_token text,
   p_site        text,
@@ -1302,7 +1303,6 @@ begin
             from public.staff_contracts c2
             join public.staff_events ev2 on ev2.id = c2.event_id
            where c2.site = v_site
-             and ev2.status <> 'deleted'
              and (v_name  = '' or c2.worker_name ilike '%' || v_name || '%')
              and (v_phone = '' or c2.worker_phone like '%' || v_phone || '%')
              and (v_event = '' or ev2.title ilike '%' || v_event || '%')
