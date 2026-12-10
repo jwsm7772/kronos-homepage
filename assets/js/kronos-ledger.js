@@ -425,8 +425,8 @@
   function renderLock(msg, kind) {
     var body = q('#lgdBody');
     q('#lgdRoleBadge').hidden = true;
-    S.token = S.token || '';
-    syncLockBtn();
+    var lockBtn = q('#lgdLockNow');
+    if (lockBtn) lockBtn.hidden = true;   /* 잠금 화면에서는 [🔒 장부 잠금] 숨김 */
     body.innerHTML =
       '<div class="lgd__lock">' +
         '<div class="lgd__lockCard">' +
