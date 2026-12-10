@@ -618,6 +618,8 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     } else {
       toast('직원용 실무 권한으로 들어왔습니다', '회원 명단 · 대회 접수 명단 · 🎲 조편성 관리 · 문의 관리만 쓸 수 있습니다');
     }
+    /* 2026-12-10 — 장부(수입·지출) 2차 잠금이 1차 로그인과 어긋나면 스스로 잠깁니다. */
+    try { document.dispatchEvent(new CustomEvent('kronos:admin', { detail: { role: adminRole, on: true } })); } catch (e) {}
   }
   /* 문구 편집 모드 ON/OFF — 켤 때만 contentEditable이 붙습니다. (대표자 마스터 전용) */
   function setEditMode(on){
@@ -669,6 +671,7 @@ var FONT_LINK = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossori
     closePwModal();
     toast('관리자 모드에서 나왔습니다',
       pending ? '저장하지 않은 변경 ' + pending + '개는 되돌렸습니다' : '홈페이지는 잠긴 상태입니다');
+    try { document.dispatchEvent(new CustomEvent('kronos:admin', { detail: { role: '', on: false } })); } catch (e) {}
   }
   function adminErrorMessage(r){
     if (r.error === 'FORBIDDEN') return '직원용 비밀번호로는 홈페이지 문구를 저장할 수 없습니다 — 대표자 마스터로 로그인해 주세요';

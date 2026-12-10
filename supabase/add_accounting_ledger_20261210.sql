@@ -385,13 +385,15 @@ revoke all on function public.accounting_audit_log(text, uuid, text, text, text,
 -- ---------------------------------------------------------------------------
 -- 4) accounting_login — 2차 비밀번호 확인 → 역할 + 14일 토큰
 --    · 아직 설정 전(master_hash is null): 사이트 관리자 마스터로 들어온 상태에서만 통과,
---      needs_setup = true 로 돌려주고 첫 비밀번호를 정하게 합니다.
+--      needs_setup = true 로 돌려주고 첫 비밀번호를 정하게 합니다(1차 master 토큰 필수).
+--    · 이미 설정된 뒤에는 2차 비밀번호만으로 통과합니다 — p_admin_token 은 필요 없습니다.
+--      (2026-12-10 · ?ledger=1 열람 전용 주소: 1차 관리자 로그인 없이 2차 비밀번호로만 들어옵니다)
 --    · 5회 연속 실패 → 15분 잠금.
 -- ---------------------------------------------------------------------------
 create or replace function public.accounting_login(
   p_site        text,
   p_password    text,
-  p_admin_token text
+  p_admin_token text default null   /* 2026-12-10 — ?ledger=1 열람 전용 주소는 1차 관리자 없이 부릅니다 */
 )
 returns jsonb
 language plpgsql
@@ -438,8 +440,8 @@ begin
       return jsonb_build_object('ok', false, 'status', 409, 'error', 'NOT_CONFIGURED',
                                 'message', '아직 대표자(마스터)가 장부 2차 비밀번호를 설정하지 않았습니다. 대표자 마스터로 로그인한 뒤 2차 비밀번호를 먼저 설정해 주세요.');
     end if;
-    return jsonb_build_object('ok', false, 'status', 401, 'error', 'DENIED',
-                              'message', '2차 비밀번호가 아직 없습니다 — 사이트 관리자(대표자 마스터)로 로그인한 뒤 장부를 열어 주세요.');
+    return jsonb_build_object('ok', false, 'status', 409, 'error', 'NOT_CONFIGURED',
+                              'message', '아직 대표자(마스터)가 장부 2차 비밀번호를 설정하지 않았습니다. 대표자 마스터로 로그인한 뒤 2차 비밀번호를 먼저 설정해 주세요.');
   end if;
 
   -- 비밀번호 대조 (마스터 → 사무국장 → 총무 → 열람전용 순)

@@ -791,3 +791,14 @@ select count(*) as pay_sms from public.staff_pay_sms_logs;
 - 이미 `add_accounting_ledger_20261210.sql` 을 실행한 곳: **`patch_accounting_master_only_20261210.sql`** 을 한 번 실행하면 함수가 교체됩니다(멱등).
 - 새로 설치하는 곳: `add_accounting_ledger_20261210.sql` 안에 이미 반영되어 있어 패치 파일은 필요 없습니다.
 - 확인: `select pg_get_function_arguments(p.oid) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='accounting_set_passwords';` → `p_admin_token` 이 보이면 정상
+
+### 🔗 열람 전용 주소 `?ledger=1`
+
+회장님·감사님께 **장부만** 보여 드리는 주소입니다(홈페이지·관리자 툴바 숨김 · `noindex, nofollow`).
+
+- `https://kppgf.org/?ledger=1` · `https://kronosparkgolf.com/?ledger=1`
+- 1차 관리자 로그인 없이 **장부 2차 비밀번호**로 들어옵니다. 그 비밀번호의 역할(마스터·사무국장·총무·열람전용)만큼만 보입니다.
+- 이 주소에서는 **2차 비밀번호 설정·변경 화면을 열지 않습니다** — 미설정이면 '대표자 마스터가 먼저 설정해야 합니다' 안내만 나옵니다.
+- 관리자 장부 화면의 **[🔗 열람 전용 링크]** 버튼으로 주소를 복사해 보내면 됩니다.
+- 장부 2차 세션은 **sessionStorage** 에만 보관합니다 — 브라우저/탭을 닫으면 자동 잠금되고, 1차 관리자 로그인이 바뀌거나(마스터↔직원) 로그아웃되면 즉시 다시 잠깁니다. 장부 상단 **[🔒 장부 잠금]** 으로 원할 때 바로 잠글 수 있습니다.
+- 위 `accounting_login` 패치(`p_admin_token` 선택 인자)가 함께 적용되어야 이 주소가 동작합니다.

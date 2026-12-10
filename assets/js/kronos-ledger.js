@@ -23,6 +23,7 @@
     adminSecret: function () { return (window.KronosDB && window.KronosDB.adminSecret) ? window.KronosDB.adminSecret() : ''; },
     isAdmin: function () { return !!(window.KronosDB && window.KronosDB.isAdmin && window.KronosDB.isAdmin()); },
     /* 2026-12-10 보안 패치 — 1차 관리자가 '대표자 마스터'로 로그인한 상태인지 */
+    adminEvent: 'kronos:admin',
     isAdminMaster: function () {
       var db = window.KronosDB;
       return !!(db && db.isAdmin && db.isAdmin() && db.isMaster && db.isMaster());
@@ -64,6 +65,18 @@
   }
   function canManagePw() { return adminMasterNow() && S.role === 'master'; }
   function canDeleteNow() { return canDelete(S.role) && adminMasterNow(); }
+
+  /* 2026-12-10 — 장부 전용 열람 주소(?ledger=1)
+     회장님·감사님께 장부만 보여 드리는 주소입니다. 1차 관리자 로그인 없이
+     장부 2차 비밀번호만으로 들어오고, 이 주소에서는 2차 비밀번호 설정 화면을 열지 않습니다. */
+  var STANDALONE = false;
+  function queryWantsLedger() {
+    try { return /(?:^|[?&])ledger(?:=1)?(?:&|$)/.test(location.search || ''); } catch (e) { return false; }
+  }
+  function standaloneLink() {
+    var base = location.origin + location.pathname.replace(/index\.html$/, '');
+    return base + '?ledger=1';
+  }
 
   var S = {
     built: false,
@@ -188,10 +201,24 @@
     return r.message || '저장하지 못했습니다 — 잠시 후 다시 시도해 주세요.';
   }
 
-  /* ---------------- 토큰 보관 ---------------- */
+  /* ---------------- 토큰 보관 ----------------
+     2026-12-10 보안 패치
+       · 장부 2차 세션을 sessionStorage 에만 둡니다 — 브라우저·탭을 닫으면 자동으로 잠깁니다.
+       · 발급 당시의 1차 관리자 역할('master'|'staff'|'')을 함께 적어 두고,
+         1차 로그인이 바뀌거나 비면(로그아웃) 곧바로 폐기합니다. */
+  function adminRoleNow() {
+    try {
+      if (!CFG.isAdmin || !CFG.isAdmin()) return '';
+      return (CFG.isAdminMaster && CFG.isAdminMaster()) ? 'master' : 'staff';
+    } catch (e) { return ''; }
+  }
+  /* 예전 브라우저에 남은 14일짜리 토큰은 지웁니다(한 번만). */
+  function dropLegacyToken() {
+    try { localStorage.removeItem(CFG.storageKey); } catch (e) {}
+  }
   function tokenGet() {
     try {
-      var raw = localStorage.getItem(CFG.storageKey);
+      var raw = sessionStorage.getItem(CFG.storageKey);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || !o.token) return null;
@@ -200,11 +227,25 @@
     } catch (e) { return null; }
   }
   function tokenSet(token, role, exp) {
-    try { localStorage.setItem(CFG.storageKey, JSON.stringify({ token: token, role: role, exp: exp || '' })); } catch (e) {}
+    try {
+      sessionStorage.setItem(CFG.storageKey, JSON.stringify({
+        token: token, role: role, exp: exp || '', adm: adminRoleNow()
+      }));
+    } catch (e) {}
   }
   function tokenClear() {
-    try { localStorage.removeItem(CFG.storageKey); } catch (e) {}
+    try { sessionStorage.removeItem(CFG.storageKey); } catch (e) {}
     S.token = ''; S.role = ''; S.loaded = false;
+  }
+  /* 1차 로그인이 바뀌면(마스터→직원 · 로그아웃) 장부 2차 잠금을 즉시 다시 겁니다. */
+  function onAdminSessionChanged() {
+    var saved = tokenGet();
+    if (!saved || !saved.token) return;
+    if ((saved.adm || '') === adminRoleNow()) return;
+    tokenClear();
+    if (S.built && q('#lgdRoot') && q('#lgdRoot').classList.contains('on')) {
+      renderLock('관리자 로그인이 바뀌어 장부 2차 잠금을 다시 겁니다 — 2차 비밀번호를 입력해 주세요', 'info');
+    }
   }
 
   /* ---------------- 화면 뼈대 ---------------- */
@@ -221,6 +262,7 @@
           '<div class="lgd__ttl"><b id="lgdTitle">📒 ' + esc(CFG.bookName) + '</b>' +
             '<span class="lgd__sub">' + esc(CFG.brand) + ' ADMIN · 2차 비밀번호 잠금</span></div>' +
           '<span class="lgd__role" id="lgdRoleBadge" hidden></span>' +
+          '<button type="button" class="lgd__lockNow" id="lgdLockNow" data-act="lockNow" hidden title="지금 바로 장부 2차 세션을 잠급니다">🔒 장부 잠금</button>' +
           '<button type="button" class="lgd__x" id="lgdClose" aria-label="장부 닫기">✕</button>' +
         '</div>' +
         '<div class="lgd__body" id="lgdBody"></div>' +
@@ -256,6 +298,17 @@
         '</div>' +
       '</div>';
 
+    if (!document.getElementById('lgdLockNowCss')) {
+      var lockCss = document.createElement('style');
+      lockCss.id = 'lgdLockNowCss';
+      lockCss.textContent =
+        '.lgd__lockNow{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;' +
+        'border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:800;' +
+        'cursor:pointer;font-family:inherit;white-space:nowrap}' +
+        '.lgd__lockNow:hover{background:rgba(255,255,255,.22)}' +
+        '.lgd__lockNow[hidden]{display:none}';
+      document.head.appendChild(lockCss);
+    }
     document.body.appendChild(root);
     var th = document.createElement('div');
     th.id = 'lgdToast';
@@ -317,7 +370,7 @@
 
   function openLedger() {
     build();
-    if (!CFG.isAdmin() || !CFG.adminSecret()) {
+    if (!STANDALONE && (!CFG.isAdmin() || !CFG.adminSecret())) {
       toast('관리자 로그인 후 열 수 있습니다', '관리자 모드로 들어온 뒤 📒 수입·지출 장부를 눌러 주세요');
       return;
     }
@@ -329,6 +382,12 @@
 
     S.adminMaster = adminMasterNow();
     var saved = tokenGet();
+    /* 1차 관리자 역할이 바뀌었거나(마스터→직원) 로그아웃됐으면 2차 잠금을 다시 겁니다. */
+    if (saved && saved.token && (saved.adm || '') !== adminRoleNow()) {
+      tokenClear();
+      renderLock('관리자 로그인이 바뀌어 장부 2차 잠금을 다시 겁니다 — 2차 비밀번호를 입력해 주세요', 'info');
+      return;
+    }
     /* 공용 기기 보호 — 대표자(마스터) 1차 로그인이 아닌데 브라우저에 남아 있던
        마스터 장부 잠금(14일 토큰)은 버리고 2차 비밀번호를 다시 받습니다. */
     if (saved && saved.token && saved.role === 'master' && !S.adminMaster) {
@@ -347,6 +406,8 @@
   function closeLedger(silent) {
     var root = q('#lgdRoot');
     if (!root) return;
+    /* 열람 전용 주소(?ledger=1)에서는 화면을 닫아 빈 화면이 되지 않게 그대로 둡니다. */
+    if (STANDALONE) return;
     ['lgdFormPanel', 'lgdReceiptPanel', 'lgdHistPanel'].forEach(function (id) {
       var p = q('#' + id);
       if (p) { p.classList.remove('on'); p.setAttribute('aria-hidden', 'true'); }
@@ -360,6 +421,8 @@
   function renderLock(msg, kind) {
     var body = q('#lgdBody');
     q('#lgdRoleBadge').hidden = true;
+    S.token = S.token || '';
+    syncLockBtn();
     body.innerHTML =
       '<div class="lgd__lock">' +
         '<div class="lgd__lockCard">' +
@@ -394,6 +457,10 @@
       if (!r.ok) {
         if (r.error === 'NOT_INSTALLED') { fatalInstall(); return; }
         if (r.error === 'NOT_CONFIGURED') { tokenClear(); renderSetupBlocked(); return; }
+        /* 예전 DB(패치 전)는 미설정 상태를 401 DENIED 로 돌려줍니다 — 같은 안내로 받습니다. */
+        if (r.error === 'DENIED' && String(r.message || '').indexOf('아직 2차 비밀번호가') >= 0) {
+          tokenClear(); renderSetupBlocked(); return;
+        }
         showErr(err, errText(r));
         return;
       }
@@ -473,9 +540,49 @@
         '<div class="lgd__lockIco" aria-hidden="true">🔐</div>' +
         '<h3>2차 비밀번호 설정·변경은 대표자(마스터)만</h3>' +
         '<p class="lgd__hint">' + esc(SETUP_DENIED) + '</p>' +
-        '<p class="lgd__hint">지금 1차 관리자는 <b>사무국장·직원(staff)</b> 권한입니다. 장부는 받은 2차 비밀번호로 열 수 있지만, 2차 비밀번호를 새로 정하거나 바꾸는 일은 대표자 마스터만 할 수 있습니다.</p>' +
+        (STANDALONE
+          ? '<p class="lgd__hint">이 주소는 <b>장부 열람 전용</b>입니다. 2차 비밀번호 설정·변경은 대표자 마스터가 사이트 관리자 화면의 📒 수입·지출 장부에서 합니다.</p>'
+          : '<p class="lgd__hint">지금 1차 관리자는 <b>사무국장·직원(staff)</b> 권한입니다. 장부는 받은 2차 비밀번호로 열 수 있지만, 2차 비밀번호를 새로 정하거나 바꾸는 일은 대표자 마스터만 할 수 있습니다.</p>') +
         '<div class="lgd__setupBtns"><button type="button" class="lgd__ghost" data-act="backLock">2차 비밀번호 입력으로 돌아가기</button></div>' +
       '</div></div>';
+  }
+
+  /* [🔒 장부 잠금] — 원할 때 바로 2차 잠금을 겁니다. */
+  function lockNow() {
+    tokenClear();
+    closePanel('lgdFormPanel');
+    renderLock('장부를 잠갔습니다 — 2차 비밀번호를 다시 입력해 주세요', 'info');
+    toast('장부를 잠갔습니다', '다시 열려면 장부 2차 비밀번호를 입력해 주세요');
+  }
+
+  /* 장부 열람 전용 주소 복사 — 회장님·감사님께 그대로 보내면 장부만 열립니다. */
+  function copyLedgerLink() {
+    var url = standaloneLink();
+    var done = function () {
+      toast('열람 전용 링크를 복사했습니다', url + ' — 회장님·감사님께 보내면 장부만 열립니다(2차 비밀번호 필요)');
+    };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        var okCopy = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (okCopy) { done(); return; }
+      } catch (e) {}
+      toast('주소를 복사하지 못했습니다', url);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
   }
 
   function setPassword(roleKey) {
@@ -511,7 +618,13 @@
   }
 
   /* ---------------- 3) 장부 본 화면 ---------------- */
+  function syncLockBtn() {
+    var b = q('#lgdLockNow');
+    if (b) b.hidden = !S.token;
+  }
+
   function badge() {
+    syncLockBtn();
     var b = q('#lgdRoleBadge');
     if (!b) return;
     if (!S.role) { b.hidden = true; return; }
@@ -590,6 +703,8 @@
       '<button type="button" class="lgd__act" data-act="zip">🗂️ 영수증 일괄(ZIP)</button>' +
       (canManagePw() ? '<button type="button" class="lgd__act" data-act="history">🕘 변경 이력</button>' : '') +
       (canManagePw() ? '<button type="button" class="lgd__act" data-act="setup">🔐 2차 비번 설정</button>' : '') +
+      (!STANDALONE && S.role && S.role !== 'viewer'
+        ? '<button type="button" class="lgd__act lgd__act--ghost" data-act="copyLink" title="회장님·감사님께 보낼 장부 열람 전용 주소를 복사합니다">🔗 열람 전용 링크</button>' : '') +
       '<button type="button" class="lgd__act lgd__act--ghost" data-act="logout">나가기</button>';
   }
 
@@ -1231,6 +1346,8 @@
       return;
     }
     if (act === 'backLock') { renderLock(); return; }
+    if (act === 'copyLink') { copyLedgerLink(); return; }
+    if (act === 'lockNow') { lockNow(); return; }
     if (act === 'backMain') { renderMain(); return; }
     if (act === 'afterSetup') {
       /* 설정 직후 — 마스터 토큰으로 바로 장부를 엽니다 */
@@ -1267,7 +1384,16 @@
     }
     if (act === 'excel') { downloadExcel(); return; }
     if (act === 'zip') { downloadZip(); return; }
-    if (act === 'logout') { tokenClear(); closeLedger(); toast('장부에서 나왔습니다', '다음에 다시 2차 비밀번호를 입력해 주세요'); return; }
+    if (act === 'logout') {
+      tokenClear();
+      if (STANDALONE) {
+        renderLock('장부에서 나왔습니다 — 다시 열려면 2차 비밀번호를 입력해 주세요', 'info');
+        return;
+      }
+      closeLedger();
+      toast('장부에서 나왔습니다', '다음에 다시 2차 비밀번호를 입력해 주세요');
+      return;
+    }
     if (act === 'reload') { location.reload(); return; }
   }
 
@@ -1288,7 +1414,49 @@
       btn.__lgdWired = true;
       btn.addEventListener('click', function (e) { e.preventDefault(); openLedger(); });
     }
+    if (queryWantsLedger() && !document.documentElement.classList.contains('lgd-standalone')) {
+      startStandalone();
+    }
   }
+
+  /* ---------------- 장부 전용 열람 주소 (?ledger=1) ----------------
+     · 홈페이지 본문·관리자 툴바를 모두 숨기고 장부 화면만 띄웁니다(noindex, nofollow).
+     · 1차 관리자 로그인 없이 장부 2차 비밀번호로 바로 들어옵니다.
+     · 이 주소에서는 어떤 경우에도 2차 비밀번호 '설정' 화면을 열지 않습니다(미설정이면 안내만). */
+  function standaloneCss() {
+    return [
+      'html.lgd-standalone,html.lgd-standalone body{background:#07131F;margin:0}',
+      'html.lgd-standalone body > *:not(#lgdRoot):not(#lgdToast):not(script):not(style){display:none !important}',
+      'html.lgd-standalone .lgd__scrim{display:none !important}',
+      'html.lgd-standalone #lgdClose{display:none !important}',
+      'html.lgd-standalone .lgd__sheet{box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}'
+    ].join('\n');
+  }
+  function startStandalone() {
+    STANDALONE = true;
+    document.documentElement.classList.add('lgd-standalone');
+    if (!document.getElementById('lgdStandaloneCss')) {
+      var st = document.createElement('style');
+      st.id = 'lgdStandaloneCss';
+      st.textContent = standaloneCss();
+      document.head.appendChild(st);
+    }
+    var meta = document.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'robots');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', 'noindex, nofollow');
+    try { document.title = CFG.brand + ' 수입·지출 장부 (열람 전용)'; } catch (e) {}
+    var tries = 0;
+    (function go() {
+      if (CFG.db() || ++tries > 20) { openLedger(); return; }
+      setTimeout(go, 150);
+    })();
+  }
+  dropLegacyToken();
+  try { document.addEventListener(CFG.adminEvent, onAdminSessionChanged); } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
   setTimeout(wire, 1200);

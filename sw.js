@@ -11,7 +11,7 @@ const DOC_KEY = '/index.html';
 const PRECACHE = [
   '/',
   '/kronos.css?v=20261210b',
-  '/assets/js/kronos-ledger.js?v=20261210b',
+  '/assets/js/kronos-ledger.js?v=20261210c',
   '/assets/js/kronos-staff.js?v=20261210c',
   '/assets/js/qrcode-generator.js?v=20261210',
   '/manifest.json',
