@@ -25,6 +25,8 @@
     filePrefix: 'KRONOS',
     adminPhone: '010-3803-1110',
     sqlPath: 'documents/kronos-homepage/supabase/add_staff_labor_20261210.sql',
+    sqlFile: 'add_staff_labor_20261210.sql',
+    sqlEditor: 'https://supabase.com/dashboard/project/pcfthkmrmffhkmfoebep/sql/new',
     db: function () { return (window.KronosDB && window.KronosDB.config) || null; },
     adminSecret: function () { return (window.KronosDB && window.KronosDB.adminSecret) ? window.KronosDB.adminSecret() : ''; },
     isAdmin: function () { return !!(window.KronosDB && window.KronosDB.isAdmin && window.KronosDB.isAdmin()); }
@@ -374,11 +376,13 @@
       '<div class="stf-card stf-install">' +
         '<div class="stf-install__ico">🧩</div>' +
         '<h3>스태프·노무 DB가 아직 설치되지 않았습니다</h3>' +
-        '<p>Supabase SQL Editor에서 아래 파일을 한 번 실행하면 바로 쓸 수 있습니다. ' +
-        '설치 전에도 화면·QR 주소는 열리지만 저장은 되지 않습니다.</p>' +
-        '<code id="stfSqlPath">' + esc(CFG.sqlPath) + '</code>' +
+        '<p>Supabase <b>SQL Editor</b>에서 아래 파일을 한 번 실행하면 바로 쓸 수 있습니다(여러 번 실행해도 안전). ' +
+        '설치 전에도 화면과 QR 주소는 열리지만 저장은 되지 않습니다.</p>' +
+        '<code id="stfSqlPath">' + esc(CFG.sqlFile || CFG.sqlPath) + '</code>' +
+        '<p class="stf-muted" style="margin-top:-6px">저장 위치 ' + esc(CFG.sqlPath) + '</p>' +
         '<div class="stf-row" style="justify-content:center">' +
-          '<button type="button" class="stf-btn stf-btn--main" data-stf-act="installRetry">설치했으면 새로고침</button>' +
+          '<a class="stf-btn stf-btn--main" href="' + esc(CFG.sqlEditor) + '" target="_blank" rel="noopener">Supabase SQL Editor 열기</a>' +
+          '<button type="button" class="stf-btn" data-stf-act="installRetry">설치했으면 새로고침</button>' +
           '<button type="button" class="stf-btn" data-stf-act="copySqlPath">경로 복사</button>' +
         '</div>' +
       '</div>';
