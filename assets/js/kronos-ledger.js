@@ -22,8 +22,9 @@
     db: function () { return (window.KronosDB && window.KronosDB.config) || null; },
     adminSecret: function () { return (window.KronosDB && window.KronosDB.adminSecret) ? window.KronosDB.adminSecret() : ''; },
     isAdmin: function () { return !!(window.KronosDB && window.KronosDB.isAdmin && window.KronosDB.isAdmin()); },
-    /* 2026-12-10 보안 패치 — 1차 관리자가 '대표자 마스터'로 로그인한 상태인지 */
+    /* 1차 관리자 로그인/로그아웃 알림(장부 2차 잠금을 다시 걸 때 씁니다) */
     adminEvent: 'kronos:admin',
+    /* 2026-12-10 보안 패치 — 1차 관리자가 '대표자 마스터'로 로그인한 상태인지 */
     isAdminMaster: function () {
       var db = window.KronosDB;
       return !!(db && db.isAdmin && db.isAdmin() && db.isMaster && db.isMaster());
