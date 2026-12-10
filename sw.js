@@ -6,13 +6,13 @@
    · 2026-12-08: 첫 방문 때 서비스워커가 큰 이미지(히어로 사진 1MB · 산타 1MB · 스코어카드 0.5MB 등)를
      한꺼번에 내려받아 첫 화면 로딩과 대역폭을 나눠 쓰던 문제를 고쳐, 미리 받는 목록을
      앱 설치에 꼭 필요한 작은 파일만 남겼습니다. 나머지는 실제로 볼 때 캐시에 담깁니다. */
-const CACHE = 'kronos-shell-v40';
+const CACHE = 'kronos-shell-v41';
 const DOC_KEY = '/index.html';
 const PRECACHE = [
   '/',
   '/kronos.css?v=20261210b',
   '/assets/js/kronos-ledger.js?v=20261210',
-  '/assets/js/kronos-staff.js?v=20261211',
+  '/assets/js/kronos-staff.js?v=20261210b',
   '/assets/js/qrcode-generator.js?v=20261210',
   '/manifest.json',
   '/assets/img/favicon-32.png',

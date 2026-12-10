@@ -43,17 +43,75 @@
   /* 직군·근무시간 프리셋 — 2027년 최저시급 10,700원 기준으로 최저임금 이상 */
   var PRESETS = [
     { key: 'recorder', label: '홀 기록요원', hours: '07:30~16:30 (점심 1시간 제외, 실근무 8시간)', wage: 100000, note: '8시간 · 시급 환산 12,500원' },
-    { key: 'operator', label: '운영·진행요원', hours: '07:00~18:00 (실근무 10시간)', wage: 150000, note: '10시간 · 시급 환환산 15,000원' },
-    { key: 'referee', label: '심판·감독', hours: '07:30~16:30 (점심 1시간 제외, 실근무 8시간)', wage: 120000, note: '8시간 · 자격·경력 반영' },
+    { key: 'operator', label: '운영·진행요원', hours: '07:00~18:00 (점심 1시간 제외, 실근무 10시간)', wage: 150000, note: '10시간 · 시급 환산 15,000원' },
+    { key: 'referee', label: '심판·감독', hours: '07:00~18:00 (점심 1시간 제외, 실근무 10시간)', wage: 200000, note: '10시간 · 자격·경력 반영' },
     { key: 'custom', label: '직접 입력', hours: '', wage: 0, note: '근무시간·일당을 직접 적습니다' }
   ];
+
+  /* 직군별 전용 계약 QR — ?staff_contract=<id>&role=scorer|staff|referee 로 들어오면
+     그 직군·근무시간·일당이 화면에서 고정되어 스태프가 바꿀 수 없습니다. */
+  var QR_ROLES = {
+    scorer:  { key: 'recorder', label: '홀 기록요원',   hours: PRESETS[0].hours, wage: 100000, title: '홀 기록요원 전자근로계약서',   sub: '07:30~16:30 · 일당 100,000원 고정' },
+    staff:   { key: 'operator', label: '운영·진행요원', hours: PRESETS[1].hours, wage: 150000, title: '운영·진행요원 전자근로계약서', sub: '07:00~18:00 · 일당 150,000원 고정' },
+    referee: { key: 'referee',  label: '심판·감독',     hours: PRESETS[2].hours, wage: 200000, title: '심판·감독 전자근로계약서',     sub: '07:00~18:00 · 일당 200,000원 고정' }
+  };
+  /* QR 카드 목록 — 관리자 화면·PNG·인쇄물이 같은 이름을 씁니다.
+     ⚠ card(관리자 화면)에만 일당을 적고, title·cond·hint(출력물)에는 일당을 넣지 않습니다.
+     현장에 붙는 인쇄물·단톡 이미지를 다른 사람이 봐도 금액이 드러나지 않게 하기 위함입니다. */
+  var QR_ITEMS = [
+    {
+      key: 'scorer', host: 'stfQrScorer', no: '①', kind: 'contract', role: 'scorer', name: '홀 기록요원 계약',
+      card: '07:30~16:30 · 일당 100,000원 고정',
+      title: '홀 기록요원 · 전자근로계약서',
+      hint: '휴대폰 카메라로 찍어 서명해 주세요.'
+    },
+    {
+      key: 'staff', host: 'stfQrStaff', no: '②', kind: 'contract', role: 'staff', name: '운영·진행요원 계약',
+      card: '07:00~18:00 · 일당 150,000원 고정',
+      title: '운영·진행요원 · 전자근로계약서',
+      hint: '휴대폰 카메라로 찍어 서명해 주세요.'
+    },
+    {
+      key: 'referee', host: 'stfQrReferee', no: '③', kind: 'contract', role: 'referee', name: '심판·감독 계약',
+      card: '07:00~18:00 · 일당 200,000원 고정',
+      title: '심판·감독 · 전자근로계약서',
+      hint: '휴대폰 카메라로 찍어 서명해 주세요.'
+    },
+    {
+      key: 'open', host: 'stfQrOpen', no: '④', kind: 'contract', role: '', name: '공용(직접 선택) 계약',
+      card: '심판·기타 직군 선택용 — 직군·일당을 직접 고름',
+      title: '공용 계약서 · 직군 직접 선택',
+      hint: 'QR을 찍은 뒤 직군을 직접 고르세요.'
+    },
+    {
+      key: 'checkin', host: 'stfQrCheckin', no: '⑤', kind: 'checkin', role: null, name: '본부석 출퇴근',
+      card: '대회 당일 본부석에 1장만 부착 · 전 직군 공용',
+      title: '본부석 출근 · 퇴근 체크',
+      hint: '휴대폰 카메라로 찍어 출근·퇴근을 눌러 주세요.'
+    }
+  ];
+  /* 출력물(인쇄·PNG) 부제 — 대회명 + 안내 문구만. 일당·근무시간은 넣지 않습니다. */
+  function qrItemCond(it, ev) {
+    var t = (ev && ev.title) ? String(ev.title) : '';
+    return (t ? t + ' · ' : '') + (it.hint || '');
+  }
+  function qrItemUrl(it, id) {
+    return it.kind === 'checkin' ? qrUrl('checkin', id) : qrContractUrl(id, it.role);
+  }
+  function qrItemByKey(key) {
+    var out = null;
+    QR_ITEMS.forEach(function (x) { if (x.key === key) out = x; });
+    return out;
+  }
+
   var INS_RATE = 0.009;             /* 고용보험 근로자 부담 0.9% */
   var PAY_DEADLINE = '근무 종료 후 7일 이내';
 
   var S = {
     built: false, tab: 'events', role: '', installed: true,
     events: [], evId: '', contracts: [], att: [], logs: [], proof: null,
-    loading: false, qrMode: '', qrEventId: '', qrEvent: null, sig: null
+    loading: false, qrMode: '', qrEventId: '', qrEvent: null, sig: null,
+    qrLock: null, qrAdminId: '', cq: null
   };
 
   /* ---------------- 작은 도구 ---------------- */
@@ -572,6 +630,39 @@
     var base = location.origin + location.pathname;
     return base + '?staff_' + kind + '=' + encodeURIComponent(id);
   }
+  /* 계약서 QR — role 을 붙이면 그 직군·근무시간·일당이 계약서 화면에서 고정됩니다 */
+  function qrContractUrl(id, roleKey) {
+    var u = qrUrl('contract', id);
+    return roleKey ? u + '&role=' + encodeURIComponent(roleKey) : u;
+  }
+  /* 직접 만든 직군 QR — QR 이 길어지지 않게 짧은 파라미터(rn·wh·wg)만 씁니다 */
+  function qrCustomUrl(id, roleName, hours, wage) {
+    var u = qrUrl('contract', id) + '&rn=' + encodeURIComponent(roleName);
+    if (hours) u += '&wh=' + encodeURIComponent(hours);
+    if (wage) u += '&wg=' + encodeURIComponent(wage);
+    return u + '&lock=1';
+  }
+  /* QR 주소의 직군 고정 파라미터 해석 — role=scorer|staff|referee 또는 rn·wh·wg·lock=1 */
+  function decodeParam(v) {
+    var s = String(v == null ? '' : v);
+    try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return s; }
+  }
+  function readLockParams(q) {
+    var roleKey = String(q.get('role') || '').toLowerCase();
+    if (QR_ROLES[roleKey]) {
+      var p = QR_ROLES[roleKey];
+      return { locked: true, role: p.label, hours: p.hours, wage: p.wage, preset: p.key, source: 'role' };
+    }
+    var rn = decodeParam(q.get('rn') || q.get('role_name') || '').trim();
+    var wh = decodeParam(q.get('wh') || q.get('hours') || '').trim();
+    var wg = Number(String(q.get('wg') || q.get('wage') || '').replace(/[^0-9]/g, '')) || 0;
+    if (!rn && !wh && !wg) return null;
+    var lock = String(q.get('lock') || '').toLowerCase();
+    return {
+      locked: lock === '1' || lock === 'true' || lock === 'yes',
+      role: rn, hours: wh, wage: wg, preset: '', source: 'custom'
+    };
+  }
   function openQr(id) {
     var ev = findEvent(id);
     if (!ev) return;
@@ -581,40 +672,115 @@
         .catch(function () { $('#stfPanelBody').innerHTML = '<div class="stf-empty">QR 생성기를 불러오지 못했습니다 — 새로고침 후 다시 시도해 주세요.</div>'; });
       return;
     }
-    var uContract = qrUrl('contract', id);
-    var uCheckin = qrUrl('checkin', id);
+    S.qrAdminId = id;
+    S.cq = null;
+    var urlOf = {};
+    QR_ITEMS.forEach(function (it) { urlOf[it.key] = qrItemUrl(it, id); });
+
+    function qrCard(it) {
+      var url = urlOf[it.key];
+      return '<div class="stf-qrbox__one" data-qrkey="' + it.key + '">' +
+        '<b>' + it.no + ' ' + esc(it.name) + ' QR</b><small>' + esc(it.card) + '</small>' +
+        '<div id="' + it.host + '"></div>' +
+        '<div class="stf-qrbox__url">' + esc(url) + '</div>' +
+        '<div class="stf-row" style="justify-content:center;margin-top:10px;flex-wrap:wrap">' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrCopy" data-url="' + esc(url) + '">링크 복사</button>' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrOpen" data-url="' + esc(url) + '">화면 열어 보기</button>' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrPngOne" data-key="' + it.key + '">🖼 PNG</button>' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrPrintOne" data-key="' + it.key + '">🖨 이 QR만 인쇄</button>' +
+        '</div>' +
+      '</div>';
+    }
+    var cards = QR_ITEMS.map(qrCard).join('');
+
     openPanel('📱 QR 만들기 — ' + (ev.title || ''),
       '<p class="stf-note">스태프 휴대폰으로 이 QR을 찍으면 <b>홈페이지 전체 대신 전용 화면</b>이 열립니다. ' +
-      '계약서 QR은 스태프에게 미리 보내고, 출퇴근 QR은 대회 당일 <b>본부석</b>에 붙여 주세요.</p>' +
-      '<div class="stf-qrbox" style="margin-top:14px">' +
-        '<div class="stf-qrbox__one">' +
-          '<b>① 전자근로계약서 QR</b><small>스태프에게 단톡·문자로 미리</small>' +
-          '<div id="stfQrContract"></div>' +
-          '<div class="stf-qrbox__url" id="stfQrContractUrl">' + esc(uContract) + '</div>' +
-          '<div class="stf-row" style="justify-content:center;margin-top:10px">' +
-            '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrCopy" data-url="' + esc(uContract) + '">링크 복사</button>' +
-            '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrOpen" data-url="' + esc(uContract) + '">화면 열어 보기</button>' +
-          '</div>' +
+      '직군 전용 QR은 <b>직군·근무시간·일당이 고정</b>되어, 스태프가 다른 직군의 일당으로 바꿔 서명할 수 없습니다. ' +
+      '출퇴근 QR은 대회 당일 <b>본부석에 1장만</b> 붙여 주세요(전 직군 공용).</p>' +
+      '<p class="stf-note" style="margin-top:8px">인쇄물·PNG에는 <b>일당과 근무시간을 넣지 않습니다</b> — 현장에서 다른 사람이 볼 수 있기 때문입니다. 금액·근무시간은 이 관리자 화면과 스태프 본인 계약서 화면에만 나옵니다.</p>' +
+      '<div class="stf-qrbox stf-qrbox--multi" style="margin-top:14px">' + cards + '</div>' +
+      '<div class="stf-cq">' +
+        '<h3>＋ 다른 직군·일당 전용 QR 직접 만들기</h3>' +
+        '<p class="stf-note">위 3종에 없는 직군(예: 주차안내, 총괄스텝)은 직군명·근무시간·일당을 적어 전용 QR을 만드세요. ' +
+        '만든 QR로는 그 직군·시간·일당이 <b>고정</b>된 계약서가 열립니다.</p>' +
+        '<div class="stf-grid">' +
+          '<div class="stf-field"><label for="stfCqRole">직군명 <em>*</em></label>' +
+            '<input type="text" id="stfCqRole" maxlength="30" placeholder="예: 주차안내" /></div>' +
+          '<div class="stf-field"><label for="stfCqWage">일당(원) <em>*</em></label>' +
+            '<input type="number" id="stfCqWage" min="0" max="2000000" step="1000" placeholder="예: 120000" /></div>' +
+          '<div class="stf-field stf-field--full"><label for="stfCqHours">근무시간</label>' +
+            '<input type="text" id="stfCqHours" maxlength="60" placeholder="예: 07:00~18:00 (점심 1시간 제외, 실근무 10시간)" /></div>' +
         '</div>' +
-        '<div class="stf-qrbox__one">' +
-          '<b>② 출퇴근 QR</b><small>대회 당일 본부석에 부착</small>' +
-          '<div id="stfQrCheckin"></div>' +
-          '<div class="stf-qrbox__url" id="stfQrCheckinUrl">' + esc(uCheckin) + '</div>' +
-          '<div class="stf-row" style="justify-content:center;margin-top:10px">' +
-            '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrCopy" data-url="' + esc(uCheckin) + '">링크 복사</button>' +
-            '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrOpen" data-url="' + esc(uCheckin) + '">화면 열어 보기</button>' +
-          '</div>' +
+        '<div class="stf-row" style="margin-top:10px">' +
+          '<button type="button" class="stf-btn stf-btn--main stf-btn--sm" data-stf-act="qrCustom">전용 QR 만들기</button>' +
         '</div>' +
+        '<div id="stfCqResult"></div>' +
       '</div>' +
       '<p class="stf-note" style="margin-top:14px">QR 속 주소는 그 행사 전용입니다. 다른 행사를 만들면 새 QR이 생기고, ' +
       '행사를 삭제하면 그 QR은 안내 문구만 보입니다.</p>',
       true);
-    drawQr('#stfQrContract', uContract);
-    drawQr('#stfQrCheckin', uCheckin);
+    QR_ITEMS.forEach(function (it) { drawQr('#' + it.host, urlOf[it.key]); });
     var ft = $('#stfPanelFt');
     ft.hidden = false;
-    ft.innerHTML = '<button type="button" class="stf-btn" data-stf-act="qrPng" data-id="' + esc(id) + '">🖼 QR PNG 저장</button>' +
-      '<button type="button" class="stf-btn stf-btn--main" data-stf-act="qrPrint" data-id="' + esc(id) + '">🖨 QR 인쇄</button>';
+    ft.innerHTML = '<button type="button" class="stf-btn" data-stf-act="qrPng" data-id="' + esc(id) + '">🖼 전체 PNG 저장</button>' +
+      '<button type="button" class="stf-btn stf-btn--main" data-stf-act="qrPrint" data-id="' + esc(id) + '">🖨 전체 QR 인쇄</button>';
+  }
+
+  /* ---------------- 다른 직군·일당 전용 QR 직접 만들기 ---------------- */
+  function makeCustomQr() {
+    var role = (($('#stfCqRole') || {}).value || '').trim();
+    var hours = (($('#stfCqHours') || {}).value || '').trim();
+    var wage = Number((($('#stfCqWage') || {}).value || 0)) || 0;
+    if (!role) { toast('직군명을 입력해 주세요', '예: 주차안내 · 총괄스텝'); try { $('#stfCqRole').focus(); } catch (e) {} return; }
+    if (!wage) { toast('일당을 입력해 주세요', '예: 120000 · 200000'); try { $('#stfCqWage').focus(); } catch (e) {} return; }
+    if (wage > 2000000) { toast('일당이 너무 큽니다', '200만 원 이하로 적어 주세요.'); return; }
+    if (!S.qrAdminId) return;
+    var url = qrCustomUrl(S.qrAdminId, role, hours, wage);
+    S.cq = { url: url, role: role, hours: hours, wage: wage };
+    var box = $('#stfCqResult');
+    if (!box) return;
+    box.innerHTML = '<div class="stf-qrbox__one" style="margin-top:14px">' +
+        '<b>＋ ' + esc(role) + ' 전용 계약 QR</b>' +
+        '<small>' + esc(hours || '근무시간 미지정') + ' · 일당 ' + won(wage) + '원 고정</small>' +
+        '<div id="stfCqCanvas"></div>' +
+        '<div class="stf-qrbox__url">' + esc(url) + '</div>' +
+        '<div class="stf-row" style="justify-content:center;margin-top:10px;flex-wrap:wrap">' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrCopy" data-url="' + esc(url) + '">링크 복사</button>' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="qrOpen" data-url="' + esc(url) + '">화면 열어 보기</button>' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="cqPng">🖼 PNG</button>' +
+          '<button type="button" class="stf-btn stf-btn--sm" data-stf-act="cqPrint">🖨 이 QR만 인쇄</button>' +
+        '</div>' +
+        '<p class="stf-note" style="margin-top:6px">이 QR로 서명하면 직군·근무시간·일당이 고정되어 스태프가 바꿀 수 없습니다. ' +
+        '인쇄물·PNG에는 일당 금액이 나오지 않습니다.</p>' +
+      '</div>';
+    drawQr('#stfCqCanvas', url);
+    toast('전용 QR을 만들었습니다', role + ' · 일당 ' + won(wage) + '원 고정');
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+  /* 맞춤 QR — 출력물(인쇄·PNG)에는 일당·근무시간을 빼고 직군명·용도만 적습니다 */
+  function customQrItem(ev) {
+    if (!S.cq) return null;
+    var it = {
+      key: 'custom', host: 'stfCqCanvas', kind: 'contract',
+      title: S.cq.role + ' · 전자근로계약서',
+      hint: '휴대폰 카메라로 찍어 서명해 주세요.',
+      url: S.cq.url
+    };
+    it.cond = qrItemCond(it, ev || findEvent(S.qrAdminId) || {});
+    return it;
+  }
+  function saveCustomQrPng() {
+    if (!S.cq) { toast('먼저 전용 QR을 만들어 주세요', '직군명·일당을 적고 [전용 QR 만들기]를 눌러 주세요.'); return; }
+    var it = customQrItem();
+    qrCanvasPng('#stfCqCanvas', CFG.filePrefix + '_QR_' + safeName(S.cq.role) + '_' + fileStamp() + '.png',
+      it.title, it.cond, it.url)
+      .then(function () { toast('QR PNG를 저장했습니다', S.cq.role + ' 전용 · 제목이 함께 들어갔습니다.'); })
+      .catch(function () { toast('QR 저장에 문제가 있었습니다', '인쇄로도 만들 수 있습니다.'); });
+  }
+  function printCustomQr() {
+    if (!S.cq) { toast('먼저 전용 QR을 만들어 주세요', '직군명·일당을 적고 [전용 QR 만들기]를 눌러 주세요.'); return; }
+    var ev = findEvent(S.qrAdminId) || {};
+    printHtml(qrPrintPage(customQrItem(ev), ev));
   }
   function drawQr(sel, url) {
     var host = $(sel);
@@ -646,16 +812,93 @@
     }
   }
   /* 화면 QR을 720px PNG로 저장 */
-  function qrCanvasPng(hostSel, name) {
+  /* 캔버스 글자 줄바꿈 */
+  function wrapText(ctx, text, maxWidth) {
+    var words = String(text || '').split(' ').filter(function (w) { return w !== ''; });
+    var out = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var t = cur ? cur + ' ' + words[i] : words[i];
+      if (cur && ctx.measureText(t).width > maxWidth) { out.push(cur); cur = words[i]; }
+      else cur = t;
+    }
+    if (cur) out.push(cur);
+    return out.length ? out : [''];
+  }
+
+  /* 화면 QR → 저장용 PNG. 제목·부제를 QR 위아래에 크게 넣은 흰 바탕 안내 이미지로 만듭니다.
+     (QR 본체는 정수 배율로 그려 모듈이 깨지지 않게 하고, 주위에 흰 여백을 넉넉히 둡니다) */
+  function qrCanvasPng(hostSel, name, title, cond, url) {
     var host = $(hostSel);
     var src = host ? host.querySelector('canvas') : null;
-    if (!src) return Promise.reject(new Error('no qr'));
+    /* QR을 URL로 다시 그립니다 — 긴 주소(맞춤 직군)에서도 모듈이 1px로 깨지지 않게 */
+    var mod = null;
+    if (url && window.qrcode) {
+      try { mod = window.qrcode(0, 'M'); mod.addData(url); mod.make(); } catch (e) { mod = null; }
+    }
+    if (!src && !mod) return Promise.reject(new Error('no qr'));
+    var W = 1080, padX = 80, qrBox = W - padX * 2;
     var cv = document.createElement('canvas');
-    cv.width = 720; cv.height = 720;
     var ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 720, 720);
+    function font(px, weight) {
+      return (weight || 700) + ' ' + px + 'px Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    }
+    var T = String(title || '').trim();
+    var C = String(cond || '').trim();
+    ctx.font = font(58);
+    var tLines = T ? wrapText(ctx, T, qrBox) : [];
+    ctx.font = font(38, 600);
+    var cLines = C ? wrapText(ctx, C, qrBox) : [];
+
+    var headTop = 52, kickH = 46;
+    var topH = headTop + kickH + tLines.length * 70 + cLines.length * 52 + 36;
+    var botTop = 34;
+    var botH = botTop + tLines.length * 68 + cLines.length * 50 + 70;
+    cv.width = W;
+    cv.height = Math.round(topH + qrBox + botH);
+
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    var y = headTop;
+    ctx.fillStyle = '#5A6B63'; ctx.font = font(28, 600);
+    ctx.fillText(CFG.siteLabel + ' ' + CFG.brand + ' · 스태프 QR', W / 2, y);
+    y += kickH;
+    ctx.fillStyle = '#11201A'; ctx.font = font(58);
+    for (var i = 0; i < tLines.length; i++) { ctx.fillText(tLines[i], W / 2, y); y += 70; }
+    ctx.fillStyle = '#2A3C33'; ctx.font = font(38, 600);
+    for (var j = 0; j < cLines.length; j++) { ctx.fillText(cLines[j], W / 2, y); y += 52; }
+    y += 36;
+
+    /* QR — 모듈 배율을 정수로만 잡아 흐려지지 않게, 주위에 흰 여백(quiet zone)을 넉넉히 */
+    var drawW, dx, dy;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(src, 0, 0, 720, 720);
+    if (mod) {
+      var n = mod.getModuleCount(), quiet = 4;
+      var cell = Math.max(2, Math.floor(qrBox / (n + quiet * 2)));
+      drawW = cell * (n + quiet * 2);
+      dx = Math.round((W - drawW) / 2);
+      dy = Math.round(y + (qrBox - drawW) / 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(dx, dy, drawW, drawW);
+      ctx.fillStyle = '#000000';
+      var ox = dx + quiet * cell, oy = dy + quiet * cell;
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (mod.isDark(r, c)) ctx.fillRect(ox + c * cell, oy + r * cell, cell, cell);
+        }
+      }
+    } else {
+      var scale = Math.max(1, Math.floor(qrBox / src.width));
+      drawW = src.width * scale;
+      dx = Math.round((W - drawW) / 2);
+      dy = Math.round(y + (qrBox - drawW) / 2);
+      ctx.drawImage(src, dx, dy, drawW, drawW);
+    }
+
+    var y2 = Math.round(y + qrBox + botTop);
+    ctx.fillStyle = '#11201A'; ctx.font = font(56);
+    for (var k = 0; k < tLines.length; k++) { ctx.fillText(tLines[k], W / 2, y2); y2 += 68; }
+    ctx.fillStyle = '#2A3C33'; ctx.font = font(36, 600);
+    for (var m = 0; m < cLines.length; m++) { ctx.fillText(cLines[m], W / 2, y2); y2 += 50; }
+
     return new Promise(function (resolve, reject) {
       cv.toBlob(function (b) {
         if (!b) { reject(new Error('blob')); return; }
@@ -668,21 +911,34 @@
       }, 'image/png');
     });
   }
-  function printQr(id) {
-    var ev = findEvent(id) || {};
-    var uc = qrUrl('contract', id), uq = qrUrl('checkin', id);
-    var q1 = qrSvg(uc), q2 = qrSvg(uq);
-    printHtml(
-      '<h1>' + esc(ev.title || '대회·행사') + ' — 스태프 QR</h1>' +
-      '<p class="sub">' + esc(ev.host_name || '') + (ev.host_rep ? ' · 대표 ' + esc(ev.host_rep) : '') + ' / ' +
-        esc(ev.work_start_date || '') + (ev.work_end_date && ev.work_end_date !== ev.work_start_date ? ' ~ ' + esc(ev.work_end_date) : '') + '</p>' +
-      '<div class="qr2">' +
-        '<div class="qr1"><h2>① 전자근로계약서</h2>' + q1 + '<p>스태프 휴대폰으로 찍어<br>근무 전에 서명해 주세요.</p></div>' +
-        '<div class="qr1"><h2>② 출근 / 퇴근</h2>' + q2 + '<p>대회 당일 본부석에 붙여 주세요.<br>출근·퇴근 때 한 번씩 찍습니다.</p></div>' +
+
+  /* ---- 인쇄 (A4 세로 · QR 한 장당 한 페이지) ---- */
+  function qrPrintPage(it, ev) {
+    ev = ev || {};
+    var head = [CFG.siteLabel + ' ' + CFG.brand, ev.title || '', ev.host_name ? '사업주(갑) ' + ev.host_name + (ev.host_rep ? ' 대표 ' + ev.host_rep : '') : '',
+      ev.work_start_date || ''].filter(function (x) { return !!x; }).join(' · ');
+    var cond = qrItemCond(it, ev);
+    return '<div class="qrpage">' +
+      '<div class="hd">' + esc(head) + '</div>' +
+      '<div class="body">' +
+        '<h2>' + esc(it.title) + '</h2>' +
+        '<div class="qrimg">' + qrSvg(it.url) + '</div>' +
+        '<div class="cap">' + esc(it.title) + '</div>' +
+        '<p class="cond2">' + esc(cond) + '</p>' +
       '</div>' +
-      '<p class="foot">' + esc(CFG.siteLabel) + ' · ' + esc(CFG.brand) + ' 스태프·노무</p>'
-    );
+    '</div>';
   }
+  function printQrAll(id) {
+    var ev = findEvent(id) || {};
+    var pages = QR_ITEMS.map(function (it) { return qrPrintPage({ key: it.key, title: it.title, hint: it.hint, url: qrItemUrl(it, id) }, ev); }).join('');
+    printHtml(pages);
+  }
+  function printQrOne(id, key) {
+    var it = qrItemByKey(key);
+    if (!it) return;
+    printHtml(qrPrintPage({ key: it.key, title: it.title, hint: it.hint, url: qrItemUrl(it, id) }, findEvent(id) || {}));
+  }
+  function printQr(id) { printQrAll(id); }
   function qrSvg(url) {
     try {
       var qr = window.qrcode(0, 'M');
@@ -1350,9 +1606,19 @@
 
   /* ---------------- 인쇄 ---------------- */
   function printHtml(bodyHtml) {
-    var css = 'html,body{background:#fff;color:#111;}body{font-family:Pretendard,"Malgun Gothic",sans-serif;padding:24px;max-width:760px;margin:0 auto;}' +
+    var css = 'html,body{background:#fff;color:#111;}body{font-family:Pretendard,"Malgun Gothic",sans-serif;padding:6mm;max-width:176mm;margin:0 auto;}' +
       'h1{font-size:20px;margin:0 0 4px;}h2{font-size:16px;margin:0 0 6px;} .sub{margin:0 0 18px;color:#555;font-size:12px;}' +
       '.qr2{display:flex;gap:26px;justify-content:center;} .qr1{text-align:center;} .qr1 svg{width:250px;height:250px;}' +
+      /* QR 한 장당 한 페이지 — 현장에 바로 세워 둘 수 있는 큰 인쇄물 */
+      '.qrpage{page-break-after:always;break-after:page;page-break-inside:avoid;display:flex;flex-direction:column;min-height:247mm;text-align:center;}' +
+      '.qrpage:last-child{page-break-after:auto;break-after:auto;}' +
+      '.qrpage .hd{font-size:12.5px;color:#555;border-bottom:1.5px solid #333;padding-bottom:5px;text-align:left;}' +
+      '.qrpage .body{margin:auto 0;}' +
+      '.qrpage h2{font-size:32px;font-weight:800;line-height:1.25;margin:0 0 4mm;letter-spacing:-0.02em;color:#111;}' +
+      '.qrpage .qrimg{display:flex;justify-content:center;margin:4mm 0;}' +
+      '.qrpage .qrimg svg{width:150mm;height:150mm;}' +
+      '.qrpage .cap{font-size:28px;font-weight:800;line-height:1.25;margin-top:5mm;color:#111;letter-spacing:-0.02em;}' +
+      '.qrpage .cond2{font-size:15px;font-weight:700;color:#222;margin:2mm 0 0;}' +
       '.qr1 p{font-size:12px;color:#444;line-height:1.6;margin:8px 0 0;} .foot{margin-top:22px;text-align:center;font-size:11px;color:#777;}' +
       'table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 12px;}th,td{border:1px solid #999;padding:6px 7px;text-align:left;vertical-align:top;}' +
       'th{background:#f3f3f3;width:96px;font-weight:700;} h3{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #333;padding-bottom:4px;}' +
@@ -1478,14 +1744,36 @@
     if (act === 'qrCopy') { copyText(el.getAttribute('data-url') || '', function (ok) { toast(ok ? '링크를 복사했습니다' : '복사가 막혔습니다', '문자·단톡에 붙여넣어 보내 주세요.'); }); return; }
     if (act === 'qrOpen') { try { window.open(el.getAttribute('data-url'), '_blank', 'noopener'); } catch (e) {} return; }
     if (act === 'qrPng') {
-      Promise.all([
-        qrCanvasPng('#stfQrContract', CFG.filePrefix + '_QR_계약서_' + fileStamp() + '.png').catch(function () { return false; }),
-        qrCanvasPng('#stfQrCheckin', CFG.filePrefix + '_QR_출퇴근_' + fileStamp() + '.png').catch(function () { return false; })
-      ]).then(function (r) {
-        toast(r[0] && r[1] ? 'QR 두 장을 저장했습니다' : 'QR 저장에 문제가 있었습니다', '인쇄로도 만들 수 있습니다.');
-      });
+      var evp = findEvent(S.qrAdminId) || {};
+      var ok = 0, k = 0;
+      (function next() {
+        if (k >= QR_ITEMS.length) {
+          toast(ok + '장의 QR 이미지를 저장했습니다', ok === QR_ITEMS.length ? '제목이 함께 들어간 안내 이미지입니다.' : '일부 저장에 문제가 있었습니다.');
+          return;
+        }
+        var it = QR_ITEMS[k++];
+        qrCanvasPng('#' + it.host, CFG.filePrefix + '_QR_' + safeName(it.title) + '_' + fileStamp() + '.png',
+          it.title, qrItemCond(it, evp), qrItemUrl(it, S.qrAdminId))
+          .then(function () { ok++; })
+          .catch(function () {})
+          .then(function () { setTimeout(next, 320); });
+      })();
       return;
     }
+    if (act === 'qrPngOne') {
+      var it1 = qrItemByKey(el.getAttribute('data-key') || '');
+      if (!it1) return;
+      var ev1 = findEvent(S.qrAdminId) || {};
+      qrCanvasPng('#' + it1.host, CFG.filePrefix + '_QR_' + safeName(it1.title) + '_' + fileStamp() + '.png',
+        it1.title, qrItemCond(it1, ev1), qrItemUrl(it1, S.qrAdminId))
+        .then(function () { toast('QR 이미지를 저장했습니다', it1.title + ' · 제목 포함'); })
+        .catch(function () { toast('QR 저장에 문제가 있었습니다', '인쇄로도 만들 수 있습니다.'); });
+      return;
+    }
+    if (act === 'qrPrintOne') { printQrOne(S.qrAdminId, el.getAttribute('data-key') || ''); return; }
+    if (act === 'qrCustom') { makeCustomQr(); return; }
+    if (act === 'cqPng') { saveCustomQrPng(); return; }
+    if (act === 'cqPrint') { printCustomQr(); return; }
     if (act === 'qrPrint') { printQr(id); return; }
     if (act === 'attend') { jumpToEvent(id, 'attend'); return; }
     if (act === 'pay') { jumpToEvent(id, 'pay'); return; }
@@ -1520,6 +1808,7 @@
     if (!cid && !kid) return false;
     S.qrMode = cid ? 'contract' : 'checkin';
     S.qrEventId = cid || kid;
+    S.qrLock = cid ? readLockParams(q) : null;
     document.documentElement.classList.add('stf-qr-mode');
     /* 스태프 개인정보가 있는 화면 — 검색엔진에 남지 않게 합니다 */
     try {
@@ -1570,10 +1859,17 @@
   }
   function renderContractForm() {
     var ev = S.qrEvent || {};
+    var lock = S.qrLock || null;
+    var locked = !!(lock && lock.locked);
     var preset = PRESETS[0];
-    var preRole = ev.default_role || preset.label;
-    var preHours = ev.default_hours || preset.hours;
-    var preWage = ev.default_wage || preset.wage;
+    var preRole = (lock && lock.role) || ev.default_role || preset.label;
+    var preHours = (lock && lock.hours) || ev.default_hours || preset.hours;
+    var preWage = (lock && lock.wage) || ev.default_wage || preset.wage;
+    var lockBadge = !locked ? '' :
+      '<p class="stf-qr__msg is-info" id="qcLockNote">🔒 <b>직군 및 일당 고정됨</b> — 이 QR은 <b>' + esc(preRole) + '</b> 전용입니다. ' +
+      '근무시간·일당(' + esc(wonW(preWage)) + ')은 본부석이 정한 값이라 바꿀 수 없습니다. 다른 직군은 본부석에서 받은 QR로 서명해 주세요.</p>';
+    var lockCls = locked ? ' stf-field--locked' : '';
+    var dis = locked ? ' disabled' : '';
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem('stf_worker_' + CFG.site + '_' + S.qrEventId) || '{}') || {}; } catch (e) { saved = {}; }
     S.sigData = '';
@@ -1583,16 +1879,21 @@
         '<h2>' + esc(ev.title || '대회·행사') + '</h2>' +
         '<p class="stf-qr__lead">근무 전에 아래 계약 내용을 확인하고 <b>손가락으로 서명</b>해 주세요. ' +
         '서명하면 본인 사본을 인쇄·PDF로 저장할 수 있습니다.</p>' +
+        lockBadge +
         '<div class="stf-grid">' +
           '<div class="stf-field"><label for="qcName">성명 <em>*</em></label><input type="text" id="qcName" maxlength="20" placeholder="예: 홍길동" value="' + esc(saved.name || '') + '" /></div>' +
           '<div class="stf-field"><label for="qcPhone">휴대폰 번호 <em>*</em></label><input type="tel" id="qcPhone" maxlength="13" inputmode="numeric" placeholder="010-1234-5678" value="' + esc(saved.phone || '') + '" /></div>' +
           '<div class="stf-field"><label for="qcIdNo">주민등록번호 (선택)</label><input type="text" id="qcIdNo" maxlength="14" inputmode="numeric" placeholder="고용보험 신고용" /></div>' +
           '<div class="stf-field"><label for="qcBank">은행</label><input type="text" id="qcBank" maxlength="20" placeholder="예: 국민은행" value="' + esc(saved.bank || '') + '" /></div>' +
           '<div class="stf-field stf-field--full"><label for="qcAcct">계좌번호</label><input type="tel" id="qcAcct" maxlength="20" inputmode="numeric" placeholder="숫자만 적어도 됩니다" value="' + esc(saved.acct || '') + '" /></div>' +
-          '<div class="stf-field stf-field--full"><label for="qcRoleSel">직군</label><select id="qcRoleSel">' + presetOptions('') + '</select></div>' +
-          '<div class="stf-field stf-field--full"><label for="qcRole">직군 이름</label><input type="text" id="qcRole" maxlength="60" value="' + esc(preRole) + '" /></div>' +
-          '<div class="stf-field stf-field--full"><label for="qcHours">근무시간</label><input type="text" id="qcHours" maxlength="120" value="' + esc(preHours) + '" /></div>' +
-          '<div class="stf-field stf-field--full"><label for="qcWage">일당(원)</label><input type="number" id="qcWage" min="0" step="1000" value="' + preWage + '" /></div>' +
+          '<div class="stf-field stf-field--full' + lockCls + '"><label for="qcRoleSel">직군</label>' +
+            (locked
+              ? '<select id="qcRoleSel"' + dis + '><option selected>' + esc(preRole) + (preWage ? ' · 일당 ' + esc(won(preWage)) + '원' : '') + '</option></select>'
+              : '<select id="qcRoleSel">' + presetOptions('') + '</select>') +
+          '</div>' +
+          '<div class="stf-field stf-field--full' + lockCls + '"><label for="qcRole">직군 이름</label><input type="text" id="qcRole" maxlength="60" value="' + esc(preRole) + '"' + dis + ' /></div>' +
+          '<div class="stf-field stf-field--full' + lockCls + '"><label for="qcHours">근무시간</label><input type="text" id="qcHours" maxlength="120" value="' + esc(preHours) + '"' + dis + ' /></div>' +
+          '<div class="stf-field stf-field--full' + lockCls + '"><label for="qcWage">일당(원)</label><input type="number" id="qcWage" min="0" step="1000" value="' + esc(preWage) + '"' + dis + ' /></div>' +
         '</div>' +
 
         '<div class="stf-qr__terms">' +
@@ -1627,9 +1928,9 @@
         '<p class="stf-qr__lead">계약서 작성을 마쳤습니다. 대회 당일 본부석의 <b>출퇴근 QR</b>에서 출근·퇴근을 찍어 주세요.</p>' +
       '</div>';
 
-    /* 직군 프리셋 → 이름·시간·일당 자동 */
+    /* 직군 프리셋 → 이름·시간·일당 자동 (QR로 직군이 고정된 경우에는 잠금) */
     var sel = $('#qcRoleSel'), role = $('#qcRole'), hours = $('#qcHours'), wage = $('#qcWage');
-    sel.addEventListener('change', function () {
+    if (sel) sel.addEventListener('change', function () {
       var p = null;
       PRESETS.forEach(function (x) { if (x.key === sel.value) p = x; });
       if (!p || p.key === 'custom') return;
@@ -1641,6 +1942,7 @@
       if (hv) hv.textContent = hours.value || '—';
       if (wv) wv.textContent = wonW(wage.value);
     }
+    syncView();
     hours.addEventListener('input', syncView);
     wage.addEventListener('input', syncView);
     $('#qcPhone').addEventListener('input', function () {
@@ -1740,6 +2042,13 @@
     try { sig = $('#qcSig').toDataURL('image/png'); } catch (e) { sig = ''; }
     if (!S.sigData || sig.length < 200) { bad('아래 서명 칸에 손가락으로 서명해 주세요.'); return; }
 
+    /* QR로 직군이 고정된 경우: 화면 입력란(disabled)이 아니라 QR이 정한 값을 그대로 보냅니다 */
+    var lock = S.qrLock || null;
+    var locked = !!(lock && lock.locked);
+    var roleVal = locked ? lock.role : (($('#qcRole') || {}).value || '').trim();
+    var hoursVal = locked ? (lock.hours || '') : (($('#qcHours') || {}).value || '').trim();
+    var wageVal = locked ? (Number(lock.wage) || 0) : (Number((($('#qcWage') || {}).value || 0)) || 0);
+
     btn.disabled = true;
     btn.textContent = '제출하는 중…';
     call('staff_contract_submit', {
@@ -1748,9 +2057,9 @@
       p_id_no: (($('#qcIdNo') || {}).value || '').trim(),
       p_bank: (($('#qcBank') || {}).value || '').trim(),
       p_account: (($('#qcAcct') || {}).value || '').trim(),
-      p_role: (($('#qcRole') || {}).value || '').trim(),
-      p_wage: Number((($('#qcWage') || {}).value || 0)) || 0,
-      p_hours: (($('#qcHours') || {}).value || '').trim(),
+      p_role: roleVal,
+      p_wage: wageVal,
+      p_hours: hoursVal,
       p_signature: sig,
       p_agree: true
     }).then(function (r) {
@@ -1765,8 +2074,8 @@
       try { localStorage.setItem('stf_worker_' + CFG.site + '_' + S.qrEventId, JSON.stringify({ name: name, phone: phone, bank: (($('#qcBank') || {}).value || ''), acct: (($('#qcAcct') || {}).value || '') })); } catch (e) {}
       var c = {
         worker_name: name, worker_phone: digits(phone),
-        contract_no: r.contract_no, role_type: r.role_type || (($('#qcRole') || {}).value || ''),
-        agreed_wage: r.agreed_wage, work_hours: r.work_hours,
+        contract_no: r.contract_no, role_type: r.role_type || roleVal,
+        agreed_wage: r.agreed_wage, work_hours: r.work_hours || hoursVal,
         signed_at: r.signed_at, bank_name: (($('#qcBank') || {}).value || ''),
         account_number: (($('#qcAcct') || {}).value || ''),
         worker_id_no: (($('#qcIdNo') || {}).value || ''),
