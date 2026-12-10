@@ -1527,6 +1527,8 @@
 
     call('staff_event_public', { p_site: CFG.site, p_event_id: S.qrEventId }).then(function (r) {
       if (!r.ok) {
+        var t0 = root.querySelector('.stf-qr__top p');
+        if (t0) t0.textContent = '대회·행사 정보를 찾을 수 없습니다';
         $('#stfQrWrap').innerHTML = '<div class="stf-qr__card"><h2>안내</h2>' +
           '<p class="stf-qr__lead">' + esc(r.message || '이 QR 은 만료되었거나 주소가 잘못되었습니다. 본부석에 알려 주세요.') + '</p></div>';
         return;
