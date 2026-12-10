@@ -49,7 +49,7 @@
     { key: 'master', label: '대표자 마스터', desc: '전체 열람·입력·수정·삭제·이력·2차 비번 설정' },
     { key: 'secretary', label: '사무국장', desc: '열람·입력·수정 (삭제·이력 불가)' },
     { key: 'treasurer', label: '총무', desc: '열람·입력·수정 (삭제·이력 불가)' },
-    { key: 'viewer', label: '열람전용', desc: '보기·엑셀·영수증 내려받기만' }
+    { key: 'viewer', label: '열람전용', desc: '보기만 (엑셀·다운로드 불가)' }
   ];
   var ROLE_LABEL = { master: '대표자 마스터', secretary: '사무국장', treasurer: '총무', viewer: '열람전용' };
   var CAN_WRITE = { master: true, secretary: true, treasurer: true, viewer: false };
@@ -65,6 +65,10 @@
   }
   function canManagePw() { return adminMasterNow() && S.role === 'master'; }
   function canDeleteNow() { return canDelete(S.role) && adminMasterNow(); }
+
+  /* 2026-12-10 — 엑셀·영수증 ZIP·영수증 사진 내려받기는 대표자·사무국장·총무만.
+     열람전용(viewer)은 화면에서 보기만 합니다(버튼 숨김 + 함수 차단). */
+  function canDownload() { return !!CAN_WRITE[S.role]; }
 
   /* 2026-12-10 — 장부 전용 열람 주소(?ledger=1)
      회장님·감사님께 장부만 보여 드리는 주소입니다. 1차 관리자 로그인 없이
@@ -428,13 +432,17 @@
         '<div class="lgd__lockCard">' +
           '<div class="lgd__lockIco" aria-hidden="true">🔒</div>' +
           '<h3>2차 비밀번호를 입력하세요</h3>' +
-          '<p class="lgd__hint">이 장부는 관리자 로그인과 <b>따로</b> 한 번 더 잠깁니다. 대표자 마스터·사무국장·총무·열람전용 중 받은 비밀번호를 넣어 주세요.</p>' +
+          '<p class="lgd__hint">' + (STANDALONE
+            ? '받은 장부 2차 비밀번호를 넣어 주세요. 역할(대표자 마스터·사무국장·총무·열람전용)마다 비밀번호가 다릅니다.'
+            : '이 장부는 관리자 로그인과 <b>따로</b> 한 번 더 잠깁니다. 대표자 마스터·사무국장·총무·열람전용 중 받은 비밀번호를 넣어 주세요.') + '</p>' +
           '<form id="lgdLockForm" novalidate>' +
             '<input id="lgdLockPw" type="password" autocomplete="current-password" placeholder="장부 2차 비밀번호" aria-label="장부 2차 비밀번호" />' +
             '<p class="lgd__err" id="lgdLockErr"></p>' +
             '<button type="submit" class="lgd__ok" id="lgdLockOk">장부 열기</button>' +
           '</form>' +
-          '<p class="lgd__foot">5회 연속 틀리면 15분 동안 잠깁니다. 비밀번호를 잊었거나 새로 정하려면 <b>대표자(마스터)만</b> [🔐 2차 비번 설정]에서 할 수 있습니다.</p>' +
+          '<p class="lgd__foot">5회 연속 틀리면 15분 동안 잠깁니다. ' + (STANDALONE
+            ? '비밀번호가 기억나지 않으면 대표자(마스터)에게 새로 정해 달라고 하세요.'
+            : '비밀번호를 잊었거나 새로 정하려면 <b>대표자(마스터)만</b> [🔐 2차 비번 설정]에서 할 수 있습니다.') + '</p>' +
         '</div>' +
       '</div>';
     var err = q('#lgdLockErr');
@@ -699,11 +707,11 @@
     var canWrite = CAN_WRITE[S.role];
     acts.innerHTML =
       (canWrite ? '<button type="button" class="lgd__act lgd__act--primary" data-act="newEntry">➕ 새 내역 입력</button>' : '') +
-      '<button type="button" class="lgd__act" data-act="excel">📊 엑셀(.xlsx) 내려받기</button>' +
-      '<button type="button" class="lgd__act" data-act="zip">🗂️ 영수증 일괄(ZIP)</button>' +
+      (canDownload() ? '<button type="button" class="lgd__act" data-act="excel">📊 엑셀(.xlsx) 내려받기</button>' : '') +
+      (canDownload() ? '<button type="button" class="lgd__act" data-act="zip">🗂️ 영수증 일괄(ZIP)</button>' : '') +
       (canManagePw() ? '<button type="button" class="lgd__act" data-act="history">🕘 변경 이력</button>' : '') +
       (canManagePw() ? '<button type="button" class="lgd__act" data-act="setup">🔐 2차 비번 설정</button>' : '') +
-      (!STANDALONE && S.role && S.role !== 'viewer'
+      (canManagePw() && !STANDALONE
         ? '<button type="button" class="lgd__act lgd__act--ghost" data-act="copyLink" title="회장님·감사님께 보낼 장부 열람 전용 주소를 복사합니다">🔗 열람 전용 링크</button>' : '') +
       '<button type="button" class="lgd__act lgd__act--ghost" data-act="logout">나가기</button>';
   }
@@ -1082,7 +1090,10 @@
       body.innerHTML =
         '<div class="lgd__rcView"><img src="' + r.data + '" alt="영수증 사진" /></div>' +
         '<div class="lgd__rcFoot"><span>' + esc(name) + '</span>' +
-          '<a class="lgd__mini" download="' + esc(name) + '" href="' + r.data + '">내려받기</a></div>';
+          (canDownload()
+            ? '<a class="lgd__mini" download="' + esc(name) + '" href="' + r.data + '">내려받기</a>'
+            : '<span class="lgd__mini" aria-disabled="true" title="열람전용은 화면에서 보기만 할 수 있습니다">보기 전용</span>') +
+        '</div>';
     });
   }
 
@@ -1181,6 +1192,10 @@
   }
 
   function downloadExcel() {
+    if (!canDownload()) {
+      toast('엑셀 내려받기는 대표자·사무국장·총무만 됩니다', '열람전용은 화면에서 보기만 할 수 있습니다');
+      return;
+    }
     if (!S.entries.length) { toast('내려받을 내역이 없습니다', '기간을 바꿔 보세요'); return; }
     toast('엑셀 파일을 만드는 중입니다', '잠시만 기다려 주세요');
     ensureXlsxLib().then(function () {
@@ -1280,6 +1295,10 @@
   }
 
   function downloadZip() {
+    if (!canDownload()) {
+      toast('영수증 ZIP 내려받기는 대표자·사무국장·총무만 됩니다', '열람전용은 화면에서 보기만 할 수 있습니다');
+      return;
+    }
     var list = S.entries.filter(function (e) { return e.has_receipt; });
     if (!list.length) { toast('영수증이 있는 내역이 없습니다', '이 기간에 영수증이 첨부된 건이 없습니다'); return; }
     toast('영수증 ' + list.length + '장을 모으는 중입니다', '잠시만 기다려 주세요');
