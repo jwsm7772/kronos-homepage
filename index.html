@@ -43,6 +43,35 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
 <link rel="stylesheet" href="kronos.css?v=20261210b" />
+<!-- 🎄 눈송이 애니메이션 선행 정의 (2026-12-10) — 493KB kronos.css 를 끝까지 받기 전에
+     첫 페인트와 동시에 눈이 내리도록, 눈 관련 규칙만 <head> 에 먼저 심습니다.
+     아래 kronos.css 의 같은 규칙과 값이 100% 동일해 덮어쓰기·충돌이 없습니다. -->
+<style id="xmasSnowFirst">
+.xmas-snow{display:none}
+html.xmas .hero .xmas-snow{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+html.xmas .xmas-snow i{
+  position:absolute;top:-10%;display:block;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#FFFFFF 0%,#F5FAFF 46%,#D7EAFF 100%);
+  box-shadow:0 0 5px rgba(232,244,255,.9),0 0 12px rgba(176,212,255,.5);
+  pointer-events:none;
+  animation-name:xmasFall,xmasDrift;animation-timing-function:linear,ease-in-out;
+  animation-iteration-count:infinite,infinite;animation-direction:normal,alternate;
+  will-change:top,opacity,transform;
+}
+@keyframes xmasFall{
+  0%{top:-10%;opacity:0}
+  8%{opacity:.95}
+  80%{opacity:.88}
+  100%{top:104%;opacity:0}
+}
+@keyframes xmasDrift{
+  from{transform:translateX(-7px)}
+  to{transform:translateX(7px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html.xmas .hero .xmas-snow{display:none}
+}
+</style>
 <!-- ============================ 구조화 데이터 (GEO · Schema.org JSON-LD) ============================ -->
 <script type="application/ld+json">
 {
