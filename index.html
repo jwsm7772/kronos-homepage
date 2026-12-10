@@ -10,6 +10,7 @@
 <link rel="preload" as="image" href="assets/brand/emblem_wingedk.webp" type="image/webp" fetchpriority="high" />
 <!-- 갤럭시 다크 모드·삼성 인터넷·인앱 웹뷰의 강제 다크 모드(Auto Dark) 색 반전 차단 -->
 <meta name="color-scheme" content="light only" />
+<script>/* 👷 스태프 QR 전용 진입(?staff_contract= / ?staff_checkin=) — 일반 홈페이지를 감춥니다 */(function(){try{var p=new URLSearchParams(location.search);if(p.get('staff_contract')||p.get('staff_checkin')){document.documentElement.className+=' stf-qr-mode';}}catch(e){}})();</script>
 <title>KRONOS | K-파크골프의 새로운 기준</title>
 <meta name="description" content="크로노스(KRONOS) — K-파크골프의 새로운 기준. (사)대한프로파크골프연맹(KPPGF) 공식 공인구 인증 업체이자, 연맹 공식 전국대회·경기 운영과 스마트 스코어링 시스템을 총괄 대행하는 공식 운영 파트너. 프리미엄 파크골프 볼·모자와 KPPGF × KRONOS 스마트 스코어링." />
 <meta name="theme-color" content="#0D1B2A" />
@@ -41,7 +42,7 @@
 <!-- 2026-12-08: 폰트 CSS가 첫 화면(글자) 표시를 막지 않도록 비차단으로 불러옵니다. -->
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /></noscript>
-<link rel="stylesheet" href="kronos.css?v=20261210" />
+<link rel="stylesheet" href="kronos.css?v=20261210bbbbb" />
 <!-- ============================ 구조화 데이터 (GEO · Schema.org JSON-LD) ============================ -->
 <script type="application/ld+json">
 {
@@ -2935,6 +2936,7 @@
     <button type="button" class="adm-tool" id="admClub" title="클럽·월례회 스마트 조편성 이용기록 · 40명 초과 승인 코드 발급"><span class="adm-ico" aria-hidden="true">⛳</span>클럽 월례회 이용기록</button>
     <button type="button" class="adm-tool" id="admResetPw" title="회원 비밀번호 초기화 · 초기화 요청 확인"><span class="adm-ico" aria-hidden="true">🛠</span>회원 비밀번호 초기화</button>
     <button type="button" class="adm-tool" id="admLedger" title="수입·지출 장부 열기 — 2차 비밀번호로 한 번 더 잠깁니다 · 영수증 사진 · 엑셀·ZIP 내려받기"><span class="adm-ico" aria-hidden="true">📒</span>수입·지출 장부</button>
+    <button type="button" class="adm-tool" id="admStaff" title="스태프 전자근로계약 · QR 출퇴근 · 관리자 보정 · 정산 엑셀 · 급여명세서 문자 · 증빙 보관함"><span class="adm-ico" aria-hidden="true">👷</span>스태프·노무</button>
     <button type="button" class="adm-tool" id="admPwChange" title="관리자 비밀번호 변경"><span class="adm-ico" aria-hidden="true">🔑</span>비밀번호 변경</button>
     <button type="button" class="adm-undo" id="admUndo" hidden>원래대로</button>
     <button type="button" class="adm-save" id="admSave" hidden disabled>모두 저장</button>
@@ -3407,6 +3409,8 @@
 
 <script defer src="assets/js/kronos-app.js?v=20261208"></script>
 <script defer src="assets/js/kronos-ledger.js?v=20261210"></script>
+<script defer src="assets/js/qrcode-generator.js?v=20261210"></script>
+<script defer src="assets/js/kronos-staff.js?v=20261211"></script>
 
 
 

@@ -741,43 +741,42 @@ select public.kronos_participation_ranking('all');    -- 전체 기간
 
 ---
 
-## 📒 수입·지출 웹 장부 (2차 비밀번호 잠금) — `add_accounting_ledger_20261210.sql`
+## 👷 스태프·노무 — `add_staff_labor_20261210.sql`
 
-관리자 툴바 **[📒 수입·지출 장부]** 로 여는 웹 장부입니다. 관리자 로그인과 **별개로** 한 번 더
-잠그는 2차 비밀번호(마스터 / 사무국장 / 총무 / 열람전용)를 씁니다. 연맹(`kppgf.org`)과
-크로노스(`kronosparkgolf.com`)가 같은 DB 를 쓰므로 `site` 컬럼(`'kppgf'` / `'kronos'`)으로
-장부·설정·감사로그를 완전히 나눕니다.
+전국대회·행사의 **1일 일용직 스태프**를 QR로 받는 시스템입니다.
+`kppgf.org`·`kronosparkgolf.com` 두 사이트 관리자 툴바 **[👷 스태프·노무]** 에서 열고, 같은 파일을 두 사이트에서 함께 씁니다(`site` 컬럼으로 분리).
 
 ### 설치
 
-1. Supabase → SQL Editor → `supabase/add_accounting_ledger_20261210.sql` 전체를 붙여넣고 RUN
-2. 사이트 관리자(대표자 마스터)로 로그인 → **[📒 수입·지출 장부]** → 2차 비밀번호 4개를 정합니다
-   (아직 비밀번호가 없을 때는 마스터 로그인 상태에서만 1회 통과합니다)
+1. `supabase/add_admin_sms_logs.sql` 이 먼저 설치되어 있어야 합니다(급여명세서 문자 이력 연결).
+2. Supabase → SQL Editor → `supabase/add_staff_labor_20261210.sql` 전체를 붙여넣고 RUN (여러 번 실행해도 안전)
+3. 관리자 로그인 → **[👷 스태프·노무]** → 새 대회·행사 등록 → **📱 QR 만들기**
 
 ### 만드는 것
 
 | 종류 | 이름 | 설명 |
 |---|---|---|
-| 표 | `accounting_config` | 사이트별 2차 비번 4개(bcrypt) + 실패 횟수·잠금 시각 |
-| 표 | `accounting_entries` | 장부 한 줄(수입/지출) · 영수증 사진(압축 JPEG Data URL) · `is_draft` 임시저장 · 논리삭제 |
-| 표 | `accounting_audit_logs` | 입력/수정/삭제마다 변경 전→후·사유 |
-| 표 | `accounting_sessions` | 장부 전용 14일 토큰 |
-| RPC | `accounting_login` · `accounting_session` · `accounting_set_passwords` | 2차 비번 확인·토큰·비번 설정(마스터 전용) |
-| RPC | `accounting_list` · `accounting_upsert` · `accounting_delete` | 조회 · 입력/수정(마스터·사무국장·총무) · 논리삭제(마스터만) |
-| RPC | `accounting_receipt` · `accounting_audit_list` | 영수증 한 장 · 변경 이력(마스터만) |
+| 표 | `staff_events` | 대회·행사 1건 — 사업주/지급처(갑)·대표자·근무기간·기본 직군·근무시간·일당 |
+| 표 | `staff_contracts` | 1일 일용직 전자근로계약서 — 손가락 서명(PNG Data URL)·계좌·주민번호(선택)·고용보험 0.9% 동의 |
+| 표 | `staff_attendance` | 계약자 1명 × 근무일 1행 — 출근/퇴근 시각, 관리자 보정 사유·보정자 |
+| 표 | `staff_pay_sms_logs` | 급여명세서 문자 발송 증빙 — 발송 일시·수신자·전문·방식·역할 |
+| 확장 | `admin_sms_logs` | `sms_payload`(수신자별 개인화 문구)·`ref_id`(행사 id) 추가 — 유료 문자 API 일괄 발송 대비 |
+| RPC | `staff_event_public` · `staff_contract_submit` · `staff_checkin_scan` · `staff_checkin_status` | QR(익명) 전용 — 해당 event_id 범위만 |
+| RPC | `staff_event_list` · `staff_event_upsert` · `staff_event_delete` · `staff_contract_list` · `staff_contract_get` · `staff_attendance_list` · `staff_attendance_adjust` | 관리자 — `p_admin_token` 을 기존 `kronos_admin_role` / `kppgf_admin_role` 로 검증 |
+| RPC | `staff_log_pay_sms` · `staff_payroll_sms_log` · `staff_payroll_sms_list` · `staff_evidence_search` | 문자 발송 증빙·일괄 발송 준비·증빙 보관함 검색 |
 
 ### 안전장치
 
-- 모든 표에 **RLS 활성 + `revoke all … from anon, authenticated`** — 허용 정책은 없습니다.
-  `SECURITY DEFINER` RPC 로만 접근할 수 있습니다.
-- 2차 비밀번호는 **bcrypt(개별 솔트)** 로만 저장하고 기본값을 두지 않습니다.
-- 2차 비밀번호도 **5회 연속 실패 → 15분 잠금**(장부 전용 카운터, 사이트 관리자 로그인과 분리).
-- 삭제는 `is_deleted = true` 논리삭제만 — 원본과 감사로그가 남습니다.
+- 네 표 모두 **RLS 활성 + `revoke all from anon, authenticated`**, 허용 정책 없음 → `SECURITY DEFINER` RPC로만 접근합니다.
+- 공개 QR RPC는 **해당 행사 정보와 본인 계약만** 다룹니다. 다른 스태프의 주민번호·계좌는 돌려주지 않습니다.
+- 행사 삭제는 **논리삭제(`status='deleted'`)** 만 — 서명 계약서·출퇴근·문자 발송 기록은 증빙으로 남습니다(노동청 감사 대비).
+- 관리자 비밀번호를 새로 만들지 않고 기존 사이트 관리자 역할 함수에 위임합니다.
 
 ### 확인 쿼리
 
 ```sql
-select site, (master_hash is not null) as master_ready, fail_count, locked_until
-  from public.accounting_config order by site;
-select count(*) from public.accounting_entries where is_deleted = false;
+select site, title, host_name, work_start_date, status from public.staff_events order by created_at desc limit 10;
+select count(*) as contracts from public.staff_contracts;
+select count(*) as attendance from public.staff_attendance;
+select count(*) as pay_sms from public.staff_pay_sms_logs;
 ```
