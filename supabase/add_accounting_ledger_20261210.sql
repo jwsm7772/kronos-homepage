@@ -436,7 +436,7 @@ begin
     end if;
     if v_admin = 'staff' then
       return jsonb_build_object('ok', false, 'status', 409, 'error', 'NOT_CONFIGURED',
-                                'message', '아직 장부 2차 비밀번호가 설정되지 않았습니다 — 대표자 마스터가 먼저 설정해야 합니다.');
+                                'message', '아직 대표자(마스터)가 장부 2차 비밀번호를 설정하지 않았습니다. 대표자 마스터로 로그인한 뒤 2차 비밀번호를 먼저 설정해 주세요.');
     end if;
     return jsonb_build_object('ok', false, 'status', 401, 'error', 'DENIED',
                               'message', '2차 비밀번호가 아직 없습니다 — 사이트 관리자(대표자 마스터)로 로그인한 뒤 장부를 열어 주세요.');
@@ -507,13 +507,22 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
--- 6) accounting_set_passwords — 마스터 전용, 역할별 2차 비밀번호 설정·변경
+-- 6) accounting_set_passwords — 대표자(마스터) 전용, 역할별 2차 비밀번호 설정·변경
+--    2026-12-10 보안 패치
+--      · 1차 관리자 역할이 'master'(대표자)일 때만 허용합니다. 사무국장·직원(staff)
+--        로그인이나 해시 없이는 'DENIED' 를 돌려주고 아무것도 바꾸지 않습니다.
+--      · 장부 2차 잠금(마스터 토큰)만으로는 부족합니다 — 1차 관리자 해시(p_admin_token)를
+--        함께 받아 public.accounting_admin_role 로 다시 확인합니다.
+--      · 4인자 예전 함수는 아래에서 먼저 지우므로, SQL 을 다시 실행하면 그대로 교체됩니다.
 -- ---------------------------------------------------------------------------
+drop function if exists public.accounting_set_passwords(text, text, text, text);
+
 create or replace function public.accounting_set_passwords(
   p_site          text,
   p_ledger_token  text,
   p_role_target   text,
-  p_new_password  text
+  p_new_password  text,
+  p_admin_token   text default null
 )
 returns jsonb
 language plpgsql
@@ -527,12 +536,20 @@ declare
   v_pw     text := coalesce(p_new_password, '');
   v_conf   public.accounting_config%rowtype;
   v_actor  text;
+  v_admin  text;
 begin
   v_chk := public.accounting_require_role(v_site, p_ledger_token, array['master']);
   if not (v_chk->>'ok')::boolean then
     return v_chk;
   end if;
   v_actor := v_chk->>'role';
+
+  -- 2026-12-10 — 1차 관리자 역할이 대표자(마스터)일 때만 2차 비밀번호를 정하게 합니다.
+  v_admin := public.accounting_admin_role(p_admin_token);
+  if coalesce(v_admin, '') <> 'master' then
+    return jsonb_build_object('ok', false, 'status', 403, 'error', 'DENIED',
+                              'message', '장부 2차 비밀번호 설정·변경은 대표자(마스터)만 가능합니다.');
+  end if;
 
   if v_target not in ('master', 'secretary', 'treasurer', 'viewer') then
     return jsonb_build_object('ok', false, 'status', 400, 'error', 'BAD_ROLE');
@@ -959,7 +976,7 @@ $$;
 -- ---------------------------------------------------------------------------
 grant execute on function public.accounting_login(text, text, text)                       to anon, authenticated;
 grant execute on function public.accounting_session(text, text)                            to anon, authenticated;
-grant execute on function public.accounting_set_passwords(text, text, text, text)          to anon, authenticated;
+grant execute on function public.accounting_set_passwords(text, text, text, text, text)    to anon, authenticated;
 grant execute on function public.accounting_list(text, text, integer, integer, text, text) to anon, authenticated;
 grant execute on function public.accounting_upsert(text, text, uuid, date, text, text, text, text, bigint, text, text, text, text, text, boolean, text, boolean) to anon, authenticated;
 grant execute on function public.accounting_delete(text, text, uuid, text)                 to anon, authenticated;

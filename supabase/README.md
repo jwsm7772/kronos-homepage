@@ -780,3 +780,14 @@ select count(*) as contracts from public.staff_contracts;
 select count(*) as attendance from public.staff_attendance;
 select count(*) as pay_sms from public.staff_pay_sms_logs;
 ```
+
+---
+
+## 🔐 장부 2차 비밀번호 — 대표자(마스터)만 설정·변경 (2026-12-10 패치)
+
+수입·지출 웹 장부의 **2차 비밀번호 최초 설정·변경**은 이제 **1차 관리자가 대표자(마스터)일 때만** 됩니다.
+사무국장·직원(staff) 로그인으로는 설정 화면이 열리지 않고 안내만 보이며, DB 함수도 같은 규칙으로 막습니다.
+
+- 이미 `add_accounting_ledger_20261210.sql` 을 실행한 곳: **`patch_accounting_master_only_20261210.sql`** 을 한 번 실행하면 함수가 교체됩니다(멱등).
+- 새로 설치하는 곳: `add_accounting_ledger_20261210.sql` 안에 이미 반영되어 있어 패치 파일은 필요 없습니다.
+- 확인: `select pg_get_function_arguments(p.oid) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='accounting_set_passwords';` → `p_admin_token` 이 보이면 정상

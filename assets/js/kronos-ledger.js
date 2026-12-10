@@ -22,6 +22,11 @@
     db: function () { return (window.KronosDB && window.KronosDB.config) || null; },
     adminSecret: function () { return (window.KronosDB && window.KronosDB.adminSecret) ? window.KronosDB.adminSecret() : ''; },
     isAdmin: function () { return !!(window.KronosDB && window.KronosDB.isAdmin && window.KronosDB.isAdmin()); },
+    /* 2026-12-10 보안 패치 — 1차 관리자가 '대표자 마스터'로 로그인한 상태인지 */
+    isAdminMaster: function () {
+      var db = window.KronosDB;
+      return !!(db && db.isAdmin && db.isAdmin() && db.isMaster && db.isMaster());
+    },
     /* 개인사업자 세무 기준 — 매출 / 매입 / 경비 */
     categories: {
       income: [
@@ -49,10 +54,22 @@
   var CAN_WRITE = { master: true, secretary: true, treasurer: true, viewer: false };
   var canDelete = function (r) { return r === 'master'; };
 
+  /* 2026-12-10 보안 패치 ------------------------------------------------
+     장부 2차 비밀번호의 '최초 설정·변경'은 1차 관리자가 대표자(마스터)이고,
+     장부 2차 잠금도 마스터일 때만 됩니다. 사무국장·직원(staff) 1차 로그인으로는
+     설정 화면 자체를 열지 않고 안내만 보여 줍니다(DB RPC 도 같은 규칙으로 막습니다). */
+  var SETUP_DENIED = '아직 대표자(마스터)가 장부 2차 비밀번호를 설정하지 않았습니다. 대표자 마스터로 로그인한 뒤 2차 비밀번호를 먼저 설정해 주세요.';
+  function adminMasterNow() {
+    try { return !!(CFG.isAdminMaster && CFG.isAdminMaster()); } catch (e) { return false; }
+  }
+  function canManagePw() { return adminMasterNow() && S.role === 'master'; }
+  function canDeleteNow() { return canDelete(S.role) && adminMasterNow(); }
+
   var S = {
     built: false,
     token: '',
     role: '',
+    adminMaster: false,
     configured: false,
     needsSetup: false,
     entries: [],
@@ -147,7 +164,8 @@
   function call(name, args, timeout) {
     return rpc(name, args, timeout).then(function (r) {
       var d = r.data || {};
-      if (r.ok && d && typeof d === 'object' && typeof d.ok === 'boolean') return d;
+      /* 함수가 돌려준 jsonb({ok:...})가 곧 답입니다 — 본문 안의 401/403/409/423 도 그대로 전달합니다. */
+      if (d && typeof d === 'object' && typeof d.ok === 'boolean') return d;
       if (r.status === 404 || r.status === 400) {
         /* PGRST202 = 함수 없음. 400 은 인자 오류일 수 있으므로 본문을 함께 봅니다. */
         var raw = JSON.stringify(d || {});
@@ -309,7 +327,15 @@
     document.body.classList.add('lgd-lock');
     /* 뒤로 가기 기록은 사이트 공통 스택(#lgdRoot)이 자동으로 쌓습니다 */
 
+    S.adminMaster = adminMasterNow();
     var saved = tokenGet();
+    /* 공용 기기 보호 — 대표자(마스터) 1차 로그인이 아닌데 브라우저에 남아 있던
+       마스터 장부 잠금(14일 토큰)은 버리고 2차 비밀번호를 다시 받습니다. */
+    if (saved && saved.token && saved.role === 'master' && !S.adminMaster) {
+      tokenClear();
+      renderLock('마스터 장부 잠금은 대표자(마스터) 로그인 상태에서만 이어집니다 — 사무국장·총무·열람전용 2차 비밀번호를 입력해 주세요', 'info');
+      return;
+    }
     if (saved && saved.token) {
       S.token = saved.token;
       S.role = saved.role || '';
@@ -345,7 +371,7 @@
             '<p class="lgd__err" id="lgdLockErr"></p>' +
             '<button type="submit" class="lgd__ok" id="lgdLockOk">장부 열기</button>' +
           '</form>' +
-          '<p class="lgd__foot">5회 연속 틀리면 15분 동안 잠깁니다. 비밀번호를 잊으면 대표자 마스터가 [🔐 2차 비번 설정]에서 다시 정할 수 있습니다.</p>' +
+          '<p class="lgd__foot">5회 연속 틀리면 15분 동안 잠깁니다. 비밀번호를 잊었거나 새로 정하려면 <b>대표자(마스터)만</b> [🔐 2차 비번 설정]에서 할 수 있습니다.</p>' +
         '</div>' +
       '</div>';
     var err = q('#lgdLockErr');
@@ -367,6 +393,7 @@
       if (btn) { btn.disabled = false; btn.textContent = '장부 열기'; }
       if (!r.ok) {
         if (r.error === 'NOT_INSTALLED') { fatalInstall(); return; }
+        if (r.error === 'NOT_CONFIGURED') { tokenClear(); renderSetupBlocked(); return; }
         showErr(err, errText(r));
         return;
       }
@@ -376,8 +403,13 @@
       S.needsSetup = !!r.needs_setup;
       tokenSet(S.token, S.role, r.expires_at);
       var pwEl = q('#lgdLockPw'); if (pwEl) pwEl.value = '';
-      if (S.needsSetup) renderSetup(true);
-      else renderMain();
+      if (S.needsSetup) {
+        /* 미설정 상태 — 1차 관리자가 대표자(마스터)일 때만 설정 폼을 엽니다. */
+        if (!adminMasterNow()) { tokenClear(); renderSetupBlocked(); return; }
+        renderSetup(true);
+        return;
+      }
+      renderMain();
     });
   }
   function showErr(el, msg) {
@@ -400,6 +432,8 @@
 
   /* ---------------- 2) 첫 설정 / 2차 비번 설정 ---------------- */
   function renderSetup(first) {
+    /* 1차 관리자가 대표자(마스터)가 아니면 설정 폼은 어떤 경우에도 열지 않습니다. */
+    if (!adminMasterNow()) { renderSetupBlocked(); return; }
     var body = q('#lgdBody');
     q('#lgdRoleBadge').hidden = true;
     var rows = ROLES.map(function (r) {
@@ -429,7 +463,26 @@
     badge();
   }
 
+  /* 설정 폼 대신 보여 주는 안내 — 사무국장·직원(staff) 1차 로그인일 때 */
+  function renderSetupBlocked() {
+    var body = q('#lgdBody');
+    if (!body) return;
+    q('#lgdRoleBadge').hidden = true;
+    body.innerHTML =
+      '<div class="lgd__lock"><div class="lgd__lockCard">' +
+        '<div class="lgd__lockIco" aria-hidden="true">🔐</div>' +
+        '<h3>2차 비밀번호 설정·변경은 대표자(마스터)만</h3>' +
+        '<p class="lgd__hint">' + esc(SETUP_DENIED) + '</p>' +
+        '<p class="lgd__hint">지금 1차 관리자는 <b>사무국장·직원(staff)</b> 권한입니다. 장부는 받은 2차 비밀번호로 열 수 있지만, 2차 비밀번호를 새로 정하거나 바꾸는 일은 대표자 마스터만 할 수 있습니다.</p>' +
+        '<div class="lgd__setupBtns"><button type="button" class="lgd__ghost" data-act="backLock">2차 비밀번호 입력으로 돌아가기</button></div>' +
+      '</div></div>';
+  }
+
   function setPassword(roleKey) {
+    if (!canManagePw()) {
+      renderSetupBlocked();
+      return;
+    }
     var input = q('[data-pw="' + roleKey + '"]');
     var err = q('#lgdSetErr');
     var pw = input ? input.value : '';
@@ -437,10 +490,18 @@
     var btn = q('[data-act="setpw"][data-role="' + roleKey + '"]');
     if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
     call('accounting_set_passwords', {
-      p_site: CFG.site, p_ledger_token: S.token, p_role_target: roleKey, p_new_password: pw
+      p_site: CFG.site, p_ledger_token: S.token, p_role_target: roleKey, p_new_password: pw,
+      p_admin_token: CFG.adminSecret()   /* 2026-12-10 — DB 가 1차 관리자 마스터 여부를 다시 확인합니다 */
     }).then(function (r) {
       if (btn) { btn.disabled = false; btn.textContent = '저장'; }
-      if (!r.ok) { showErr(err, errText(r)); return; }
+      if (!r.ok) {
+        if (r.error === 'NOT_INSTALLED') {
+          showErr(err, 'DB 패치가 필요합니다 — Supabase SQL Editor에서 supabase/patch_accounting_master_only_20261210.sql 을 한 번 실행해 주세요.');
+          return;
+        }
+        showErr(err, errText(r));
+        return;
+      }
       if (input) input.value = '';
       toast(r.message || '저장했습니다', ROLE_LABEL[roleKey] + ' 비밀번호를 정했습니다');
       if (err) { err.textContent = ''; err.classList.remove('on'); }
@@ -527,8 +588,8 @@
       (canWrite ? '<button type="button" class="lgd__act lgd__act--primary" data-act="newEntry">➕ 새 내역 입력</button>' : '') +
       '<button type="button" class="lgd__act" data-act="excel">📊 엑셀(.xlsx) 내려받기</button>' +
       '<button type="button" class="lgd__act" data-act="zip">🗂️ 영수증 일괄(ZIP)</button>' +
-      (S.role === 'master' ? '<button type="button" class="lgd__act" data-act="history">🕘 변경 이력</button>' : '') +
-      (S.role === 'master' ? '<button type="button" class="lgd__act" data-act="setup">🔐 2차 비번 설정</button>' : '') +
+      (canManagePw() ? '<button type="button" class="lgd__act" data-act="history">🕘 변경 이력</button>' : '') +
+      (canManagePw() ? '<button type="button" class="lgd__act" data-act="setup">🔐 2차 비번 설정</button>' : '') +
       '<button type="button" class="lgd__act lgd__act--ghost" data-act="logout">나가기</button>';
   }
 
@@ -597,7 +658,8 @@
         ? (S.filter.year + '년' + (S.filter.month ? ' ' + S.filter.month + '월' : ''))
         : '전체 기간';
       note.innerHTML = '<span>📅 ' + esc(label) + '</span>' +
-        (drafts ? '<span class="lgd__noteDraft">📷 임시저장 ' + drafts + '건은 합계에서 0원으로 뺐습니다 — 금액을 채우면 정식 반영됩니다.</span>' : '');
+        (drafts ? '<span class="lgd__noteDraft">📷 임시저장 ' + drafts + '건은 합계에서 0원으로 뺐습니다 — 금액을 채우면 정식 반영됩니다.</span>' : '') +
+        (S.role === 'master' && !adminMasterNow() ? '<span>🔒 대표자(마스터) 1차 로그인이 아니라 2차 비번 설정·변경·삭제가 잠겨 있습니다.</span>' : '');
     }
   }
 
@@ -631,7 +693,7 @@
         '<td data-l="입력자">' + esc(e.created_by_name || '-') + '</td>' +
         '<td data-l="관리" class="lgd__rowActs">' +
           (CAN_WRITE[S.role] ? '<button type="button" class="lgd__mini" data-act="edit" data-id="' + esc(e.id) + '">수정</button>' : '') +
-          (canDelete(S.role) ? '<button type="button" class="lgd__mini lgd__mini--del" data-act="del" data-id="' + esc(e.id) + '">삭제</button>' : '') +
+          (canDeleteNow() ? '<button type="button" class="lgd__mini lgd__mini--del" data-act="del" data-id="' + esc(e.id) + '">삭제</button>' : '') +
         '</td>' +
       '</tr>';
     }).join('');
@@ -1163,7 +1225,12 @@
     if (act === 'del') { deleteEntry(el.getAttribute('data-id')); return; }
     if (act === 'receipt') { openReceipt(el.getAttribute('data-id')); return; }
     if (act === 'history') { openHistory(); return; }
-    if (act === 'setup') { renderSetup(false); return; }
+    if (act === 'setup') {
+      if (!adminMasterNow()) { renderSetupBlocked(); return; }
+      renderSetup(false);
+      return;
+    }
+    if (act === 'backLock') { renderLock(); return; }
     if (act === 'backMain') { renderMain(); return; }
     if (act === 'afterSetup') {
       /* 설정 직후 — 마스터 토큰으로 바로 장부를 엽니다 */
