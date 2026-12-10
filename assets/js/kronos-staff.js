@@ -1521,6 +1521,13 @@
     S.qrMode = cid ? 'contract' : 'checkin';
     S.qrEventId = cid || kid;
     document.documentElement.classList.add('stf-qr-mode');
+    /* 스태프 개인정보가 있는 화면 — 검색엔진에 남지 않게 합니다 */
+    try {
+      var meta = document.createElement('meta');
+      meta.name = 'robots'; meta.content = 'noindex,nofollow';
+      document.head.appendChild(meta);
+      document.title = (S.qrMode === 'contract' ? '1일 전자근로계약서' : '출근·퇴근 체크') + ' · ' + CFG.brand;
+    } catch (e) {}
 
     var root = document.createElement('div');
     root.id = 'stfQr';
